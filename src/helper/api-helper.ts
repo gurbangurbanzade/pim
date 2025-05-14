@@ -1,0 +1,120 @@
+import { redirect } from 'next/navigation';
+import { deleteCookie } from 'cookies-next';
+
+import { getTokenFromCookies } from './auth-helper';
+
+const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+
+async function handleResponse(response: Response) {
+  if (!response.ok) {
+    if (response.status === 401) {
+      deleteCookie('token', { path: '/' });
+
+      if (typeof window !== 'undefined') {
+        window.location.href = 'https://login.machinarium.dev/logout';
+        return;
+      }
+      redirect('https://login.machinarium.dev/logout');
+    }
+
+    const error = await response.json();
+    return Promise.reject(error);
+  }
+
+  return response.json();
+}
+
+export async function get(url: string, config: RequestInit = {}) {
+  const token = await getTokenFromCookies();
+
+  try {
+    const response = await fetch(`${API_URL}${url}`, {
+      method: 'GET',
+      headers: {
+        ...config.headers,
+        ...(token ? { token: `${token}` } : {})
+      },
+      ...config
+    });
+    return handleResponse(response);
+  } catch (error) {
+    console.error('Failed to parse response body as JSON:', error);
+    return null;
+  }
+}
+
+export async function post(url: string, data: any, config: RequestInit = {}) {
+  const token = await getTokenFromCookies();
+  const response = await fetch(`${API_URL}${url}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { token: `${token}` } : {}),
+      ...config.headers
+    },
+    body: JSON.stringify(data),
+    ...config
+  });
+  return handleResponse(response);
+}
+
+export async function postFormData(
+  url: string,
+  data: FormData,
+  config: RequestInit = {}
+) {
+  const token = await getTokenFromCookies();
+  const response = await fetch(`${API_URL}${url}`, {
+    method: 'POST',
+    headers: {
+      ...(token ? { token: `${token}` } : {}),
+      ...config.headers
+    },
+    body: data,
+    ...config
+  });
+  return handleResponse(response);
+}
+
+export async function put(url: string, data: any, config: RequestInit = {}) {
+  const token = await getTokenFromCookies();
+  const response = await fetch(`${API_URL}${url}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { token: `${token}` } : {}),
+      ...config.headers
+    },
+    body: JSON.stringify(data),
+    ...config
+  });
+  return handleResponse(response);
+}
+
+export async function patch(url: string, data: any, config: RequestInit = {}) {
+  const token = await getTokenFromCookies();
+  const response = await fetch(`${API_URL}${url}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { token: `${token}` } : {}),
+      ...config.headers
+    },
+    body: JSON.stringify(data),
+    ...config
+  });
+  return handleResponse(response);
+}
+
+export async function del(url: string, config: RequestInit = {}) {
+  const token = await getTokenFromCookies();
+  const response = await fetch(`${API_URL}${url}`, {
+    method: 'DELETE',
+    headers: {
+      ...(token ? { token: `${token}` } : {}),
+      ...config.headers
+    },
+    ...config
+  });
+  return handleResponse(response);
+}

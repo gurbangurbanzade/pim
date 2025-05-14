@@ -1,0 +1,29 @@
+name: Deploy to DigitalOcean
+
+on:
+    push:
+        branches:
+            - main
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v3
+
+            - name: Setup SSH
+              uses: webfactory/ssh-agent@v0.5.3
+              with:
+                  ssh-private-key: ${{ secrets.DO_SSH_KEY }}
+
+            - name: Deploy to Droplet
+              run: |
+                  ssh -o StrictHostKeyChecking=no root@${{ secrets.DO_SSH_IP }} << 'EOF'
+                    cd ${{ secrets.DO_SSH_PATH }}
+                    git reset --hard HEAD
+                    git pull origin main
+                    npm ci
+                    npm run build
+                    pm2 start pim-fe
+                  EOF
