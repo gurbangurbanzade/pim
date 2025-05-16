@@ -1,4 +1,4 @@
-const END_POINT = process.env.NEXT_PUBLIC_OMS_API_BASE_URL;
+const END_POINT = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 interface LoginCredentials {
   email: string;
@@ -12,16 +12,9 @@ interface User {
   role: string;
 }
 
-interface LoginResponse {
-  success: boolean;
-  code?: number;
-  data?: {
-    token: string;
-    user: User;
-  };
-}
-
-export const login = async (data: LoginCredentials): Promise<LoginResponse> => {
+export const login = async (
+  data: LoginCredentials
+): Promise<{ success: boolean }> => {
   const response = await fetch(`${END_POINT}/auth/login`, {
     method: 'POST',
     body: JSON.stringify(data),
@@ -34,12 +27,15 @@ export const login = async (data: LoginCredentials): Promise<LoginResponse> => {
       success: false
     };
   }
-  const responseData = await response.json();
+
+  const { data: responseData } = await response.json();
   localStorage.setItem('user', JSON.stringify(responseData.user as User));
   document.cookie = `token=${responseData.token}; path=/`;
   document.cookie = `email=${(responseData.user as User).email}; path=/`;
   document.cookie = `name=${(responseData.user as User).name}; path=/`;
-  return responseData;
+  return {
+    success: true
+  };
 };
 
 export const logout = () => {

@@ -25,10 +25,11 @@ const getInitials = (name: string) => {
   const initials = names.map(name => name.charAt(0).toUpperCase()).join('');
   return initials;
 };
+
 const UserNav = () => {
   const router = useRouter();
 
-  const [user, setUser] = useState({});
+  const [user, setUser] = useState<{ name?: string; email?: string }>({});
 
   useEffect(() => {
     const data = getCookieByNameClientSide('user');
@@ -39,8 +40,11 @@ const UserNav = () => {
     deleteCookie('token', { path: '/' });
     deleteClientCookie('token');
     localStorage.removeItem('user');
-    // window.location.href = '/auth/login';
-    router.push('https://login.machinarium.dev/logout');
+    if (process.env.NODE_ENV === 'development') {
+      router.push('/auth/login');
+    } else {
+      router.push('https://login.machinarium.dev/logout');
+    }
   };
 
   return (
@@ -48,7 +52,7 @@ const UserNav = () => {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
           <Avatar className="h-8 w-8">
-            <AvatarFallback>{getInitials(user?.name)}</AvatarFallback>
+            <AvatarFallback>{getInitials(user?.name ?? '')}</AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>

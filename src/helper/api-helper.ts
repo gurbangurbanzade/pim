@@ -10,11 +10,16 @@ async function handleResponse(response: Response) {
     if (response.status === 401) {
       deleteCookie('token', { path: '/' });
 
+      let redirectUrl =
+        process.env.NODE_ENV === 'development'
+          ? 'http://localhost:3000/auth/login'
+          : 'https://login.machinarium.dev/logout';
+
       if (typeof window !== 'undefined') {
-        window.location.href = 'https://login.machinarium.dev/logout';
+        window.location.href = redirectUrl;
         return;
       }
-      redirect('https://login.machinarium.dev/logout');
+      redirect(redirectUrl);
     }
 
     const error = await response.json();
@@ -87,6 +92,24 @@ export async function put(url: string, data: any, config: RequestInit = {}) {
     },
     body: JSON.stringify(data),
     ...config
+  });
+  return handleResponse(response);
+}
+
+export async function putFormData(
+  url: string,
+  data: FormData,
+  config: RequestInit = {}
+) {
+  const token = await getTokenFromCookies();
+  const response = await fetch(`${API_URL}${url}`, {
+    method: 'PUT',
+    body: data,
+    ...config,
+    headers: {
+      token: `${token}`,
+      ...config.headers
+    }
   });
   return handleResponse(response);
 }
