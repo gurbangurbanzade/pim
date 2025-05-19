@@ -20,8 +20,6 @@ interface IProps {
 }
 
 const Header = ({ toggleSidebar, isSidebarOpen, className = '' }: IProps) => {
-  const t = useTranslations('dashboard');
-
   return (
     <header
       className={`flex h-16 shrink-0 items-center border-b-2 border-b-muted justify-between gap-2 transition-all duration-300 ease-in-out px-4 bg-card ${className}`}>
