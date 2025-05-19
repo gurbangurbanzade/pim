@@ -1,6 +1,6 @@
 import dynamic from 'next/dynamic';
 
-import Spinner from '@/components/customs/spinner';
+import Spinner from '@/components/shared/spinner';
 
 const LoginContainer = dynamic(
   () => import('@/containers/auth/login-container'),

@@ -1,6 +1,6 @@
 import dynamic from 'next/dynamic';
 
-import Spinner from '@/components/customs/spinner';
+import Spinner from '@/components/shared/spinner';
 
 const ForgotPasswordContainer = dynamic(
   () => import('@/containers/auth/forgot-password-container'),

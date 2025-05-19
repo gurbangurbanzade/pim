@@ -1,0 +1,41 @@
+{
+  "dashboard-page": {
+    "title": "Dashboard Page",
+    "description": "This is the dashboard page."
+  },
+  "ui": {
+    "pagination": {
+      "showing": "Showing",
+      "to": "to",
+      "of": "of",
+      "results": "results",
+      "noResults": "No results found",
+      "summary": "Showing {start} to {end} (total {total} result)"
+    }
+  },
+  "login-page": {
+    "email": "Email",
+    "emailPlaceholder": "Email",
+    "password": "Password",
+    "passwordPlaceholder": "Password",
+    "forgotPassword": "Forgot Password",
+    "login": "Login",
+    "invalidEmail": "Please enter a valid email.",
+    "passwordMin": "Password must be at least 6 characters.",
+    "passwordMax": "Password must be at most 20 characters.",
+    "loginSuccess": "Login successful!",
+    "loginFail": "Login failed!",
+    "loginError": "An error occurred during login"
+  },
+  "forgot-password-page": {
+    "email": "Email",
+    "emailPlaceholder": "Email",
+    "invalidEmail": "Please enter a valid email address.",
+    "submit": "Submit",
+    "returnToLogin": "Return to login screen",
+    "resetSuccess": "Password reset link has been sent!",
+    "resetError": "Could not send password reset link!",
+    "resetErrorDetail": "An error occurred during password reset:",
+    "resetErrorLog": "Password reset error:"
+  }
+}

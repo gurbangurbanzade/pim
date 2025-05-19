@@ -9,12 +9,10 @@ async function handleResponse(response: Response) {
   if (!response.ok) {
     if (response.status === 401) {
       deleteCookie('token', { path: '/' });
-
-      let redirectUrl =
+      const redirectUrl =
         process.env.NODE_ENV === 'development'
           ? 'http://localhost:3000/auth/login'
           : 'https://login.machinarium.dev/logout';
-
       if (typeof window !== 'undefined') {
         window.location.href = redirectUrl;
         return;

@@ -2,10 +2,14 @@
 
 import dynamic from 'next/dynamic';
 import { LayoutPanelLeft, Menu, PanelLeft } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
-import Rightbar from './rightbar';
+import LanguageSwitcher from '@/components/shared/language-switcher';
 
-const UserNav = dynamic(() => import('./user-nav'), {
+import Rightbar from '../rightbar';
+
+const UserNav = dynamic(() => import('../user-nav'), {
   ssr: false
 });
 
@@ -27,6 +31,7 @@ const Header = ({ toggleSidebar, isSidebarOpen, className = '' }: IProps) => {
         </button>
       </div>
       <div className="pe-12 flex flex-row items-center gap-x-2">
+        <LanguageSwitcher />
         <UserNav />
         <Rightbar />
       </div>

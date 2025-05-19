@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 
 import './globals.css';
 
+import IntlProvider from '@/providers/intl-provider';
 import { ToastContainer } from 'react-toastify';
 
 const geistSans = Geist({
@@ -24,17 +25,19 @@ export const metadata: Metadata = {
     'Bilgiyi Yönetin, Başarıyı Yakalayın: Rakiplerinizden Fark Yaratın!'
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="tr">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {children}
-        <ToastContainer />
+        <IntlProvider>
+          {children}
+          <ToastContainer />
+        </IntlProvider>
       </body>
     </html>
   );
