@@ -1,11 +1,15 @@
 import React from 'react';
 
-const Spinner = () => {
+import { cn } from '@/lib/utils';
+
+const Spinner = ({ className }: { className?: string }) => {
   return (
-    <div role="status" className="text-center mt-[100px]">
+    <div
+      role="status"
+      className={cn('text-center mt-[100px] w-8 h-8', className)}>
       <svg
         aria-hidden="true"
-        className="inline w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-gray-600 dark:fill-gray-300"
+        className="inline w-full h-full text-gray-200 animate-spin dark:text-gray-600 fill-gray-600 dark:fill-gray-300"
         viewBox="0 0 100 101"
         fill="none"
         xmlns="http://www.w3.org/2000/svg">
