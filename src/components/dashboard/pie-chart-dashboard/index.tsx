@@ -21,7 +21,7 @@ import {
   ChartTooltip,
   ChartTooltipContent
 } from '@/components/ui/chart';
-import Spinner from '@/components/customs/spinner';
+import Spinner from '@/components/shared/spinner';
 
 const chartConfig = {
   visitors: {

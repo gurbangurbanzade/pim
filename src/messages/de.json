@@ -1,0 +1,42 @@
+{
+  "dashboard-page": {
+    "title": "Dashboard DE",
+    "description": "de Des."
+  },
+  "ui": {
+    "pagination": {
+      "showing": "Anzeigen",
+      "to": "bis",
+      "of": "von",
+      "results": "Ergebnissen",
+      "noResults": "Keine Ergebnisse gefunden",
+      "summary": "Ergebnisse {start} bis {end} von (insgesamt {total} werden angezeigt)",
+      "total": "insgesamt"
+    }
+  },
+  "login-page": {
+    "email": "E-Mail",
+    "emailPlaceholder": "E-Mail",
+    "password": "Passwort",
+    "passwordPlaceholder": "Passwort",
+    "forgotPassword": "Passwort vergessen",
+    "login": "Anmelden",
+    "invalidEmail": "Bitte eine gültige E-Mail-Adresse eingeben.",
+    "passwordMin": "Das Passwort muss mindestens 6 Zeichen lang sein.",
+    "passwordMax": "Das Passwort darf maximal 20 Zeichen lang sein.",
+    "loginSuccess": "Anmeldung erfolgreich!",
+    "loginFail": "Anmeldung fehlgeschlagen!",
+    "loginError": "Fehler bei der Anmeldung"
+  },
+  "forgot-password-page": {
+    "email": "E-Mail",
+    "emailPlaceholder": "E-Mail",
+    "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "submit": "Senden",
+    "returnToLogin": "Zurück zum Login-Bildschirm",
+    "resetSuccess": "Der Link zum Zurücksetzen des Passworts wurde gesendet!",
+    "resetError": "Der Link zum Zurücksetzen des Passworts konnte nicht gesendet werden!",
+    "resetErrorDetail": "Beim Zurücksetzen des Passworts ist ein Fehler aufgetreten:",
+    "resetErrorLog": "Fehler beim Zurücksetzen des Passworts:"
+  }
+}

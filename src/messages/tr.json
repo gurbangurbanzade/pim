@@ -1,0 +1,42 @@
+{
+  "dashboard-page": {
+    "title": "Dashboard sayfasi",
+    "description": "Bu, dashboard sayfasidir."
+  },
+  "ui": {
+    "pagination": {
+      "showing": "Gösteriliyor",
+      "to": "ile",
+      "of": "arası",
+      "results": "sonuç",
+      "noResults": "Sonuç bulunamadı",
+      "summary": "{start} ile {end} arası gösteriliyor (toplam {total} sonuç)",
+      "total": "toplam"
+    }
+  },
+  "login-page": {
+    "email": "E-Posta",
+    "emailPlaceholder": "E-posta",
+    "password": "Parola",
+    "passwordPlaceholder": "Parola",
+    "forgotPassword": "Şifremi Unuttum",
+    "login": "Giriş",
+    "invalidEmail": "Geçerli E-Posta giriniz.",
+    "passwordMin": "Parola en az 6 karakter olmalıdır.",
+    "passwordMax": "Parola en fazla 20 karakter olmalıdır.",
+    "loginSuccess": "Giriş başarılı!",
+    "loginFail": "Giriş başarısız!",
+    "loginError": "Giriş sırasında bir hata oluştu"
+  },
+  "forgot-password-page": {
+    "email": "E-posta",
+    "emailPlaceholder": "E-posta",
+    "invalidEmail": "Geçerli bir e-posta adresi girin.",
+    "submit": "Gönder",
+    "returnToLogin": "Giriş yap ekranına geri dön",
+    "resetSuccess": "Şifre sıfırlama bağlantısı gönderildi!",
+    "resetError": "Şifre sıfırlama bağlantısı gönderilemedi!",
+    "resetErrorDetail": "Şifre sıfırlama sırasında bir hata oluştu:",
+    "resetErrorLog": "Şifre sıfırlama hatası:"
+  }
+}

@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z } from 'zod';
@@ -22,38 +23,38 @@ import { Input } from '@/components/ui/input';
 
 import logo from '/public/machinarium-logo.png';
 
-const FormSchema = z.object({
-  email: z.string().email({ message: 'Geçerli E-Posta giriniz.' }),
-  password: z
-    .string()
-    .min(6, { message: 'Parola en az 6 karakter olmalıdır.' })
-    .max(20, { message: 'Parola en fazla 20 karakter olmalıdır.' })
-});
-
 const LoginContainer = () => {
+  const t = useTranslations('login-page');
   const router = useRouter();
 
-  const form = useForm<z.infer<typeof FormSchema>>({
-    resolver: zodResolver(FormSchema),
+  const form = useForm({
+    resolver: zodResolver(
+      z.object({
+        email: z.string().email({ message: t('invalidEmail') }),
+        password: z
+          .string()
+          .min(6, { message: t('passwordMin') })
+          .max(20, { message: t('passwordMax') })
+      })
+    ),
     defaultValues: {
       email: '',
       password: ''
     }
   });
 
-  async function onSubmit(data: z.infer<typeof FormSchema>) {
+  async function onSubmit(data: any) {
     try {
       const response = await login(data);
       if (response?.success) {
-        toast.success('Giriş başarılı!');
+        toast.success(t('loginSuccess'));
         router.push('/');
       } else {
-        toast.error('Giriş başarısız!');
+        toast.error(t('loginFail'));
       }
     } catch (error: any) {
-      console.error('Giriş hatası:', error);
       toast.error(
-        `Giriş sırasında bir hata oluştu: ${error?.data?.message || error.message}`
+        `${t('loginError')}: ${error?.data?.message || error.message}`
       );
     }
   }
@@ -69,7 +70,6 @@ const LoginContainer = () => {
         <CardContent>
           <Form {...form}>
             <form
-              noValidate
               onSubmit={form.handleSubmit(onSubmit)}
               className="flex flex-col gap-6">
               <FormField
@@ -77,13 +77,13 @@ const LoginContainer = () => {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>E-Posta</FormLabel>
+                    <FormLabel>{t('email')}</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
                         maxLength={20}
                         type="email"
-                        placeholder="E-posta"
+                        placeholder={t('emailPlaceholder')}
                         required
                       />
                     </FormControl>
@@ -97,11 +97,11 @@ const LoginContainer = () => {
                 render={({ field }) => (
                   <FormItem>
                     <div className="flex items-center justify-between">
-                      <FormLabel>Parola</FormLabel>
+                      <FormLabel>{t('password')}</FormLabel>
                       <a
                         href="/auth/forgot-password"
                         className="ml-auto inline-block text-sm underline-offset-4 hover:underline">
-                        Şifremi Unuttum
+                        {t('forgotPassword')}
                       </a>
                     </div>
                     <FormControl>
@@ -109,7 +109,7 @@ const LoginContainer = () => {
                         maxLength={20}
                         {...field}
                         type="password"
-                        placeholder="Parola"
+                        placeholder={t('passwordPlaceholder')}
                         required
                       />
                     </FormControl>
@@ -118,7 +118,7 @@ const LoginContainer = () => {
                 )}
               />
               <Button variant={'success'} type="submit" className="w-full">
-                Giriş
+                {t('login')}
               </Button>
             </form>
           </Form>

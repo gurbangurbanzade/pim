@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 
 import { attributesApi } from '@/services/api';
-import Spinner from '@/components/customs/spinner';
+import Spinner from '@/components/shared/spinner';
 
 const AttributesListContainer = dynamic(
   () => import('@/containers/attributes/list'),
