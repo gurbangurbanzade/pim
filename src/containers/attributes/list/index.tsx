@@ -1,10 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Metadata } from 'next';
-import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
-import defaultImage from '@/assets/images/static/default-img.png';
 import {
   ColumnDef,
   flexRender,
@@ -14,8 +11,9 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
+import { useTranslations } from 'next-intl';
 
-import { IRole } from '@/types/role.type';
+import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -27,16 +25,19 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table';
-import Breadcrumb from '@/components/customs/breadcrumb';
-import Spinner from '@/components/customs/spinner';
+import Breadcrumb from '@/components/shared/breadcrumb';
 
 const AttributesListContainer = ({ attributes }: any) => {
+  const tUi = useTranslations('ui');
+  console.log(attributes, 'attributes');
+  const { locale, availableLocales } = useLanguage();
+  console.log(locale, 'locale');
+  console.log(availableLocales, 'availableLocales');
+
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
   const limit = parseInt(searchParams.get('limit') || '10', 10);
-
-  console.log('attributes', attributes);
 
   const columns: ColumnDef<any>[] = [
     {
@@ -141,9 +142,6 @@ const AttributesListContainer = ({ attributes }: any) => {
     return buttons;
   };
 
-  // if (isLoading) return <Spinner />;
-  // if (error) return <p>Error loading products.</p>;
-
   return (
     <>
       <Breadcrumb
@@ -206,22 +204,26 @@ const AttributesListContainer = ({ attributes }: any) => {
                       colSpan={columns.length}
                       className="h-24 text-center">
                       Sonuç bulunamadı.
+                      {tUi('pagination.noResults')}
                     </TableCell>
                   </TableRow>
                 )}
               </TableBody>
             </Table>
           </div>
+
           <div className="flex items-center justify-between space-x-2 py-4">
-            <div className="text-sm font-medium text-gray-700 ">
+            <div className="text-sm font-medium text-gray-700">
               {attributes?.pagination?.total > 0 ? (
                 <>
-                  {(page - 1) * limit + 1} ile{' '}
-                  {Math.min(page * limit, attributes?.pagination?.total)} arası
-                  gösteriliyor (toplam {attributes?.pagination?.total} sonuç)
+                  {tUi('pagination.summary', {
+                    start: (page - 1) * limit + 1,
+                    end: Math.min(page * limit, attributes?.pagination?.total),
+                    total: attributes?.pagination?.total
+                  })}
                 </>
               ) : (
-                <>Sonuç bulunamadı</>
+                <>{tUi('pagination.noResults')}</>
               )}
             </div>
             <div className="space-x-2">{renderPaginationButtons()}</div>

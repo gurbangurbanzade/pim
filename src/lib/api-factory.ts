@@ -25,7 +25,7 @@ export function createApi(endPoint: string) {
     remove: (id: number | string) => del(`${endPoint}/${id}`),
     custom: {
       post: (path: string, data: any) => post(`${endPoint}/${path}`, data),
-      patch: (path: string, data: any) => post(`${endPoint}/${path}`, data),
+      patch: (path: string, data: any) => patch(`${endPoint}/${path}`, data),
       put: (path: string, data: any) => put(`${endPoint}/${path}`, data),
       delete: (path: string) => del(`${endPoint}/${path}`),
       postForm: (path: string, data: any, config?: any) =>
