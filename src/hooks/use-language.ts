@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 import { languageAction } from '@/app/action';
 
@@ -13,9 +14,12 @@ type LocaleItem = {
 
 export function useLanguage() {
   const [locale, setLocale] = useState('tr');
+  const pathName = usePathname();
   const [availableLocales, setAvailableLocales] = useState<LocaleItem[]>([]);
 
   useEffect(() => {
+    setLocale(localStorage.getItem('locale') || 'tr');
+    if (pathName.includes('auth')) return;
     const fetchLocales = async () => {
       const response = await languageAction();
       const items: LocaleItem[] = response?.data.items ?? [];

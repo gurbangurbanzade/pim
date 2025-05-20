@@ -12,6 +12,11 @@
       "noResults": "Sonuç bulunamadı",
       "summary": "{start} ile {end} arası gösteriliyor (toplam {total} sonuç)",
       "total": "toplam"
+    },
+    "select": {
+      "placeholder": "Seçiniz",
+      "noOptions": "Sonuç yok",
+      "loading": "Yükleniyor"
     }
   },
   "login-page": {
@@ -38,5 +43,58 @@
     "resetError": "Şifre sıfırlama bağlantısı gönderilemedi!",
     "resetErrorDetail": "Şifre sıfırlama sırasında bir hata oluştu:",
     "resetErrorLog": "Şifre sıfırlama hatası:"
+  },
+  "attributes": {
+    "title": "Nitelik",
+    "list": "Nitelikler",
+    "alias": "Alias",
+    "name": "Ad",
+    "status": "Statü",
+    "type": "Nitelik Tipi",
+    "group": "Nitelik Grubu",
+    "typeOptions": {
+      "text": "Text",
+      "number": "Number",
+      "boolean": "Boolean",
+      "image": "Image",
+      "file": "File",
+      "date": "Date",
+      "select": "Select"
+    },
+    "statusOptions": {
+      "active": "Aktif",
+      "passive": "Pasif"
+    },
+    "messages": {
+      "groupFetchFailed": "Nitelik grubu alınamadı"
+    }
+  },
+  "validation": {
+    "required": "{field} alanı zorunludur"
+  },
+  "common": {
+    "create": "{field} oluştur",
+    "update": "{field} güncelle",
+    "delete": "{field} sil",
+    "updating": "{field} güncelleniyor",
+    "creating": "{field} oluşturuluyor",
+    "deleting": "{field} siliniyor",
+    "updateSuccess": "{field} güncellendi",
+    "createSuccess": "{field} oluşturuldu",
+    "deleteSuccess": "{field} silindi",
+    "updateError": "{field} güncellenirken hata oluştu",
+    "createError": "{field} oluşturulurken hata oluştu",
+    "deleteError": "{field} silinirken hata oluştu",
+    "actions": {
+      "save": "Kaydet",
+      "back": "Geri",
+      "edit": "Düzenle",
+      "delete": "Sil"
+    },
+    "placeholders":{
+      "enter": "{field} girin",
+      "select": "{field} seçin",
+      "search": "{field} arayın"
+    }
   }
 }

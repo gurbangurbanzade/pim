@@ -1,13 +1,16 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useMemo, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
+import { TAttribute } from '@/types/attribute.type';
 import { FormType } from '@/types/enums/common';
+import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
@@ -18,6 +21,7 @@ import {
   FormLabel,
   FormMessage
 } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
@@ -26,119 +30,171 @@ import {
   SelectValue
 } from '@/components/ui/select';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
-import Breadcrumb from '@/components/customs/breadcrumb';
-import InputField from '@/components/customs/input-field';
-import { getAttributeGroupsWithNameAction } from '@/app/(sidebar)/attributes/actions';
-
-const useLanguages = () => {
-  return [
-    { code: 'tr', label: 'Türkçe' },
-    { code: 'en', label: 'İngilizce' }
-  ];
-};
-const selectedLanguage = 'tr';
-
-const ATTRIBUTE_TYPE_OPTIONS = [
-  { value: 'text', label: 'Text' },
-  { value: 'number', label: 'Number' },
-  { value: 'boolean', label: 'Boolean' },
-  { value: 'image', label: 'Image' },
-  { value: 'file', label: 'File' },
-  { value: 'date', label: 'Date' },
-  { value: 'select', label: 'Select' }
-];
-
-const STATUS_OPTIONS = [
-  { value: 'active', label: 'Aktif' },
-  { value: 'passive', label: 'Pasif' }
-];
+import Breadcrumb from '@/components/shared/breadcrumb';
+import {
+  attributeCreateAction,
+  getAttributeGroupsWithNameAction
+} from '@/app/(sidebar)/attributes/actions';
 
 type Props = {
-  attributeGroups?: any;
   type: FormType;
+  attribute?: TAttribute | null;
 };
 
-const AttributeFormContainer = ({ attributeGroups, type }: Props) => {
+const AttributeFormContainer = ({ type, attribute }: Props) => {
+  const { availableLocales, locale } = useLanguage();
+  const [isLoading, startTransition] = useTransition();
   const router = useRouter();
-  const languages = useLanguages();
+  const t = useTranslations('attributes');
+  const tValidation = useTranslations('validation');
+  const tCommon = useTranslations('common');
 
-  console.log('attributeGroups', JSON.stringify(attributeGroups.items));
+  const ATTRIBUTE_TYPE_OPTIONS = [
+    { value: 'text', label: t('typeOptions.text') },
+    { value: 'number', label: t('typeOptions.number') },
+    { value: 'boolean', label: t('typeOptions.boolean') },
+    { value: 'image', label: t('typeOptions.image') },
+    { value: 'file', label: t('typeOptions.file') },
+    { value: 'date', label: t('typeOptions.date') },
+    { value: 'select', label: t('typeOptions.select') }
+  ];
+
+  const STATUS_OPTIONS = [
+    { value: 'active', label: t('statusOptions.active') },
+    { value: 'passive', label: t('statusOptions.passive') }
+  ];
 
   const nameShape: ZodRawShape = {};
-  languages.forEach(lang => {
-    nameShape[lang.code] = z.string().min(1, `${lang.label} ad zorunludur`);
+  availableLocales.forEach(lang => {
+    nameShape[lang.code] = z.string({
+      required_error: tValidation('required', {
+        field: `${t('name')} (${lang.name})`
+      })
+    });
   });
 
   const FormSchema = z.object({
     name: z.object(nameShape),
-    alias: z.string().min(1, { message: 'Alias alanı zorunludur' }),
+    alias: z.string().min(1, {
+      message: tValidation('required', { field: t('alias') })
+    }),
     status: z.enum(['active', 'passive'], {
-      errorMap: () => ({ message: 'Statü alanı zorunludur' })
+      errorMap: () => ({
+        message: tValidation('required', { field: t('status') })
+      })
     }),
     attributeType: z
       .enum(['text', 'number', 'boolean', 'image', 'file', 'date', 'select'])
       .optional(),
-    attributeGroupId: z.string().optional()
+    attributeGroupId: z.number().optional()
   });
 
-  const defaultNameValues = languages.reduce(
-    (acc, lang) => {
-      acc[lang.code] = '';
-      return acc;
-    },
-    {} as Record<string, string>
+  const defaultNameValues = useMemo(
+    () =>
+      availableLocales.reduce(
+        (acc, lang) => {
+          acc[lang.code] =
+            attribute?.name?.find(n => n.locale === lang.code)?.value || '';
+          return acc;
+        },
+        {} as Record<string, string>
+      ),
+    [availableLocales, attribute]
   );
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      name: defaultNameValues,
-      alias: '',
-      status: 'active',
-      attributeType: undefined,
-      attributeGroupId: undefined
+      name: [],
+      alias: attribute?.alias || '',
+      status: attribute?.status || 'active',
+      attributeType: attribute?.attributeType || undefined,
+      attributeGroupId: attribute?.attributeGroup?.id || undefined
     }
   });
 
-  const onSubmit = (data: z.infer<typeof FormSchema>) => {
-    const payload = {
-      alias: data.alias,
-      status: data.status,
-      name: Object.entries(data.name).map(([locale, value]) => ({
-        locale,
-        value
-      })),
-      ...(data.attributeType ? { attributeType: data.attributeType } : {})
-    };
+  const onSubmit = async (data: z.infer<typeof FormSchema>) => {
+    startTransition(async () => {
+      const payload: TAttribute = {
+        alias: data.alias,
+        status: data.status,
+        name: Object.entries(data.name).map(([locale, value]) => ({
+          locale,
+          value
+        })),
+        ...(data.attributeType ? { attributeType: data.attributeType } : {}),
+        ...(data.attributeGroupId
+          ? { attributeGroupId: data.attributeGroupId }
+          : {})
+      };
 
-    console.log('Payload:', payload);
+      const isUpdate = type === FormType.UPDATE;
+      const resultPromise = attributeCreateAction(payload);
+
+      toast.promise(resultPromise, {
+        pending: isUpdate
+          ? tCommon('updating', { field: t('title') })
+          : tCommon('creating', { field: t('title') })
+      });
+
+      const result = await resultPromise;
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            (isUpdate
+              ? tCommon('updateError', { field: t('title') })
+              : tCommon('createError', { field: t('title') }))
+        );
+      } else {
+        toast.success(
+          isUpdate
+            ? tCommon('updateSuccess', { field: t('title') })
+            : tCommon('createSuccess', { field: t('title') })
+        );
+        if (!isUpdate) router.push('/attributes');
+      }
+    });
   };
 
   async function fetchAttributeGroupOptions(query: string) {
     const result = await getAttributeGroupsWithNameAction(query);
 
     if (!result?.success || !result?.data?.items) {
-      toast.error(
-        result?.message || 'Nitelik grubu arama işlemi başarısız oldu'
-      );
+      toast.error(result?.message || t('messages.groupFetchFailed'));
       return [];
     }
     return result.data.items.map((ag: any) => ({
       value: ag.id,
-      label:
-        ag.name?.find((n: any) => n.locale === selectedLanguage)?.value || ''
+      label: ag.name?.find((n: any) => n.locale === locale)?.value || ''
     }));
   }
+
+  useEffect(() => {
+    if (!!availableLocales?.length) {
+      form.setValue('name', defaultNameValues);
+    }
+  }, [availableLocales]);
+
+  useEffect(() => {
+    if (type === FormType.UPDATE && attribute?.attributeGroup) {
+      fetchAttributeGroupOptions(
+        attribute?.attributeGroup?.name?.find((n: any) => n.locale === locale)
+          ?.value || ''
+      );
+    }
+  }, []);
 
   return (
     <>
       <Breadcrumb
         title={
-          type === FormType.CREATE ? 'Nitelik Oluştur' : 'Nitelik Güncelle'
+          type === FormType.CREATE
+            ? tCommon('create', { field: t('title') })
+            : tCommon('update', { field: t('title') })
         }
         items={[
-          { label: 'Nitelikler', href: '/attributes' },
-          { label: 'Nitelik', href: '#' }
+          { label: t('list'), href: '/attributes' },
+          { label: t('title'), href: '#' }
         ]}
       />
 
@@ -148,23 +204,12 @@ const AttributeFormContainer = ({ attributeGroups, type }: Props) => {
             <Button
               variant="outline"
               onClick={() => router.push('/attributes')}>
-              Geri
+              {tCommon('actions.back')}
             </Button>
             {type === FormType.UPDATE && (
-              <>
-                <Button
-                  variant="warning"
-                  onClick={() => router.push('/attributes')}>
-                  Düzenle
-                </Button>
-                <Button
-                  variant="destructive"
-                  onClick={() => {
-                    // handleDelete(user?.id);
-                  }}>
-                  Sil
-                </Button>
-              </>
+              <Button variant="destructive" onClick={() => {}}>
+                {tCommon('actions.delete')}
+              </Button>
             )}
           </div>
         </CardHeader>
@@ -174,19 +219,25 @@ const AttributeFormContainer = ({ attributeGroups, type }: Props) => {
             <form
               onSubmit={form.handleSubmit(onSubmit)}
               className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {languages.map(lang => (
+              {availableLocales.map(lang => (
                 <FormField
                   key={lang.code}
                   control={form.control}
+                  disabled={isLoading}
                   name={`name.${lang.code}` as const}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Ad ({lang.label}) *</FormLabel>
+                      <FormLabel>
+                        {t('name')} ({lang.name}) *
+                      </FormLabel>
                       <FormControl>
                         <input
                           type="text"
-                          placeholder="Ad girin"
+                          placeholder={tCommon('placeholders.enter', {
+                            field: `${t('name')} (${lang.name})`
+                          })}
                           {...field}
+                          value={field.value ?? ''}
                           className="w-full rounded border px-3 py-2"
                         />
                       </FormControl>
@@ -196,25 +247,43 @@ const AttributeFormContainer = ({ attributeGroups, type }: Props) => {
                 />
               ))}
 
-              <InputField
-                form={form}
+              <FormField
+                control={form.control}
                 name="alias"
-                label="Alias *"
-                placeholder="Alias girin"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{`${t('alias')} *`}</FormLabel>
+                    <FormControl>
+                      <Input
+                        type={type}
+                        placeholder={tCommon('placeholders.enter', {
+                          field: t('alias')
+                        })}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
               />
 
               <FormField
                 control={form.control}
+                disabled={isLoading}
                 name="status"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Statü *</FormLabel>
+                    <FormLabel>{t('status')} *</FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Statü" />
+                          <SelectValue
+                            placeholder={tCommon('placeholders.select', {
+                              field: t('status')
+                            })}
+                          />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -232,14 +301,19 @@ const AttributeFormContainer = ({ attributeGroups, type }: Props) => {
 
               <FormField
                 control={form.control}
+                disabled={isLoading}
                 name="attributeType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nitelik Tipi </FormLabel>
+                    <FormLabel>{t('type')}</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Tip seçin" />
+                          <SelectValue
+                            placeholder={tCommon('placeholders.select', {
+                              field: t('type')
+                            })}
+                          />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -257,13 +331,21 @@ const AttributeFormContainer = ({ attributeGroups, type }: Props) => {
 
               <FormField
                 control={form.control}
+                disabled={isLoading}
                 name="attributeGroupId"
                 render={({ field }) => (
                   <FormItem>
                     <AutocompleteSelect
-                      label="Nitelik Grubu"
+                      label={t('group')}
                       name={field.name}
-                      placeholder="Nitelik Grubu seçin"
+                      defaultValue={
+                        attribute?.attributeGroup?.name?.find(
+                          n => n.locale === locale
+                        )?.value || ''
+                      }
+                      placeholder={tCommon('placeholders.search', {
+                        field: t('group')
+                      })}
                       fetchOptions={fetchAttributeGroupOptions}
                     />
                     <FormMessage />
@@ -272,8 +354,8 @@ const AttributeFormContainer = ({ attributeGroups, type }: Props) => {
               />
 
               <div className="md:col-span-2 flex justify-end">
-                <Button type="submit" className="mt-4">
-                  Kaydet
+                <Button disabled={isLoading} type="submit" className="mt-4">
+                  {tCommon('actions.save')}
                 </Button>
               </div>
             </form>

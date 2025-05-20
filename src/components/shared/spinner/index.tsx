@@ -6,7 +6,7 @@ const Spinner = ({ className }: { className?: string }) => {
   return (
     <div
       role="status"
-      className={cn('text-center mt-[100px] w-8 h-8', className)}>
+      className={cn('text-center mt-[100px] w-8 h-8 mx-auto', className)}>
       <svg
         aria-hidden="true"
         className="inline w-full h-full text-gray-200 animate-spin dark:text-gray-600 fill-gray-600 dark:fill-gray-300"

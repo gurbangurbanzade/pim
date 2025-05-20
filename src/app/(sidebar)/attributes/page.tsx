@@ -10,6 +10,7 @@ const AttributesListContainer = dynamic(
     loading: () => <Spinner />
   }
 );
+
 export const metadata: Metadata = {
   title: 'Nitelikler'
 };

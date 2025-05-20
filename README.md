@@ -20,7 +20,7 @@ Clone the repository and install dependencies:
 ```bash
 git clone https://github.com/themachinarium/pim-fe
 cd pim-fe
-npm install
+npm install --legacy-peer-deps
 ```
 
 ---

@@ -13,7 +13,6 @@ import {
 } from '@tanstack/react-table';
 import { useTranslations } from 'next-intl';
 
-import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -29,10 +28,8 @@ import Breadcrumb from '@/components/shared/breadcrumb';
 
 const AttributesListContainer = ({ attributes }: any) => {
   const tUi = useTranslations('ui');
-  console.log(attributes, 'attributes');
-  const { locale, availableLocales } = useLanguage();
-  console.log(locale, 'locale');
-  console.log(availableLocales, 'availableLocales');
+  const t = useTranslations('attributes');
+  const tCommon = useTranslations('common');
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -42,11 +39,11 @@ const AttributesListContainer = ({ attributes }: any) => {
   const columns: ColumnDef<any>[] = [
     {
       accessorKey: 'alias',
-      header: 'Alias'
+      header: t('alias')
     },
     {
       accessorKey: 'name',
-      header: 'Adı',
+      header: t('name'),
       cell: ({ row }) => (
         <div>{row?.original?.name?.[0]?.value?.slice(0, 30)}</div>
       )
@@ -54,11 +51,11 @@ const AttributesListContainer = ({ attributes }: any) => {
 
     {
       accessorKey: 'status',
-      header: 'Status'
+      header: t('status')
     },
     {
       accessorKey: 'attributeType',
-      header: 'Nitelik Türü'
+      header: t('type')
     }
   ];
 
@@ -145,18 +142,28 @@ const AttributesListContainer = ({ attributes }: any) => {
   return (
     <>
       <Breadcrumb
-        title="Nitelikler"
-        items={[{ label: 'Nitelikler', href: '#' }]}
+        title={t('title')}
+        items={[{ label: t('title'), href: '#' }]}
       />
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between py-4 w-full">
-            <Input
-              placeholder="Arama..."
-              value={(table.getState().globalFilter as string) ?? ''}
-              onChange={event => table.setGlobalFilter(event.target.value)}
-              className="max-w-sm"
-            />
+          <div className="grid grid-cols-[1fr,140px] gap-x-4">
+            <div className="flex items-center justify-between py-4 w-full">
+              {/* <Input
+                placeholder="Arama..."
+                value={(table.getState().globalFilter as string) ?? ''}
+                onChange={event => table.setGlobalFilter(event.target.value)}
+                className="max-w-sm"
+              /> */}
+            </div>
+            <Button
+              variant="default"
+              className="w-full"
+              onClick={() => router.push('/attributes/create')}>
+              {tCommon('create', {
+                field: t('title')
+              })}
+            </Button>
           </div>
         </CardHeader>
         <CardContent>
@@ -186,7 +193,7 @@ const AttributesListContainer = ({ attributes }: any) => {
                       data-state={row.getIsSelected() && 'selected'}
                       onClick={e => {
                         e.stopPropagation();
-                        router.push(`/product-management/${row.original.id}`);
+                        router.push(`/attributes/${row.original.id}`);
                       }}>
                       {row.getVisibleCells().map(cell => (
                         <TableCell key={cell.id}>
@@ -203,7 +210,6 @@ const AttributesListContainer = ({ attributes }: any) => {
                     <TableCell
                       colSpan={columns.length}
                       className="h-24 text-center">
-                      Sonuç bulunamadı.
                       {tUi('pagination.noResults')}
                     </TableCell>
                   </TableRow>

@@ -11,6 +11,11 @@
       "results": "results",
       "noResults": "No results found",
       "summary": "Showing {start} to {end} (total {total} result)"
+    },
+    "select": {
+      "placeholder": "Select",
+      "noOptions": "No results found",
+      "loading": "Loading"
     }
   },
   "login-page": {
@@ -37,5 +42,58 @@
     "resetError": "Could not send password reset link!",
     "resetErrorDetail": "An error occurred during password reset:",
     "resetErrorLog": "Password reset error:"
+  },
+  "attributes": {
+    "title": "Attribute",
+    "list": "Attributes",
+    "alias": "Alias",
+    "name": "Name",
+    "status": "Status",
+    "type": "Attribute Type",
+    "group": "Attribute Group",
+    "typeOptions": {
+      "text": "Text",
+      "number": "Number",
+      "boolean": "Boolean",
+      "image": "Image",
+      "file": "File",
+      "date": "Date",
+      "select": "Select"
+    },
+    "statusOptions": {
+      "active": "Active",
+      "passive": "Inactive"
+    },
+    "messages": {
+      "groupFetchFailed": "Failed to fetch attribute group"
+    }
+  },
+  "validation": {
+    "required": "{field} is required"
+  },
+  "common": {
+    "create": "Create {field}",
+    "update": "Update {field}",
+    "delete": "Delete {field}",
+    "updating": "Updating {field}",
+    "creating": "Creating {field}",
+    "deleting": "Deleting {field}",
+    "updateSuccess": "{field} has been updated",
+    "createSuccess": "{field} has been created",
+    "deleteSuccess": "{field} has been deleted",
+    "updateError": "An error occurred while updating {field}",
+    "createError": "An error occurred while creating {field}",
+    "deleteError": "An error occurred while deleting {field}",
+    "actions": {
+      "save": "Save",
+      "back": "Back",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "placeholders": {
+      "enter": "Enter {field}",
+      "select": "Select {field}",
+      "search": "Search {field}"
+    }
   }
 }

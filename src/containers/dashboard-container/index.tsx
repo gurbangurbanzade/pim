@@ -2,8 +2,6 @@
 
 import { useTranslations } from 'next-intl';
 
-import { useLanguage } from '@/hooks/use-language';
-
 interface IProps {}
 const DashboardContainer = ({}: IProps) => {
   const t = useTranslations('dashboard-page');

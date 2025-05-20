@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { Controller, useFormContext } from 'react-hook-form';
 
 import { cn } from '@/lib/utils';
@@ -21,6 +22,7 @@ interface AutocompleteSelectProps {
   fetchOptions: (query: string) => Promise<Option[]>;
   placeholder?: string;
   disabled?: boolean;
+  defaultValue?: string;
 }
 
 const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
@@ -28,11 +30,13 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   label,
   defaultOptions = [],
   fetchOptions,
-  placeholder = 'Seçiniz',
-  disabled = false
+  placeholder,
+  disabled = false,
+  defaultValue = ''
 }) => {
+  const t = useTranslations('ui.select');
   const { control } = useFormContext();
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState(defaultValue);
   const [options, setOptions] = useState<Option[]>(defaultOptions);
   const [loading, setLoading] = useState(false);
   const [showDropdown, setShowDropdown] = useState(defaultOptions.length > 0);
@@ -90,7 +94,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
               onFocus={() => {
                 if (inputValue.length >= 3) setShowDropdown(true);
               }}
-              placeholder={placeholder}
+              placeholder={placeholder || t('placeholder')}
               disabled={disabled}
               className="w-full bg-transparent py-2 px-4 outline-none text-sm rounded-md"
             />
@@ -102,9 +106,13 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
           {showDropdown && (
             <ul className="absolute z-50 top-[72px] mt-1 w-full rounded-md border bg-white max-h-64 overflow-y-auto shadow">
               {loading ? (
-                <li className="px-3 py-2 text-sm text-gray">Yükleniyor...</li>
+                <li className="px-3 py-2 text-sm text-gray">
+                  {t('loading')} ...
+                </li>
               ) : options.length === 0 ? (
-                <li className="px-3 py-2 text-sm text-gray">Sonuç yok</li>
+                <li className="px-3 py-2 text-sm text-gray">
+                  {t('noOptions')}
+                </li>
               ) : (
                 options.map(option => {
                   const isSelected = field.value === option.value;
