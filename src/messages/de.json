@@ -12,6 +12,11 @@
       "noResults": "Keine Ergebnisse gefunden",
       "summary": "Ergebnisse {start} bis {end} von (insgesamt {total} werden angezeigt)",
       "total": "insgesamt"
+    },
+    "select": {
+      "placeholder": "Auswählen",
+      "noOptions": "Keine Ergebnisse gefunden",
+      "loading": "Lädt"
     }
   },
   "login-page": {
@@ -38,5 +43,63 @@
     "resetError": "Der Link zum Zurücksetzen des Passworts konnte nicht gesendet werden!",
     "resetErrorDetail": "Beim Zurücksetzen des Passworts ist ein Fehler aufgetreten:",
     "resetErrorLog": "Fehler beim Zurücksetzen des Passworts:"
+  },
+  "attributes": {
+    "title": "Attribut",
+    "list": "Attribute",
+    "alias": "Alias",
+    "name": "Name",
+    "status": "Status",
+    "type": "Attributtyp",
+    "group": "Attributgruppe",
+    "priceList": "Preisliste",
+    "typeOptions": {
+      "text": "Text",
+      "number": "Number",
+      "boolean": "Boolean",
+      "image": "Image",
+      "file": "File",
+      "date": "Date",
+      "select": "Select"
+    },
+    "statusOptions": {
+      "active": "Aktiv",
+      "draft": "Entwurf",
+      "archived": "Archiviert"
+    }
+  
+  },
+  "validation": {
+    "required": "{field} ist erforderlich"
+  },
+  "common": {
+    "messages": {
+      "updating": "{field} wird aktualisiert",
+      "creating": "{field} wird erstellt",
+      "deleting": "{field} wird gelöscht",
+      "updateSuccess": "{field} wurde aktualisiert",
+      "createSuccess": "{field} wurde erstellt",
+      "deleteSuccess": "{field} wurde gelöscht",
+      "updateError": "Fehler beim Aktualisieren von {field}",
+      "createError": "Fehler beim Erstellen von {field}",
+      "deleteError": "Fehler beim Löschen von {field}",
+      "fetchError": "Fehler beim Abrufen von {field}",
+      "confirmDeleteTitle": "{field} löschen?",
+      "confirmDeleteDescription": "{field} kann nicht wiederhergestellt werden, wenn es gelöscht wird."
+    },
+    "actions": {
+      "create": "{field} erstellen",
+      "update": "{field} aktualisieren",
+      "delete": "{field} löschen",
+      "save": "Speichern",
+      "back": "Zurück",
+      "edit": "Bearbeiten",
+      "filter": "Filtern"
+    },
+    "placeholders": {
+      "enter": "{field} eingeben",
+      "select": "{field} auswählen",
+      "search": "{field} durchsuchen"
+    }
   }
 }

@@ -6,19 +6,42 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
+import { useLanguage } from '@/hooks/use-language';
 
 import logo from '/public/machinarium-logo-white.png';
 
 interface IMenuItems {
-  name: string;
+  name: {
+    tr: string;
+    en: string;
+    de: string;
+  };
   path: string;
   children?: IMenuItems[];
 }
 
-const menuItems: IMenuItems[] = [{ name: 'Dashboard', path: '/' }];
+const menuItems: IMenuItems[] = [
+  {
+    name: {
+      tr: 'Kontrol Paneli',
+      en: 'Dashboard',
+      de: 'Armaturenbrett'
+    },
+    path: '/'
+  },
+  {
+    name: {
+      tr: 'Nitelikler',
+      en: 'Attributes',
+      de: 'Attribute'
+    },
+    path: '/attributes'
+  }
+];
 
 export default function Sidebar() {
   const router = useRouter();
+  const { locale } = useLanguage();
   const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
 
@@ -52,11 +75,11 @@ export default function Sidebar() {
             pathname === item.path;
 
           return (
-            <li key={item.name}>
+            <li key={item.name[locale]}>
               <button
                 onClick={() => {
                   if (item.children) {
-                    toggleMenu(item.name);
+                    toggleMenu(item.name[locale]);
                   } else {
                     handleNavigation(item.path);
                   }
@@ -66,19 +89,19 @@ export default function Sidebar() {
                   'hover:text-white',
                   isParentActive ? 'bg-[#263442] text-white' : ''
                 )}>
-                <span>{item.name}</span>
+                <span>{item.name[locale]}</span>
                 {item.children &&
-                  (openMenu === item.name ? (
+                  (openMenu === item.name[locale] ? (
                     <ChevronDown size={16} />
                   ) : (
                     <ChevronRight size={16} />
                   ))}
               </button>
 
-              {item.children && openMenu === item.name && (
+              {item.children && openMenu === item.name[locale] && (
                 <ul className="ml-6 mt-1 space-y-1">
                   {item.children.map(subItem => (
-                    <li key={subItem.name}>
+                    <li key={subItem.name[locale]}>
                       <button
                         onClick={() => handleNavigation(subItem.path)}
                         className={cn(
@@ -86,7 +109,7 @@ export default function Sidebar() {
                           'hover:text-white',
                           pathname === subItem.path ? 'text-white' : ''
                         )}>
-                        {subItem.name}
+                        {subItem.name[locale]}
                       </button>
                     </li>
                   ))}

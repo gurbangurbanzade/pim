@@ -1,6 +1,5 @@
 import React from 'react';
 
-import { PageMode } from '@/types/enums/common';
 import {
   FormControl,
   FormField,
@@ -15,7 +14,7 @@ interface InputFieldProps {
   name: string;
   label?: string;
   placeholder?: string;
-  mode?: PageMode;
+  readonly?: boolean;
   type?: string;
 }
 
@@ -24,7 +23,7 @@ const InputField: React.FC<InputFieldProps> = ({
   name,
   label,
   placeholder,
-  mode,
+  readonly,
   type = 'text'
 }) => {
   return (
@@ -37,7 +36,7 @@ const InputField: React.FC<InputFieldProps> = ({
           <FormControl>
             <Input
               type={type}
-              readOnly={mode === PageMode.DETAIL}
+              readOnly={readonly}
               placeholder={placeholder}
               {...field}
             />

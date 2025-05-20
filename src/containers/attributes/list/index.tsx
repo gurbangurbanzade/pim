@@ -13,10 +13,8 @@ import {
 } from '@tanstack/react-table';
 import { useTranslations } from 'next-intl';
 
-import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import {
   Table,
   TableBody,
@@ -27,26 +25,24 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 
+import AttributesFilter from '../filter';
+
 const AttributesListContainer = ({ attributes }: any) => {
   const tUi = useTranslations('ui');
-  console.log(attributes, 'attributes');
-  const { locale, availableLocales } = useLanguage();
-  console.log(locale, 'locale');
-  console.log(availableLocales, 'availableLocales');
-
+  const t = useTranslations('attributes');
+  const tCommon = useTranslations('common');
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
-  const limit = parseInt(searchParams.get('limit') || '10', 10);
 
   const columns: ColumnDef<any>[] = [
     {
       accessorKey: 'alias',
-      header: 'Alias'
+      header: t('alias')
     },
     {
       accessorKey: 'name',
-      header: 'Adı',
+      header: t('name'),
       cell: ({ row }) => (
         <div>{row?.original?.name?.[0]?.value?.slice(0, 30)}</div>
       )
@@ -54,11 +50,11 @@ const AttributesListContainer = ({ attributes }: any) => {
 
     {
       accessorKey: 'status',
-      header: 'Status'
+      header: t('status')
     },
     {
       accessorKey: 'attributeType',
-      header: 'Nitelik Türü'
+      header: t('type')
     }
   ];
 
@@ -72,7 +68,9 @@ const AttributesListContainer = ({ attributes }: any) => {
   });
 
   const handlePageChange = (index: number) => {
-    router.push(`/attributes?page=${index + 1}&limit=${limit}`);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('page', (index + 1).toString());
+    router.push(`/attributes?${params.toString()}`);
   };
 
   const renderPaginationButtons = () => {
@@ -144,20 +142,23 @@ const AttributesListContainer = ({ attributes }: any) => {
 
   return (
     <>
-      <Breadcrumb
-        title="Nitelikler"
-        items={[{ label: 'Nitelikler', href: '#' }]}
-      />
+      <div className="flex justify-between">
+        <Breadcrumb
+          title={t('list')}
+          items={[{ label: t('list'), href: '#' }]}
+        />
+        <Button
+          variant="default"
+          className="w-fit"
+          onClick={() => router.push('/attributes/create')}>
+          {tCommon('actions.create', {
+            field: t('title')
+          })}
+        </Button>
+      </div>
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between py-4 w-full">
-            <Input
-              placeholder="Arama..."
-              value={(table.getState().globalFilter as string) ?? ''}
-              onChange={event => table.setGlobalFilter(event.target.value)}
-              className="max-w-sm"
-            />
-          </div>
+          <AttributesFilter />
         </CardHeader>
         <CardContent>
           <div className="rounded-md border">
@@ -186,7 +187,7 @@ const AttributesListContainer = ({ attributes }: any) => {
                       data-state={row.getIsSelected() && 'selected'}
                       onClick={e => {
                         e.stopPropagation();
-                        router.push(`/product-management/${row.original.id}`);
+                        router.push(`/attributes/${row.original.id}`);
                       }}>
                       {row.getVisibleCells().map(cell => (
                         <TableCell key={cell.id}>
@@ -203,7 +204,6 @@ const AttributesListContainer = ({ attributes }: any) => {
                     <TableCell
                       colSpan={columns.length}
                       className="h-24 text-center">
-                      Sonuç bulunamadı.
                       {tUi('pagination.noResults')}
                     </TableCell>
                   </TableRow>
@@ -217,8 +217,8 @@ const AttributesListContainer = ({ attributes }: any) => {
               {attributes?.pagination?.total > 0 ? (
                 <>
                   {tUi('pagination.summary', {
-                    start: (page - 1) * limit + 1,
-                    end: Math.min(page * limit, attributes?.pagination?.total),
+                    start: (page - 1) * 10 + 1,
+                    end: Math.min(page * 10, attributes?.pagination?.total),
                     total: attributes?.pagination?.total
                   })}
                 </>

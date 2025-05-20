@@ -1,5 +1,4 @@
-export enum PageMode {
+export enum FormType {
   CREATE = 'create',
-  EDIT = 'edit',
-  DETAIL = 'detail'
+  UPDATE = 'update'
 }
