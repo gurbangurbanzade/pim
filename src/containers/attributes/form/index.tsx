@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useTransition } from 'react';
+import React, { useEffect, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
@@ -11,8 +11,10 @@ import { z, ZodRawShape } from 'zod';
 import { TAttribute } from '@/types/attribute.type';
 import { FormType } from '@/types/enums/common';
 import { useLanguage } from '@/hooks/use-language';
+import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Form,
   FormControl,
@@ -33,6 +35,8 @@ import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
   attributeCreateAction,
+  attributeDeleteAction,
+  attributeUpdateAction,
   getAttributeGroupsWithNameAction
 } from '@/app/(sidebar)/attributes/actions';
 
@@ -42,8 +46,10 @@ type Props = {
 };
 
 const AttributeFormContainer = ({ type, attribute }: Props) => {
-  const { availableLocales, locale } = useLanguage();
+  const { locale } = useLanguage();
+  const { settingsLocales } = useLanguageSettings();
   const [isLoading, startTransition] = useTransition();
+  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('attributes');
   const tValidation = useTranslations('validation');
@@ -61,16 +67,23 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
 
   const STATUS_OPTIONS = [
     { value: 'active', label: t('statusOptions.active') },
-    { value: 'passive', label: t('statusOptions.passive') }
+    { value: 'draft', label: t('statusOptions.draft') },
+    { value: 'archived', label: t('statusOptions.archived') }
   ];
 
   const nameShape: ZodRawShape = {};
-  availableLocales.forEach(lang => {
-    nameShape[lang.code] = z.string({
-      required_error: tValidation('required', {
-        field: `${t('name')} (${lang.name})`
+  settingsLocales.forEach(lang => {
+    nameShape[lang.code] = z
+      .string({
+        required_error: tValidation('required', {
+          field: `${t('name')} (${lang.name})`
+        })
       })
-    });
+      .min(1, {
+        message: tValidation('required', {
+          field: `${t('name')} (${lang.name})`
+        })
+      });
   });
 
   const FormSchema = z.object({
@@ -78,7 +91,7 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
     alias: z.string().min(1, {
       message: tValidation('required', { field: t('alias') })
     }),
-    status: z.enum(['active', 'passive'], {
+    status: z.enum(['active', 'draft', 'archived'], {
       errorMap: () => ({
         message: tValidation('required', { field: t('status') })
       })
@@ -86,12 +99,18 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
     attributeType: z
       .enum(['text', 'number', 'boolean', 'image', 'file', 'date', 'select'])
       .optional(),
-    attributeGroupId: z.number().optional()
+    attributeGroupId: z
+      .number({
+        required_error: tValidation('required', { field: t('group') })
+      })
+      .min(0, {
+        message: tValidation('required', { field: t('group') })
+      })
   });
 
   const defaultNameValues = useMemo(
     () =>
-      availableLocales.reduce(
+      settingsLocales.reduce(
         (acc, lang) => {
           acc[lang.code] =
             attribute?.name?.find(n => n.locale === lang.code)?.value || '';
@@ -99,7 +118,7 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
         },
         {} as Record<string, string>
       ),
-    [availableLocales, attribute]
+    [settingsLocales, attribute]
   );
 
   const form = useForm<z.infer<typeof FormSchema>>({
@@ -108,7 +127,7 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
       name: [],
       alias: attribute?.alias || '',
       status: attribute?.status || 'active',
-      attributeType: attribute?.attributeType || undefined,
+      attributeType: attribute?.attributeType || 'text',
       attributeGroupId: attribute?.attributeGroup?.id || undefined
     }
   });
@@ -129,12 +148,14 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
       };
 
       const isUpdate = type === FormType.UPDATE;
-      const resultPromise = attributeCreateAction(payload);
+      const resultPromise = isUpdate
+        ? attributeUpdateAction(attribute?.id || 0, payload)
+        : attributeCreateAction(payload);
 
       toast.promise(resultPromise, {
         pending: isUpdate
-          ? tCommon('updating', { field: t('title') })
-          : tCommon('creating', { field: t('title') })
+          ? tCommon('messages.updating', { field: t('title') })
+          : tCommon('messages.creating', { field: t('title') })
       });
 
       const result = await resultPromise;
@@ -142,14 +163,14 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
         toast.error(
           result?.message ||
             (isUpdate
-              ? tCommon('updateError', { field: t('title') })
-              : tCommon('createError', { field: t('title') }))
+              ? tCommon('messages.updateError', { field: t('title') })
+              : tCommon('messages.createError', { field: t('title') }))
         );
       } else {
         toast.success(
           isUpdate
-            ? tCommon('updateSuccess', { field: t('title') })
-            : tCommon('createSuccess', { field: t('title') })
+            ? tCommon('messages.updateSuccess', { field: t('title') })
+            : tCommon('messages.createSuccess', { field: t('title') })
         );
         if (!isUpdate) router.push('/attributes');
       }
@@ -160,20 +181,52 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
     const result = await getAttributeGroupsWithNameAction(query);
 
     if (!result?.success || !result?.data?.items) {
-      toast.error(result?.message || t('messages.groupFetchFailed'));
+      toast.error(
+        result?.message ||
+          tCommon('messages.fetchError', {
+            field: t('group')
+          })
+      );
       return [];
     }
-    return result.data.items.map((ag: any) => ({
-      value: ag.id,
-      label: ag.name?.find((n: any) => n.locale === locale)?.value || ''
+    return result.data.items.map((item: any) => ({
+      value: item.id,
+      label: item.name?.find((n: any) => n.locale === locale)?.value || ''
     }));
   }
 
+  async function onDeleteConfirm() {
+    startTransition(async () => {
+      const resultPromise = attributeDeleteAction(attribute?.id ?? 0);
+
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.deleting', { field: t('title') })
+      });
+      const result = await resultPromise;
+
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.deleteError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(
+          tCommon('messages.deleteSuccess', {
+            field: t('title')
+          })
+        );
+        router.push('/attributes');
+      }
+    });
+  }
+
   useEffect(() => {
-    if (!!availableLocales?.length) {
+    if (!!settingsLocales?.length) {
       form.setValue('name', defaultNameValues);
     }
-  }, [availableLocales]);
+  }, [settingsLocales]);
 
   useEffect(() => {
     if (type === FormType.UPDATE && attribute?.attributeGroup) {
@@ -189,8 +242,8 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
       <Breadcrumb
         title={
           type === FormType.CREATE
-            ? tCommon('create', { field: t('title') })
-            : tCommon('update', { field: t('title') })
+            ? tCommon('actions.create', { field: t('title') })
+            : tCommon('actions.update', { field: t('title') })
         }
         items={[
           { label: t('list'), href: '/attributes' },
@@ -207,8 +260,12 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
               {tCommon('actions.back')}
             </Button>
             {type === FormType.UPDATE && (
-              <Button variant="destructive" onClick={() => {}}>
-                {tCommon('actions.delete')}
+              <Button
+                variant="destructive"
+                onClick={() => setIsDeleteConfirmOpen(true)}>
+                {tCommon('actions.delete', {
+                  field: t('title')
+                })}
               </Button>
             )}
           </div>
@@ -219,7 +276,7 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
             <form
               onSubmit={form.handleSubmit(onSubmit)}
               className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {availableLocales.map(lang => (
+              {settingsLocales.map(lang => (
                 <FormField
                   key={lang.code}
                   control={form.control}
@@ -305,7 +362,7 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
                 name="attributeType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('type')}</FormLabel>
+                    <FormLabel>{t('type')} *</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
@@ -336,7 +393,7 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
                 render={({ field }) => (
                   <FormItem>
                     <AutocompleteSelect
-                      label={t('group')}
+                      label={`${t('group')} *`}
                       name={field.name}
                       defaultValue={
                         attribute?.attributeGroup?.name?.find(
@@ -362,6 +419,17 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
           </Form>
         </CardContent>
       </Card>
+      <ConfirmDialog
+        onConfirm={onDeleteConfirm}
+        onOpenChange={setIsDeleteConfirmOpen}
+        open={isDeleteConfirmOpen}
+        title={tCommon('messages.confirmDeleteTitle', {
+          field: t('title')
+        })}
+        description={tCommon('messages.confirmDeleteDescription', {
+          field: t('title')
+        })}
+      />
     </>
   );
 };

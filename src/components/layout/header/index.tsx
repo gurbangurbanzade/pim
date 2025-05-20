@@ -1,9 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { LayoutPanelLeft, Menu, PanelLeft } from 'lucide-react';
-import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { PanelLeft } from 'lucide-react';
 
 import LanguageSwitcher from '@/components/shared/language-switcher';
 

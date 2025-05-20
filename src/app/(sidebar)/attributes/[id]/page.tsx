@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
+import { getTranslations } from 'next-intl/server';
 
 import { FormType } from '@/types/enums/common';
 import { attributesApi } from '@/services/api';
@@ -13,9 +14,16 @@ const AttributeFormContainer = dynamic(
   }
 );
 
-export const metadata: Metadata = {
-  title: 'Nitelik Detayı'
-};
+export async function generateMetadata() {
+  const tCommon = await getTranslations('common');
+  const t = await getTranslations('attributes');
+
+  return {
+    title: tCommon('actions.update', {
+      field: t('title')
+    })
+  };
+}
 
 type Props = {
   params: Promise<{

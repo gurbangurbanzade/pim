@@ -15,7 +15,6 @@ import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import {
   Table,
   TableBody,
@@ -26,15 +25,15 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 
+import AttributesFilter from '../filter';
+
 const AttributesListContainer = ({ attributes }: any) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('attributes');
   const tCommon = useTranslations('common');
-
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
-  const limit = parseInt(searchParams.get('limit') || '10', 10);
 
   const columns: ColumnDef<any>[] = [
     {
@@ -69,7 +68,9 @@ const AttributesListContainer = ({ attributes }: any) => {
   });
 
   const handlePageChange = (index: number) => {
-    router.push(`/attributes?page=${index + 1}&limit=${limit}`);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('page', (index + 1).toString());
+    router.push(`/attributes?${params.toString()}`);
   };
 
   const renderPaginationButtons = () => {
@@ -141,30 +142,23 @@ const AttributesListContainer = ({ attributes }: any) => {
 
   return (
     <>
-      <Breadcrumb
-        title={t('title')}
-        items={[{ label: t('title'), href: '#' }]}
-      />
+      <div className="flex justify-between">
+        <Breadcrumb
+          title={t('list')}
+          items={[{ label: t('list'), href: '#' }]}
+        />
+        <Button
+          variant="default"
+          className="w-fit"
+          onClick={() => router.push('/attributes/create')}>
+          {tCommon('actions.create', {
+            field: t('title')
+          })}
+        </Button>
+      </div>
       <Card>
         <CardHeader>
-          <div className="grid grid-cols-[1fr,140px] gap-x-4">
-            <div className="flex items-center justify-between py-4 w-full">
-              {/* <Input
-                placeholder="Arama..."
-                value={(table.getState().globalFilter as string) ?? ''}
-                onChange={event => table.setGlobalFilter(event.target.value)}
-                className="max-w-sm"
-              /> */}
-            </div>
-            <Button
-              variant="default"
-              className="w-full"
-              onClick={() => router.push('/attributes/create')}>
-              {tCommon('create', {
-                field: t('title')
-              })}
-            </Button>
-          </div>
+          <AttributesFilter />
         </CardHeader>
         <CardContent>
           <div className="rounded-md border">
@@ -223,8 +217,8 @@ const AttributesListContainer = ({ attributes }: any) => {
               {attributes?.pagination?.total > 0 ? (
                 <>
                   {tUi('pagination.summary', {
-                    start: (page - 1) * limit + 1,
-                    end: Math.min(page * limit, attributes?.pagination?.total),
+                    start: (page - 1) * 10 + 1,
+                    end: Math.min(page * 10, attributes?.pagination?.total),
                     total: attributes?.pagination?.total
                   })}
                 </>

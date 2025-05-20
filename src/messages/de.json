@@ -52,6 +52,7 @@
     "status": "Status",
     "type": "Attributtyp",
     "group": "Attributgruppe",
+    "priceList": "Preisliste",
     "typeOptions": {
       "text": "Text",
       "number": "Number",
@@ -63,33 +64,37 @@
     },
     "statusOptions": {
       "active": "Aktiv",
-      "passive": "Inaktiv"
-    },
-    "messages": {
-      "groupFetchFailed": "Attributgruppe konnte nicht geladen werden"
+      "draft": "Entwurf",
+      "archived": "Archiviert"
     }
+  
   },
   "validation": {
     "required": "{field} ist erforderlich"
   },
   "common": {
-    "create": "{field} erstellen",
-    "update": "{field} aktualisieren",
-    "delete": "{field} löschen",
-    "updating": "{field} wird aktualisiert",
-    "creating": "{field} wird erstellt",
-    "deleting": "{field} wird gelöscht",
-    "updateSuccess": "{field} wurde aktualisiert",
-    "createSuccess": "{field} wurde erstellt",
-    "deleteSuccess": "{field} wurde gelöscht",
-    "updateError": "Fehler beim Aktualisieren von {field}",
-    "createError": "Fehler beim Erstellen von {field}",
-    "deleteError": "Fehler beim Löschen von {field}",
+    "messages": {
+      "updating": "{field} wird aktualisiert",
+      "creating": "{field} wird erstellt",
+      "deleting": "{field} wird gelöscht",
+      "updateSuccess": "{field} wurde aktualisiert",
+      "createSuccess": "{field} wurde erstellt",
+      "deleteSuccess": "{field} wurde gelöscht",
+      "updateError": "Fehler beim Aktualisieren von {field}",
+      "createError": "Fehler beim Erstellen von {field}",
+      "deleteError": "Fehler beim Löschen von {field}",
+      "fetchError": "Fehler beim Abrufen von {field}",
+      "confirmDeleteTitle": "{field} löschen?",
+      "confirmDeleteDescription": "{field} kann nicht wiederhergestellt werden, wenn es gelöscht wird."
+    },
     "actions": {
+      "create": "{field} erstellen",
+      "update": "{field} aktualisieren",
+      "delete": "{field} löschen",
       "save": "Speichern",
       "back": "Zurück",
       "edit": "Bearbeiten",
-      "delete": "Löschen"
+      "filter": "Filtern"
     },
     "placeholders": {
       "enter": "{field} eingeben",

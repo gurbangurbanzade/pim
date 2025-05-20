@@ -7,7 +7,6 @@ import { useTranslations } from 'next-intl';
 import { Controller, useFormContext } from 'react-hook-form';
 
 import { cn } from '@/lib/utils';
-import { Input } from '@/components/ui/input';
 
 interface Option {
   label: string;
@@ -17,7 +16,7 @@ interface Option {
 
 interface AutocompleteSelectProps {
   name: string;
-  label: string;
+  label?: string;
   defaultOptions?: Option[];
   fetchOptions: (query: string) => Promise<Option[]>;
   placeholder?: string;
@@ -76,7 +75,9 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
       control={control}
       render={({ field }) => (
         <div ref={ref} className="relative grid gap-x-1.5 gap-y-4">
-          <label className="text-sm font-medium leading-none">{label}</label>
+          {label && (
+            <label className="text-sm font-medium leading-none">{label}</label>
+          )}
           <div
             className={cn(
               `relative flex w-full items-center justify-between border border-input bg-transparent text-sm rounded-md focus-within:ring-1 focus-within:ring-ring`,
@@ -96,7 +97,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
               }}
               placeholder={placeholder || t('placeholder')}
               disabled={disabled}
-              className="w-full bg-transparent py-2 px-4 outline-none text-sm rounded-md"
+              className="w-full bg-transparent py-2 px-4 outline-none text-sm rounded-md placeholder:text-muted-foreground"
             />
             <label htmlFor="autocomplete-input" className="absolute right-4">
               <ChevronDown className="h-4 w-4 text-[#949494]" />
@@ -104,7 +105,11 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
           </div>
 
           {showDropdown && (
-            <ul className="absolute z-50 top-[72px] mt-1 w-full rounded-md border bg-white max-h-64 overflow-y-auto shadow">
+            <ul
+              className={cn(
+                'absolute z-50  mt-1 w-full rounded-md border bg-white max-h-64 overflow-y-auto shadow',
+                label ? 'top-[72px]' : 'top-[40px]'
+              )}>
               {loading ? (
                 <li className="px-3 py-2 text-sm text-gray">
                   {t('loading')} ...

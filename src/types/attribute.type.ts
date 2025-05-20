@@ -1,7 +1,7 @@
 export type TAttribute = {
-  id?: string;
+  id?: number;
   alias: string;
-  status: 'active' | 'passive';
+  status: 'active' | 'draft' | 'archived';
   name: {
     value: string;
     locale: string;
@@ -16,6 +16,7 @@ export type TAttribute = {
     | 'select';
   attributeGroupId?: number;
   attributeGroup?: TAttributeGroup;
+  priceListId?: number;
 };
 
 export type TAttributeGroup = {

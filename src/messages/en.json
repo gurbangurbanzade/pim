@@ -51,6 +51,7 @@
     "status": "Status",
     "type": "Attribute Type",
     "group": "Attribute Group",
+    "priceList": "Price List",
     "typeOptions": {
       "text": "Text",
       "number": "Number",
@@ -62,33 +63,37 @@
     },
     "statusOptions": {
       "active": "Active",
-      "passive": "Inactive"
-    },
-    "messages": {
-      "groupFetchFailed": "Failed to fetch attribute group"
+      "draft": "Draft",
+      "archived": "Archived"
+      
     }
   },
   "validation": {
     "required": "{field} is required"
   },
   "common": {
-    "create": "Create {field}",
-    "update": "Update {field}",
-    "delete": "Delete {field}",
-    "updating": "Updating {field}",
-    "creating": "Creating {field}",
-    "deleting": "Deleting {field}",
-    "updateSuccess": "{field} has been updated",
-    "createSuccess": "{field} has been created",
-    "deleteSuccess": "{field} has been deleted",
-    "updateError": "An error occurred while updating {field}",
-    "createError": "An error occurred while creating {field}",
-    "deleteError": "An error occurred while deleting {field}",
+    "messages": {
+      "updating": "Updating {field}",
+      "creating": "Creating {field}",
+      "deleting": "Deleting {field}",
+      "updateSuccess": "{field} has been updated",
+      "createSuccess": "{field} has been created",
+      "deleteSuccess": "{field} has been deleted",
+      "updateError": "An error occurred while updating {field}",
+      "createError": "An error occurred while creating {field}",
+      "deleteError": "An error occurred while deleting {field}",
+      "fetchError": "An error occurred while fetching {field}",
+      "confirmDeleteTitle": "Are you sure you want to delete {field}?",
+      "confirmDeleteDescription": "{field} cannot be recovered once deleted."
+    },
     "actions": {
+      "create": "Create {field}",
+      "update": "Update {field}",
+      "delete": "Delete {field}",
       "save": "Save",
       "back": "Back",
       "edit": "Edit",
-      "delete": "Delete"
+      "filter": "Filter"
     },
     "placeholders": {
       "enter": "Enter {field}",
