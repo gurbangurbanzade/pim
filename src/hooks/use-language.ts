@@ -21,22 +21,28 @@ export function useLanguage() {
     setLocale(localStorage.getItem('locale') || 'tr');
     if (pathName.includes('auth')) return;
     const fetchLocales = async () => {
-      const response = await languageAction();
-      const items: LocaleItem[] = response?.data.items ?? [];
+      const res = await languageAction();
+      const items: LocaleItem[] = res?.data?.items || [];
 
-      const stored = localStorage.getItem('locale');
-      const defaultLocale = stored || items.find(i => i.default)?.code || 'tr';
-
-      setLocale(defaultLocale);
       setAvailableLocales(items);
+
+      const cookieLocale =
+        document.cookie
+          .split('; ')
+          .find(row => row.startsWith('locale='))
+          ?.split('=')[1] ||
+        items.find(i => i.default)?.code ||
+        'tr';
+
+      setLocale(cookieLocale);
     };
 
     fetchLocales();
   }, []);
 
   const changeLocale = (newLocale: string) => {
+    document.cookie = `locale=${newLocale}; path=/; max-age=31536000`; // 1 il
     setLocale(newLocale);
-    localStorage.setItem('locale', newLocale);
     window.location.reload();
   };
 

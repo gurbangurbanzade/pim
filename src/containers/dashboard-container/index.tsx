@@ -1,10 +1,7 @@
-'use client';
+import { getTranslations } from 'next-intl/server';
 
-import { useTranslations } from 'next-intl';
-
-interface IProps {}
-const DashboardContainer = ({}: IProps) => {
-  const t = useTranslations('dashboard-page');
+const DashboardContainer = async () => {
+  const t = await getTranslations('dashboard-page');
 
   return (
     <>
