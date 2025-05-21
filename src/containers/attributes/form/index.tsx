@@ -45,7 +45,7 @@ type Props = {
   attribute?: TAttribute | null;
 };
 
-const AttributeFormContainer = ({ type, attribute }: Props) => {
+const FormContainer = ({ type, attribute }: Props) => {
   const { locale } = useLanguage();
   const { settingsLocales } = useLanguageSettings();
   const [isLoading, startTransition] = useTransition();
@@ -443,4 +443,4 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
   );
 };
 
-export default AttributeFormContainer;
+export default FormContainer;

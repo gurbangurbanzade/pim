@@ -5,12 +5,9 @@ import { getTranslations } from 'next-intl/server';
 import { attributesApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const AttributesListContainer = dynamic(
-  () => import('@/containers/attributes/list'),
-  {
-    loading: () => <Spinner />
-  }
-);
+const ListContainer = dynamic(() => import('@/containers/attributes/list'), {
+  loading: () => <Spinner />
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('attributes');
@@ -30,7 +27,7 @@ type Props = {
     attributeGroupId?: string;
   }>;
 };
-const AttributesPage = async ({ searchParams }: Props) => {
+const ListPage = async ({ searchParams }: Props) => {
   const {
     page = 1,
     name = '',
@@ -48,7 +45,7 @@ const AttributesPage = async ({ searchParams }: Props) => {
     status,
     attributeGroupId
   });
-  return <AttributesListContainer attributes={attributes.data} />;
+  return <ListContainer attributes={attributes.data} />;
 };
 
-export default AttributesPage;
+export default ListPage;

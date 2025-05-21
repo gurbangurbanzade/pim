@@ -26,4 +26,5 @@ export type TAttributeGroup = {
     locale: string;
   }[];
   alias: string;
+  status?: 'active' | 'draft' | 'archived';
 };

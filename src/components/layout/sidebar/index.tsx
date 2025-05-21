@@ -31,11 +31,29 @@ const menuItems: IMenuItems[] = [
   },
   {
     name: {
-      tr: 'Nitelikler',
-      en: 'Attributes',
-      de: 'Attribute'
+      en: 'Product Management',
+      tr: 'Ürün Yönetimi',
+      de: 'Produktverwaltung'
     },
-    path: '/attributes'
+    path: '#',
+    children: [
+      {
+        name: {
+          tr: 'Nitelik Grupları',
+          en: 'Attribute Groups',
+          de: 'Attributgruppen'
+        },
+        path: '/attribute-groups'
+      },
+      {
+        name: {
+          tr: 'Nitelikler',
+          en: 'Attributes',
+          de: 'Attribute'
+        },
+        path: '/attributes'
+      }
+    ]
   }
 ];
 

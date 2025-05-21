@@ -68,6 +68,18 @@
       "archived": "Arşivlenmiş"
     }
   },
+  "attributeGroups": {
+    "title": "Nitelik Grubu",
+    "list": "Nitelik Grupları",
+    "alias": "Alias",
+    "name": "Ad",
+    "status": "Statü",
+    "statusOptions": {
+      "active": "Aktif",
+      "draft": "Taslak",
+      "archived": "Arşivlenmiş"
+    }
+  },
   "validation": {
     "required": "{field} alanı zorunludur"
   },
