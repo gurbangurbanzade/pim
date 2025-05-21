@@ -45,11 +45,12 @@ type Props = {
   attribute?: TAttribute | null;
 };
 
-const AttributeFormContainer = ({ type, attribute }: Props) => {
+const FormContainer = ({ type, attribute }: Props) => {
   const { locale } = useLanguage();
   const { settingsLocales } = useLanguageSettings();
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+  const [activeLocale, setActiveLocale] = useState<string | null>(null);
   const router = useRouter();
   const t = useTranslations('attributes');
   const tValidation = useTranslations('validation');
@@ -73,17 +74,19 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
 
   const nameShape: ZodRawShape = {};
   settingsLocales.forEach(lang => {
-    nameShape[lang.code] = z
-      .string({
-        required_error: tValidation('required', {
-          field: `${t('name')} (${lang.name})`
-        })
-      })
-      .min(1, {
-        message: tValidation('required', {
-          field: `${t('name')} (${lang.name})`
-        })
-      });
+    nameShape[lang.code] = lang.isDefault
+      ? z
+          .string({
+            required_error: tValidation('required', {
+              field: `${t('name')} (${lang.name})`
+            })
+          })
+          .min(1, {
+            message: tValidation('required', {
+              field: `${t('name')} (${lang.name})`
+            })
+          })
+      : z.string().optional();
   });
 
   const FormSchema = z.object({
@@ -134,13 +137,17 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
+      const defaultLocale = settingsLocales.find(l => l.isDefault)?.code;
+      const defaultValue = defaultLocale ? data.name[defaultLocale] : '';
+
+      const nameArray = Object.entries(data.name).map(([locale, value]) => ({
+        locale,
+        value: value?.trim() !== '' ? value : defaultValue
+      }));
       const payload: TAttribute = {
         alias: data.alias,
         status: data.status,
-        name: Object.entries(data.name).map(([locale, value]) => ({
-          locale,
-          value
-        })),
+        name: nameArray,
         ...(data.attributeType ? { attributeType: data.attributeType } : {}),
         ...(data.attributeGroupId
           ? { attributeGroupId: data.attributeGroupId }
@@ -212,11 +219,7 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
             })
         );
       } else {
-        toast.success(
-          tCommon('messages.deleteSuccess', {
-            field: t('title')
-          })
-        );
+        toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
         router.push('/attributes');
       }
     });
@@ -225,6 +228,9 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
   useEffect(() => {
     if (!!settingsLocales?.length) {
       form.setValue('name', defaultNameValues);
+      setActiveLocale(
+        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
+      );
     }
   }, [settingsLocales]);
 
@@ -250,24 +256,33 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
           { label: t('title'), href: '#' }
         ]}
       />
-
-      <Card className="pt-4">
+      <Card>
         <CardHeader>
-          <div className="flex items-center justify-end gap-3">
-            <Button
-              variant="outline"
-              onClick={() => router.push('/attributes')}>
-              {tCommon('actions.back')}
-            </Button>
-            {type === FormType.UPDATE && (
+          <div className="flex items-center justify-between">
+            <div className="flex flex-wrap gap-2">
+              {settingsLocales.map(lang => (
+                <Button
+                  key={lang.code}
+                  variant={lang.code === activeLocale ? 'default' : 'secondary'}
+                  onClick={() => setActiveLocale(lang.code)}>
+                  {lang.name}
+                </Button>
+              ))}
+            </div>
+            <div className="flex items-center gap-3">
               <Button
-                variant="destructive"
-                onClick={() => setIsDeleteConfirmOpen(true)}>
-                {tCommon('actions.delete', {
-                  field: t('title')
-                })}
+                variant="outline"
+                onClick={() => router.push('/attributes')}>
+                {tCommon('actions.back')}
               </Button>
-            )}
+              {type === FormType.UPDATE && (
+                <Button
+                  variant="destructive"
+                  onClick={() => setIsDeleteConfirmOpen(true)}>
+                  {tCommon('actions.delete', { field: t('title') })}
+                </Button>
+              )}
+            </div>
           </div>
         </CardHeader>
 
@@ -276,33 +291,32 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
             <form
               onSubmit={form.handleSubmit(onSubmit)}
               className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {settingsLocales.map(lang => (
-                <FormField
-                  key={lang.code}
-                  control={form.control}
-                  disabled={isLoading}
-                  name={`name.${lang.code}` as const}
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>
-                        {t('name')} ({lang.name}) *
-                      </FormLabel>
-                      <FormControl>
-                        <input
-                          type="text"
-                          placeholder={tCommon('placeholders.enter', {
-                            field: `${t('name')} (${lang.name})`
-                          })}
-                          {...field}
-                          value={field.value ?? ''}
-                          className="w-full rounded border px-3 py-2"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              ))}
+              <FormField
+                control={form.control}
+                key={`${activeLocale}-name`}
+                name={`name.${activeLocale}` as const}
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>
+                      {t('name')} (
+                      {settingsLocales.find(l => l.code === activeLocale)?.name}
+                      )
+                      {settingsLocales.find(l => l.code === activeLocale)
+                        ?.isDefault && ' *'}
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={tCommon('placeholders.enter', {
+                          field: `${t('name')}`
+                        })}
+                        {...field}
+                        value={field.value ?? ''}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
               <FormField
                 control={form.control}
@@ -312,7 +326,6 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
                     <FormLabel>{`${t('alias')} *`}</FormLabel>
                     <FormControl>
                       <Input
-                        type={type}
                         placeholder={tCommon('placeholders.enter', {
                           field: t('alias')
                         })}
@@ -326,7 +339,6 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
 
               <FormField
                 control={form.control}
-                disabled={isLoading}
                 name="status"
                 render={({ field }) => (
                   <FormItem>
@@ -358,7 +370,6 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
 
               <FormField
                 control={form.control}
-                disabled={isLoading}
                 name="attributeType"
                 render={({ field }) => (
                   <FormItem>
@@ -388,7 +399,6 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
 
               <FormField
                 control={form.control}
-                disabled={isLoading}
                 name="attributeGroupId"
                 render={({ field }) => (
                   <FormItem>
@@ -419,13 +429,12 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
           </Form>
         </CardContent>
       </Card>
+
       <ConfirmDialog
         onConfirm={onDeleteConfirm}
         onOpenChange={setIsDeleteConfirmOpen}
         open={isDeleteConfirmOpen}
-        title={tCommon('messages.confirmDeleteTitle', {
-          field: t('title')
-        })}
+        title={tCommon('messages.confirmDeleteTitle', { field: t('title') })}
         description={tCommon('messages.confirmDeleteDescription', {
           field: t('title')
         })}
@@ -434,4 +443,4 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
   );
 };
 
-export default AttributeFormContainer;
+export default FormContainer;

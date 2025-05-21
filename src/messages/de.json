@@ -67,7 +67,29 @@
       "draft": "Entwurf",
       "archived": "Archiviert"
     }
-  
+  },
+  "attributeGroups": {
+    "title": "Attributgruppe",
+    "list": "Attributgruppen",
+    "alias": "Alias",
+    "name": "Name",
+    "status": "Status",
+    "statusOptions": {
+      "active": "Aktiv",
+      "draft": "Entwurf",
+      "archived": "Archiviert"
+    }
+  },
+  "priceLists": {
+    "title": "Preisliste",
+    "list": "Preisliste",
+    "name": "Name",
+    "status": "Status",
+    "createdAt": "Erstellt am",
+    "statusOptions": {
+      "active": "Aktiv",
+      "inactive": "Inaktiv"
+    }
   },
   "validation": {
     "required": "{field} ist erforderlich"

@@ -49,38 +49,9 @@ const PriceListsFilter = () => {
     router.push('/price-lists');
   }
 
-  async function fetchAttributeGroupOptions(query: string) {
-    const result = await getAttributeGroupsWithNameAction(query);
-
-    if (!result?.success || !result?.data?.items) {
-      toast.error(
-        result?.message ||
-          tCommon('messages.fetchError', {
-            field: t('group')
-          })
-      );
-      return [];
-    }
-    return result.data.items.map((item: any) => ({
-      value: item.id,
-      label: item.name?.find((n: any) => n.locale === locale)?.value || ''
-    }));
-  }
-
-  const ATTRIBUTE_TYPE_OPTIONS = [
-    { value: 'text', label: t('typeOptions.text') },
-    { value: 'number', label: t('typeOptions.number') },
-    { value: 'boolean', label: t('typeOptions.boolean') },
-    { value: 'image', label: t('typeOptions.image') },
-    { value: 'file', label: t('typeOptions.file') },
-    { value: 'date', label: t('typeOptions.date') },
-    { value: 'select', label: t('typeOptions.select') }
-  ];
-
   const STATUS_OPTIONS = [
     { value: 'active', label: t('statusOptions.active') },
-    { value: 'draft', label: t('statusOptions.draft') },
-    { value: 'archived', label: t('statusOptions.archived') }
+    { value: 'inactive', label: t('statusOptions.inactive') }
   ];
 
   return (

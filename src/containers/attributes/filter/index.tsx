@@ -19,7 +19,7 @@ import {
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import { getAttributeGroupsWithNameAction } from '@/app/(sidebar)/attributes/actions';
 
-const AttributesFilter = () => {
+const FilterContainer = () => {
   const tCommon = useTranslations('common');
   const t = useTranslations('attributes');
   const searchParams = useSearchParams();
@@ -41,7 +41,7 @@ const AttributesFilter = () => {
     ['name', 'attributeType', 'alias', 'attributeGroupId', 'status'].forEach(
       param => {
         if (data[param]) {
-          params.append(param, data[param]);
+          params.append(param, data[param].trim());
         }
       }
     );
@@ -89,7 +89,7 @@ const AttributesFilter = () => {
   ];
 
   return (
-    <div className="grid grid-cols-[1fr,140px] gap-x-6 items-end">
+    <div className="grid grid-cols-[1fr,164px] gap-x-6 items-end">
       <Form {...form}>
         <form
           id="filter-form"
@@ -200,7 +200,7 @@ const AttributesFilter = () => {
         </form>
       </Form>
       <div className="flex gap-2 items-center">
-        <Button form="filter-form" type="submit">
+        <Button form="filter-form" type="submit" className="w-full">
           {tCommon('actions.filter')}
         </Button>
         <Button
@@ -215,4 +215,4 @@ const AttributesFilter = () => {
   );
 };
 
-export default AttributesFilter;
+export default FilterContainer;

@@ -68,6 +68,18 @@
       "archived": "Arşivlenmiş"
     }
   },
+  "attributeGroups": {
+    "title": "Nitelik Grubu",
+    "list": "Nitelik Grupları",
+    "alias": "Alias",
+    "name": "Ad",
+    "status": "Statü",
+    "statusOptions": {
+      "active": "Aktif",
+      "draft": "Taslak",
+      "archived": "Arşivlenmiş"
+    }
+  },
   "catalogs": {
     "title": "Katalog",
     "list": "Kataloglar",
@@ -101,22 +113,7 @@
     "createdAt": "Oluşturulma Tarihi",
     "statusOptions": {
       "active": "Aktif",
-      "draft": "Taslak",
-      "archived": "Arşivlenmiş"
-    },
-
-
-    
-
-    "priceList": "Fiyat Listesi",
-    "typeOptions": {
-      "text": "Text",
-      "number": "Number",
-      "boolean": "Boolean",
-      "image": "Image",
-      "file": "File",
-      "date": "Date",
-      "select": "Select"
+      "inactive": "Pasif"
     }
   },
 

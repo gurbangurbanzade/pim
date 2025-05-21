@@ -1,6 +1,6 @@
 export type TPrice = {
   name: string;
-  status: 'active' | 'draft' | 'archived';
+  status: 'active' | 'inactive';
   id?: number;
   createdAt?: string;
 };

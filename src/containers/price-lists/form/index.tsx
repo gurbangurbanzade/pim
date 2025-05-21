@@ -62,15 +62,14 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
 
   const STATUS_OPTIONS = [
     { value: 'active', label: t('statusOptions.active') },
-    { value: 'draft', label: t('statusOptions.draft') },
-    { value: 'archived', label: t('statusOptions.archived') }
+    { value: 'inactive', label: t('statusOptions.inactive') }
   ];
 
   const FormSchema = z.object({
     name: z.string().min(1, {
       message: tValidation('required', { field: t('name') })
     }),
-    status: z.enum(['active', 'draft', 'archived'], {
+    status: z.enum(['active', 'inactive'], {
       errorMap: () => ({
         message: tValidation('required', { field: t('status') })
       })
@@ -168,7 +167,7 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
           <div className="flex items-center justify-end gap-3">
             <Button
               variant="outline"
-              onClick={() => router.push('/attributes')}>
+              onClick={() => router.push('/price-lists')}>
               {tCommon('actions.back')}
             </Button>
             {type === FormType.UPDATE && (
