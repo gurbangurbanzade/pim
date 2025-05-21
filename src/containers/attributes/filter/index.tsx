@@ -89,7 +89,7 @@ const AttributesFilter = () => {
   ];
 
   return (
-    <div className="grid grid-cols-[1fr,140px] gap-x-6 items-end">
+    <div className="grid grid-cols-[1fr,164px] gap-x-6 items-end">
       <Form {...form}>
         <form
           id="filter-form"
@@ -200,7 +200,7 @@ const AttributesFilter = () => {
         </form>
       </Form>
       <div className="flex gap-2 items-center">
-        <Button form="filter-form" type="submit">
+        <Button form="filter-form" type="submit" className="w-full">
           {tCommon('actions.filter')}
         </Button>
         <Button

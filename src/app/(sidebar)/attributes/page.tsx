@@ -12,7 +12,7 @@ const AttributesListContainer = dynamic(
   }
 );
 
-export async function generateMetadata() {
+export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('attributes');
 
   return {
