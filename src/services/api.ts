@@ -8,4 +8,6 @@ export const languageApi = createApi('/languages');
 
 export const languageSettingsApi = createApi('/language-settings');
 
-export const priceListApi = createApi('/price-lists');
+export const priceListsApi = createApi('/price-lists');
+
+export const catalogsApi = createApi('/catalogs');

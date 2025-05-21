@@ -68,6 +68,58 @@
       "archived": "Arşivlenmiş"
     }
   },
+  "catalogs": {
+    "title": "Katalog",
+    "list": "Kataloglar",
+
+    "alias": "Alias",
+    "name": "Ad",
+    "status": "Statü",
+    "type": "Nitelik Tipi",
+    "group": "Nitelik Grubu",
+    "priceList": "Fiyat Listesi",
+    "typeOptions": {
+      "text": "Text",
+      "number": "Number",
+      "boolean": "Boolean",
+      "image": "Image",
+      "file": "File",
+      "date": "Date",
+      "select": "Select"
+    },
+    "statusOptions": {
+      "active": "Aktif",
+      "draft": "Taslak",
+      "archived": "Arşivlenmiş"
+    }
+  },
+  "priceLists": {
+    "title": "Fiyat Listesi",
+    "list": "Fiyat Listeleri",
+    "name": "Ad",
+    "status": "Statü",
+    "createdAt": "Oluşturulma Tarihi",
+    "statusOptions": {
+      "active": "Aktif",
+      "draft": "Taslak",
+      "archived": "Arşivlenmiş"
+    },
+
+
+    
+
+    "priceList": "Fiyat Listesi",
+    "typeOptions": {
+      "text": "Text",
+      "number": "Number",
+      "boolean": "Boolean",
+      "image": "Image",
+      "file": "File",
+      "date": "Date",
+      "select": "Select"
+    }
+  },
+
   "validation": {
     "required": "{field} alanı zorunludur"
   },
@@ -84,7 +136,7 @@
       "deleteError": "{field} silinirken hata oluştu",
       "fetchError": "{field} alınırken hata oluştu",
       "confirmDeleteTitle": "{field} silmek istediğinize emin misiniz?",
-      "confirmDeleteDescription": "{field} silindiğinde geri alınamaz." 
+      "confirmDeleteDescription": "{field} silindiğinde geri alınamaz."
     },
     "actions": {
       "create": "{field} oluştur",
@@ -95,7 +147,7 @@
       "edit": "Düzenle",
       "filter": "Filtrele"
     },
-    "placeholders":{
+    "placeholders": {
       "enter": "{field} girin",
       "select": "{field} seçin",
       "search": "{field} arayın"
