@@ -6,10 +6,12 @@ import { usePathname } from 'next/navigation';
 import { languageSettingsAction } from '@/app/action';
 
 type LocaleItem = {
+  id: number;
   name: string;
   code: string;
-  place: number;
-  default: boolean;
+  flag: string;
+  status: boolean;
+  isDefault: boolean;
 };
 
 export function useLanguageSettings() {

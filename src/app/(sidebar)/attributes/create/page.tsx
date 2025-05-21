@@ -1,4 +1,5 @@
 import React from 'react';
+import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
@@ -12,7 +13,7 @@ const AttributeFormContainer = dynamic(
   }
 );
 
-export async function generateMetadata() {
+export async function generateMetadata(): Promise<Metadata> {
   const tCommon = await getTranslations('common');
   const t = await getTranslations('attributes');
 

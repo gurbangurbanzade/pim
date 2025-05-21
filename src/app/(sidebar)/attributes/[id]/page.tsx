@@ -14,7 +14,7 @@ const AttributeFormContainer = dynamic(
   }
 );
 
-export async function generateMetadata() {
+export async function generateMetadata(): Promise<Metadata> {
   const tCommon = await getTranslations('common');
   const t = await getTranslations('attributes');
 

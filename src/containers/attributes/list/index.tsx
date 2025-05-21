@@ -1,6 +1,6 @@
 'use client';
 
-import * as React from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   ColumnDef,
@@ -13,6 +13,7 @@ import {
 } from '@tanstack/react-table';
 import { useTranslations } from 'next-intl';
 
+import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
@@ -28,12 +29,25 @@ import Breadcrumb from '@/components/shared/breadcrumb';
 import AttributesFilter from '../filter';
 
 const AttributesListContainer = ({ attributes }: any) => {
+  const { settingsLocales } = useLanguageSettings();
+  const [activeLocale, setActiveLocale] = useState<string | null>(
+    settingsLocales?.find(l => l.isDefault)?.code || 'tr'
+  );
+
   const tUi = useTranslations('ui');
   const t = useTranslations('attributes');
   const tCommon = useTranslations('common');
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
+
+  useEffect(() => {
+    if (!!settingsLocales?.length) {
+      setActiveLocale(
+        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
+      );
+    }
+  }, [settingsLocales]);
 
   const columns: ColumnDef<any>[] = [
     {
@@ -44,7 +58,9 @@ const AttributesListContainer = ({ attributes }: any) => {
       accessorKey: 'name',
       header: t('name'),
       cell: ({ row }) => (
-        <div>{row?.original?.name?.[0]?.value?.slice(0, 30)}</div>
+        <div>
+          {row?.original?.name?.find(l => l.locale === activeLocale)?.value}
+        </div>
       )
     },
 
@@ -159,6 +175,16 @@ const AttributesListContainer = ({ attributes }: any) => {
       <Card>
         <CardHeader>
           <AttributesFilter />
+          <div className="flex flex-wrap gap-2 justify-end mb-1">
+            {settingsLocales.map(lang => (
+              <Button
+                key={lang.code}
+                variant={lang.code === activeLocale ? 'default' : 'secondary'}
+                onClick={() => setActiveLocale(lang.code)}>
+                {lang.name}
+              </Button>
+            ))}
+          </div>
         </CardHeader>
         <CardContent>
           <div className="rounded-md border">
