@@ -67,7 +67,18 @@
       "draft": "Entwurf",
       "archived": "Archiviert"
     }
-  
+  },
+  "attributeGroups": {
+    "title": "Attributgruppe",
+    "list": "Attributgruppen",
+    "alias": "Alias",
+    "name": "Name",
+    "status": "Status",
+    "statusOptions": {
+      "active": "Aktiv",
+      "draft": "Entwurf",
+      "archived": "Archiviert"
+    }
   },
   "validation": {
     "required": "{field} ist erforderlich"

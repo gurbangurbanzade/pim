@@ -49,10 +49,7 @@ const Rightbar = () => {
   return (
     <div className="relative w-full h-full">
       {/* Toggle Button */}
-      <Button
-        size={'sm'}
-        className="fixed top-4 right-5 z-50"
-        onClick={() => setIsOpen(!isOpen)}>
+      <Button size={'sm'} onClick={() => setIsOpen(!isOpen)}>
         {isOpen ? <X size={20} /> : <Menu size={20} />}
       </Button>
       <div

@@ -13,6 +13,7 @@ import {
 } from '@tanstack/react-table';
 import { useTranslations } from 'next-intl';
 
+import { TAttribute } from '@/types/attribute.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -26,9 +27,18 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 
-import AttributesFilter from '../filter';
+import FilterContainer from '../filter';
 
-const AttributesListContainer = ({ attributes }: any) => {
+type Props = {
+  attributes: {
+    items: TAttribute[];
+    pagination: {
+      total: number;
+      limit: number;
+    };
+  };
+};
+const ListContainer = ({ attributes }: Props) => {
   const { settingsLocales } = useLanguageSettings();
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
@@ -50,6 +60,10 @@ const AttributesListContainer = ({ attributes }: any) => {
   }, [settingsLocales]);
 
   const columns: ColumnDef<any>[] = [
+    {
+      accessorKey: 'id',
+      header: 'ID'
+    },
     {
       accessorKey: 'alias',
       header: t('alias')
@@ -174,7 +188,7 @@ const AttributesListContainer = ({ attributes }: any) => {
       </div>
       <Card>
         <CardHeader>
-          <AttributesFilter />
+          <FilterContainer />
           <div className="flex flex-wrap gap-2 justify-end mb-1">
             {settingsLocales.map(lang => (
               <Button
@@ -260,4 +274,4 @@ const AttributesListContainer = ({ attributes }: any) => {
   );
 };
 
-export default AttributesListContainer;
+export default ListContainer;

@@ -9,3 +9,5 @@ export const languageApi = createApi('/languages');
 export const languageSettingsApi = createApi('/language-settings');
 
 export const priceListApi = createApi('/price-lists');
+
+export const checkTokenApi = createApi('/check-token');

@@ -19,7 +19,7 @@ import {
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import { getAttributeGroupsWithNameAction } from '@/app/(sidebar)/attributes/actions';
 
-const AttributesFilter = () => {
+const FilterContainer = () => {
   const tCommon = useTranslations('common');
   const t = useTranslations('attributes');
   const searchParams = useSearchParams();
@@ -41,7 +41,7 @@ const AttributesFilter = () => {
     ['name', 'attributeType', 'alias', 'attributeGroupId', 'status'].forEach(
       param => {
         if (data[param]) {
-          params.append(param, data[param]);
+          params.append(param, data[param].trim());
         }
       }
     );
@@ -215,4 +215,4 @@ const AttributesFilter = () => {
   );
 };
 
-export default AttributesFilter;
+export default FilterContainer;
