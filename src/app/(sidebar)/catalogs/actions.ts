@@ -1,6 +1,4 @@
 'use server';
-
-import { TAttribute } from '@/types/attribute.type';
 import { TCatalog } from '@/types/catalog.type';
 import { catalogsApi } from '@/services/api';
 

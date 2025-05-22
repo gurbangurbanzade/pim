@@ -65,6 +65,32 @@ const menuItems: IMenuItems[] = [
   },
   {
     name: {
+      en: 'User Management',
+      tr: 'Kullanıcı Yönetimi',
+      de: 'Benutzerverwaltung'
+    },
+    path: '#',
+    children: [
+      {
+        name: {
+          tr: 'Kullanıcılar',
+          en: 'Users',
+          de: 'Benutzer'
+        },
+        path: '/users'
+      },
+      {
+        name: {
+          tr: 'Roller',
+          en: 'Roles',
+          de: 'Rollen'
+        },
+        path: '/roles'
+      }
+    ]
+  },
+  {
+    name: {
       tr: 'Kataloglar',
       en: 'Catalogs',
       de: 'Kataloge'

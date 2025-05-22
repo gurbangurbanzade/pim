@@ -151,5 +151,12 @@
       "select": "{field} seçin",
       "search": "{field} arayın"
     }
+  },
+  "roles": {
+    "title": "Rol",
+    "list": "Rol Listesi",
+    "name": "Ad",
+    "createdAt": "Oluşturulma Tarihi",
+    "description": "Açıklama"
   }
 }
