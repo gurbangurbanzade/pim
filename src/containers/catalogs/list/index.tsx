@@ -28,7 +28,6 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 
-import AttributesFilter from '../filter';
 import CatalogsFilter from '../filter';
 
 type TProps = {

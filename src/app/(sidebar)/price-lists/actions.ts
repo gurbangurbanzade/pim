@@ -1,10 +1,6 @@
 'use server';
-
-import { TAttribute } from '@/types/attribute.type';
 import { TPrice } from '@/types/price.type';
 import {
-  attributeGroupsApi,
-  attributesApi,
   priceListsApi
 } from '@/services/api';
 

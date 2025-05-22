@@ -1,5 +1,4 @@
 import React from 'react';
-import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 

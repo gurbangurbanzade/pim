@@ -3,7 +3,6 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { FilterXIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
-import { toast } from 'react-toastify';
 
 import { TPrice } from '@/types/price.type';
 import { useLanguage } from '@/hooks/use-language';
@@ -17,8 +16,6 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
-import AutocompleteSelect from '@/components/customs/autocomplete-select';
-import { getAttributeGroupsWithNameAction } from '@/app/(sidebar)/attributes/actions';
 
 type TProps = {
   priceLists: TPrice[];
@@ -27,7 +24,6 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
   const tCommon = useTranslations('common');
   const t = useTranslations('catalogs');
   const searchParams = useSearchParams();
-  const { locale } = useLanguage();
   const router = useRouter();
   const form = useForm({
     defaultValues: {
@@ -52,24 +48,6 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
   function handleReset() {
     form.reset();
     router.push('/catalogs');
-  }
-
-  async function fetchAttributeGroupOptions(query: string) {
-    const result = await getAttributeGroupsWithNameAction(query);
-
-    if (!result?.success || !result?.data?.items) {
-      toast.error(
-        result?.message ||
-          tCommon('messages.fetchError', {
-            field: t('group')
-          })
-      );
-      return [];
-    }
-    return result.data.items.map((item: any) => ({
-      value: item.id,
-      label: item.name?.find((n: any) => n.locale === locale)?.value || ''
-    }));
   }
 
   const STATUS_OPTIONS = [
@@ -100,7 +78,6 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
               </FormItem>
             )}
           />
-
           <FormField
             control={form.control}
             name="status"
@@ -129,7 +106,6 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
           />
           <FormField
             control={form.control}
-            // disabled={isLoading}
             name="priceListId"
             render={({ field }) => (
               <FormItem>

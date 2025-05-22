@@ -1,18 +1,16 @@
 'use client';
 
-import React, { use, useMemo, useState, useTransition } from 'react';
+import React, { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
-import { z, ZodRawShape } from 'zod';
+import { z } from 'zod';
 
-import { TAttribute } from '@/types/attribute.type';
 import { TCatalog } from '@/types/catalog.type';
 import { FormType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
-import { priceListsApi } from '@/services/api';
 import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
@@ -34,14 +32,7 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
-import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import {
-  attributeCreateAction,
-  attributeDeleteAction,
-  attributeUpdateAction,
-  getAttributeGroupsWithNameAction
-} from '@/app/(sidebar)/attributes/actions';
 import {
   catalogCreateAction,
   catalogDeleteAction,
@@ -55,9 +46,6 @@ type Props = {
 };
 
 const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
-
-  const { locale } = useLanguage();
-  const { settingsLocales } = useLanguageSettings();
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
