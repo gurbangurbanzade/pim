@@ -79,6 +79,28 @@
       "archived": "Archived"
     }
   },
+  "catalogs": {
+    "title": "Catalog",
+    "list": "Catalogs",
+    "name": "Name",
+    "status": "Status",
+    "priceList": "Price List",
+    "statusOptions": {
+      "active": "Active",
+      "inactive": "Inactive"
+    }
+  },
+  "priceLists": {
+    "title": "Price List",
+    "list": "Price Lists",
+    "name": "Name",
+    "status": "Status",
+    "createdAt": "Created At",
+    "statusOptions": {
+      "active": "Active",
+      "inactive": "Inactive"
+    }
+  },
   "validation": {
     "required": "{field} is required"
   },

@@ -54,6 +54,22 @@ const menuItems: IMenuItems[] = [
         path: '/attributes'
       }
     ]
+  },
+  {
+    name: {
+      tr: 'Kataloglar',
+      en: 'Catalogs',
+      de: 'Kataloge'
+    },
+    path: '/catalogs'
+  },
+  {
+    name: {
+      tr: 'Fiyat Listeleri',
+      en: 'Price Lists',
+      de: 'Preisliste'
+    },
+    path: '/price-lists'
   }
 ];
 
