@@ -30,7 +30,7 @@ import Breadcrumb from '@/components/shared/breadcrumb';
 import FilterContainer from '../filter';
 
 type Props = {
-  attributes: {
+  data: {
     items: TAttribute[];
     pagination: {
       total: number;
@@ -38,7 +38,7 @@ type Props = {
     };
   };
 };
-const ListContainer = ({ attributes }: Props) => {
+const ListContainer = ({ data }: Props) => {
   const { settingsLocales } = useLanguageSettings();
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
@@ -89,7 +89,7 @@ const ListContainer = ({ attributes }: Props) => {
   ];
 
   const table = useReactTable<any>({
-    data: attributes?.items || [],
+    data: data?.items || [],
     columns,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
@@ -105,7 +105,7 @@ const ListContainer = ({ attributes }: Props) => {
 
   const renderPaginationButtons = () => {
     const totalPages = Math.ceil(
-      attributes?.pagination.total / attributes?.pagination.limit
+      data?.pagination.total / data?.pagination.limit
     );
     const buttons: React.JSX.Element[] = [];
     const maxButtons = 5;
@@ -254,12 +254,12 @@ const ListContainer = ({ attributes }: Props) => {
 
           <div className="flex items-center justify-between space-x-2 py-4">
             <div className="text-sm font-medium text-gray-700">
-              {attributes?.pagination?.total > 0 ? (
+              {data?.pagination?.total > 0 ? (
                 <>
                   {tUi('pagination.summary', {
                     start: (page - 1) * 10 + 1,
-                    end: Math.min(page * 10, attributes?.pagination?.total),
-                    total: attributes?.pagination?.total
+                    end: Math.min(page * 10, data?.pagination?.total),
+                    total: data?.pagination?.total
                   })}
                 </>
               ) : (

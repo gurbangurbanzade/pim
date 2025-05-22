@@ -22,6 +22,7 @@ interface AutocompleteSelectProps {
   placeholder?: string;
   disabled?: boolean;
   defaultValue?: string;
+  className?: string;
 }
 
 const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
@@ -31,7 +32,8 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   fetchOptions,
   placeholder,
   disabled = false,
-  defaultValue = ''
+  defaultValue = '',
+  className = ''
 }) => {
   const t = useTranslations('ui.select');
   const { control } = useFormContext();
@@ -74,7 +76,9 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
       name={name}
       control={control}
       render={({ field }) => (
-        <div ref={ref} className="relative grid gap-x-1.5 gap-y-4">
+        <div
+          ref={ref}
+          className={cn('relative grid gap-x-1.5 gap-y-4', className)}>
           {label && (
             <label className="text-sm font-medium leading-none">{label}</label>
           )}

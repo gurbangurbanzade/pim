@@ -80,6 +80,18 @@
       "archived": "Archiviert"
     }
   },
+  "productFamilies": {
+    "title": "Produktfamilie",
+    "list": "Produktfamilien",
+    "alias": "Alias",
+    "name": "Name",
+    "status": "Status",
+    "statusOptions": {
+      "active": "Aktiv",
+      "draft": "Entwurf",
+      "archived": "Archiviert"
+    }
+  },
   "catalogs": {
     "title": "Katalog",
     "list": "Kataloge",
@@ -103,7 +115,8 @@
     }
   },
   "validation": {
-    "required": "{field} ist erforderlich"
+    "required": "{field} ist erforderlich",
+    "minOneRequired": "Mindestens ein {field} ist erforderlich"
   },
   "common": {
     "messages": {
@@ -121,13 +134,16 @@
       "confirmDeleteDescription": "{field} kann nicht wiederhergestellt werden, wenn es gelöscht wird."
     },
     "actions": {
+      "title": "Aktionen",
       "create": "{field} erstellen",
       "update": "{field} aktualisieren",
       "delete": "{field} löschen",
       "save": "Speichern",
       "back": "Zurück",
       "edit": "Bearbeiten",
-      "filter": "Filtern"
+      "filter": "Filtern",
+      "add": "Hinzufügen",
+      "remove": "Entfernen"
     },
     "placeholders": {
       "enter": "{field} eingeben",
