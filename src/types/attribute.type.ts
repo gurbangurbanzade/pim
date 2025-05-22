@@ -16,7 +16,6 @@ export type TAttribute = {
     | 'select';
   attributeGroupId?: number;
   attributeGroup?: TAttributeGroup;
-  priceListId?: number;
 };
 
 export type TAttributeGroup = {
