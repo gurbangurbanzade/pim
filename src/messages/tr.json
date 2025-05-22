@@ -83,26 +83,12 @@
   "catalogs": {
     "title": "Katalog",
     "list": "Kataloglar",
-
-    "alias": "Alias",
     "name": "Ad",
     "status": "Statü",
-    "type": "Nitelik Tipi",
-    "group": "Nitelik Grubu",
     "priceList": "Fiyat Listesi",
-    "typeOptions": {
-      "text": "Text",
-      "number": "Number",
-      "boolean": "Boolean",
-      "image": "Image",
-      "file": "File",
-      "date": "Date",
-      "select": "Select"
-    },
     "statusOptions": {
       "active": "Aktif",
-      "draft": "Taslak",
-      "archived": "Arşivlenmiş"
+      "inactive": "Pasif"
     }
   },
   "priceLists": {

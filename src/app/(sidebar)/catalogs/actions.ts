@@ -1,11 +1,12 @@
 'use server';
 
 import { TAttribute } from '@/types/attribute.type';
-import { attributeGroupsApi, attributesApi } from '@/services/api';
+import { TCatalog } from '@/types/catalog.type';
+import { catalogsApi } from '@/services/api';
 
-export async function attributeCreateAction(data: TAttribute) {
+export async function catalogCreateAction(data: TCatalog) {
   try {
-    const resp = await attributesApi.create(data);
+    const resp = await catalogsApi.create(data);
     if (resp.code === 200) {
       return {
         status: resp.status,
@@ -28,9 +29,9 @@ export async function attributeCreateAction(data: TAttribute) {
   }
 }
 
-export async function attributeUpdateAction(id: number, data: TAttribute) {
+export async function catalogUpdateAction(id: number, data: TCatalog) {
   try {
-    const resp = await attributesApi.update(id, data);
+    const resp = await catalogsApi.update(id, data);
     if (resp.code === 200) {
       return {
         status: resp.status,
@@ -53,36 +54,9 @@ export async function attributeUpdateAction(id: number, data: TAttribute) {
   }
 }
 
-export async function attributeDeleteAction(id: number) {
+export async function catalogDeleteAction(id: number) {
   try {
-    const resp = await attributesApi.remove(id);
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
-  } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
-  }
-}
-
-export async function getAttributeGroupsWithNameAction(name: string) {
-  try {
-    const resp = await attributeGroupsApi.list({
-      name
-    });
+    const resp = await catalogsApi.remove(id);
     if (resp.code === 200) {
       return {
         status: resp.status,

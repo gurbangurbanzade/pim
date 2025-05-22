@@ -13,6 +13,9 @@ import {
 } from '@tanstack/react-table';
 import { useTranslations } from 'next-intl';
 
+import { TCatalog } from '@/types/catalog.type';
+import { TFilter, TPagination } from '@/types/common.type';
+import { TPrice } from '@/types/price.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
@@ -26,10 +29,18 @@ import {
 import Breadcrumb from '@/components/shared/breadcrumb';
 
 import AttributesFilter from '../filter';
+import CatalogsFilter from '../filter';
 
-const CatalogsListContainer = ({ catalogs }: any) => {
-  console.log(catalogs, 'catalogs');
+type TProps = {
+  catalogs: {
+    pagination: TPagination;
+    filters: TFilter;
+    items: TCatalog[];
+  };
+  priceLists: TPrice[];
+};
 
+const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('catalogs');
   const tCommon = useTranslations('common');
@@ -39,24 +50,17 @@ const CatalogsListContainer = ({ catalogs }: any) => {
 
   const columns: ColumnDef<any>[] = [
     {
-      accessorKey: 'alias',
-      header: t('alias')
-    },
-    {
       accessorKey: 'name',
-      header: t('name'),
-      cell: ({ row }) => (
-        <div>{row?.original?.name?.[0]?.value?.slice(0, 30)}</div>
-      )
+      header: t('name')
     },
-
     {
       accessorKey: 'status',
       header: t('status')
     },
     {
-      accessorKey: 'attributeType',
-      header: t('type')
+      accessorKey: 'priceList',
+      header: t('priceList'),
+      cell: ({ row }) => row.original.priceList?.name
     }
   ];
 
@@ -160,7 +164,7 @@ const CatalogsListContainer = ({ catalogs }: any) => {
       </div>
       <Card>
         <CardHeader>
-          <AttributesFilter />
+          <CatalogsFilter priceLists={priceLists} />
         </CardHeader>
         <CardContent>
           <div className="rounded-md border">

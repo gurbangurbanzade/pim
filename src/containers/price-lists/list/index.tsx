@@ -31,16 +31,14 @@ import Breadcrumb from '@/components/shared/breadcrumb';
 import AttributesFilter from '../filter';
 import PriceListsFilter from '../filter';
 
-interface IProps {
+type TProps = {
   priceLists: {
     items: TPrice[];
     pagination: TPagination;
     filters: TFilter;
   };
-}
-const PriceListsContainer = ({ priceLists }: IProps) => {
-  console.log(priceLists, 'priceLists');
-
+};
+const PriceListsContainer = ({ priceLists }: TProps) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('priceLists');
   const tCommon = useTranslations('common');

@@ -4,11 +4,11 @@ import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
 import { FormType } from '@/types/enums/common';
-import { attributesApi } from '@/services/api';
+import { attributesApi, catalogsApi, priceListsApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const AttributeFormContainer = dynamic(
-  () => import('@/containers/attributes/form'),
+const CatalogFormContainer = dynamic(
+  () => import('@/containers/catalogs/form'),
   {
     loading: () => <Spinner />
   }
@@ -16,7 +16,7 @@ const AttributeFormContainer = dynamic(
 
 export async function generateMetadata() {
   const tCommon = await getTranslations('common');
-  const t = await getTranslations('attributes');
+  const t = await getTranslations('catalogs');
 
   return {
     title: tCommon('actions.update', {
@@ -31,13 +31,21 @@ type Props = {
   }>;
 };
 
-const AttributeUpdatePage = async ({ params }: Props) => {
+const CatalogUpdatePage = async ({ params }: Props) => {
   const { id } = await params;
-  const attribute = await attributesApi.detail(id);
+
+  const [catalog, priceLists] = await Promise.all([
+    catalogsApi.detail(id),
+    priceListsApi.list()
+  ]);
 
   return (
-    <AttributeFormContainer type={FormType.UPDATE} attribute={attribute.data} />
+    <CatalogFormContainer
+      priceLists={priceLists?.data?.items || []}
+      type={FormType.UPDATE}
+      catalog={catalog.data}
+    />
   );
 };
 
-export default AttributeUpdatePage;
+export default CatalogUpdatePage;

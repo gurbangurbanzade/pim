@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState, useTransition } from 'react';
+import React, { use, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
@@ -9,7 +9,10 @@ import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
 import { TAttribute } from '@/types/attribute.type';
+import { TCatalog } from '@/types/catalog.type';
 import { FormType } from '@/types/enums/common';
+import { TPrice } from '@/types/price.type';
+import { priceListsApi } from '@/services/api';
 import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
@@ -39,118 +42,69 @@ import {
   attributeUpdateAction,
   getAttributeGroupsWithNameAction
 } from '@/app/(sidebar)/attributes/actions';
+import {
+  catalogCreateAction,
+  catalogDeleteAction,
+  catalogUpdateAction
+} from '@/app/(sidebar)/catalogs/actions';
 
 type Props = {
   type: FormType;
-  attribute?: TAttribute | null;
+  catalog?: TCatalog | null;
+  priceLists: TPrice[];
 };
 
-const AttributeFormContainer = ({ type, attribute }: Props) => {
+const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
+
   const { locale } = useLanguage();
   const { settingsLocales } = useLanguageSettings();
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
-  const t = useTranslations('attributes');
+  const t = useTranslations('catalogs');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
 
-  const ATTRIBUTE_TYPE_OPTIONS = [
-    { value: 'text', label: t('typeOptions.text') },
-    { value: 'number', label: t('typeOptions.number') },
-    { value: 'boolean', label: t('typeOptions.boolean') },
-    { value: 'image', label: t('typeOptions.image') },
-    { value: 'file', label: t('typeOptions.file') },
-    { value: 'date', label: t('typeOptions.date') },
-    { value: 'select', label: t('typeOptions.select') }
-  ];
-
   const STATUS_OPTIONS = [
     { value: 'active', label: t('statusOptions.active') },
-    { value: 'draft', label: t('statusOptions.draft') },
-    { value: 'archived', label: t('statusOptions.archived') }
+    { value: 'inactive', label: t('statusOptions.inactive') }
   ];
 
-  const nameShape: ZodRawShape = {};
-  settingsLocales.forEach(lang => {
-    nameShape[lang.code] = z
-      .string({
-        required_error: tValidation('required', {
-          field: `${t('name')} (${lang.name})`
-        })
-      })
-      .min(1, {
-        message: tValidation('required', {
-          field: `${t('name')} (${lang.name})`
-        })
-      });
-  });
-
   const FormSchema = z.object({
-    name: z.object(nameShape),
-    alias: z.string().min(1, {
-      message: tValidation('required', { field: t('alias') })
+    name: z.string().min(1, {
+      message: tValidation('required', { field: t('name') })
     }),
-    status: z.enum(['active', 'draft', 'archived'], {
+    status: z.enum(['active', 'inactive'], {
       errorMap: () => ({
         message: tValidation('required', { field: t('status') })
       })
     }),
-    attributeType: z
-      .enum(['text', 'number', 'boolean', 'image', 'file', 'date', 'select'])
-      .optional(),
-    attributeGroupId: z
-      .number({
-        required_error: tValidation('required', { field: t('group') })
-      })
-      .min(0, {
-        message: tValidation('required', { field: t('group') })
-      })
+    priceListId: z.string().min(1, {
+      message: tValidation('required', { field: t('priceList') })
+    })
   });
-
-  const defaultNameValues = useMemo(
-    () =>
-      settingsLocales.reduce(
-        (acc, lang) => {
-          acc[lang.code] =
-            attribute?.name?.find(n => n.locale === lang.code)?.value || '';
-          return acc;
-        },
-        {} as Record<string, string>
-      ),
-    [settingsLocales, attribute]
-  );
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      name: [],
-      alias: attribute?.alias || '',
-      status: attribute?.status || 'active',
-      attributeType: attribute?.attributeType || 'text',
-      attributeGroupId: attribute?.attributeGroup?.id || undefined
+      name: catalog?.name || '',
+      status: catalog?.status || 'active',
+      priceListId: catalog ? String(catalog?.priceList?.id) : '1'
     }
   });
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
-      const payload: TAttribute = {
-        alias: data.alias,
+      const payload: TCatalog = {
         status: data.status,
-        name: Object.entries(data.name).map(([locale, value]) => ({
-          locale,
-          value
-        })),
-        ...(data.attributeType ? { attributeType: data.attributeType } : {}),
-        ...(data.attributeGroupId
-          ? { attributeGroupId: data.attributeGroupId }
-          : {})
+        name: data.name,
+        priceListId: Number(data.priceListId)
       };
 
       const isUpdate = type === FormType.UPDATE;
       const resultPromise = isUpdate
-        ? attributeUpdateAction(attribute?.id || 0, payload)
-        : attributeCreateAction(payload);
+        ? catalogUpdateAction(catalog?.id || 0, payload)
+        : catalogCreateAction(payload);
 
       toast.promise(resultPromise, {
         pending: isUpdate
@@ -172,32 +126,14 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
             ? tCommon('messages.updateSuccess', { field: t('title') })
             : tCommon('messages.createSuccess', { field: t('title') })
         );
-        if (!isUpdate) router.push('/attributes');
+        if (!isUpdate) router.push('/catalogs');
       }
     });
   };
 
-  async function fetchAttributeGroupOptions(query: string) {
-    const result = await getAttributeGroupsWithNameAction(query);
-
-    if (!result?.success || !result?.data?.items) {
-      toast.error(
-        result?.message ||
-          tCommon('messages.fetchError', {
-            field: t('group')
-          })
-      );
-      return [];
-    }
-    return result.data.items.map((item: any) => ({
-      value: item.id,
-      label: item.name?.find((n: any) => n.locale === locale)?.value || ''
-    }));
-  }
-
   async function onDeleteConfirm() {
     startTransition(async () => {
-      const resultPromise = attributeDeleteAction(attribute?.id ?? 0);
+      const resultPromise = catalogDeleteAction(catalog?.id ?? 0);
 
       toast.promise(resultPromise, {
         pending: tCommon('messages.deleting', { field: t('title') })
@@ -217,25 +153,10 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
             field: t('title')
           })
         );
-        router.push('/attributes');
+        router.push('/catalogs');
       }
     });
   }
-
-  useEffect(() => {
-    if (!!settingsLocales?.length) {
-      form.setValue('name', defaultNameValues);
-    }
-  }, [settingsLocales]);
-
-  useEffect(() => {
-    if (type === FormType.UPDATE && attribute?.attributeGroup) {
-      fetchAttributeGroupOptions(
-        attribute?.attributeGroup?.name?.find((n: any) => n.locale === locale)
-          ?.value || ''
-      );
-    }
-  }, []);
 
   return (
     <>
@@ -246,7 +167,7 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
             : tCommon('actions.update', { field: t('title') })
         }
         items={[
-          { label: t('list'), href: '/attributes' },
+          { label: t('list'), href: '/catalogs' },
           { label: t('title'), href: '#' }
         ]}
       />
@@ -254,12 +175,10 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
       <Card className="pt-4">
         <CardHeader>
           <div className="flex items-center justify-end gap-3">
-            <Button
-              variant="outline"
-              onClick={() => router.push('/attributes')}>
+            <Button variant="outline" onClick={() => router.push('/catalogs')}>
               {tCommon('actions.back')}
             </Button>
-            {type === FormType.UPDATE && (
+            {type === FormType.UPDATE && catalog?.id !== 1 ? (
               <Button
                 variant="destructive"
                 onClick={() => setIsDeleteConfirmOpen(true)}>
@@ -267,7 +186,7 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
                   field: t('title')
                 })}
               </Button>
-            )}
+            ) : null}
           </div>
         </CardHeader>
 
@@ -276,45 +195,17 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
             <form
               onSubmit={form.handleSubmit(onSubmit)}
               className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {settingsLocales.map(lang => (
-                <FormField
-                  key={lang.code}
-                  control={form.control}
-                  disabled={isLoading}
-                  name={`name.${lang.code}` as const}
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>
-                        {t('name')} ({lang.name}) *
-                      </FormLabel>
-                      <FormControl>
-                        <input
-                          type="text"
-                          placeholder={tCommon('placeholders.enter', {
-                            field: `${t('name')} (${lang.name})`
-                          })}
-                          {...field}
-                          value={field.value ?? ''}
-                          className="w-full rounded border px-3 py-2"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              ))}
-
               <FormField
                 control={form.control}
-                name="alias"
+                disabled={isLoading}
+                name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{`${t('alias')} *`}</FormLabel>
+                    <FormLabel>{t('name')} *</FormLabel>
                     <FormControl>
                       <Input
-                        type={type}
                         placeholder={tCommon('placeholders.enter', {
-                          field: t('alias')
+                          field: t('name')
                         })}
                         {...field}
                       />
@@ -355,56 +246,33 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
                   </FormItem>
                 )}
               />
-
               <FormField
                 control={form.control}
                 disabled={isLoading}
-                name="attributeType"
+                name="priceListId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('type')} *</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
+                    <FormLabel>{t('priceList')} *</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={`${field.value}`}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue
                             placeholder={tCommon('placeholders.select', {
-                              field: t('type')
+                              field: t('priceList')
                             })}
                           />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {ATTRIBUTE_TYPE_OPTIONS.map(option => (
-                          <SelectItem key={option.value} value={option.value}>
-                            {option.label}
+                        {priceLists.map(option => (
+                          <SelectItem key={option.id} value={`${option.id}`}>
+                            {option.name}
                           </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                disabled={isLoading}
-                name="attributeGroupId"
-                render={({ field }) => (
-                  <FormItem>
-                    <AutocompleteSelect
-                      label={`${t('group')} *`}
-                      name={field.name}
-                      defaultValue={
-                        attribute?.attributeGroup?.name?.find(
-                          n => n.locale === locale
-                        )?.value || ''
-                      }
-                      placeholder={tCommon('placeholders.search', {
-                        field: t('group')
-                      })}
-                      fetchOptions={fetchAttributeGroupOptions}
-                    />
                     <FormMessage />
                   </FormItem>
                 )}
@@ -434,4 +302,4 @@ const AttributeFormContainer = ({ type, attribute }: Props) => {
   );
 };
 
-export default AttributeFormContainer;
+export default CatalogFormContainer;

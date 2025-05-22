@@ -38,7 +38,6 @@ const PriceListPage = async ({ searchParams }: Props) => {
     id = '',
     ids = ''
   } = await searchParams;
-  console.log(status, 'status');
 
   const priceLists = await priceListsApi.list({
     page,

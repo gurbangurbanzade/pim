@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
-import { attributesApi, catalogsApi } from '@/services/api';
+import { attributesApi, catalogsApi, priceListsApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 const CatalogsListContainer = dynamic(
@@ -47,8 +47,7 @@ const CatalogsPage = async ({ searchParams }: Props) => {
     priceListId = '',
     externalChannelId = ''
   } = await searchParams;
-
-  const catalogs = await catalogsApi.list({
+  const filter = {
     page,
     name,
     alias,
@@ -59,9 +58,18 @@ const CatalogsPage = async ({ searchParams }: Props) => {
     priceListId,
     externalChannelId,
     limit
-  });
+  };
+  const [catalogs, priceLists] = await Promise.all([
+    catalogsApi.list(filter),
+    priceListsApi.list()
+  ]);
 
-  return <CatalogsListContainer catalogs={catalogs.data} />;
+  return (
+    <CatalogsListContainer
+      priceLists={priceLists?.data?.items || []}
+      catalogs={catalogs.data}
+    />
+  );
 };
 
 export default CatalogsPage;

@@ -170,7 +170,7 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
               onClick={() => router.push('/price-lists')}>
               {tCommon('actions.back')}
             </Button>
-            {type === FormType.UPDATE && (
+            {type === FormType.UPDATE && priceList?.id !== 1 ? (
               <Button
                 variant="destructive"
                 onClick={() => setIsDeleteConfirmOpen(true)}>
@@ -178,7 +178,7 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
                   field: t('title')
                 })}
               </Button>
-            )}
+            ) : null}
           </div>
         </CardHeader>
 

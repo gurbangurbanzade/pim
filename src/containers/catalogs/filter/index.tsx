@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 
+import { TPrice } from '@/types/price.type';
 import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem } from '@/components/ui/form';
@@ -19,9 +20,12 @@ import {
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import { getAttributeGroupsWithNameAction } from '@/app/(sidebar)/attributes/actions';
 
-const AttributesFilter = () => {
+type TProps = {
+  priceLists: TPrice[];
+};
+const CatalogsFilter = ({ priceLists }: TProps) => {
   const tCommon = useTranslations('common');
-  const t = useTranslations('attributes');
+  const t = useTranslations('catalogs');
   const searchParams = useSearchParams();
   const { locale } = useLanguage();
   const router = useRouter();
@@ -29,29 +33,25 @@ const AttributesFilter = () => {
     defaultValues: {
       name: searchParams.get('name') || '',
       status: searchParams.get('status') || '',
-      attributeType: searchParams.get('attributeType') || '',
-      alias: searchParams.get('alias') || '',
-      attributeGroupId: ''
+      priceListId: searchParams.get('priceListId') || ''
     }
   });
 
   function onSubmit(data: any) {
     const params = new URLSearchParams();
 
-    ['name', 'attributeType', 'alias', 'attributeGroupId', 'status'].forEach(
-      param => {
-        if (data[param]) {
-          params.append(param, data[param]);
-        }
+    ['name', 'status', 'priceListId'].forEach(param => {
+      if (data[param]) {
+        params.append(param, data[param]);
       }
-    );
+    });
 
-    router.push(`/attributes?${params.toString()}`);
+    router.push(`/catalogs?${params.toString()}`);
   }
 
   function handleReset() {
     form.reset();
-    router.push('/attributes');
+    router.push('/catalogs');
   }
 
   async function fetchAttributeGroupOptions(query: string) {
@@ -72,20 +72,9 @@ const AttributesFilter = () => {
     }));
   }
 
-  const ATTRIBUTE_TYPE_OPTIONS = [
-    { value: 'text', label: t('typeOptions.text') },
-    { value: 'number', label: t('typeOptions.number') },
-    { value: 'boolean', label: t('typeOptions.boolean') },
-    { value: 'image', label: t('typeOptions.image') },
-    { value: 'file', label: t('typeOptions.file') },
-    { value: 'date', label: t('typeOptions.date') },
-    { value: 'select', label: t('typeOptions.select') }
-  ];
-
   const STATUS_OPTIONS = [
     { value: 'active', label: t('statusOptions.active') },
-    { value: 'draft', label: t('statusOptions.draft') },
-    { value: 'archived', label: t('statusOptions.archived') }
+    { value: 'inactive', label: t('statusOptions.inactive') }
   ];
 
   return (
@@ -104,22 +93,6 @@ const AttributesFilter = () => {
                   <Input
                     placeholder={tCommon('placeholders.enter', {
                       field: t('name')
-                    })}
-                    {...field}
-                  />
-                </FormControl>
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="alias"
-            render={({ field }) => (
-              <FormItem>
-                <FormControl>
-                  <Input
-                    placeholder={tCommon('placeholders.enter', {
-                      field: t('alias')
                     })}
                     {...field}
                   />
@@ -154,46 +127,32 @@ const AttributesFilter = () => {
               </FormItem>
             )}
           />
-
           <FormField
             control={form.control}
-            name="attributeType"
+            // disabled={isLoading}
+            name="priceListId"
             render={({ field }) => (
               <FormItem>
-                <Select onValueChange={field.onChange} value={field.value}>
+                <Select
+                  onValueChange={field.onChange}
+                  defaultValue={`${field.value}`}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue
                         placeholder={tCommon('placeholders.select', {
-                          field: t('type')
+                          field: t('priceList')
                         })}
                       />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    {ATTRIBUTE_TYPE_OPTIONS.map(option => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
+                    {priceLists.map(option => (
+                      <SelectItem key={option.id} value={`${option.id}`}>
+                        {option.name}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="attributeGroupId"
-            render={({ field }) => (
-              <FormItem>
-                <AutocompleteSelect
-                  name={field.name}
-                  placeholder={tCommon('placeholders.search', {
-                    field: t('group')
-                  })}
-                  fetchOptions={fetchAttributeGroupOptions}
-                />
               </FormItem>
             )}
           />
@@ -215,4 +174,4 @@ const AttributesFilter = () => {
   );
 };
 
-export default AttributesFilter;
+export default CatalogsFilter;
