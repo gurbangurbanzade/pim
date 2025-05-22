@@ -16,6 +16,7 @@ import { useTranslations } from 'next-intl';
 
 import { TFilter, TPagination } from '@/types/common.type';
 import { TPrice } from '@/types/price.type';
+import { TRole } from '@/types/role.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
@@ -32,15 +33,15 @@ import AttributesFilter from '../filter';
 import PriceListsFilter from '../filter';
 
 type TProps = {
-  priceLists: {
-    items: TPrice[];
+  roles: {
+    items: TRole[];
     pagination: TPagination;
     filters: TFilter;
   };
 };
-const PriceListsContainer = ({ priceLists }: TProps) => {
+const RolesContainer = ({ roles }: TProps) => {
   const tUi = useTranslations('ui');
-  const t = useTranslations('priceLists');
+  const t = useTranslations('roles');
   const tCommon = useTranslations('common');
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -52,10 +53,6 @@ const PriceListsContainer = ({ priceLists }: TProps) => {
       header: t('name')
     },
     {
-      accessorKey: 'status',
-      header: t('status')
-    },
-    {
       accessorKey: 'createdAt',
       header: t('createdAt'),
       cell: ({ row }) => formatDateWithTime(row.original.createdAt || '-')
@@ -63,7 +60,7 @@ const PriceListsContainer = ({ priceLists }: TProps) => {
   ];
 
   const table = useReactTable<any>({
-    data: priceLists?.items || [],
+    data: roles?.items || [],
     columns,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
@@ -74,12 +71,12 @@ const PriceListsContainer = ({ priceLists }: TProps) => {
   const handlePageChange = (index: number) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set('page', (index + 1).toString());
-    router.push(`/price-lists?${params.toString()}`);
+    router.push(`/roles?${params.toString()}`);
   };
 
   const renderPaginationButtons = () => {
     const totalPages = Math.ceil(
-      priceLists?.pagination.total / priceLists?.pagination.limit
+      roles?.pagination.total / roles?.pagination.limit
     );
     const buttons: React.JSX.Element[] = [];
     const maxButtons = 5;
@@ -154,16 +151,14 @@ const PriceListsContainer = ({ priceLists }: TProps) => {
         <Button
           variant="default"
           className="w-fit"
-          onClick={() => router.push('/price-lists/create')}>
+          onClick={() => router.push('/roles/create')}>
           {tCommon('actions.create', {
             field: t('title')
           })}
         </Button>
       </div>
       <Card>
-        <CardHeader>
-          <PriceListsFilter />
-        </CardHeader>
+        <CardHeader></CardHeader>
         <CardContent>
           <div className="rounded-md border">
             <Table>
@@ -191,7 +186,7 @@ const PriceListsContainer = ({ priceLists }: TProps) => {
                       data-state={row.getIsSelected() && 'selected'}
                       onClick={e => {
                         e.stopPropagation();
-                        router.push(`/price-lists/${row.original.id}`);
+                        router.push(`/roles/${row.original.id}`);
                       }}>
                       {row.getVisibleCells().map(cell => (
                         <TableCell key={cell.id}>
@@ -218,12 +213,12 @@ const PriceListsContainer = ({ priceLists }: TProps) => {
 
           <div className="flex items-center justify-between space-x-2 py-4">
             <div className="text-sm font-medium text-gray-700">
-              {priceLists?.pagination?.total > 0 ? (
+              {roles?.pagination?.total > 0 ? (
                 <>
                   {tUi('pagination.summary', {
                     start: (page - 1) * 10 + 1,
-                    end: Math.min(page * 10, priceLists?.pagination?.total),
-                    total: priceLists?.pagination?.total
+                    end: Math.min(page * 10, roles?.pagination?.total),
+                    total: roles?.pagination?.total
                   })}
                 </>
               ) : (
@@ -238,4 +233,4 @@ const PriceListsContainer = ({ priceLists }: TProps) => {
   );
 };
 
-export default PriceListsContainer;
+export default RolesContainer;

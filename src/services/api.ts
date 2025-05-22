@@ -13,3 +13,5 @@ export const priceListsApi = createApi('/price-lists');
 export const checkTokenApi = createApi('/check-token');
 
 export const catalogsApi = createApi('/catalogs');
+
+export const rolesApi = createApi('/roles');

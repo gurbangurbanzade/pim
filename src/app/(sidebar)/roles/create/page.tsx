@@ -1,20 +1,16 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
-
 import { FormType } from '@/types/enums/common';
 import Spinner from '@/components/shared/spinner';
 
-const PriceListFormContainer = dynamic(
-  () => import('@/containers/price-lists/form'),
-  {
-    loading: () => <Spinner />
-  }
-);
+const RoleFormContainer = dynamic(() => import('@/containers/roles/form'), {
+  loading: () => <Spinner />
+});
 
 export async function generateMetadata() {
   const tCommon = await getTranslations('common');
-  const t = await getTranslations('priceLists');
+  const t = await getTranslations('roles');
 
   return {
     title: tCommon('actions.create', {
@@ -23,8 +19,8 @@ export async function generateMetadata() {
   };
 }
 
-const PriceListCreatePage = async () => {
-  return <PriceListFormContainer type={FormType.CREATE} />;
+const RoleCreatePage = async () => {
+  return <RoleFormContainer type={FormType.CREATE} />;
 };
 
-export default PriceListCreatePage;
+export default RoleCreatePage;

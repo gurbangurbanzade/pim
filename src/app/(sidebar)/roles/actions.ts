@@ -1,16 +1,10 @@
 'use server';
+import { TRole } from '@/types/role.type';
+import {  rolesApi } from '@/services/api';
 
-import { TAttribute } from '@/types/attribute.type';
-import { TPrice } from '@/types/price.type';
-import {
-  attributeGroupsApi,
-  attributesApi,
-  priceListsApi
-} from '@/services/api';
-
-export async function priceListCreateAction(data: TPrice) {
+export async function roleCreateAction(data: TRole) {
   try {
-    const resp = await priceListsApi.create(data);
+    const resp = await rolesApi.create(data);
     if (resp.code === 200) {
       return {
         status: resp.status,
@@ -33,9 +27,9 @@ export async function priceListCreateAction(data: TPrice) {
   }
 }
 
-export async function priceListUpdateAction(id: number, data: TPrice) {
+export async function roleUpdateAction(id: number, data: TRole) {
   try {
-    const resp = await priceListsApi.update(id, data);
+    const resp = await rolesApi.update(id, data);
     if (resp.code === 200) {
       return {
         status: resp.status,
@@ -58,9 +52,9 @@ export async function priceListUpdateAction(id: number, data: TPrice) {
   }
 }
 
-export async function priceListDeleteAction(id: number) {
+export async function roleDeleteAction(id: number) {
   try {
-    const resp = await priceListsApi.remove(id);
+    const resp = await rolesApi.remove(id);
     if (resp.code === 200) {
       return {
         status: resp.status,

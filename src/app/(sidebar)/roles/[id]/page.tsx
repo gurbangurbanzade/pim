@@ -1,22 +1,18 @@
 import React from 'react';
-import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
 import { FormType } from '@/types/enums/common';
-import { attributesApi, priceListsApi } from '@/services/api';
+import { rolesApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const PriceListFormContainer = dynamic(
-  () => import('@/containers/price-lists/form'),
-  {
-    loading: () => <Spinner />
-  }
-);
+const RoleFormContainer = dynamic(() => import('@/containers/roles/form'), {
+  loading: () => <Spinner />
+});
 
 export async function generateMetadata() {
   const tCommon = await getTranslations('common');
-  const t = await getTranslations('priceLists');
+  const t = await getTranslations('roles');
 
   return {
     title: tCommon('actions.update', {
@@ -31,13 +27,11 @@ type Props = {
   }>;
 };
 
-const PriceListUpdatePage = async ({ params }: Props) => {
+const RoleUpdatePage = async ({ params }: Props) => {
   const { id } = await params;
-  const priceList = await priceListsApi.detail(id);
+  const role = await rolesApi.detail(id);
 
-  return (
-    <PriceListFormContainer type={FormType.UPDATE} priceList={priceList.data} />
-  );
+  return <RoleFormContainer type={FormType.UPDATE} role={role.data} />;
 };
 
-export default PriceListUpdatePage;
+export default RoleUpdatePage;

@@ -10,6 +10,7 @@ import { z, ZodRawShape } from 'zod';
 
 import { FormType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
+import { TRole } from '@/types/role.type';
 import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
@@ -31,70 +32,61 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
-import AutocompleteSelect from '@/components/customs/autocomplete-select';
+import { Textarea } from '@/components/ui/textarea';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import {
-  attributeCreateAction,
-  attributeDeleteAction,
-  attributeUpdateAction,
-  getAttributeGroupsWithNameAction
-} from '@/app/(sidebar)/attributes/actions';
 import {
   priceListCreateAction,
   priceListDeleteAction,
   priceListUpdateAction
 } from '@/app/(sidebar)/price-lists/actions';
+import {
+  roleCreateAction,
+  roleUpdateAction
+} from '@/app/(sidebar)/roles/actions';
 
 type Props = {
   type: FormType;
-  priceList?: TPrice | null;
+  role?: TRole | null;
 };
 
-const PriceListFormContainer = ({ type, priceList }: Props) => {
+const RoleFormContainer = ({ type, role }: Props) => {
   const { locale } = useLanguage();
   const { settingsLocales } = useLanguageSettings();
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
-  const t = useTranslations('priceLists');
+  const t = useTranslations('roles');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
-
-  const STATUS_OPTIONS = [
-    { value: 'active', label: t('statusOptions.active') },
-    { value: 'inactive', label: t('statusOptions.inactive') }
-  ];
 
   const FormSchema = z.object({
     name: z.string().min(1, {
       message: tValidation('required', { field: t('name') })
     }),
-    status: z.enum(['active', 'inactive'], {
-      errorMap: () => ({
-        message: tValidation('required', { field: t('status') })
-      })
+    description: z.string().min(1, {
+      message: tValidation('required', { field: t('description') })
     })
   });
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      name: priceList?.name || '',
-      status: priceList?.status || 'active'
+      name: role?.name || '',
+      description: role?.description || ''
     }
   });
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
-      const payload: TPrice = {
-        status: data.status,
+      const payload: TRole = {
+        description: data.description,
         name: data.name
       };
 
       const isUpdate = type === FormType.UPDATE;
       const resultPromise = isUpdate
-        ? priceListUpdateAction(priceList?.id || 0, payload)
-        : priceListCreateAction(payload);
+        ? roleUpdateAction(role?.id || 0, payload)
+        : roleCreateAction(payload);
 
       toast.promise(resultPromise, {
         pending: isUpdate
@@ -116,14 +108,14 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
             ? tCommon('messages.updateSuccess', { field: t('title') })
             : tCommon('messages.createSuccess', { field: t('title') })
         );
-        if (!isUpdate) router.push('/price-lists');
+        if (!isUpdate) router.push('/roles');
       }
     });
   };
 
   async function onDeleteConfirm() {
     startTransition(async () => {
-      const resultPromise = priceListDeleteAction(priceList?.id ?? 0);
+      const resultPromise = priceListDeleteAction(role?.id ?? 0);
 
       toast.promise(resultPromise, {
         pending: tCommon('messages.deleting', { field: t('title') })
@@ -143,7 +135,7 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
             field: t('title')
           })
         );
-        router.push('/price-lists');
+        router.push('/roles');
       }
     });
   }
@@ -170,7 +162,7 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
               onClick={() => router.push('/price-lists')}>
               {tCommon('actions.back')}
             </Button>
-            {type === FormType.UPDATE && priceList?.id !== 1 ? (
+            {type === FormType.UPDATE && (
               <Button
                 variant="destructive"
                 onClick={() => setIsDeleteConfirmOpen(true)}>
@@ -178,7 +170,7 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
                   field: t('title')
                 })}
               </Button>
-            ) : null}
+            )}
           </div>
         </CardHeader>
 
@@ -206,34 +198,21 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
                   </FormItem>
                 )}
               />
-
               <FormField
                 control={form.control}
                 disabled={isLoading}
-                name="status"
+                name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('status')} *</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue
-                            placeholder={tCommon('placeholders.select', {
-                              field: t('status')
-                            })}
-                          />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {STATUS_OPTIONS.map(option => (
-                          <SelectItem key={option.value} value={option.value}>
-                            {option.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <FormLabel>{t('description')} *</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder={tCommon('placeholders.enter', {
+                          field: t('description')
+                        })}
+                        {...field}
+                      />
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -263,4 +242,4 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
   );
 };
 
-export default PriceListFormContainer;
+export default RoleFormContainer;

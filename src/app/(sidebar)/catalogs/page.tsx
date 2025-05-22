@@ -1,8 +1,7 @@
 import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
-
-import { attributesApi, catalogsApi, priceListsApi } from '@/services/api';
+import { catalogsApi, priceListsApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 const CatalogsListContainer = dynamic(

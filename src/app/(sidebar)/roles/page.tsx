@@ -1,7 +1,7 @@
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
-import { priceListsApi } from '@/services/api';
+import { rolesApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 const RolesContainer = dynamic(() => import('@/containers/roles/list'), {
@@ -20,32 +20,18 @@ type Props = {
   searchParams: Promise<{
     page?: string;
     limit?: string;
-    id?: string;
-    ids?: string;
-    status?: string;
-    name?: string;
   }>;
 };
 const RolesListPage = async ({ searchParams }: Props) => {
-  const {
-    page = 1,
-    limit = 10,
-    name = '',
-    status = '',
-    id = '',
-    ids = ''
-  } = await searchParams;
+  const { page = 1, limit = 10 } = await searchParams;
 
-  const priceLists = await priceListsApi.list({
+  const roles = await rolesApi.list({
     page,
-    name,
-    status,
-    id,
-    ids,
     limit
   });
 
-  return <RolesContainer priceLists={priceLists.data} />;
+
+  return <RolesContainer roles={roles.data} />;
 };
 
 export default RolesListPage;
