@@ -11,8 +11,6 @@ import { z } from 'zod';
 import { TCatalog } from '@/types/catalog.type';
 import { FormType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
-import { useLanguage } from '@/hooks/use-language';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';

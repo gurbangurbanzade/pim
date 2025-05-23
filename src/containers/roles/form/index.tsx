@@ -1,18 +1,15 @@
 'use client';
 
-import React, { useEffect, useMemo, useState, useTransition } from 'react';
+import React, { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
-import { z, ZodRawShape } from 'zod';
+import { z } from 'zod';
 
 import { FormType } from '@/types/enums/common';
-import { TPrice } from '@/types/price.type';
 import { TRole } from '@/types/role.type';
-import { useLanguage } from '@/hooks/use-language';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -25,22 +22,11 @@ import {
   FormMessage
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
-  priceListCreateAction,
-  priceListDeleteAction,
-  priceListUpdateAction
-} from '@/app/(sidebar)/price-lists/actions';
-import {
   roleCreateAction,
+  roleDeleteAction,
   roleUpdateAction
 } from '@/app/(sidebar)/roles/actions';
 
@@ -50,8 +36,6 @@ type Props = {
 };
 
 const RoleFormContainer = ({ type, role }: Props) => {
-  const { locale } = useLanguage();
-  const { settingsLocales } = useLanguageSettings();
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
@@ -115,7 +99,7 @@ const RoleFormContainer = ({ type, role }: Props) => {
 
   async function onDeleteConfirm() {
     startTransition(async () => {
-      const resultPromise = priceListDeleteAction(role?.id ?? 0);
+      const resultPromise = roleDeleteAction(role?.id ?? 0);
 
       toast.promise(resultPromise, {
         pending: tCommon('messages.deleting', { field: t('title') })
@@ -149,7 +133,7 @@ const RoleFormContainer = ({ type, role }: Props) => {
             : tCommon('actions.update', { field: t('title') })
         }
         items={[
-          { label: t('list'), href: '/attributes' },
+          { label: t('list'), href: '/roles' },
           { label: t('title'), href: '#' }
         ]}
       />
@@ -157,9 +141,7 @@ const RoleFormContainer = ({ type, role }: Props) => {
       <Card className="pt-4">
         <CardHeader>
           <div className="flex items-center justify-end gap-3">
-            <Button
-              variant="outline"
-              onClick={() => router.push('/price-lists')}>
+            <Button variant="outline" onClick={() => router.push('/roles')}>
               {tCommon('actions.back')}
             </Button>
             {type === FormType.UPDATE && (

@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { formatDate, formatDateWithTime } from '@/helper/date';
+import { formatDateWithTime } from '@/helper/date';
 import {
   ColumnDef,
   flexRender,
@@ -28,9 +28,6 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
-
-import AttributesFilter from '../filter';
-import PriceListsFilter from '../filter';
 
 type TProps = {
   roles: {

@@ -3,7 +3,6 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { FilterXIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
-import { toast } from 'react-toastify';
 
 import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
@@ -16,14 +15,11 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
-import AutocompleteSelect from '@/components/customs/autocomplete-select';
-import { getAttributeGroupsWithNameAction } from '@/app/(sidebar)/attributes/actions';
 
 const PriceListsFilter = () => {
   const tCommon = useTranslations('common');
   const t = useTranslations('priceLists');
   const searchParams = useSearchParams();
-  const { locale } = useLanguage();
   const router = useRouter();
   const form = useForm({
     defaultValues: {
