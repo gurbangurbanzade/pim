@@ -80,6 +80,19 @@
       "archived": "Arşivlenmiş"
     }
   },
+  "productFamilies": {
+    "title": "Ürün Ailesi",
+    "list": "Ürün Aileleri",
+    "alias": "Alias",
+    "name": "Ad",
+    "status": "Statü",
+    "required": "Zorunlu",
+    "statusOptions": {
+      "active": "Aktif",
+      "draft": "Taslak",
+      "archived": "Arşivlenmiş"
+    }
+  },
   "catalogs": {
     "title": "Katalog",
     "list": "Kataloglar",
@@ -103,7 +116,8 @@
     }
   },
   "validation": {
-    "required": "{field} alanı zorunludur"
+    "required": "{field} alanı zorunludur",
+    "minOneRequired": "{field} alanı en az bir tane zorunludur"
   },
   "common": {
     "messages": {
@@ -121,13 +135,16 @@
       "confirmDeleteDescription": "{field} silindiğinde geri alınamaz."
     },
     "actions": {
+      "title": "İşlemler",
       "create": "{field} oluştur",
       "update": "{field} güncelle",
       "delete": "{field} sil",
       "save": "Kaydet",
       "back": "Geri",
       "edit": "Düzenle",
-      "filter": "Filtrele"
+      "filter": "Filtrele",
+      "add": "Ekle",
+      "remove": "Kaldır"
     },
     "placeholders": {
       "enter": "{field} girin",

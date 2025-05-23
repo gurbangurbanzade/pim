@@ -30,7 +30,7 @@ import Breadcrumb from '@/components/shared/breadcrumb';
 import FilterContainer from '../filter';
 
 type Props = {
-  attributeGroups: {
+  data: {
     items: TAttributeGroup[];
     pagination: {
       total: number;
@@ -39,7 +39,7 @@ type Props = {
   };
 };
 
-const ListContainer = ({ attributeGroups }: Props) => {
+const ListContainer = ({ data }: Props) => {
   const { settingsLocales } = useLanguageSettings();
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
@@ -81,7 +81,7 @@ const ListContainer = ({ attributeGroups }: Props) => {
   ];
 
   const table = useReactTable<any>({
-    data: attributeGroups?.items || [],
+    data: data?.items || [],
     columns,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
@@ -97,7 +97,7 @@ const ListContainer = ({ attributeGroups }: Props) => {
 
   const renderPaginationButtons = () => {
     const totalPages = Math.ceil(
-      attributeGroups?.pagination.total / attributeGroups?.pagination.limit
+      data?.pagination.total / data?.pagination.limit
     );
     const buttons: React.JSX.Element[] = [];
     const maxButtons = 5;
@@ -246,15 +246,12 @@ const ListContainer = ({ attributeGroups }: Props) => {
 
           <div className="flex items-center justify-between space-x-2 py-4">
             <div className="text-sm font-medium text-gray-700">
-              {attributeGroups?.pagination?.total > 0 ? (
+              {data?.pagination?.total > 0 ? (
                 <>
                   {tUi('pagination.summary', {
                     start: (page - 1) * 10 + 1,
-                    end: Math.min(
-                      page * 10,
-                      attributeGroups?.pagination?.total
-                    ),
-                    total: attributeGroups?.pagination?.total
+                    end: Math.min(page * 10, data?.pagination?.total),
+                    total: data?.pagination?.total
                   })}
                 </>
               ) : (

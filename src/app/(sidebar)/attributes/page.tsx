@@ -45,7 +45,7 @@ const ListPage = async ({ searchParams }: Props) => {
     status,
     attributeGroupId
   });
-  return <ListContainer attributes={attributes.data} />;
+  return <ListContainer data={attributes.data} />;
 };
 
 export default ListPage;

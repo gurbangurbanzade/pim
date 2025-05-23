@@ -39,6 +39,14 @@ const menuItems: IMenuItems[] = [
     children: [
       {
         name: {
+          tr: 'Ürün Aileleri',
+          en: 'Product Families',
+          de: 'Produktfamilien'
+        },
+        path: '/product-families'
+      },
+      {
+        name: {
           tr: 'Nitelik Grupları',
           en: 'Attribute Groups',
           de: 'Attributgruppen'

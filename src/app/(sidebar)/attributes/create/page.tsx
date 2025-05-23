@@ -6,12 +6,9 @@ import { getTranslations } from 'next-intl/server';
 import { FormType } from '@/types/enums/common';
 import Spinner from '@/components/shared/spinner';
 
-const AttributeFormContainer = dynamic(
-  () => import('@/containers/attributes/form'),
-  {
-    loading: () => <Spinner />
-  }
-);
+const FormContainer = dynamic(() => import('@/containers/attributes/form'), {
+  loading: () => <Spinner />
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const tCommon = await getTranslations('common');
@@ -24,8 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const AttributeCreatePage = async () => {
-  return <AttributeFormContainer type={FormType.CREATE} />;
+const CreatePage = async () => {
+  return <FormContainer type={FormType.CREATE} />;
 };
 
-export default AttributeCreatePage;
+export default CreatePage;

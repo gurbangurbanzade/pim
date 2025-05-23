@@ -7,7 +7,7 @@ import { Button } from './button';
 
 type ConfirmDialogProps = {
   open: any;
-  onOpenChange: (open: any) => void;
+  onOpenChange: (open: boolean) => void;
   onConfirm: any;
   title?: string;
   subTitle?: string;
