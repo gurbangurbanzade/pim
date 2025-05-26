@@ -71,14 +71,14 @@ const menuItems: IMenuItems[] = [
     },
     path: '#',
     children: [
-      // {
-      //   name: {
-      //     tr: 'Kullanıcılar',
-      //     en: 'Users',
-      //     de: 'Benutzer'
-      //   },
-      //   path: '/users'
-      // },
+      {
+        name: {
+          tr: 'Kullanıcılar',
+          en: 'Users',
+          de: 'Benutzer'
+        },
+        path: '/users'
+      },
       {
         name: {
           tr: 'Roller',
