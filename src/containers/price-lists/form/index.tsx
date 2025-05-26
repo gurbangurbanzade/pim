@@ -31,10 +31,16 @@ import {
 } from '@/components/ui/select';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
+  attributeCreateAction,
+  attributeDeleteAction,
+  attributeUpdateAction,
+  getAttributeGroupsWithNameAction
+} from '@/app/(protected)/(sidebar)/attributes/actions';
+import {
   priceListCreateAction,
   priceListDeleteAction,
   priceListUpdateAction
-} from '@/app/(sidebar)/price-lists/actions';
+} from '@/app/(protected)/(sidebar)/price-lists/actions';
 
 type Props = {
   type: FormType;

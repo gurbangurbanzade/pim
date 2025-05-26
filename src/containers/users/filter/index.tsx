@@ -16,6 +16,8 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
+import AutocompleteSelect from '@/components/customs/autocomplete-select';
+import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
 
 type TProps = {
   priceLists: TPrice[];

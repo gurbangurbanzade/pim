@@ -35,7 +35,7 @@ import {
   catalogCreateAction,
   catalogDeleteAction,
   catalogUpdateAction
-} from '@/app/(sidebar)/catalogs/actions';
+} from '@/app/(protected)/(sidebar)/catalogs/actions';
 
 type Props = {
   type: FormType;

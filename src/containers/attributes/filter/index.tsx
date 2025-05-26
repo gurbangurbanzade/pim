@@ -17,7 +17,7 @@ import {
   SelectValue
 } from '@/components/ui/select';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
-import { getAttributeGroupsWithNameAction } from '@/app/(sidebar)/attributes/actions';
+import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
 
 const FilterContainer = () => {
   const tCommon = useTranslations('common');

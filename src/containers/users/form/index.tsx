@@ -35,7 +35,7 @@ import {
   userCreateAction,
   userDeleteAction,
   userUpdateAction
-} from '@/app/(sidebar)/users/actions';
+} from '@/app/(protected)/(sidebar)/users/actions';
 
 type Props = {
   type: FormType;

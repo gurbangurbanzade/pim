@@ -25,10 +25,15 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
+  priceListCreateAction,
+  priceListDeleteAction,
+  priceListUpdateAction
+} from '@/app/(protected)/(sidebar)/price-lists/actions';
+import {
   roleCreateAction,
   roleDeleteAction,
   roleUpdateAction
-} from '@/app/(sidebar)/roles/actions';
+} from '@/app/(protected)/(sidebar)/roles/actions';
 
 type Props = {
   type: FormType;

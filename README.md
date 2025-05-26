@@ -68,6 +68,7 @@ ssh root@165.227.175.42
 # Password: 123456SSa**a
 
 cd /var/www/pim-fe
+git pull (if required)
 npm install (if required)
 npm run build
 pm2 restart all

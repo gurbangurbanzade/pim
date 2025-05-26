@@ -26,8 +26,8 @@ import {
 import { Input } from '@/components/ui/input';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import { getAttributeGroupsWithNameAction } from '@/app/(sidebar)/attributes/actions';
-import { productFamilyCreateAction } from '@/app/(sidebar)/product-families/actions';
+import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
+import { productFamilyCreateAction } from '@/app/(protected)/(sidebar)/product-families/actions';
 
 const FormContainer = () => {
   const { locale } = useLanguage();
