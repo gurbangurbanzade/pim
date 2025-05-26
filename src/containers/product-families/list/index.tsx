@@ -28,7 +28,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import { productFamilyDeleteAction } from '@/app/(sidebar)/product-families/actions';
+import { productFamilyDeleteAction } from '@/app/(protected)/(sidebar)/product-families/actions';
 
 import FilterContainer from '../filter';
 

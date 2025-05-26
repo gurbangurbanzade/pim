@@ -38,11 +38,11 @@ import {
   priceListCreateAction,
   priceListDeleteAction,
   priceListUpdateAction
-} from '@/app/(sidebar)/price-lists/actions';
+} from '@/app/(protected)/(sidebar)/price-lists/actions';
 import {
   roleCreateAction,
   roleUpdateAction
-} from '@/app/(sidebar)/roles/actions';
+} from '@/app/(protected)/(sidebar)/roles/actions';
 
 type Props = {
   type: FormType;

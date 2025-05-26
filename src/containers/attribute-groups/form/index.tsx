@@ -35,7 +35,7 @@ import {
   attributeGroupCreateAction,
   attributeGroupDeleteAction,
   attributeGroupUpdateAction
-} from '@/app/(sidebar)/attribute-groups/actions';
+} from '@/app/(protected)/(sidebar)/attribute-groups/actions';
 
 type Props = {
   type: FormType;
