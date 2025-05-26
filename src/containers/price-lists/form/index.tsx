@@ -38,12 +38,12 @@ import {
   attributeDeleteAction,
   attributeUpdateAction,
   getAttributeGroupsWithNameAction
-} from '@/app/(sidebar)/attributes/actions';
+} from '@/app/(protected)/(sidebar)/attributes/actions';
 import {
   priceListCreateAction,
   priceListDeleteAction,
   priceListUpdateAction
-} from '@/app/(sidebar)/price-lists/actions';
+} from '@/app/(protected)/(sidebar)/price-lists/actions';
 
 type Props = {
   type: FormType;

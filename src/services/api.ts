@@ -10,7 +10,7 @@ export const languageSettingsApi = createApi('/language-settings');
 
 export const priceListsApi = createApi('/price-lists');
 
-export const checkTokenApi = createApi('/check-token');
+export const checkTokenApi = createApi('/auth/check-token');
 
 export const catalogsApi = createApi('/catalogs');
 
