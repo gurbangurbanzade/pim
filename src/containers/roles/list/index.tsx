@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { formatDate, formatDateWithTime } from '@/helper/date';
+import { formatDateWithTime } from '@/helper/date';
 import {
   ColumnDef,
   flexRender,
@@ -29,9 +29,6 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 
-import AttributesFilter from '../filter';
-import PriceListsFilter from '../filter';
-
 type TProps = {
   roles: {
     items: TRole[];
@@ -39,7 +36,7 @@ type TProps = {
     filters: TFilter;
   };
 };
-const RolesContainer = ({ roles }: TProps) => {
+const ListContainer = ({ roles }: TProps) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('roles');
   const tCommon = useTranslations('common');
@@ -233,4 +230,4 @@ const RolesContainer = ({ roles }: TProps) => {
   );
 };
 
-export default RolesContainer;
+export default ListContainer;

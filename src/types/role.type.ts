@@ -1,6 +1,6 @@
 export type TRole = {
   id?: number;
   name: string;
-  description: string;
+  description?: string;
   createdAt?: string;
 };

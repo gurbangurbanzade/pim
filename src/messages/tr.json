@@ -158,5 +158,29 @@
     "name": "Ad",
     "createdAt": "Oluşturulma Tarihi",
     "description": "Açıklama"
+  },
+  "users": {
+    "title": "Kullanıcı",
+    "list": "Kullanıcı Listesi",
+    "username": "Kullanıcı Adı",
+    "roleName": "Rol Adı",
+    "email": "E-posta",
+    "first_name": "Ad",
+    "last_name": "Soyad",
+    "status": "Statü",
+    "password": "Parola",
+    "createdAt": "Oluşturulma Tarihi",
+    "role": "Rol",
+    "statusOptions": {
+      "active": "Aktif",
+      "inactive": "Pasif"
+    }
+  },
+  "permissions": {
+    "title": "İzinler",
+    "list": "İzin Listesi",
+    "name": "Ad",
+    "description": "Açıklama",
+    "createdAt": "Oluşturulma Tarihi"
   }
 }

@@ -1,17 +1,15 @@
 'use client';
 
-import React, { useEffect, useMemo, useState, useTransition } from 'react';
+import React, { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
-import { z, ZodRawShape } from 'zod';
+import { z } from 'zod';
 
 import { FormType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
-import { useLanguage } from '@/hooks/use-language';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -31,7 +29,6 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
-import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
   attributeCreateAction,
@@ -51,8 +48,6 @@ type Props = {
 };
 
 const PriceListFormContainer = ({ type, priceList }: Props) => {
-  const { locale } = useLanguage();
-  const { settingsLocales } = useLanguageSettings();
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
@@ -157,7 +152,7 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
             : tCommon('actions.update', { field: t('title') })
         }
         items={[
-          { label: t('list'), href: '/attributes' },
+          { label: t('list'), href: '/price-lists' },
           { label: t('title'), href: '#' }
         ]}
       />

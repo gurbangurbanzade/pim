@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { rolesApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const RolesContainer = dynamic(() => import('@/containers/roles/list'), {
+const ListContainer = dynamic(() => import('@/containers/roles/list'), {
   loading: () => <Spinner />
 });
 
@@ -22,7 +22,7 @@ type Props = {
     limit?: string;
   }>;
 };
-const RolesListPage = async ({ searchParams }: Props) => {
+const ListPage = async ({ searchParams }: Props) => {
   const { page = 1, limit = 10 } = await searchParams;
 
   const roles = await rolesApi.list({
@@ -30,8 +30,7 @@ const RolesListPage = async ({ searchParams }: Props) => {
     limit
   });
 
-
-  return <RolesContainer roles={roles.data} />;
+  return <ListContainer roles={roles.data} />;
 };
 
-export default RolesListPage;
+export default ListPage;

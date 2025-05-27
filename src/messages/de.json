@@ -150,5 +150,29 @@
       "select": "{field} auswählen",
       "search": "{field} durchsuchen"
     }
+  },
+  "roles": {
+    "title": "Rolle",
+    "list": "Rollen",
+    "name": "Name",
+    "createdAt": "Erstellt am",
+    "description": "Beschreibung"
+  },
+  "users": {
+    "title": "Benutzer",
+    "list": "Benutzerliste",
+    "username": "Benutzername",
+    "roleName": "Rollenname",
+    "email": "E-Mail",
+    "first_name": "Vorname",
+    "last_name": "Nachname",
+    "status": "Status",
+    "password": "Passwort",
+    "createdAt": "Erstellungsdatum",
+    "role": "Rolle",
+    "statusOptions": {
+      "active": "Aktiv",
+      "inactive": "Inaktiv"
+    }
   }
 }
