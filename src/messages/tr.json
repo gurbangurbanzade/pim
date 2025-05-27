@@ -175,5 +175,12 @@
       "active": "Aktif",
       "inactive": "Pasif"
     }
+  },
+  "permissions": {
+    "title": "Rol",
+    "list": "Rol Listesi",
+    "name": "Ad",
+    "createdAt": "Oluşturulma Tarihi",
+    "description": "Açıklama"
   }
 }

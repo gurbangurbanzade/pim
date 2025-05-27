@@ -104,6 +104,14 @@ const menuItems: IMenuItems[] = [
       de: 'Preisliste'
     },
     path: '/price-lists'
+  },
+  {
+    name: {
+      tr: 'İzinler',
+      en: 'Permissions',
+      de: 'Berechtigungen'
+    },
+    path: '/permissions'
   }
 ];
 

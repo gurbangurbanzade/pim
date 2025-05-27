@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { rolesApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const RolesContainer = dynamic(() => import('@/containers/roles/list'), {
+const RolesContainer = dynamic(() => import('@/containers/permissions/list'), {
   loading: () => <Spinner />
 });
 
