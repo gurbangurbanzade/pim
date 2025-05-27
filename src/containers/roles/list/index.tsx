@@ -36,7 +36,7 @@ type TProps = {
     filters: TFilter;
   };
 };
-const RolesContainer = ({ roles }: TProps) => {
+const ListContainer = ({ roles }: TProps) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('roles');
   const tCommon = useTranslations('common');
@@ -230,4 +230,4 @@ const RolesContainer = ({ roles }: TProps) => {
   );
 };
 
-export default RolesContainer;
+export default ListContainer;

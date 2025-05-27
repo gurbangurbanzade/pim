@@ -177,10 +177,10 @@
     }
   },
   "permissions": {
-    "title": "Rol",
-    "list": "Rol Listesi",
+    "title": "İzinler",
+    "list": "İzin Listesi",
     "name": "Ad",
-    "createdAt": "Oluşturulma Tarihi",
-    "description": "Açıklama"
+    "description": "Açıklama",
+    "createdAt": "Oluşturulma Tarihi"
   }
 }

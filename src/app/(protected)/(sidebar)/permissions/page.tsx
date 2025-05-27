@@ -1,15 +1,15 @@
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
-import { rolesApi } from '@/services/api';
+import { permissionsApi, rolesApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const RolesContainer = dynamic(() => import('@/containers/roles/list'), {
+const ListContainer = dynamic(() => import('@/containers/permissions/list'), {
   loading: () => <Spinner />
 });
 
 export async function generateMetadata() {
-  const t = await getTranslations('roles');
+  const t = await getTranslations('permissions');
 
   return {
     title: t('list')
@@ -22,16 +22,15 @@ type Props = {
     limit?: string;
   }>;
 };
-const RolesListPage = async ({ searchParams }: Props) => {
+const ListPage = async ({ searchParams }: Props) => {
   const { page = 1, limit = 10 } = await searchParams;
 
-  const roles = await rolesApi.list({
+  const permissions = await permissionsApi.list({
     page,
     limit
   });
 
-
-  return <RolesContainer roles={roles.data} />;
+  return <ListContainer permissions={permissions.data} />;
 };
 
-export default RolesListPage;
+export default ListPage;
