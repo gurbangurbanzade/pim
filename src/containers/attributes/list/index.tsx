@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useTransition } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   ColumnDef,
@@ -11,12 +12,15 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
+import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'react-toastify';
 
 import { TAttribute } from '@/types/attribute.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Table,
   TableBody,
@@ -26,6 +30,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import { attributeDeleteAction } from '@/app/(protected)/(sidebar)/attributes/actions';
 
 import FilterContainer from '../filter';
 
@@ -43,7 +48,10 @@ const ListContainer = ({ data }: Props) => {
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
   );
-
+  const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
+    null
+  );
+  const [isLoading, startTransition] = useTransition();
   const tUi = useTranslations('ui');
   const t = useTranslations('attributes');
   const tCommon = useTranslations('common');
@@ -85,6 +93,43 @@ const ListContainer = ({ data }: Props) => {
     {
       accessorKey: 'attributeType',
       header: t('type')
+    },
+    {
+      accessorKey: '',
+      header: tCommon('actions.title'),
+      cell: ({ row }) => (
+        <div className="flex items-center gap-2">
+          <Link
+            href={`/attributes/${row.original.id}/view`}
+            onClick={e => {
+              e.stopPropagation();
+            }}>
+            <Button variant="view" size="sm">
+              <EyeIcon />
+            </Button>
+          </Link>
+          <Link
+            href={`/attributes/${row.original.id}/edit`}
+            onClick={e => {
+              e.stopPropagation();
+            }}>
+            <Button variant="warning" size="sm">
+              <PencilIcon />
+            </Button>
+          </Link>
+
+          <Button
+            variant="destructive"
+            size="sm"
+            disabled={isLoading}
+            onClick={e => {
+              e.stopPropagation();
+              setSelectedIdForDelete(Number(row.original.id));
+            }}>
+            <TrashIcon />
+          </Button>
+        </div>
+      )
     }
   ];
 
@@ -170,6 +215,29 @@ const ListContainer = ({ data }: Props) => {
     return buttons;
   };
 
+  async function onDeleteConfirm() {
+    startTransition(async () => {
+      const resultPromise = attributeDeleteAction(selectedIdForDelete ?? 0);
+
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.deleting', { field: t('title') })
+      });
+      const result = await resultPromise;
+
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.deleteError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
+        setSelectedIdForDelete(null);
+      }
+    });
+  }
+
   return (
     <>
       <div className="flex justify-between">
@@ -224,11 +292,7 @@ const ListContainer = ({ data }: Props) => {
                   table.getRowModel().rows.map(row => (
                     <TableRow
                       key={row.id}
-                      data-state={row.getIsSelected() && 'selected'}
-                      onClick={e => {
-                        e.stopPropagation();
-                        router.push(`/attributes/${row.original.id}`);
-                      }}>
+                      data-state={row.getIsSelected() && 'selected'}>
                       {row.getVisibleCells().map(cell => (
                         <TableCell key={cell.id}>
                           {flexRender(
@@ -270,6 +334,17 @@ const ListContainer = ({ data }: Props) => {
           </div>
         </CardContent>
       </Card>
+      <ConfirmDialog
+        onConfirm={onDeleteConfirm}
+        onOpenChange={() => setSelectedIdForDelete(null)}
+        open={!!selectedIdForDelete}
+        title={tCommon('messages.confirmDeleteTitle', {
+          field: t('title')
+        })}
+        description={tCommon('messages.confirmDeleteDescription', {
+          field: t('title')
+        })}
+      />
     </>
   );
 };

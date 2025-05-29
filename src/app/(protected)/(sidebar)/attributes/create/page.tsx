@@ -6,6 +6,8 @@ import { getTranslations } from 'next-intl/server';
 import { FormType } from '@/types/enums/common';
 import Spinner from '@/components/shared/spinner';
 
+import { getAttributeGroupsWithNameAction } from '../actions';
+
 const FormContainer = dynamic(() => import('@/containers/attributes/form'), {
   loading: () => <Spinner />
 });
@@ -22,7 +24,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const CreatePage = async () => {
-  return <FormContainer type={FormType.CREATE} />;
+  const attributeGroups = await getAttributeGroupsWithNameAction('');
+
+  return (
+    <FormContainer
+      type={FormType.CREATE}
+      attributeGroups={attributeGroups?.data?.items}
+    />
+  );
 };
 
 export default CreatePage;

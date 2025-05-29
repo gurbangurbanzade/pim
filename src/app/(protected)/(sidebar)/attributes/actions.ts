@@ -1,5 +1,7 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
+
 import { TAttribute } from '@/types/attribute.type';
 import { attributeGroupsApi, attributesApi } from '@/services/api';
 
@@ -57,6 +59,7 @@ export async function attributeDeleteAction(id: number) {
   try {
     const resp = await attributesApi.remove(id);
     if (resp.code === 200) {
+      revalidatePath('/attributes');
       return {
         status: resp.status,
         success: true,
@@ -81,7 +84,8 @@ export async function attributeDeleteAction(id: number) {
 export async function getAttributeGroupsWithNameAction(name: string) {
   try {
     const resp = await attributeGroupsApi.list({
-      name
+      name,
+      limit: 100
     });
     if (resp.code === 200) {
       return {
