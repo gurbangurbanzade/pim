@@ -12,6 +12,7 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
+import { TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
@@ -99,10 +100,11 @@ const ListContainer = ({ data }: Props) => {
       cell: ({ row }) => (
         <div>
           <Button
+            disabled={isLoading}
             variant="destructive"
             size="sm"
             onClick={() => setSelectedIdForDelete(row.original.id)}>
-            {tCommon('actions.remove')}
+            <TrashIcon />
           </Button>
         </div>
       )

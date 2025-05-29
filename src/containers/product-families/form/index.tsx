@@ -9,6 +9,7 @@ import { useFieldArray, useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
+import { TAttribute } from '@/types/attribute.type';
 import { TProductFamily } from '@/types/product.type';
 import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
@@ -29,7 +30,10 @@ import Breadcrumb from '@/components/shared/breadcrumb';
 import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
 import { productFamilyCreateAction } from '@/app/(protected)/(sidebar)/product-families/actions';
 
-const FormContainer = () => {
+type Props = {
+  attributeGroups: TAttribute[];
+};
+const FormContainer = ({ attributeGroups }: Props) => {
   const { locale } = useLanguage();
   const { settingsLocales } = useLanguageSettings();
   const [isLoading, startTransition] = useTransition();
@@ -39,6 +43,11 @@ const FormContainer = () => {
   const tAGroup = useTranslations('attributeGroups');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
+  const defaultAttributeGroupOptions =
+    attributeGroups?.map(group => ({
+      value: group.id || '',
+      label: group.name?.find(n => n.locale === locale)?.value || ''
+    })) || [];
 
   const STATUS_OPTIONS = [
     { value: 'active', label: t('statusOptions.active') },
@@ -198,9 +207,7 @@ const FormContainer = () => {
                 </Button>
               ))}
             </div>
-            <Button
-              variant="outline"
-              onClick={() => router.push('/product-families')}>
+            <Button variant="outline" onClick={router.back}>
               {tCommon('actions.back')}
             </Button>
           </div>
@@ -294,6 +301,7 @@ const FormContainer = () => {
                             <AutocompleteSelect
                               label={tAGroup('title')}
                               name={field.name}
+                              defaultOptions={defaultAttributeGroupOptions}
                               placeholder={tCommon('placeholders.search', {
                                 field: tAGroup('title')
                               })}

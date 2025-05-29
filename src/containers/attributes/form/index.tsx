@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
-import { TAttribute } from '@/types/attribute.type';
+import { TAttribute, TAttributeGroup } from '@/types/attribute.type';
 import { FormType } from '@/types/enums/common';
 import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
@@ -43,9 +43,10 @@ import {
 type Props = {
   type: FormType;
   attribute?: TAttribute | null;
+  attributeGroups: TAttributeGroup[];
 };
 
-const FormContainer = ({ type, attribute }: Props) => {
+const FormContainer = ({ type, attribute, attributeGroups }: Props) => {
   const { locale } = useLanguage();
   const { settingsLocales } = useLanguageSettings();
   const [isLoading, startTransition] = useTransition();
@@ -55,6 +56,11 @@ const FormContainer = ({ type, attribute }: Props) => {
   const t = useTranslations('attributes');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
+  const defaultAttributeGroupOptions =
+    attributeGroups?.map(group => ({
+      value: group.id || '',
+      label: group.name?.find(n => n.locale === locale)?.value || ''
+    })) || [];
 
   const ATTRIBUTE_TYPE_OPTIONS = [
     { value: 'text', label: t('typeOptions.text') },
@@ -234,15 +240,6 @@ const FormContainer = ({ type, attribute }: Props) => {
     }
   }, [settingsLocales]);
 
-  useEffect(() => {
-    if (type === FormType.UPDATE && attribute?.attributeGroup) {
-      fetchAttributeGroupOptions(
-        attribute?.attributeGroup?.name?.find((n: any) => n.locale === locale)
-          ?.value || ''
-      );
-    }
-  }, []);
-
   return (
     <>
       <Breadcrumb
@@ -270,9 +267,7 @@ const FormContainer = ({ type, attribute }: Props) => {
               ))}
             </div>
             <div className="flex items-center gap-3">
-              <Button
-                variant="outline"
-                onClick={() => router.push('/attributes')}>
+              <Button variant="outline" onClick={router.back}>
                 {tCommon('actions.back')}
               </Button>
               {type === FormType.UPDATE && (
@@ -405,6 +400,7 @@ const FormContainer = ({ type, attribute }: Props) => {
                     <AutocompleteSelect
                       label={`${t('group')} *`}
                       name={field.name}
+                      defaultOptions={defaultAttributeGroupOptions}
                       defaultValue={
                         attribute?.attributeGroup?.name?.find(
                           n => n.locale === locale
