@@ -1,11 +1,12 @@
 'use server';
+
 import { TCatalog } from '@/types/catalog.type';
-import { catalogsApi, usersApi } from '@/services/api';
 import { TUser } from '@/types/user.type';
+import { catalogsApi, languageSettingsApi, usersApi } from '@/services/api';
 
-export async function userCreateAction(data: TUser) {
+export async function languageSettingsCreateAction(data: TUser) {
   try {
-    const resp = await usersApi.create(data);
+    const resp = await languageSettingsApi.create(data);
     if (resp.code === 200) {
       return {
         status: resp.status,
@@ -28,9 +29,9 @@ export async function userCreateAction(data: TUser) {
   }
 }
 
-export async function userUpdateAction(id: number, data: TUser) {
+export async function languageSettingsUpdateAction(id: number, data: TUser) {
   try {
-    const resp = await usersApi.update(id, data);
+    const resp = await languageSettingsApi.update(id, data);
     if (resp.code === 200) {
       return {
         status: resp.status,
@@ -53,9 +54,9 @@ export async function userUpdateAction(id: number, data: TUser) {
   }
 }
 
-export async function userDeleteAction(id: number) {
+export async function languageSettingsDeleteAction(id: number) {
   try {
-    const resp = await usersApi.remove(id);
+    const resp = await languageSettingsApi.remove(id);
     if (resp.code === 200) {
       return {
         status: resp.status,

@@ -52,9 +52,7 @@ const RoleFormContainer = ({ type, role }: Props) => {
     name: z.string().min(1, {
       message: tValidation('required', { field: t('name') })
     }),
-    description: z.string().min(1, {
-      message: tValidation('required', { field: t('description') })
-    })
+    description: z.string()
   });
 
   const form = useForm<z.infer<typeof FormSchema>>({

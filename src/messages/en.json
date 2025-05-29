@@ -115,7 +115,7 @@
   },
   "validation": {
     "required": "{field} is required",
-    "minOneRequired": "At least one {field} is required" 
+    "minOneRequired": "At least one {field} is required"
   },
   "common": {
     "messages": {
@@ -137,12 +137,15 @@
       "create": "Create {field}",
       "update": "Update {field}",
       "delete": "Delete {field}",
+      "viewField": "View {field}",
       "save": "Save",
       "back": "Back",
       "edit": "Edit",
       "filter": "Filter",
       "add": "Add",
-      "remove": "Remove"
+      "remove": "Remove",
+      "view": "View",
+      "returnToList": "Return to {field} list"
     },
     "placeholders": {
       "enter": "Enter {field}",
@@ -153,6 +156,7 @@
   "roles": {
     "title": "Role",
     "list": "Roles",
+    "id": "ID",
     "name": "Name",
     "createdAt": "Created At",
     "description": "Description"
