@@ -84,6 +84,7 @@
     "list": "Product Families",
     "alias": "Alias",
     "name": "Name",
+    "required": "Required",
     "status": "Status",
     "statusOptions": {
       "active": "Active",

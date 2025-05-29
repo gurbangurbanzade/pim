@@ -6,9 +6,14 @@ import { checkTokenApi } from '@/services/api';
 const ProtectedLayout = async ({ children }: PropsWithChildren) => {
   try {
     await checkTokenApi.list();
+
     return <>{children}</>;
   } catch {
-    redirect('/auth/login');
+    redirect(
+      process.env.NODE_ENV === 'development'
+        ? '/auth/login'
+        : 'https://login.machinarium.dev/logout'
+    );
   }
 };
 

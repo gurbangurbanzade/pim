@@ -18,6 +18,8 @@ export const productFamiliesApi = createApi('/families');
 
 export const rolesApi = createApi('/roles');
 
+export const mediasApi = createApi('/medias');
+
 export const usersApi = createApi('/users');
 
 export const permissionsApi = createApi('/permissions');

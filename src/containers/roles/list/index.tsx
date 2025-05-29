@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { formatDateWithTime } from '@/helper/date';
 import {
@@ -12,6 +13,7 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
+import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
@@ -40,11 +42,10 @@ type TProps = {
   };
 };
 const ListContainer = ({ roles }: TProps) => {
-  console.log(roles);
   const tUi = useTranslations('ui');
   const t = useTranslations('roles');
   const tCommon = useTranslations('common');
-  const [isLoading, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
@@ -70,24 +71,25 @@ const ListContainer = ({ roles }: TProps) => {
       header: tCommon('actions.title'),
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
-          <Button
-            variant="view"
-            size="sm"
+          <Link
+            href={`/roles/${row.original.id}/view`}
             onClick={e => {
               e.stopPropagation();
-              router.push(`/roles/${row.original.id}/view`);
             }}>
-            {tCommon('actions.view')}
-          </Button>
-          <Button
-            variant="warning"
-            size="sm"
+            <Button variant="view" size="sm">
+              <EyeIcon />
+            </Button>
+          </Link>
+          <Link
+            href={`/roles/${row.original.id}/edit`}
             onClick={e => {
               e.stopPropagation();
-              router.push(`/roles/${row.original.id}`);
             }}>
-            {tCommon('actions.edit')}
-          </Button>
+            <Button variant="warning" size="sm">
+              <PencilIcon />
+            </Button>
+          </Link>
+
           <Button
             variant="destructive"
             size="sm"
@@ -95,7 +97,7 @@ const ListContainer = ({ roles }: TProps) => {
               e.stopPropagation();
               setSelectedIdForDelete(Number(row.original.id));
             }}>
-            {tCommon('actions.remove')}
+            <TrashIcon />
           </Button>
         </div>
       )
@@ -253,7 +255,6 @@ const ListContainer = ({ roles }: TProps) => {
                       data-state={row.getIsSelected() && 'selected'}
                       onClick={e => {
                         e.stopPropagation();
-                        router.push(`/roles/${row.original.id}`);
                       }}>
                       {row.getVisibleCells().map(cell => (
                         <TableCell key={cell.id}>
