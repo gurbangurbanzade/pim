@@ -91,6 +91,24 @@ const menuItems: IMenuItems[] = [
   },
   {
     name: {
+      en: 'Settings',
+      tr: 'Ayarlar',
+      de: 'Einstellungen'
+    },
+    path: '#',
+    children: [
+      {
+        name: {
+          tr: 'Dil Ayarları',
+          en: 'Language Settings',
+          de: 'Spracheinstellungen'
+        },
+        path: '/language-settings'
+      }
+    ]
+  },
+  {
+    name: {
       tr: 'Kataloglar',
       en: 'Catalogs',
       de: 'Kataloge'

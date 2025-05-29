@@ -138,12 +138,15 @@
       "create": "{field} erstellen",
       "update": "{field} aktualisieren",
       "delete": "{field} löschen",
+      "viewField": "{field} anzeigen",
       "save": "Speichern",
       "back": "Zurück",
       "edit": "Bearbeiten",
       "filter": "Filtern",
       "add": "Hinzufügen",
-      "remove": "Entfernen"
+      "remove": "Entfernen",
+      "view": "Anzeigen",
+      "returnToList": "Zurück zur {field}-Liste"
     },
     "placeholders": {
       "enter": "{field} eingeben",
@@ -154,6 +157,7 @@
   "roles": {
     "title": "Rolle",
     "list": "Rollen",
+    "id": "ID",
     "name": "Name",
     "createdAt": "Erstellt am",
     "description": "Beschreibung"
