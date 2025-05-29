@@ -69,18 +69,15 @@ const FormContainer = ({ type, user }: Props) => {
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      name: user?.name || '',
-      status: user?.status || 'active'
+      name: '',
+      status: 'active'
     }
   });
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
-      const payload: TUser = {
-        code: 'az',
-        name: 'Azerbaijan',
-        status: true,
-        isDefault: false
+      const payload: any = {
+        ...data
       };
 
       const isUpdate = type === FormType.UPDATE;
