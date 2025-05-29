@@ -309,7 +309,7 @@ const FormContainer = () => {
                         control={form.control}
                         name={`attributeGroups.${index}.isAttributeRequired`}
                         render={({ field }) => (
-                          <FormItem className="mt-9 min-w-[100px]">
+                          <FormItem className="mt-9 min-w-[110px]">
                             <FormControl>
                               <Checkbox
                                 checked={field.value}

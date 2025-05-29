@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useTransition } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { formatDateWithTime } from '@/helper/date';
 import {
   ColumnDef,
   flexRender,
@@ -86,6 +87,11 @@ const ListContainer = ({ data }: Props) => {
     {
       accessorKey: 'status',
       header: t('status')
+    },
+    {
+      accessorKey: 'createdAt',
+      header: tCommon('columns.createdAt'),
+      cell: ({ row }) => formatDateWithTime(row.original.createdAt || '-')
     },
     {
       accessorKey: '',

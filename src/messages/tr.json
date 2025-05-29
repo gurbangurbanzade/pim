@@ -93,6 +93,14 @@
       "archived": "Arşivlenmiş"
     }
   },
+  "medias": {
+    "title": "Medya",
+    "list": "Medyalar",
+    "entityType": "Entity Tipi",
+    "entityId": "Entity ID",
+    "mimeType": "MIME Tipi",
+    "file(s)": "Dosya(lar)"
+  },
   "catalogs": {
     "title": "Katalog",
     "list": "Kataloglar",
@@ -120,6 +128,9 @@
     "minOneRequired": "{field} alanı en az bir tane zorunludur"
   },
   "common": {
+    "columns": {
+      "createdAt":"Oluşturulma Tarihi"
+    },
     "messages": {
       "updating": "{field} güncelleniyor",
       "creating": "{field} oluşturuluyor",
