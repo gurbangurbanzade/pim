@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState, useTransition } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { formatDateWithTime } from '@/helper/date';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
@@ -24,7 +26,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import { KeyValueList } from '@/components/shared/key-value-list';
+import { ViewList } from '@/components/shared/view-list';
 import {
   priceListCreateAction,
   priceListDeleteAction,
@@ -98,6 +100,25 @@ const RoleFormContainer = ({ role }: Props) => {
       'A motivated professional with 5+ years of experience in software development'
   };
 
+  const data = [
+    {
+      label: 'ID',
+      value: role?.id
+    },
+    {
+      label: t('name'),
+      value: role?.name
+    },
+    {
+      label: t('description'),
+      value: role?.description
+    },
+    {
+      label: t('createdAt'),
+      value: role?.createdAt && formatDateWithTime(role?.createdAt)
+    }
+  ];
+
   return (
     <>
       <Breadcrumb
@@ -111,15 +132,13 @@ const RoleFormContainer = ({ role }: Props) => {
       <Card className="pt-4">
         <CardHeader>
           <div className="flex items-center justify-end gap-3">
-            <Button
-              variant="warning"
-              onClick={() => {
-                router.push(`/roles/${role?.id}`);
-              }}>
-              {tCommon('actions.update', {
-                field: t('title')
-              })}
-            </Button>
+            <Link href={`/roles/${role?.id}/edit`}>
+              <Button variant="warning">
+                {tCommon('actions.update', {
+                  field: t('title')
+                })}
+              </Button>
+            </Link>
             <Button
               variant="destructive"
               onClick={() => setIsDeleteConfirmOpen(true)}>
@@ -127,16 +146,18 @@ const RoleFormContainer = ({ role }: Props) => {
                 field: t('title')
               })}
             </Button>
-            <Button variant="outline" onClick={() => router.push('/roles')}>
-              {tCommon('actions.returnToList', {
-                field: t('title')
-              })}
-            </Button>
+            <Link href={`/roles`}>
+              <Button variant="outline">
+                {tCommon('actions.returnToList', {
+                  field: t('title')
+                })}
+              </Button>
+            </Link>
           </div>
         </CardHeader>
 
         <CardContent>
-          <KeyValueList data={role} />
+          <ViewList data={data} />
         </CardContent>
       </Card>
       <ConfirmDialog
