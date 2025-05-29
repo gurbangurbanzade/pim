@@ -116,7 +116,7 @@
   },
   "validation": {
     "required": "{field} is required",
-    "minOneRequired": "At least one {field} is required" 
+    "minOneRequired": "At least one {field} is required"
   },
   "common": {
     "messages": {
@@ -138,17 +138,45 @@
       "create": "Create {field}",
       "update": "Update {field}",
       "delete": "Delete {field}",
+      "viewField": "View {field}",
       "save": "Save",
       "back": "Back",
       "edit": "Edit",
       "filter": "Filter",
       "add": "Add",
-      "remove": "Remove"
+      "remove": "Remove",
+      "view": "View",
+      "returnToList": "Return to {field} list"
     },
     "placeholders": {
       "enter": "Enter {field}",
       "select": "Select {field}",
       "search": "Search {field}"
+    }
+  },
+  "roles": {
+    "title": "Role",
+    "list": "Roles",
+    "id": "ID",
+    "name": "Name",
+    "createdAt": "Created At",
+    "description": "Description"
+  },
+  "users": {
+    "title": "User",
+    "list": "User List",
+    "username": "Username",
+    "roleName": "Role Name",
+    "email": "Email",
+    "first_name": "First Name",
+    "last_name": "Last Name",
+    "status": "Status",
+    "password": "Password",
+    "createdAt": "Created Date",
+    "role": "Role",
+    "statusOptions": {
+      "active": "Active",
+      "inactive": "Inactive"
     }
   }
 }

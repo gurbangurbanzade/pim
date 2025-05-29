@@ -1,8 +1,8 @@
 'use client';
 
-import * as React from 'react';
+import { useState, useTransition } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { formatDate, formatDateWithTime } from '@/helper/date';
+import { formatDateWithTime } from '@/helper/date';
 import {
   ColumnDef,
   flexRender,
@@ -13,12 +13,14 @@ import {
   useReactTable
 } from '@tanstack/react-table';
 import { useTranslations } from 'next-intl';
+import { toast } from 'react-toastify';
 
 import { TFilter, TPagination } from '@/types/common.type';
 import { TPrice } from '@/types/price.type';
 import { TRole } from '@/types/role.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Table,
   TableBody,
@@ -28,9 +30,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
-
-import AttributesFilter from '../filter';
-import PriceListsFilter from '../filter';
+import { roleDeleteAction } from '@/app/(protected)/(sidebar)/roles/actions';
 
 type TProps = {
   roles: {
@@ -39,15 +39,23 @@ type TProps = {
     filters: TFilter;
   };
 };
-const RolesContainer = ({ roles }: TProps) => {
+const ListContainer = ({ roles }: TProps) => {
+  console.log(roles);
   const tUi = useTranslations('ui');
   const t = useTranslations('roles');
   const tCommon = useTranslations('common');
+  const [isLoading, startTransition] = useTransition();
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
-
+  const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
+    null
+  );
   const columns: ColumnDef<TPrice>[] = [
+    {
+      accessorKey: 'id',
+      header: t('id')
+    },
     {
       accessorKey: 'name',
       header: t('name')
@@ -56,6 +64,41 @@ const RolesContainer = ({ roles }: TProps) => {
       accessorKey: 'createdAt',
       header: t('createdAt'),
       cell: ({ row }) => formatDateWithTime(row.original.createdAt || '-')
+    },
+    {
+      accessorKey: '',
+      header: tCommon('actions.title'),
+      cell: ({ row }) => (
+        <div className="flex items-center gap-2">
+          <Button
+            variant="view"
+            size="sm"
+            onClick={e => {
+              e.stopPropagation();
+              router.push(`/roles/${row.original.id}/view`);
+            }}>
+            {tCommon('actions.view')}
+          </Button>
+          <Button
+            variant="warning"
+            size="sm"
+            onClick={e => {
+              e.stopPropagation();
+              router.push(`/roles/${row.original.id}`);
+            }}>
+            {tCommon('actions.edit')}
+          </Button>
+          <Button
+            variant="destructive"
+            size="sm"
+            onClick={e => {
+              e.stopPropagation();
+              setSelectedIdForDelete(Number(row.original.id));
+            }}>
+            {tCommon('actions.remove')}
+          </Button>
+        </div>
+      )
     }
   ];
 
@@ -67,6 +110,30 @@ const RolesContainer = ({ roles }: TProps) => {
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel()
   });
+  async function onDeleteConfirm() {
+    if (!selectedIdForDelete) return;
+    startTransition(async () => {
+      const resultPromise = roleDeleteAction(selectedIdForDelete);
+
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.deleting', { field: t('title') })
+      });
+      const result = await resultPromise;
+
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.deleteError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
+        router.push(`/roles`);
+      }
+      setSelectedIdForDelete(null);
+    });
+  }
 
   const handlePageChange = (index: number) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -229,8 +296,17 @@ const RolesContainer = ({ roles }: TProps) => {
           </div>
         </CardContent>
       </Card>
+      <ConfirmDialog
+        onConfirm={onDeleteConfirm}
+        onOpenChange={() => setSelectedIdForDelete(null)}
+        open={!!selectedIdForDelete}
+        title={tCommon('messages.confirmDeleteTitle', { field: t('title') })}
+        description={tCommon('messages.confirmDeleteDescription', {
+          field: t('title')
+        })}
+      />
     </>
   );
 };
 
-export default RolesContainer;
+export default ListContainer;

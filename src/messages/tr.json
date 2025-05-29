@@ -148,14 +148,17 @@
     "actions": {
       "title": "İşlemler",
       "create": "{field} oluştur",
-      "update": "{field} güncelle",
+      "update": "{field} düzenle",
       "delete": "{field} sil",
+      "viewField": "{field} görüntüle",
       "save": "Kaydet",
       "back": "Geri",
       "edit": "Düzenle",
       "filter": "Filtrele",
       "add": "Ekle",
-      "remove": "Kaldır"
+      "remove": "Kaldır",
+      "view": "Görüntüle",
+      "returnToList": "{field} listesine geri dön"
     },
     "placeholders": {
       "enter": "{field} girin",
@@ -166,8 +169,51 @@
   "roles": {
     "title": "Rol",
     "list": "Rol Listesi",
+    "id": "ID",
     "name": "Ad",
     "createdAt": "Oluşturulma Tarihi",
     "description": "Açıklama"
+  },
+  "users": {
+    "title": "Kullanıcı",
+    "list": "Kullanıcı Listesi",
+    "username": "Kullanıcı Adı",
+    "roleName": "Rol Adı",
+    "email": "E-posta",
+    "first_name": "Ad",
+    "last_name": "Soyad",
+    "status": "Statü",
+    "password": "Parola",
+    "createdAt": "Oluşturulma Tarihi",
+    "role": "Rol",
+    "statusOptions": {
+      "active": "Aktif",
+      "inactive": "Pasif"
+    }
+  },
+  "permissions": {
+    "title": "İzinler",
+    "list": "İzin Listesi",
+    "name": "Ad",
+    "description": "Açıklama",
+    "createdAt": "Oluşturulma Tarihi"
+  },
+  "language-settings": {
+    "title": "Dil Ayarları",
+    "list": "Dil Listesi",
+    "name": "Ad",
+    "status": "Statü",
+
+    "roleName": "Rol Adı",
+    "email": "E-posta",
+    "first_name": "Ad",
+    "last_name": "Soyad",
+    "password": "Parola",
+    "createdAt": "Oluşturulma Tarihi",
+    "role": "Rol",
+    "statusOptions": {
+      "active": "Aktif",
+      "inactive": "Pasif"
+    }
   }
 }

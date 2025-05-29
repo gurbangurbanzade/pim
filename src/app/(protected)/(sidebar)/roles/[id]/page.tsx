@@ -6,7 +6,7 @@ import { FormType } from '@/types/enums/common';
 import { rolesApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const RoleFormContainer = dynamic(() => import('@/containers/roles/form'), {
+const FormContainer = dynamic(() => import('@/containers/roles/form'), {
   loading: () => <Spinner />
 });
 
@@ -27,11 +27,11 @@ type Props = {
   }>;
 };
 
-const RoleUpdatePage = async ({ params }: Props) => {
+const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
   const role = await rolesApi.detail(id);
 
-  return <RoleFormContainer type={FormType.UPDATE} role={role.data} />;
+  return <FormContainer type={FormType.UPDATE} role={role.data} />;
 };
 
-export default RoleUpdatePage;
+export default UpdatePage;

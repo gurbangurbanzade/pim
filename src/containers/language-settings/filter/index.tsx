@@ -3,8 +3,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { FilterXIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
-import { toast } from 'react-toastify';
 
+import { TPrice } from '@/types/price.type';
 import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem } from '@/components/ui/form';
@@ -19,34 +19,37 @@ import {
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
 
-const PriceListsFilter = () => {
+type TProps = {
+  priceLists: TPrice[];
+};
+const CatalogsFilter = ({ priceLists }: TProps) => {
   const tCommon = useTranslations('common');
-  const t = useTranslations('priceLists');
+  const t = useTranslations('catalogs');
   const searchParams = useSearchParams();
-  const { locale } = useLanguage();
   const router = useRouter();
   const form = useForm({
     defaultValues: {
       name: searchParams.get('name') || '',
-      status: searchParams.get('status') || ''
+      status: searchParams.get('status') || '',
+      priceListId: searchParams.get('priceListId') || ''
     }
   });
 
   function onSubmit(data: any) {
     const params = new URLSearchParams();
 
-    ['name', 'status'].forEach(param => {
+    ['name', 'status', 'priceListId'].forEach(param => {
       if (data[param]) {
         params.append(param, data[param]);
       }
     });
 
-    router.push(`/price-lists?${params.toString()}`);
+    router.push(`/catalogs?${params.toString()}`);
   }
 
   function handleReset() {
     form.reset();
-    router.push('/price-lists');
+    router.push('/catalogs');
   }
 
   const STATUS_OPTIONS = [
@@ -103,6 +106,34 @@ const PriceListsFilter = () => {
               </FormItem>
             )}
           />
+          <FormField
+            control={form.control}
+            name="priceListId"
+            render={({ field }) => (
+              <FormItem>
+                <Select
+                  onValueChange={field.onChange}
+                  defaultValue={`${field.value}`}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue
+                        placeholder={tCommon('placeholders.select', {
+                          field: t('priceList')
+                        })}
+                      />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {priceLists.map(option => (
+                      <SelectItem key={option.id} value={`${option.id}`}>
+                        {option.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </FormItem>
+            )}
+          />
         </form>
       </Form>
       <div className="flex gap-2 items-center">
@@ -121,4 +152,4 @@ const PriceListsFilter = () => {
   );
 };
 
-export default PriceListsFilter;
+export default CatalogsFilter;

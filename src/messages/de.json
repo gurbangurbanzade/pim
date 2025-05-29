@@ -139,17 +139,45 @@
       "create": "{field} erstellen",
       "update": "{field} aktualisieren",
       "delete": "{field} löschen",
+      "viewField": "{field} anzeigen",
       "save": "Speichern",
       "back": "Zurück",
       "edit": "Bearbeiten",
       "filter": "Filtern",
       "add": "Hinzufügen",
-      "remove": "Entfernen"
+      "remove": "Entfernen",
+      "view": "Anzeigen",
+      "returnToList": "Zurück zur {field}-Liste"
     },
     "placeholders": {
       "enter": "{field} eingeben",
       "select": "{field} auswählen",
       "search": "{field} durchsuchen"
+    }
+  },
+  "roles": {
+    "title": "Rolle",
+    "list": "Rollen",
+    "id": "ID",
+    "name": "Name",
+    "createdAt": "Erstellt am",
+    "description": "Beschreibung"
+  },
+  "users": {
+    "title": "Benutzer",
+    "list": "Benutzerliste",
+    "username": "Benutzername",
+    "roleName": "Rollenname",
+    "email": "E-Mail",
+    "first_name": "Vorname",
+    "last_name": "Nachname",
+    "status": "Status",
+    "password": "Passwort",
+    "createdAt": "Erstellungsdatum",
+    "role": "Rolle",
+    "statusOptions": {
+      "active": "Aktiv",
+      "inactive": "Inaktiv"
     }
   }
 }
