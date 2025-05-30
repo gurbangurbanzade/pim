@@ -5,6 +5,8 @@ import { getTranslations } from 'next-intl/server';
 
 import Spinner from '@/components/shared/spinner';
 
+import { getAttributeGroupsWithNameAction } from '../../attributes/actions';
+
 const FormContainer = dynamic(
   () => import('@/containers/product-families/form'),
   {
@@ -24,7 +26,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const CreatePage = async () => {
-  return <FormContainer />;
+  const attributeGroups = await getAttributeGroupsWithNameAction('');
+
+  return <FormContainer attributeGroups={attributeGroups?.data?.items} />;
 };
 
 export default CreatePage;

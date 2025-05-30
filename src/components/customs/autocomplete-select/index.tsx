@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 
 interface Option {
   label: string;
-  value: string;
+  value: string | number;
   disabled?: boolean;
 }
 
@@ -40,7 +40,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   const [inputValue, setInputValue] = useState(defaultValue);
   const [options, setOptions] = useState<Option[]>(defaultOptions);
   const [loading, setLoading] = useState(false);
-  const [showDropdown, setShowDropdown] = useState(defaultOptions.length > 0);
+  const [showDropdown, setShowDropdown] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -97,7 +97,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
                 fetch(val);
               }}
               onFocus={() => {
-                if (inputValue.length >= 3) setShowDropdown(true);
+                setShowDropdown(true);
               }}
               placeholder={placeholder || t('placeholder')}
               disabled={disabled}

@@ -7,6 +7,8 @@ import { FormType } from '@/types/enums/common';
 import { attributesApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
+import { getAttributeGroupsWithNameAction } from '../../actions';
+
 const FormContainer = dynamic(() => import('@/containers/attributes/form'), {
   loading: () => <Spinner />
 });
@@ -31,8 +33,17 @@ type Props = {
 const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
   const attribute = await attributesApi.detail(id);
+  const attributeGroups = await getAttributeGroupsWithNameAction(
+    attribute?.data?.attributeGroup?.name?.[0]?.value || ''
+  );
 
-  return <FormContainer type={FormType.UPDATE} attribute={attribute.data} />;
+  return (
+    <FormContainer
+      type={FormType.UPDATE}
+      attribute={attribute.data}
+      attributeGroups={attributeGroups?.data?.items}
+    />
+  );
 };
 
 export default UpdatePage;

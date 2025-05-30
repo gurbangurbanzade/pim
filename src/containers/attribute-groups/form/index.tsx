@@ -214,9 +214,7 @@ const FormContainer = ({ type, attributeGroup }: Props) => {
               ))}
             </div>
             <div className="flex items-center gap-3">
-              <Button
-                variant="outline"
-                onClick={() => router.push('/attribute-groups')}>
+              <Button variant="outline" onClick={router.back}>
                 {tCommon('actions.back')}
               </Button>
               {type === FormType.UPDATE && (
