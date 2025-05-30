@@ -123,13 +123,24 @@ const menuItems: IMenuItems[] = [
     },
     path: '/price-lists'
   },
+
   {
     name: {
-      tr: 'İzinler',
-      en: 'Permissions',
-      de: 'Berechtigungen'
+      en: 'Tools',
+      tr: 'Araçlar',
+      de: 'Werkzeuge'
     },
-    path: '/permissions'
+    path: '#',
+    children: [
+      {
+        name: {
+          tr: 'İzinler',
+          en: 'Permissions',
+          de: 'Berechtigungen'
+        },
+        path: '/permissions'
+      }
+    ]
   }
 ];
 

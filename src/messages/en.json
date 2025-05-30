@@ -98,6 +98,8 @@
     "name": "Name",
     "status": "Status",
     "priceList": "Price List",
+    "priceListStatus": "Price List Status",
+    "priceListCreatedAt": "Price List Created At",
     "statusOptions": {
       "active": "Active",
       "inactive": "Inactive"
