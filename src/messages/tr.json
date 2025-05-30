@@ -107,6 +107,8 @@
     "name": "Ad",
     "status": "Statü",
     "priceList": "Fiyat Listesi",
+    "priceListStatus": "Fiyat Listesi Statüsü",
+    "priceListCreatedAt": "Fiyat Listesi Oluşturulma Tarihi",
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif"
@@ -129,7 +131,7 @@
   },
   "common": {
     "columns": {
-      "createdAt":"Oluşturulma Tarihi"
+      "createdAt": "Oluşturulma Tarihi"
     },
     "messages": {
       "updating": "{field} güncelleniyor",

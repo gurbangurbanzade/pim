@@ -255,6 +255,7 @@ const ListContainer = ({ roles }: TProps) => {
                       data-state={row.getIsSelected() && 'selected'}
                       onClick={e => {
                         e.stopPropagation();
+                        router.push(`/roles/${row.original.id}/view`);
                       }}>
                       {row.getVisibleCells().map(cell => (
                         <TableCell key={cell.id}>

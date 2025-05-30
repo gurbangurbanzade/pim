@@ -13,11 +13,8 @@ import {
 } from '@tanstack/react-table';
 import { useTranslations } from 'next-intl';
 
-import { TCatalog } from '@/types/catalog.type';
 import { TFilter, TPagination } from '@/types/common.type';
 import { TLanguageSetting } from '@/types/language-settings.type';
-import { TPrice } from '@/types/price.type';
-import { TUser } from '@/types/user.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
@@ -30,8 +27,6 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 
-import CatalogsFilter from '../filter';
-
 type TProps = {
   languageSettings: {
     pagination: TPagination;
@@ -41,7 +36,6 @@ type TProps = {
 };
 
 const ListContainer = ({ languageSettings }: TProps) => {
-  console.log(languageSettings, 'languageSettings');
   const tUi = useTranslations('ui');
   const t = useTranslations('language-settings');
   const tCommon = useTranslations('common');

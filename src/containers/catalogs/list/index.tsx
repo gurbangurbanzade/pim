@@ -1,6 +1,7 @@
 'use client';
 
-import * as React from 'react';
+import { startTransition, useState } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   ColumnDef,
@@ -11,13 +12,16 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
+import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'react-toastify';
 
 import { TCatalog } from '@/types/catalog.type';
 import { TFilter, TPagination } from '@/types/common.type';
 import { TPrice } from '@/types/price.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Table,
   TableBody,
@@ -27,6 +31,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import { catalogDeleteAction } from '@/app/(protected)/(sidebar)/catalogs/actions';
 
 import CatalogsFilter from '../filter';
 
@@ -46,7 +51,9 @@ const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
-
+  const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
+    null
+  );
   const columns: ColumnDef<any>[] = [
     {
       accessorKey: 'name',
@@ -60,6 +67,42 @@ const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
       accessorKey: 'priceList',
       header: t('priceList'),
       cell: ({ row }) => row.original.priceList?.name
+    },
+    {
+      accessorKey: '',
+      header: tCommon('actions.title'),
+      cell: ({ row }) => (
+        <div className="flex items-center gap-2">
+          <Link
+            href={`/catalogs/${row.original.id}/view`}
+            onClick={e => {
+              e.stopPropagation();
+            }}>
+            <Button variant="view" size="sm">
+              <EyeIcon />
+            </Button>
+          </Link>
+          <Link
+            href={`/catalogs/${row.original.id}/edit`}
+            onClick={e => {
+              e.stopPropagation();
+            }}>
+            <Button variant="warning" size="sm">
+              <PencilIcon />
+            </Button>
+          </Link>
+
+          <Button
+            variant="destructive"
+            size="sm"
+            onClick={e => {
+              e.stopPropagation();
+              setSelectedIdForDelete(Number(row.original.id));
+            }}>
+            <TrashIcon />
+          </Button>
+        </div>
+      )
     }
   ];
 
@@ -144,6 +187,30 @@ const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
 
     return buttons;
   };
+  async function onDeleteConfirm() {
+    if (!selectedIdForDelete) return;
+    startTransition(async () => {
+      const resultPromise = catalogDeleteAction(selectedIdForDelete);
+
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.deleting', { field: t('title') })
+      });
+      const result = await resultPromise;
+
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.deleteError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
+        router.push(`/catalogs`);
+      }
+      setSelectedIdForDelete(null);
+    });
+  }
 
   return (
     <>
@@ -192,7 +259,7 @@ const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
                       data-state={row.getIsSelected() && 'selected'}
                       onClick={e => {
                         e.stopPropagation();
-                        router.push(`/catalogs/${row.original.id}`);
+                        router.push(`/catalogs/${row.original.id}/view`);
                       }}>
                       {row.getVisibleCells().map(cell => (
                         <TableCell key={cell.id}>
@@ -235,6 +302,15 @@ const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
           </div>
         </CardContent>
       </Card>
+      <ConfirmDialog
+        onConfirm={onDeleteConfirm}
+        onOpenChange={() => setSelectedIdForDelete(null)}
+        open={!!selectedIdForDelete}
+        title={tCommon('messages.confirmDeleteTitle', { field: t('title') })}
+        description={tCommon('messages.confirmDeleteDescription', {
+          field: t('title')
+        })}
+      />
     </>
   );
 };
