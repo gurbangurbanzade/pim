@@ -1,6 +1,7 @@
 'use client';
 
-import * as React from 'react';
+import { startTransition, useState } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   ColumnDef,
@@ -11,14 +12,18 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
+import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { toast, ToastContainer } from 'react-toastify';
 
 import { TCatalog } from '@/types/catalog.type';
 import { TFilter, TPagination } from '@/types/common.type';
 import { TPrice } from '@/types/price.type';
+import { TRole } from '@/types/role.type';
 import { TUser } from '@/types/user.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Table,
   TableBody,
@@ -28,8 +33,10 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import { userDeleteAction } from '@/app/(protected)/(sidebar)/language-settings/actions';
 
 import CatalogsFilter from '../filter';
+import UsersFilter from '../filter';
 
 type TProps = {
   users: {
@@ -37,42 +44,83 @@ type TProps = {
     filters: TFilter;
     items: TUser[];
   };
-  priceLists: TPrice[];
+  roles: TRole[];
 };
 
-const ListContainer = ({ users, priceLists }: TProps) => {
+const ListContainer = ({ users, roles }: TProps) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('users');
   const tCommon = useTranslations('common');
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
-
+  const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
+    null
+  );
   const columns: ColumnDef<any>[] = [
     {
       accessorKey: 'username',
       header: t('username')
     },
     {
-      accessorKey: 'roleName',
-      header: t('roleName'),
-      cell: ({ row }) => row.original.role?.name
+      accessorKey: '',
+      header: t('nameSurname'),
+      cell: ({ row }) => (
+        <span>
+          {row.original?.first_name + ' - ' + row.original?.last_name}
+        </span>
+      )
     },
     {
       accessorKey: 'email',
       header: t('email')
     },
-    {
-      accessorKey: 'first_name',
-      header: t('first_name')
-    },
-    {
-      accessorKey: 'last_name',
-      header: t('last_name')
-    },
+
     {
       accessorKey: 'status',
       header: t('status')
+    },
+
+    {
+      accessorKey: '',
+      header: t('role'),
+      cell: ({ row }) => <span>{row.original?.role?.name || '-'}</span>
+    },
+    {
+      accessorKey: '',
+      header: tCommon('actions.title'),
+      cell: ({ row }) => (
+        <div className="flex items-center gap-2">
+          <Link
+            href={`/users/${row.original.id}/view`}
+            onClick={e => {
+              e.stopPropagation();
+            }}>
+            <Button variant="view" size="sm">
+              <EyeIcon />
+            </Button>
+          </Link>
+          <Link
+            href={`/users/${row.original.id}/edit`}
+            onClick={e => {
+              e.stopPropagation();
+            }}>
+            <Button variant="warning" size="sm">
+              <PencilIcon />
+            </Button>
+          </Link>
+
+          <Button
+            variant="destructive"
+            size="sm"
+            onClick={e => {
+              e.stopPropagation();
+              setSelectedIdForDelete(Number(row.original.id));
+            }}>
+            <TrashIcon />
+          </Button>
+        </div>
+      )
     }
   ];
 
@@ -157,6 +205,30 @@ const ListContainer = ({ users, priceLists }: TProps) => {
 
     return buttons;
   };
+  async function onDeleteConfirm() {
+    if (!selectedIdForDelete) return;
+    startTransition(async () => {
+      const resultPromise = userDeleteAction(selectedIdForDelete);
+
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.deleting', { field: t('title') })
+      });
+      const result = await resultPromise;
+
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.deleteError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
+        router.push(`/users`);
+      }
+      setSelectedIdForDelete(null);
+    });
+  }
 
   return (
     <>
@@ -175,9 +247,7 @@ const ListContainer = ({ users, priceLists }: TProps) => {
         </Button>
       </div>
       <Card>
-        <CardHeader>
-          {/* <CatalogsFilter priceLists={priceLists} /> */}
-        </CardHeader>
+        <CardHeader>{/* <UsersFilter roles={roles} /> */}</CardHeader>
         <CardContent>
           <div className="rounded-md border">
             <Table>
@@ -205,7 +275,7 @@ const ListContainer = ({ users, priceLists }: TProps) => {
                       data-state={row.getIsSelected() && 'selected'}
                       onClick={e => {
                         e.stopPropagation();
-                        router.push(`/users/${row.original.id}`);
+                        router.push(`/users/${row.original.id}/view`);
                       }}>
                       {row.getVisibleCells().map(cell => (
                         <TableCell key={cell.id}>
@@ -248,6 +318,15 @@ const ListContainer = ({ users, priceLists }: TProps) => {
           </div>
         </CardContent>
       </Card>
+      <ConfirmDialog
+        onConfirm={onDeleteConfirm}
+        onOpenChange={() => setSelectedIdForDelete(null)}
+        open={!!selectedIdForDelete}
+        title={tCommon('messages.confirmDeleteTitle', { field: t('title') })}
+        description={tCommon('messages.confirmDeleteDescription', {
+          field: t('title')
+        })}
+      />
     </>
   );
 };
