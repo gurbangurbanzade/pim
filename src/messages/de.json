@@ -169,7 +169,7 @@
     "title": "Benutzer",
     "list": "Benutzerliste",
     "username": "Benutzername",
-    "roleName": "Rollenname",
+    "nameSurname": "Name Nachname",
     "email": "E-Mail",
     "first_name": "Vorname",
     "last_name": "Nachname",

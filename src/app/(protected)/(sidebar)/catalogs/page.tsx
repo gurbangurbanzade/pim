@@ -1,15 +1,13 @@
 import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
+
 import { catalogsApi, priceListsApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const CatalogsListContainer = dynamic(
-  () => import('@/containers/catalogs/list'),
-  {
-    loading: () => <Spinner />
-  }
-);
+const ListContainer = dynamic(() => import('@/containers/catalogs/list'), {
+  loading: () => <Spinner />
+});
 
 export async function generateMetadata() {
   const t = await getTranslations('catalogs');
@@ -64,7 +62,7 @@ const CatalogsPage = async ({ searchParams }: Props) => {
   ]);
 
   return (
-    <CatalogsListContainer
+    <ListContainer
       priceLists={priceLists?.data?.items || []}
       catalogs={catalogs.data}
     />

@@ -180,7 +180,7 @@
     "title": "Kullanıcı",
     "list": "Kullanıcı Listesi",
     "username": "Kullanıcı Adı",
-    "roleName": "Rol Adı",
+    "nameSurname": "Adı Soyadı",
     "email": "E-posta",
     "first_name": "Ad",
     "last_name": "Soyad",

@@ -1,7 +1,7 @@
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
-import { priceListsApi, usersApi } from '@/services/api';
+import { rolesApi, usersApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 const ListContainer = dynamic(() => import('@/containers/users/list'), {
@@ -55,16 +55,11 @@ const ListPage = async ({ searchParams }: Props) => {
     externalChannelId,
     limit
   };
-  const [users, priceLists] = await Promise.all([
+  const [users, roles] = await Promise.all([
     usersApi.list(filter),
-    priceListsApi.list()
+    rolesApi.list()
   ]);
-  return (
-    <ListContainer
-      priceLists={priceLists?.data?.items || []}
-      users={users.data}
-    />
-  );
+  return <ListContainer roles={roles?.data?.items || []} users={users.data} />;
 };
 
 export default ListPage;

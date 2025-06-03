@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 
 import { TPrice } from '@/types/price.type';
+import { TRole } from '@/types/role.type';
 import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem } from '@/components/ui/form';
@@ -20,9 +21,9 @@ import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
 
 type TProps = {
-  priceLists: TPrice[];
+  roles: TRole[];
 };
-const CatalogsFilter = ({ priceLists }: TProps) => {
+const UsersFilter = ({ roles }: TProps) => {
   const tCommon = useTranslations('common');
   const t = useTranslations('catalogs');
   const searchParams = useSearchParams();
@@ -44,12 +45,12 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
       }
     });
 
-    router.push(`/catalogs?${params.toString()}`);
+    router.push(`/users?${params.toString()}`);
   }
 
   function handleReset() {
     form.reset();
-    router.push('/catalogs');
+    router.push('/users');
   }
 
   const STATUS_OPTIONS = [
@@ -124,7 +125,7 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    {priceLists.map(option => (
+                    {roles.map(option => (
                       <SelectItem key={option.id} value={`${option.id}`}>
                         {option.name}
                       </SelectItem>
@@ -152,4 +153,4 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
   );
 };
 
-export default CatalogsFilter;
+export default UsersFilter;
