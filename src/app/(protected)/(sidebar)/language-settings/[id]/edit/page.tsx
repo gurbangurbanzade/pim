@@ -3,19 +3,19 @@ import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
 import { FormType } from '@/types/enums/common';
-import {
-  rolesApi,
-  usersApi
-} from '@/services/api';
+import { languageSettingsApi, rolesApi, usersApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const FormContainer = dynamic(() => import('@/containers/users/form'), {
-  loading: () => <Spinner />
-});
+const FormContainer = dynamic(
+  () => import('@/containers/language-settings/form'),
+  {
+    loading: () => <Spinner />
+  }
+);
 
 export async function generateMetadata() {
   const tCommon = await getTranslations('common');
-  const t = await getTranslations('users');
+  const t = await getTranslations('language-settings');
 
   return {
     title: tCommon('actions.update', {
@@ -33,16 +33,11 @@ type Props = {
 const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
 
-  const [user, roles] = await Promise.all([
-    usersApi.detail(id),
-    rolesApi.list()
-  ]);
-
+  const languageSettings = await languageSettingsApi.detail(id);
   return (
     <FormContainer
-      roles={roles?.data?.items || []}
       type={FormType.UPDATE}
-      user={user.data}
+      languageSettings={languageSettings.data}
     />
   );
 };

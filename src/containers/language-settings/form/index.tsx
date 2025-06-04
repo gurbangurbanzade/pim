@@ -9,6 +9,7 @@ import { toast } from 'react-toastify';
 import { z } from 'zod';
 
 import { FormType } from '@/types/enums/common';
+import { TLanguageSetting } from '@/types/language-settings.type';
 import { TRole } from '@/types/role.type';
 import { TUser } from '@/types/user.type';
 import { Button } from '@/components/ui/button';
@@ -39,10 +40,10 @@ import {
 
 type Props = {
   type: FormType;
-  user?: TUser | null;
+  languageSettings?: TLanguageSetting | null;
 };
 
-const FormContainer = ({ type, user }: Props) => {
+const FormContainer = ({ type, languageSettings }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
@@ -82,7 +83,7 @@ const FormContainer = ({ type, user }: Props) => {
 
       const isUpdate = type === FormType.UPDATE;
       const resultPromise = isUpdate
-        ? languageSettingsUpdateAction(Number(user?.id) || 0, payload)
+        ? languageSettingsUpdateAction(Number(languageSettings?.id) || 0, payload)
         : languageSettingsCreateAction(payload);
 
       toast.promise(resultPromise, {
@@ -112,7 +113,7 @@ const FormContainer = ({ type, user }: Props) => {
 
   async function onDeleteConfirm() {
     startTransition(async () => {
-      const resultPromise = languageSettingsDeleteAction(Number(user?.id) ?? 0);
+      const resultPromise = languageSettingsDeleteAction(Number(languageSettings?.id) ?? 0);
 
       toast.promise(resultPromise, {
         pending: tCommon('messages.deleting', { field: t('title') })
