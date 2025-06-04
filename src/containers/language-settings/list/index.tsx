@@ -1,6 +1,7 @@
 'use client';
 
-import * as React from 'react';
+import { startTransition, useState } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   ColumnDef,
@@ -11,12 +12,15 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
+import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'react-toastify';
 
 import { TFilter, TPagination } from '@/types/common.type';
 import { TLanguageSetting } from '@/types/language-settings.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Table,
   TableBody,
@@ -26,6 +30,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import { languageSettingsDeleteAction } from '@/app/(protected)/(sidebar)/users/actions';
 
 type TProps = {
   languageSettings: {
@@ -42,6 +47,9 @@ const ListContainer = ({ languageSettings }: TProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
+  const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
+    null
+  );
 
   const columns: ColumnDef<any>[] = [
     {
@@ -51,6 +59,42 @@ const ListContainer = ({ languageSettings }: TProps) => {
     {
       accessorKey: 'status',
       header: t('status')
+    },
+    {
+      accessorKey: '',
+      header: tCommon('actions.title'),
+      cell: ({ row }) => (
+        <div className="flex items-center gap-2">
+          <Link
+            href={`/language-settings/${row.original.id}/view`}
+            onClick={e => {
+              e.stopPropagation();
+            }}>
+            <Button variant="view" size="sm">
+              <EyeIcon />
+            </Button>
+          </Link>
+          <Link
+            href={`/language-settings/${row.original.id}/edit`}
+            onClick={e => {
+              e.stopPropagation();
+            }}>
+            <Button variant="warning" size="sm">
+              <PencilIcon />
+            </Button>
+          </Link>
+
+          <Button
+            variant="destructive"
+            size="sm"
+            onClick={e => {
+              e.stopPropagation();
+              setSelectedIdForDelete(Number(row.original.id));
+            }}>
+            <TrashIcon />
+          </Button>
+        </div>
+      )
     }
   ];
 
@@ -135,7 +179,30 @@ const ListContainer = ({ languageSettings }: TProps) => {
 
     return buttons;
   };
+  async function onDeleteConfirm() {
+    if (!selectedIdForDelete) return;
+    startTransition(async () => {
+      const resultPromise = languageSettingsDeleteAction(selectedIdForDelete);
 
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.deleting', { field: t('title') })
+      });
+      const result = await resultPromise;
+
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.deleteError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
+        router.push(`/language-settings`);
+      }
+      setSelectedIdForDelete(null);
+    });
+  }
   return (
     <>
       <div className="flex justify-between">
@@ -229,6 +296,15 @@ const ListContainer = ({ languageSettings }: TProps) => {
           </div>
         </CardContent>
       </Card>
+      <ConfirmDialog
+        onConfirm={onDeleteConfirm}
+        onOpenChange={() => setSelectedIdForDelete(null)}
+        open={!!selectedIdForDelete}
+        title={tCommon('messages.confirmDeleteTitle', { field: t('title') })}
+        description={tCommon('messages.confirmDeleteDescription', {
+          field: t('title')
+        })}
+      />
     </>
   );
 };
