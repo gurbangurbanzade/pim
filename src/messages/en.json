@@ -180,5 +180,24 @@
       "active": "Active",
       "inactive": "Inactive"
     }
+  },
+  "permissions": {
+    "title": "Permission",
+    "list": "Permissions",
+    "name": "Name",
+    "description": "Description",
+    "createdAt": "Created At"
+  },
+  "language-settings": {
+    "title": "Language Settings",
+    "list": "Languages",
+    "name": "Name",
+    "status": "Status",
+    "isDefault": "Default",
+    "code": "Code",
+    "statusOptions": {
+      "active": "Active",
+      "inactive": "Inactive"
+    }
   }
 }

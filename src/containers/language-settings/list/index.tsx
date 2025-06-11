@@ -41,6 +41,7 @@ type TProps = {
 };
 
 const ListContainer = ({ languageSettings }: TProps) => {
+  console.log(languageSettings, 'languageSettings');
   const tUi = useTranslations('ui');
   const t = useTranslations('language-settings');
   const tCommon = useTranslations('common');
@@ -75,7 +76,7 @@ const ListContainer = ({ languageSettings }: TProps) => {
             </Button>
           </Link>
           <Link
-            href={`/language-settings/${row.original.id}/edit`}
+            href={`/language-settings/${row.original.code}/edit`}
             onClick={e => {
               e.stopPropagation();
             }}>
@@ -84,7 +85,7 @@ const ListContainer = ({ languageSettings }: TProps) => {
             </Button>
           </Link>
 
-          <Button
+          {/* <Button
             variant="destructive"
             size="sm"
             onClick={e => {
@@ -92,7 +93,7 @@ const ListContainer = ({ languageSettings }: TProps) => {
               setSelectedIdForDelete(Number(row.original.id));
             }}>
             <TrashIcon />
-          </Button>
+          </Button> */}
         </div>
       )
     }

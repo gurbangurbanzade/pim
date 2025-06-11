@@ -39,6 +39,8 @@ export async function get(url: string, config: RequestInit = {}) {
       },
       ...config
     });
+    console.log(response, 'response from post api');
+
     return handleResponse(response);
   } catch (error) {
     console.error('Failed to parse response body as JSON:', error);

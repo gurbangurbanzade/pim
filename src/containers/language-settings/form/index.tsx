@@ -60,9 +60,17 @@ const FormContainer = ({ type, languageSettings }: Props) => {
     name: z.string().min(1, {
       message: tValidation('required', { field: t('name') })
     }),
+    code: z.string().min(1, {
+      message: tValidation('required', { field: t('code') })
+    }),
     status: z.enum(['active', 'inactive'], {
       errorMap: () => ({
         message: tValidation('required', { field: t('status') })
+      })
+    }),
+    isDefault: z.enum(['active', 'inactive'], {
+      errorMap: () => ({
+        message: tValidation('required', { field: t('isDefault') })
       })
     })
   });
@@ -71,19 +79,26 @@ const FormContainer = ({ type, languageSettings }: Props) => {
     resolver: zodResolver(FormSchema),
     defaultValues: {
       name: '',
-      status: 'active'
+      status: 'active',
+      code: '',
+      isDefault: 'inactive'
     }
   });
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
       const payload: any = {
-        ...data
+        ...data,
+        status: data.status === 'active' ? true : false,
+        isDefault: data.isDefault === 'active' ? true : false
       };
 
       const isUpdate = type === FormType.UPDATE;
       const resultPromise = isUpdate
-        ? languageSettingsUpdateAction(Number(languageSettings?.id) || 0, payload)
+        ? languageSettingsUpdateAction(
+            Number(languageSettings?.id) || 0,
+            payload
+          )
         : languageSettingsCreateAction(payload);
 
       toast.promise(resultPromise, {
@@ -113,7 +128,9 @@ const FormContainer = ({ type, languageSettings }: Props) => {
 
   async function onDeleteConfirm() {
     startTransition(async () => {
-      const resultPromise = languageSettingsDeleteAction(Number(languageSettings?.id) ?? 0);
+      const resultPromise = languageSettingsDeleteAction(
+        Number(languageSettings?.id) ?? 0
+      );
 
       toast.promise(resultPromise, {
         pending: tCommon('messages.deleting', { field: t('title') })
@@ -194,6 +211,25 @@ const FormContainer = ({ type, languageSettings }: Props) => {
                   </FormItem>
                 )}
               />
+              <FormField
+                control={form.control}
+                disabled={isLoading}
+                name="code"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('code')} *</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={tCommon('placeholders.enter', {
+                          field: t('code')
+                        })}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
               <FormField
                 control={form.control}
@@ -202,6 +238,37 @@ const FormContainer = ({ type, languageSettings }: Props) => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('status')} *</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue
+                            placeholder={tCommon('placeholders.select', {
+                              field: t('status')
+                            })}
+                          />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {STATUS_OPTIONS.map(option => (
+                          <SelectItem key={option.value} value={option.value}>
+                            {option.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                disabled={isLoading}
+                name="isDefault"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('isDefault')} *</FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}>
