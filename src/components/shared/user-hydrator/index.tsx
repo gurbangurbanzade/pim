@@ -2,10 +2,11 @@
 
 import { useEffect } from 'react';
 
+import { TUser } from '@/types/user.type';
 import { useUser } from '@/hooks/use-user';
 
 type Props = {
-  user: any;
+  user?: TUser;
 };
 
 const UserHydrator = ({ user }: Props) => {

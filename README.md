@@ -69,7 +69,7 @@ ssh root@165.227.175.42
 
 cd /var/www/pim-fe
 git pull (if required)
-npm install (if required)
+npm install --legacy-peer-deps (if required)
 npm run build
 pm2 restart all
 ```

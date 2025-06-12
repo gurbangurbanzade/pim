@@ -3,7 +3,11 @@
 import { revalidatePath } from 'next/cache';
 
 import { TAttribute } from '@/types/attribute.type';
-import { attributeGroupsApi, attributesApi } from '@/services/api';
+import {
+  attributeGroupsApi,
+  attributesApi,
+  attributeValuesApi
+} from '@/services/api';
 
 export async function attributeCreateAction(data: TAttribute) {
   try {
@@ -108,3 +112,30 @@ export async function getAttributeGroupsWithNameAction(name: string) {
     };
   }
 }
+
+// export async function attributeValueCreateAction(data: {
+//   attributeId: number;
+// }) {
+//   try {
+//     const resp = await attributeValuesApi.create();
+//     if (resp.code === 200) {
+//       return {
+//         status: resp.status,
+//         success: true,
+//         message: resp?.data?.message,
+//         data: resp?.data
+//       };
+//     }
+//   } catch (error: any) {
+//     return {
+//       status: error?.code || 500,
+//       success: false,
+//       message:
+//         error?.data?.message ||
+//         Object.values(error?.data ?? {})
+//           .flat()
+//           .join(' '),
+//       error: error
+//     };
+//   }
+// }

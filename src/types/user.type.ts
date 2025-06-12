@@ -12,4 +12,11 @@ export type TUser = {
   status: 'active' | 'inactive';
   username: string;
   password?: string;
+  projects: {
+    id: number;
+    hasAccess: boolean;
+    image: string;
+    name: string;
+    slug: string;
+  }[];
 };

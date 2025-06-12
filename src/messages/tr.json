@@ -53,6 +53,8 @@
     "type": "Nitelik Tipi",
     "group": "Nitelik Grubu",
     "priceList": "Fiyat Listesi",
+    "attributeValue": "Nitelik Değeri",
+    "attributeValues": "Nitelik Değerleri",
     "typeOptions": {
       "text": "Text",
       "number": "Number",
