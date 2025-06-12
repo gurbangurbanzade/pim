@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Trash2Icon, XIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
@@ -56,6 +57,10 @@ const FormContainer = ({ type, attribute, attributeGroups }: Props) => {
   const t = useTranslations('attributes');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
+  const [attributeValues, setAttributeValues] = useState<
+    { id: string; name: { locale: string; value: string }[] }[]
+  >([]);
+  const [newValue, setNewValue] = useState('');
   const defaultAttributeGroupOptions =
     attributeGroups?.map(group => ({
       value: group.id || '',
@@ -231,6 +236,50 @@ const FormContainer = ({ type, attribute, attributeGroups }: Props) => {
     });
   }
 
+  const handleAddValue = () => {
+    if (newValue.trim() !== '') {
+      const newAttributeValue = {
+        id: Date.now().toString(),
+        name: settingsLocales.map(lang => ({
+          locale: lang.code,
+          value: lang.code === activeLocale ? newValue.trim() : ''
+        }))
+      };
+      setAttributeValues(prev => [...prev, newAttributeValue]);
+      setNewValue('');
+    }
+  };
+
+  const handleChangeAttributeValue = (
+    id: string,
+    locale: string,
+    value: string
+  ) => {
+    setAttributeValues(prev =>
+      prev.map(av =>
+        av.id === id
+          ? {
+              ...av,
+              name: av.name.map(n =>
+                n.locale === locale ? { ...n, value } : n
+              )
+            }
+          : av
+      )
+    );
+  };
+
+  const handleRemoveValue = (id: string) => {
+    setAttributeValues(prev => prev.filter(av => av.id !== id));
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleAddValue();
+    }
+  };
+
   useEffect(() => {
     if (!!settingsLocales?.length) {
       form.setValue('name', defaultNameValues);
@@ -362,7 +411,29 @@ const FormContainer = ({ type, attribute, attributeGroups }: Props) => {
                   </FormItem>
                 )}
               />
-
+              <FormField
+                control={form.control}
+                name="attributeGroupId"
+                render={({ field }) => (
+                  <FormItem>
+                    <AutocompleteSelect
+                      label={`${t('group')} *`}
+                      name={field.name}
+                      defaultOptions={defaultAttributeGroupOptions}
+                      defaultValue={
+                        attribute?.attributeGroup?.name?.find(
+                          n => n.locale === locale
+                        )?.value || ''
+                      }
+                      placeholder={tCommon('placeholders.search', {
+                        field: t('group')
+                      })}
+                      fetchOptions={fetchAttributeGroupOptions}
+                    />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
               <FormField
                 control={form.control}
                 name="attributeType"
@@ -392,29 +463,61 @@ const FormContainer = ({ type, attribute, attributeGroups }: Props) => {
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="attributeGroupId"
-                render={({ field }) => (
-                  <FormItem>
-                    <AutocompleteSelect
-                      label={`${t('group')} *`}
-                      name={field.name}
-                      defaultOptions={defaultAttributeGroupOptions}
-                      defaultValue={
-                        attribute?.attributeGroup?.name?.find(
-                          n => n.locale === locale
-                        )?.value || ''
-                      }
-                      placeholder={tCommon('placeholders.search', {
-                        field: t('group')
+              <div></div>
+              {form.watch('attributeType') === 'select' && (
+                <div className=" space-y-2">
+                  <FormLabel>{t('attributeValues')}</FormLabel>
+                  <div className="flex gap-2">
+                    <Input
+                      value={newValue}
+                      onChange={e => setNewValue(e.target.value)}
+                      onKeyDown={handleKeyDown}
+                      placeholder={tCommon('placeholders.enter', {
+                        field: t('attributeValue')
                       })}
-                      fetchOptions={fetchAttributeGroupOptions}
                     />
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+                    <Button type="button" onClick={handleAddValue}>
+                      {tCommon('actions.add')}
+                    </Button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 mt-4">
+                    {attributeValues.map(av => (
+                      <div
+                        key={av.id}
+                        className="flex flex-col gap-1 bg-gray-200 p-2 rounded-md w-full relative pt-4 pr-4">
+                        {settingsLocales.map(lang => (
+                          <div
+                            key={lang.code}
+                            className="flex items-center gap-2">
+                            <span className="w-16 text-sm">{lang.name}:</span>
+                            <Input
+                              className="flex-1"
+                              placeholder={`${t('attributeValue')} (${lang.name})`}
+                              value={
+                                av.name.find(n => n.locale === lang.code)
+                                  ?.value || ''
+                              }
+                              onChange={e =>
+                                handleChangeAttributeValue(
+                                  av.id,
+                                  lang.code,
+                                  e.target.value
+                                )
+                              }
+                            />
+                          </div>
+                        ))}
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveValue(av.id)}
+                          className="text-red-500 absolute right-0.5 top-0 font-bold mt-1">
+                          <Trash2Icon className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="md:col-span-2 flex justify-end">
                 <Button disabled={isLoading} type="submit" className="mt-4">

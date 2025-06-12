@@ -52,6 +52,8 @@
     "type": "Attribute Type",
     "group": "Attribute Group",
     "priceList": "Price List",
+    "attributeValue": "Attribute Value",
+    "attributeValues": "Attribute Values",
     "typeOptions": {
       "text": "Text",
       "number": "Number",

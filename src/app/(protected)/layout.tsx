@@ -2,12 +2,18 @@ import React, { PropsWithChildren } from 'react';
 import { redirect } from 'next/navigation';
 
 import { checkTokenApi } from '@/services/api';
+import UserHydrator from '@/components/shared/user-hydrator';
 
 const ProtectedLayout = async ({ children }: PropsWithChildren) => {
   try {
-    await checkTokenApi.list();
+    const response = await checkTokenApi.list();
 
-    return <>{children}</>;
+    return (
+      <>
+        {children}
+        <UserHydrator user={response.data?.user} />
+      </>
+    );
   } catch {
     redirect(
       process.env.NODE_ENV === 'development'

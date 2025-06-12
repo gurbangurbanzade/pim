@@ -53,6 +53,8 @@
     "type": "Attributtyp",
     "group": "Attributgruppe",
     "priceList": "Preisliste",
+    "attributeValue": "Attributwert",
+    "attributeValues": "Attributwerte",
     "typeOptions": {
       "text": "Text",
       "number": "Number",
