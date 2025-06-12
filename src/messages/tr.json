@@ -207,14 +207,8 @@
     "list": "Dil Listesi",
     "name": "Ad",
     "status": "Statü",
-
-    "roleName": "Rol Adı",
-    "email": "E-posta",
-    "first_name": "Ad",
-    "last_name": "Soyad",
-    "password": "Parola",
-    "createdAt": "Oluşturulma Tarihi",
-    "role": "Rol",
+    "isDefault": "Varsayılan",
+    "code": "Kod",
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif"

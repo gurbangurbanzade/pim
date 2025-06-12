@@ -1,3 +1,5 @@
+'use server';
+
 import { languageApi, languageSettingsApi } from '@/services/api';
 
 export async function languageAction() {

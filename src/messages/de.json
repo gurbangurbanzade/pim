@@ -183,5 +183,24 @@
       "active": "Aktiv",
       "inactive": "Inaktiv"
     }
+  },
+  "permissions": {
+    "title": "Berechtigung",
+    "list": "Berechtigungen",
+    "name": "Name",
+    "description": "Beschreibung",
+    "createdAt": "Erstellt am"
+  },
+  "language-settings": {
+    "title": "Spracheinstellungen",
+    "list": "Sprachen",
+    "name": "Name",
+    "status": "Status",
+    "isDefault": "Standard",
+    "code": "Code",
+    "statusOptions": {
+      "active": "Aktiv",
+      "inactive": "Inaktiv"
+    }
   }
 }
