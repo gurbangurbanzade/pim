@@ -29,7 +29,7 @@ const ListPage = async ({ searchParams }: Props) => {
     page,
     limit
   });
-
+  console.log(roles, 'roles data');
   return <ListContainer roles={roles.data} />;
 };
 
