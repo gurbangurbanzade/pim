@@ -7,19 +7,27 @@ import { formatDateWithTime } from '@/helper/date';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
+import { TPermission } from '@/types/permission.type';
 import { TRole } from '@/types/role.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { FormLabel } from '@/components/ui/form';
+import CheckboxField from '@/components/customs/checkbox-field';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import { ViewList } from '@/components/shared/view-list';
 import { roleDeleteAction } from '@/app/(protected)/(sidebar)/roles/actions';
 
 type Props = {
   role: TRole;
+  permissions?: TPermission[];
+  rolePermissions?: {
+    roleId: string;
+    permissionId: string;
+  };
 };
 
-const ViewContainer = ({ role }: Props) => {
+const ViewContainer = ({ role, permissions, rolePermissions }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
@@ -111,6 +119,25 @@ const ViewContainer = ({ role }: Props) => {
 
         <CardContent>
           <ViewList data={data} />
+          <div className="mt-3">
+            <span className="text-muted-foreground ">{t('permissions')}</span>
+            {/* <div className="grid grid-cols-12 gap-4 mt-2">
+              {permissions &&
+                permissions?.map(
+                  permission =>
+                    rolePermissions?.includes(permission.id) && (
+                      <div key={permission.id} className="col-span-4">
+                        <CheckboxField
+                          isDisabled={true}
+                          name={permission.name}
+                          label={permission.description}
+                          checked={true}
+                        />
+                      </div>
+                    )
+                )}
+            </div> */}
+          </div>
         </CardContent>
       </Card>
       <ConfirmDialog
