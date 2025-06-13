@@ -94,6 +94,17 @@
       "archived": "Archived"
     }
   },
+    "brands": {
+    "title": "Brand",
+    "list": "Brands",
+    "name": "Name",
+    "status": "Status",
+    "statusOptions": {
+      "active": "Active",
+      "inactive": "Inactive"
+    }
+  },
+
   "catalogs": {
     "title": "Catalog",
     "list": "Catalogs",
