@@ -174,7 +174,8 @@
     "id": "ID",
     "name": "Ad",
     "createdAt": "Oluşturulma Tarihi",
-    "description": "Açıklama"
+    "description": "Açıklama",
+    "permissions": "İzinler"
   },
   "users": {
     "title": "Kullanıcı",

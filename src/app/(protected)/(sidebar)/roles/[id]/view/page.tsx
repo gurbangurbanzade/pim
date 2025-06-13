@@ -2,7 +2,7 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
-import { rolesApi } from '@/services/api';
+import { permissionsApi, rolesApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 const ViewContainer = dynamic(() => import('@/containers/roles/view'), {
@@ -28,9 +28,18 @@ type Props = {
 
 const ViewPage = async ({ params }: Props) => {
   const { id } = await params;
-  const role = await rolesApi.detail(id);
+  const [role, permissions] = await Promise.all([
+    rolesApi.detail(id),
+    permissionsApi.list()
+  ]);
 
-  return <ViewContainer role={role.data} />;
+  return (
+    <ViewContainer
+      permissions={permissions?.data?.items || []}
+      rolePermissions={role?.data?.permissions || []}
+      role={role?.data?.role}
+    />
+  );
 };
 
 export default ViewPage;
