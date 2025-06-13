@@ -101,6 +101,17 @@
     "mimeType": "MIME Tipi",
     "file(s)": "Dosya(lar)"
   },
+  "brands": {
+  "title": "Marka",
+  "list": "Markalar",
+  "name": "İsim",
+  "status": "Durum",
+  "statusOptions": {
+    "active": "Aktif",
+    "inactive": "Pasif"
+  }
+}
+,
   "catalogs": {
     "title": "Katalog",
     "list": "Kataloglar",

@@ -93,6 +93,16 @@
       "archived": "Archiviert"
     }
   },
+  "brands": {
+  "title": "Marke",
+  "list": "Marken",
+  "name": "Name",
+  "status": "Status",
+  "statusOptions": {
+    "active": "Aktiv",
+    "inactive": "Inaktiv"
+  }
+},
   "catalogs": {
     "title": "Katalog",
     "list": "Kataloge",
