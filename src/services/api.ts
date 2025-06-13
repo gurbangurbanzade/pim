@@ -2,6 +2,8 @@ import { createApi } from '@/lib/api-factory';
 
 export const attributesApi = createApi('/attributes');
 
+export const attributeValuesApi = createApi('/attribute-values');
+
 export const attributeGroupsApi = createApi('/attribute-groups');
 
 export const languageApi = createApi('/languages');
@@ -23,3 +25,5 @@ export const mediasApi = createApi('/medias');
 export const usersApi = createApi('/users');
 
 export const permissionsApi = createApi('/permissions');
+
+export const brandsApi = createApi("/brands")

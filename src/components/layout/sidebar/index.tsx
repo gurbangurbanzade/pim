@@ -89,6 +89,14 @@ const menuItems: IMenuItems[] = [
       }
     ]
   },
+    {
+    name: {
+      tr: 'Markalar',
+      en: 'Brands',
+      de: 'Marken'
+    },
+    path: '/brands'
+  },
   {
     name: {
       en: 'Settings',

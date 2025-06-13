@@ -56,7 +56,6 @@ export default function DashboardLayout({
         className={`flex flex-col flex-1 ${showSidebar ? 'pl-[240px]' : ''}`}>
         <Header
           toggleSidebar={toggleSidebar}
-          isSidebarOpen={isSidebarOpen}
           className={showSidebar ? 'pl-0' : ''}
         />
         <Container className="py-4 md:py-8">{children}</Container>

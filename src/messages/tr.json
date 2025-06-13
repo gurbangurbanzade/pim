@@ -53,6 +53,8 @@
     "type": "Nitelik Tipi",
     "group": "Nitelik Grubu",
     "priceList": "Fiyat Listesi",
+    "attributeValue": "Nitelik Değeri",
+    "attributeValues": "Nitelik Değerleri",
     "typeOptions": {
       "text": "Text",
       "number": "Number",
@@ -101,6 +103,17 @@
     "mimeType": "MIME Tipi",
     "file(s)": "Dosya(lar)"
   },
+  "brands": {
+  "title": "Marka",
+  "list": "Markalar",
+  "name": "İsim",
+  "status": "Durum",
+  "statusOptions": {
+    "active": "Aktif",
+    "inactive": "Pasif"
+  }
+}
+,
   "catalogs": {
     "title": "Katalog",
     "list": "Kataloglar",

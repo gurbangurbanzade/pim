@@ -1,27 +1,19 @@
 'use client';
 
-import { use, useEffect, useState } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import {
-  getCookieByNameClientSide,
-  getCookieByNameServerSide
-} from '@/helper/auth-helper';
 import { Menu, X } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
+import { useUser } from '@/hooks/use-user';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
 const Rightbar = () => {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
-  const [projects, setProjects] = useState<any[]>([]);
-
-  useEffect(() => {
-    const data = getCookieByNameClientSide('projects');
-    setProjects(JSON.parse(data || '[]'));
-  }, []);
+  const { user } = useUser();
 
   const data = [
     {
@@ -69,8 +61,8 @@ const Rightbar = () => {
             </h2>
 
             <nav className="flex flex-col gap-[42px] overflow-y-auto border-t-[1px] border-[#c7c8cb] p-4 px-[24px]  ">
-              {projects &&
-                projects.map((item: any, index) => (
+              {user?.projects &&
+                user.projects.map((item: any, index) => (
                   <div key={index}>
                     <h3 className="text-[15px] font-bold leading-[18px] pb-[14px]">
                       {item.name}
@@ -84,7 +76,7 @@ const Rightbar = () => {
                       }>
                       <CardContent className="p-0 w-[233px] h-[175px] relative">
                         <Image
-                          src={item?.image || data[index]?.icon || ''}
+                          src={item?.image}
                           alt={item.name}
                           style={{
                             objectFit: 'cover',

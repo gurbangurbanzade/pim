@@ -53,6 +53,8 @@
     "type": "Attributtyp",
     "group": "Attributgruppe",
     "priceList": "Preisliste",
+    "attributeValue": "Attributwert",
+    "attributeValues": "Attributwerte",
     "typeOptions": {
       "text": "Text",
       "number": "Number",
@@ -93,6 +95,16 @@
       "archived": "Archiviert"
     }
   },
+  "brands": {
+  "title": "Marke",
+  "list": "Marken",
+  "name": "Name",
+  "status": "Status",
+  "statusOptions": {
+    "active": "Aktiv",
+    "inactive": "Inaktiv"
+  }
+},
   "catalogs": {
     "title": "Katalog",
     "list": "Kataloge",

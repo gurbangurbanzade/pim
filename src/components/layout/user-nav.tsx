@@ -1,14 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import {
-  deleteClientCookie,
-  getCookieByNameClientSide
-} from '@/helper/auth-helper';
+import { deleteClientCookie } from '@/helper/auth-helper';
 import { deleteCookie } from 'cookies-next';
 import { LogOut } from 'lucide-react';
 
+import { useUser } from '@/hooks/use-user';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -28,13 +25,7 @@ const getInitials = (name: string) => {
 
 const UserNav = () => {
   const router = useRouter();
-
-  const [user, setUser] = useState<{ name?: string; email?: string }>({});
-
-  useEffect(() => {
-    const data = getCookieByNameClientSide('user');
-    setUser(JSON.parse(data || '{}'));
-  }, []);
+  const { user } = useUser();
 
   const handleLogout = () => {
     deleteCookie('token', { path: '/' });
@@ -52,14 +43,18 @@ const UserNav = () => {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
           <Avatar className="h-8 w-8">
-            <AvatarFallback>{getInitials(user?.name ?? '')}</AvatarFallback>
+            <AvatarFallback>
+              {getInitials(user?.first_name ?? user?.username ?? '')}
+            </AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">{user?.name}</p>
+            <p className="text-sm font-medium leading-none">
+              {user?.first_name} {user?.last_name}
+            </p>
             <p className="text-xs leading-none text-muted-foreground">
               {user?.email}
             </p>
