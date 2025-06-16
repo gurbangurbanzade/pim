@@ -1,0 +1,148 @@
+'use client';
+
+import React, { use, useEffect, useState, useTransition } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { formatDateWithTime } from '@/helper/date';
+import { useTranslations } from 'next-intl';
+import { toast } from 'react-toastify';
+
+import { TProductFamily } from '@/types/product.type';
+import { TUser } from '@/types/user.type';
+import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import Breadcrumb from '@/components/shared/breadcrumb';
+import { ViewList } from '@/components/shared/view-list';
+import { userDeleteAction } from '@/app/(protected)/(sidebar)/language-settings/actions';
+
+type Props = {
+  productFamily: TProductFamily;
+};
+
+const ViewContainer = ({ productFamily }: Props) => {
+  const { settingsLocales } = useLanguageSettings();
+  const [activeLocale, setActiveLocale] = useState<string | null>(
+    settingsLocales?.find(l => l.isDefault)?.code || 'tr'
+  );
+  const [isLoading, startTransition] = useTransition();
+  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+  const router = useRouter();
+  const t = useTranslations('productFamilies');
+  const tCommon = useTranslations('common');
+  useEffect(() => {
+    if (!!settingsLocales?.length) {
+      setActiveLocale(
+        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
+      );
+    }
+  }, [settingsLocales]);
+  async function onDeleteConfirm() {
+    startTransition(async () => {
+      const resultPromise = userDeleteAction(Number(productFamily?.id) ?? 0);
+
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.deleting', { field: t('title') })
+      });
+      const result = await resultPromise;
+
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.deleteError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(
+          tCommon('messages.deleteSuccess', {
+            field: t('title')
+          })
+        );
+        router.push('/product-families');
+      }
+    });
+  }
+
+  const data = [
+    {
+      label: 'ID',
+      value: productFamily?.id
+    },
+    {
+      label: t('name'),
+      value: productFamily?.name.find(l => l.locale === activeLocale)?.value
+    },
+    {
+      label: t('alias'),
+      value: productFamily?.alias
+    },
+    {
+      label: tCommon('columns.createdAt'),
+      value:
+        productFamily?.createdAt && formatDateWithTime(productFamily?.createdAt)
+    },
+    {
+      label: t('status'),
+      value: productFamily?.status
+    }
+  ];
+
+  return (
+    <>
+      <Breadcrumb
+        title={tCommon('actions.viewField', { field: t('title') })}
+        items={[
+          { label: t('list'), href: '/users' },
+          { label: t('title'), href: '#' }
+        ]}
+      />
+
+      <Card className="pt-4">
+        <CardHeader>
+          <div className="flex items-center justify-end gap-3">
+            <Link href={`/product-families/${productFamily?.id}/edit`}>
+              <Button variant="warning">
+                {tCommon('actions.update', {
+                  field: t('title')
+                })}
+              </Button>
+            </Link>
+            <Button
+              variant="destructive"
+              onClick={() => setIsDeleteConfirmOpen(true)}>
+              {tCommon('actions.delete', {
+                field: t('title')
+              })}
+            </Button>
+            <Link href={`/product-families`}>
+              <Button variant="outline">
+                {tCommon('actions.returnToList', {
+                  field: t('title')
+                })}
+              </Button>
+            </Link>
+          </div>
+        </CardHeader>
+
+        <CardContent>
+          <ViewList data={data} />
+        </CardContent>
+      </Card>
+      <ConfirmDialog
+        onConfirm={onDeleteConfirm}
+        onOpenChange={setIsDeleteConfirmOpen}
+        open={isDeleteConfirmOpen}
+        title={tCommon('messages.confirmDeleteTitle', {
+          field: t('title')
+        })}
+        description={tCommon('messages.confirmDeleteDescription', {
+          field: t('title')
+        })}
+      />
+    </>
+  );
+};
+
+export default ViewContainer;

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useTransition } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { formatDateWithTime } from '@/helper/date';
 import {
@@ -12,7 +13,7 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
-import { TrashIcon } from 'lucide-react';
+import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
@@ -98,12 +99,33 @@ const ListContainer = ({ data }: Props) => {
       accessorKey: '',
       header: tCommon('actions.title'),
       cell: ({ row }) => (
-        <div>
+        <div className="flex items-center gap-2">
+          <Link
+            href={`/product-families/${row.original.id}/view`}
+            onClick={e => {
+              e.stopPropagation();
+            }}>
+            <Button variant="view" size="sm">
+              <EyeIcon />
+            </Button>
+          </Link>
+          <Link
+            href={`/product-families/${row.original.id}/edit`}
+            onClick={e => {
+              e.stopPropagation();
+            }}>
+            <Button variant="warning" size="sm">
+              <PencilIcon />
+            </Button>
+          </Link>
+
           <Button
-            disabled={isLoading}
             variant="destructive"
             size="sm"
-            onClick={() => setSelectedIdForDelete(row.original.id)}>
+            onClick={e => {
+              e.stopPropagation();
+              setSelectedIdForDelete(Number(row.original.id));
+            }}>
             <TrashIcon />
           </Button>
         </div>

@@ -94,7 +94,7 @@
       "archived": "Archived"
     }
   },
-    "brands": {
+  "brands": {
     "title": "Brand",
     "list": "Brands",
     "name": "Name",
@@ -134,6 +134,9 @@
     "minOneRequired": "At least one {field} is required"
   },
   "common": {
+    "columns": {
+      "createdAt": "Created At"
+    },
     "messages": {
       "updating": "Updating {field}",
       "creating": "Creating {field}",
