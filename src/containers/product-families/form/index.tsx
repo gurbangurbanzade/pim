@@ -10,6 +10,7 @@ import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
 import { TAttribute } from '@/types/attribute.type';
+import { FormType } from '@/types/enums/common';
 import { TProductFamily } from '@/types/product.type';
 import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
@@ -31,10 +32,11 @@ import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/at
 import { productFamilyCreateAction } from '@/app/(protected)/(sidebar)/product-families/actions';
 
 type Props = {
-  attributeGroups: TAttribute[];
-  productFamily: TProductFamily | null;
+  type?: FormType;
+  attributeGroups?: TAttribute[];
+  productFamily?: TProductFamily | null;
 };
-const FormContainer = ({ attributeGroups, productFamily }: Props) => {
+const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
   const { locale } = useLanguage();
   const { settingsLocales } = useLanguageSettings();
   const [isLoading, startTransition] = useTransition();

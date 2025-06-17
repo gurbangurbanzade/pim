@@ -15,7 +15,7 @@ import {
 import { useTranslations } from 'next-intl';
 
 import { TFilter, TPagination } from '@/types/common.type';
-import { TPermission } from '@/types/permissions.type';
+import { TPermission } from '@/types/permission.type';
 import { TPrice } from '@/types/price.type';
 import { TRole } from '@/types/role.type';
 import { Button } from '@/components/ui/button';
