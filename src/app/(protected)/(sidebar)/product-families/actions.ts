@@ -3,9 +3,11 @@
 import { revalidatePath } from 'next/cache';
 
 import { TProductFamily } from '@/types/product.type';
-import { productFamiliesApi } from '@/services/api';
+import { productFamiliesApi, productsApi } from '@/services/api';
 
-export async function productFamilyCreateAction(data: TProductFamily) {
+export async function productFamilyCreateAction(
+  data: Omit<TProductFamily, 'id'>
+) {
   try {
     const resp = await productFamiliesApi.create(data);
     if (resp.code === 200) {

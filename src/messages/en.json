@@ -43,6 +43,28 @@
     "resetErrorDetail": "An error occurred during password reset:",
     "resetErrorLog": "Password reset error:"
   },
+  "products": {
+    "title": "Product",
+    "list": "Products",
+    "alias": "Alias",
+    "name": "Name",
+    "status": "Status",
+    "sku": "SKU",
+    "price": "Price",
+    "sale": "Sale",
+    "description": "Description",
+    "taxRate": "Tax Rate",
+    "brand": "Brand",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At",
+    "productFamily": "Product Family",
+    "priceList": "Price List",
+    "statusOptions": {
+      "active": "Active",
+      "draft": "Draft",
+      "archived": "Archived"
+    }
+  },
   "attributes": {
     "title": "Attribute",
     "list": "Attributes",
@@ -120,6 +142,8 @@
   },
   "validation": {
     "required": "{field} is required",
+    "min": "{field} must be at least {value}",
+    "max": "{field} must be at most {value}",
     "minOneRequired": "At least one {field} is required"
   },
   "common": {

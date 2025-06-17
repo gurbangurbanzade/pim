@@ -1,5 +1,45 @@
+export type TProduct = {
+  id: number;
+  name: {
+    value: string;
+    locale: string;
+  }[];
+  description: {
+    value: string;
+    locale: string;
+  }[];
+  sku: string;
+  status: 'active' | 'draft' | 'archived';
+  prices: TPrice[];
+  brandId?: number;
+  familyId?: number;
+  brand?: TBrand;
+  family?: TProductFamily;
+};
+
+export type TPrice = {
+  currencyCode: string;
+  price: number;
+  priceType: 'regular' | 'sale';
+  taxRate: number;
+  priceList?: TPriceList;
+};
+
+export type TBrand = {
+  id: number;
+  name: string;
+  createdAt: string;
+  status?: 'active' | 'draft' | 'archived' | null;
+};
+export type TPriceList = {
+  id: number;
+  name: string;
+  createdAt: string;
+  status: 'active' | 'draft' | 'archived';
+};
+
 export type TProductFamily = {
-  id?: number;
+  id: number;
   alias: string;
   status: 'active' | 'draft' | 'archived';
   name: {

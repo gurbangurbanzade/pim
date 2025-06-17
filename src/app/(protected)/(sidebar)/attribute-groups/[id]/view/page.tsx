@@ -17,7 +17,9 @@ export async function generateMetadata() {
   const t = await getTranslations('attributeGroups');
 
   return {
-    title: `${t('title')} ${tCommon('actions.view')}`
+    title: tCommon('actions.viewField', {
+      field: t('title')
+    })
   };
 }
 

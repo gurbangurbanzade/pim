@@ -44,6 +44,28 @@
     "resetErrorDetail": "Şifre sıfırlama sırasında bir hata oluştu:",
     "resetErrorLog": "Şifre sıfırlama hatası:"
   },
+  "products": {
+    "title": "Ürün",
+    "list": "Ürünler",
+    "alias": "Alias",
+    "name": "Ad",
+    "status": "Statü",
+    "sku": "SKU",
+    "price": "Fiyat",
+    "sale": "İndirimli",
+    "description": "Açıklama",
+    "taxRate": "Vergi Oranı",
+    "brand": "Marka",
+    "createdAt": "Oluşturulma Tarihi",
+    "updatedAt": "Güncellenme Tarihi",
+    "productFamily": "Ürün Ailesi",
+    "priceList": "Fiyat Listesi",
+    "statusOptions": {
+      "active": "Aktif",
+      "draft": "Taslak",
+      "archived": "Arşivlenmiş"
+    }
+  },
   "attributes": {
     "title": "Nitelik",
     "list": "Nitelikler",
@@ -129,6 +151,8 @@
   },
   "validation": {
     "required": "{field} alanı zorunludur",
+    "min": "{field} alanı en az {value} olmalıdır",
+    "max": "{field} alanı en fazla {value} olmalıdır",
     "minOneRequired": "{field} alanı en az bir tane zorunludur"
   },
   "common": {

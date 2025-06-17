@@ -1,5 +1,11 @@
 import { createApi } from '@/lib/api-factory';
 
+export const productsApi = createApi('/products');
+
+export const currenciesApi = createApi('/currencies');
+
+export const brandsApi = createApi('/brands');
+
 export const attributesApi = createApi('/attributes');
 
 export const attributeValuesApi = createApi('/attribute-values');
