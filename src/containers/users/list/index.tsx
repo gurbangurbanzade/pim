@@ -33,7 +33,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import { userDeleteAction } from '@/app/(protected)/(sidebar)/language-settings/actions';
+import { userDeleteAction } from '@/app/(protected)/(sidebar)/users/actions';
 
 import CatalogsFilter from '../filter';
 import UsersFilter from '../filter';

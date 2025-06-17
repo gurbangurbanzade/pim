@@ -15,7 +15,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import { ViewList } from '@/components/shared/view-list';
-import { userDeleteAction } from '@/app/(protected)/(sidebar)/language-settings/actions';
+import { userDeleteAction } from '@/app/(protected)/(sidebar)/users/actions';
 
 type Props = {
   productFamily: TProductFamily;

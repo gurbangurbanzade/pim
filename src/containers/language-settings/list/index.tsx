@@ -30,7 +30,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import { languageSettingsDeleteAction } from '@/app/(protected)/(sidebar)/users/actions';
+import { languageSettingsDeleteAction } from '@/app/(protected)/(sidebar)/language-settings/actions';
 
 type TProps = {
   languageSettings: {
@@ -41,7 +41,6 @@ type TProps = {
 };
 
 const ListContainer = ({ languageSettings }: TProps) => {
-
   const tUi = useTranslations('ui');
   const t = useTranslations('language-settings');
   const tCommon = useTranslations('common');
