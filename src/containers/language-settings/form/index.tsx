@@ -11,7 +11,6 @@ import { z } from 'zod';
 import { FormType } from '@/types/enums/common';
 import { TLanguageSetting } from '@/types/language-settings.type';
 import { TRole } from '@/types/role.type';
-import { TUser } from '@/types/user.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -36,7 +35,7 @@ import {
   languageSettingsCreateAction,
   languageSettingsDeleteAction,
   languageSettingsUpdateAction
-} from '@/app/(protected)/(sidebar)/users/actions';
+} from '@/app/(protected)/(sidebar)/language-settings/actions';
 
 type Props = {
   type: FormType;
@@ -86,14 +85,17 @@ const FormContainer = ({ type, languageSettings }: Props) => {
   });
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
+    console.log(data, 'data');
     startTransition(async () => {
       const payload: any = {
         ...data,
         status: data.status === 'active' ? true : false,
         isDefault: data.isDefault === 'active' ? true : false
       };
+      console.log(payload, 'payload');
 
       const isUpdate = type === FormType.UPDATE;
+      console.log(isUpdate, 'isUpdate');
       const resultPromise = isUpdate
         ? languageSettingsUpdateAction(
             Number(languageSettings?.id) || 0,
@@ -108,6 +110,7 @@ const FormContainer = ({ type, languageSettings }: Props) => {
       });
 
       const result = await resultPromise;
+      console.log(result, 'result');
       if (!result?.success) {
         toast.error(
           result?.message ||
@@ -121,7 +124,7 @@ const FormContainer = ({ type, languageSettings }: Props) => {
             ? tCommon('messages.updateSuccess', { field: t('title') })
             : tCommon('messages.createSuccess', { field: t('title') })
         );
-        if (!isUpdate) router.push('/users');
+        if (!isUpdate) router.push('/language-settings');
       }
     });
   };
@@ -150,7 +153,7 @@ const FormContainer = ({ type, languageSettings }: Props) => {
             field: t('title')
           })
         );
-        router.push('/users');
+        router.push('/language-settings');
       }
     });
   }
@@ -172,7 +175,7 @@ const FormContainer = ({ type, languageSettings }: Props) => {
       <Card className="pt-4">
         <CardHeader>
           <div className="flex items-center justify-end gap-3">
-            <Button variant="outline" onClick={() => router.push('/users')}>
+            <Button variant="outline" onClick={() => router.push('/language-settings')}>
               {tCommon('actions.back')}
             </Button>
             {type === FormType.UPDATE && (

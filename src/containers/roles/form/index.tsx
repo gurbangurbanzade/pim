@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useTransition } from 'react';
+import React, { useEffect, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
@@ -9,6 +9,7 @@ import { toast } from 'react-toastify';
 import { z } from 'zod';
 
 import { FormType } from '@/types/enums/common';
+import { TPermission } from '@/types/permission.type';
 import { TRole } from '@/types/role.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -23,6 +24,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import CheckboxField from '@/components/customs/checkbox-field';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
   priceListCreateAction,
@@ -38,15 +40,29 @@ import {
 type Props = {
   type: FormType;
   role?: TRole | null;
+  permissions?: TPermission[];
+  rolePermissions?: {
+    roleId: string;
+    permissionId: string;
+  };
 };
 
-const RoleFormContainer = ({ type, role }: Props) => {
+const RoleFormContainer = ({
+  type,
+  role,
+  permissions,
+  rolePermissions
+}: Props) => {
+  console.log(role, 'role');
+  console.log(permissions, 'permissions');
+  console.log(rolePermissions, 'rolePermissions');
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('roles');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
+  const [selectedPermissions, setSelectedPermissions] = useState<string[]>([]);
 
   const FormSchema = z.object({
     name: z.string().min(1, {
@@ -67,7 +83,10 @@ const RoleFormContainer = ({ type, role }: Props) => {
     startTransition(async () => {
       const payload: TRole = {
         description: data.description,
-        name: data.name
+        name: data.name,
+        permissions: selectedPermissions?.map(permissionId =>
+          Number(permissionId)
+        )
       };
 
       const isUpdate = type === FormType.UPDATE;
@@ -126,6 +145,18 @@ const RoleFormContainer = ({ type, role }: Props) => {
       }
     });
   }
+  const handleCheckboxChange = (permissionAlias: string, checked: boolean) => {
+    setSelectedPermissions(prev =>
+      checked
+        ? [...prev, permissionAlias]
+        : prev.filter(alias => alias !== permissionAlias)
+    );
+  };
+  // useEffect(() => {
+  //   if (rolePermissions) {
+  //     setSelectedPermissions();
+  //   }
+  // }, [role]);
 
   return (
     <>
@@ -202,6 +233,27 @@ const RoleFormContainer = ({ type, role }: Props) => {
                   </FormItem>
                 )}
               />
+              <div className="md:col-span-2">
+                <FormLabel>{t('permissions')} *</FormLabel>
+                <div className="grid grid-cols-12 gap-4 mt-2">
+                  {permissions &&
+                    permissions?.map(permission => (
+                      <div key={permission.id} className="col-span-4">
+                        <CheckboxField
+                          // isDisabled={mode === PageMode.DETAIL}
+                          name={permission.name}
+                          label={permission.description}
+                          checked={selectedPermissions.includes(
+                            `${permission.id}`
+                          )}
+                          onChange={checked =>
+                            handleCheckboxChange(`${permission.id}`, checked)
+                          }
+                        />
+                      </div>
+                    ))}
+                </div>
+              </div>
 
               <div className="md:col-span-2 flex justify-end">
                 <Button disabled={isLoading} type="submit" className="mt-4">

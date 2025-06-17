@@ -10,6 +10,7 @@ import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
 import { TAttribute } from '@/types/attribute.type';
+import { FormType } from '@/types/enums/common';
 import { TProductFamily } from '@/types/product.type';
 import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
@@ -31,9 +32,11 @@ import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/at
 import { productFamilyCreateAction } from '@/app/(protected)/(sidebar)/product-families/actions';
 
 type Props = {
-  attributeGroups: TAttribute[];
+  type?: FormType;
+  attributeGroups?: TAttribute[];
+  productFamily?: TProductFamily | null;
 };
-const FormContainer = ({ attributeGroups }: Props) => {
+const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
   const { locale } = useLanguage();
   const { settingsLocales } = useLanguageSettings();
   const [isLoading, startTransition] = useTransition();
@@ -93,7 +96,8 @@ const FormContainer = ({ attributeGroups }: Props) => {
   const defaultNameValues = useMemo(() => {
     return settingsLocales.reduce(
       (acc, lang) => {
-        acc[lang.code] = '';
+        acc[lang.code] =
+          productFamily?.name?.find(n => n.locale === lang.code)?.value || '';
         return acc;
       },
       {} as Record<string, string>
@@ -104,8 +108,8 @@ const FormContainer = ({ attributeGroups }: Props) => {
     resolver: zodResolver(FormSchema),
     defaultValues: {
       name: defaultNameValues,
-      alias: '',
-      status: 'active',
+      alias: productFamily?.alias || '',
+      status: productFamily?.status || 'active',
       attributeGroups: [
         {
           id: 0,

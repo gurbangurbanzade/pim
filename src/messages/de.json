@@ -117,6 +117,16 @@
       "archived": "Archiviert"
     }
   },
+  "brands": {
+    "title": "Marke",
+    "list": "Marken",
+    "name": "Name",
+    "status": "Status",
+    "statusOptions": {
+      "active": "Aktiv",
+      "inactive": "Inaktiv"
+    }
+  },
   "catalogs": {
     "title": "Katalog",
     "list": "Kataloge",
@@ -148,6 +158,9 @@
     "minOneRequired": "Mindestens ein {field} ist erforderlich"
   },
   "common": {
+    "columns": {
+      "createdAt": "Erstellt am"
+    },
     "messages": {
       "updating": "{field} wird aktualisiert",
       "creating": "{field} wird erstellt",

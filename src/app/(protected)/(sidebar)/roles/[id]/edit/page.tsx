@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
 import { FormType } from '@/types/enums/common';
-import { rolesApi } from '@/services/api';
+import { permissionsApi, rolesApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 const FormContainer = dynamic(() => import('@/containers/roles/form'), {
@@ -29,9 +29,19 @@ type Props = {
 
 const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
-  const role = await rolesApi.detail(id);
+  const [role, permissions] = await Promise.all([
+    rolesApi.detail(id),
+    permissionsApi.list()
+  ]);
 
-  return <FormContainer type={FormType.UPDATE} role={role.data} />;
+  return (
+    <FormContainer
+      type={FormType.UPDATE}
+      role={role?.data?.role}
+      permissions={permissions?.data?.items || []}
+      rolePermissions={role?.data?.permissions || []}
+    />
+  );
 };
 
 export default UpdatePage;

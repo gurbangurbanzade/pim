@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
+import { FormType } from '@/types/enums/common';
 import Spinner from '@/components/shared/spinner';
 
 import { getAttributeGroupsWithNameAction } from '../../attributes/actions';
@@ -28,7 +29,12 @@ export async function generateMetadata(): Promise<Metadata> {
 const CreatePage = async () => {
   const attributeGroups = await getAttributeGroupsWithNameAction('');
 
-  return <FormContainer attributeGroups={attributeGroups?.data?.items} />;
+  return (
+    <FormContainer
+      type={FormType.CREATE}
+      attributeGroups={attributeGroups?.data?.items}
+    />
+  );
 };
 
 export default CreatePage;

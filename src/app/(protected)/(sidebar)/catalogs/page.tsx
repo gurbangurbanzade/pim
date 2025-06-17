@@ -62,6 +62,7 @@ const CatalogsPage = async ({ searchParams }: Props) => {
   ]);
 
   return (
+ 
     <ListContainer
       priceLists={priceLists?.data?.items || []}
       catalogs={catalogs.data}

@@ -33,7 +33,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import { userDeleteAction } from '@/app/(protected)/(sidebar)/language-settings/actions';
+import { userDeleteAction } from '@/app/(protected)/(sidebar)/users/actions';
 
 import CatalogsFilter from '../filter';
 import UsersFilter from '../filter';
@@ -247,7 +247,9 @@ const ListContainer = ({ users, roles }: TProps) => {
         </Button>
       </div>
       <Card>
-        <CardHeader>{/* <UsersFilter roles={roles} /> */}</CardHeader>
+        <CardHeader>
+          <UsersFilter roles={roles} />
+        </CardHeader>
         <CardContent>
           <div className="rounded-md border">
             <Table>

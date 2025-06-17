@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
 import { FormType } from '@/types/enums/common';
+import { permissionsApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 const FormContainer = dynamic(() => import('@/containers/roles/form'), {
@@ -21,7 +22,13 @@ export async function generateMetadata() {
 }
 
 const CreatePage = async () => {
-  return <FormContainer type={FormType.CREATE} />;
+  const permissions = await permissionsApi.list();
+  return (
+    <FormContainer
+      permissions={permissions?.data?.items || []}
+      type={FormType.CREATE}
+    />
+  );
 };
 
 export default CreatePage;

@@ -125,6 +125,17 @@
     "mimeType": "MIME Tipi",
     "file(s)": "Dosya(lar)"
   },
+  "brands": {
+  "title": "Marka",
+  "list": "Markalar",
+  "name": "İsim",
+  "status": "Durum",
+  "statusOptions": {
+    "active": "Aktif",
+    "inactive": "Pasif"
+  }
+}
+,
   "catalogs": {
     "title": "Katalog",
     "list": "Kataloglar",
@@ -200,7 +211,8 @@
     "id": "ID",
     "name": "Ad",
     "createdAt": "Oluşturulma Tarihi",
-    "description": "Açıklama"
+    "description": "Açıklama",
+    "permissions": "İzinler"
   },
   "users": {
     "title": "Kullanıcı",
