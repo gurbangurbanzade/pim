@@ -20,40 +20,31 @@ type Props = {
   searchParams: Promise<{
     page?: string;
     limit?: string;
-    id?: string;
-    ids?: string;
-    status?: string;
-    name?: string;
-    include?: string;
-    priceListId?: string;
-    externalChannelId?: string;
-    alias?: string;
+    username?: string;
+    firstName?: string;
+    lastName?: string;
+    email?: string;
+    roleId?: string;
   }>;
 };
 const ListPage = async ({ searchParams }: Props) => {
   const {
     page = 1,
     limit = 10,
-    name = '',
-    alias = '',
-    status = '',
-    id = '',
-    ids = '',
-    include = '',
-    priceListId = '',
-    externalChannelId = ''
+    username = '',
+    firstName = '',
+    lastName = '',
+    email = '',
+    roleId = ''
   } = await searchParams;
   const filter = {
     page,
-    name,
-    alias,
-    status,
-    id,
-    ids,
-    include,
-    priceListId,
-    externalChannelId,
-    limit
+    limit,
+    username,
+    firstName,
+    lastName,
+    email,
+    roleId
   };
   const [users, roles] = await Promise.all([
     usersApi.list(filter),

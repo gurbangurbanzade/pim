@@ -25,21 +25,23 @@ type TProps = {
 };
 const UsersFilter = ({ roles }: TProps) => {
   const tCommon = useTranslations('common');
-  const t = useTranslations('catalogs');
+  const t = useTranslations('users');
   const searchParams = useSearchParams();
   const router = useRouter();
   const form = useForm({
     defaultValues: {
-      name: searchParams.get('name') || '',
-      status: searchParams.get('status') || '',
-      priceListId: searchParams.get('priceListId') || ''
+      username: searchParams.get('username') || '',
+      firstName: searchParams.get('firstName') || '',
+      lastName: searchParams.get('lastName') || '',
+      email: searchParams.get('email') || '',
+      roleId: searchParams.get('roleId') || ''
     }
   });
 
   function onSubmit(data: any) {
     const params = new URLSearchParams();
 
-    ['name', 'status', 'priceListId'].forEach(param => {
+    ['username', 'firstName', 'lastName', 'email', 'roleId'].forEach(param => {
       if (data[param]) {
         params.append(param, data[param]);
       }
@@ -53,11 +55,6 @@ const UsersFilter = ({ roles }: TProps) => {
     router.push('/users');
   }
 
-  const STATUS_OPTIONS = [
-    { value: 'active', label: t('statusOptions.active') },
-    { value: 'inactive', label: t('statusOptions.inactive') }
-  ];
-
   return (
     <div className="grid grid-cols-[1fr,140px] gap-x-6 items-end">
       <Form {...form}>
@@ -67,13 +64,13 @@ const UsersFilter = ({ roles }: TProps) => {
           className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
           <FormField
             control={form.control}
-            name="name"
+            name="username"
             render={({ field }) => (
               <FormItem>
                 <FormControl>
                   <Input
                     placeholder={tCommon('placeholders.enter', {
-                      field: t('name')
+                      field: t('username')
                     })}
                     {...field}
                   />
@@ -83,33 +80,56 @@ const UsersFilter = ({ roles }: TProps) => {
           />
           <FormField
             control={form.control}
-            name="status"
+            name="firstName"
             render={({ field }) => (
               <FormItem>
-                <Select onValueChange={field.onChange} value={field.value}>
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue
-                        placeholder={tCommon('placeholders.select', {
-                          field: t('status')
-                        })}
-                      />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {STATUS_OPTIONS.map(option => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <FormControl>
+                  <Input
+                    placeholder={tCommon('placeholders.enter', {
+                      field: t('first_name')
+                    })}
+                    {...field}
+                  />
+                </FormControl>
               </FormItem>
             )}
           />
           <FormField
             control={form.control}
-            name="priceListId"
+            name="lastName"
+            render={({ field }) => (
+              <FormItem>
+                <FormControl>
+                  <Input
+                    placeholder={tCommon('placeholders.enter', {
+                      field: t('last_name')
+                    })}
+                    {...field}
+                  />
+                </FormControl>
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem>
+                <FormControl>
+                  <Input
+                    placeholder={tCommon('placeholders.enter', {
+                      field: t('email')
+                    })}
+                    {...field}
+                  />
+                </FormControl>
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="roleId"
             render={({ field }) => (
               <FormItem>
                 <Select
@@ -119,7 +139,7 @@ const UsersFilter = ({ roles }: TProps) => {
                     <SelectTrigger>
                       <SelectValue
                         placeholder={tCommon('placeholders.select', {
-                          field: t('priceList')
+                          field: t('role')
                         })}
                       />
                     </SelectTrigger>

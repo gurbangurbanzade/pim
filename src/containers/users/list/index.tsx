@@ -247,7 +247,9 @@ const ListContainer = ({ users, roles }: TProps) => {
         </Button>
       </div>
       <Card>
-        <CardHeader>{/* <UsersFilter roles={roles} /> */}</CardHeader>
+        <CardHeader>
+          <UsersFilter roles={roles} />
+        </CardHeader>
         <CardContent>
           <div className="rounded-md border">
             <Table>
