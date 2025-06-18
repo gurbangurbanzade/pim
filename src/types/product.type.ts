@@ -7,9 +7,10 @@ export type TProductFamily = {
     value: string;
     locale: string;
   }[];
-  attributeGroups?: {
+  attributeGroups: {
     id: number;
     isAttributeRequired: boolean;
+    alias?: string;
   }[];
 
   // attributeGroupId?: number;
