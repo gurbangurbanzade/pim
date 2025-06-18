@@ -30,9 +30,9 @@ const ViewProduct = ({ product }: Props) => {
   const t = useTranslations('products');
   const tCommon = useTranslations('common');
 
-  const name = product.name?.find(n => n.locale === activeLocale)?.value;
+  const name = product.name?.find(n => n?.locale === activeLocale)?.value;
   const description = product.description?.find(
-    d => d.locale === activeLocale
+    d => d?.locale === activeLocale
   )?.value;
   console.log('product', product);
 

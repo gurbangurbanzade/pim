@@ -4,8 +4,6 @@ export const productsApi = createApi('/products');
 
 export const currenciesApi = createApi('/currencies');
 
-export const brandsApi = createApi('/brands');
-
 export const attributesApi = createApi('/attributes');
 
 export const attributeValuesApi = createApi('/attribute-values');
@@ -32,4 +30,4 @@ export const usersApi = createApi('/users');
 
 export const permissionsApi = createApi('/permissions');
 
-export const brandsApi = createApi("/brands")
+export const brandsApi = createApi('/brands');

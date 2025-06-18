@@ -18,6 +18,16 @@ export type TAttribute = {
   attributeGroup?: TAttributeGroup;
 };
 
+export type TAttributeValue = {
+  id: number;
+  value: {
+    value: string;
+    locale: string;
+  }[];
+  entityType: string;
+  entityId: number;
+};
+
 export type TAttributeGroup = {
   id?: number;
   name: {
