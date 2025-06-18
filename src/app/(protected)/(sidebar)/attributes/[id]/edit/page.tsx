@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
 import { FormType } from '@/types/enums/common';
-import { attributesApi } from '@/services/api';
+import { attributesApi, attributeValuesApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 import { getAttributeGroupsWithNameAction } from '../../actions';
@@ -33,14 +33,21 @@ type Props = {
 const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
   const attribute = await attributesApi.detail(id);
-  const attributeGroups = await getAttributeGroupsWithNameAction(
-    attribute?.data?.attributeGroup?.name?.[0]?.value || ''
-  );
+  const [attributeGroups, attributeValues] = await Promise.all([
+    getAttributeGroupsWithNameAction(
+      attribute?.data?.attributeGroup?.name?.[0]?.value || ''
+    ),
+    attributeValuesApi.list({
+      attributeId: id,
+      limit: 100
+    })
+  ]);
 
   return (
     <FormContainer
       type={FormType.UPDATE}
       attribute={attribute.data}
+      attributeValues={attributeValues?.data?.items}
       attributeGroups={attributeGroups?.data?.items}
     />
   );

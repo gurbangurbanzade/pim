@@ -44,6 +44,28 @@
     "resetErrorDetail": "Beim Zurücksetzen des Passworts ist ein Fehler aufgetreten:",
     "resetErrorLog": "Fehler beim Zurücksetzen des Passworts:"
   },
+  "products": {
+    "title": "Produkt",
+    "list": "Produkte",
+    "alias": "Alias",
+    "name": "Name",
+    "status": "Status",
+    "sku": "SKU",
+    "price": "Preis",
+    "sale": "Angebot",
+    "description": "Beschreibung",
+    "taxRate": "Steuersatz",
+    "brand": "Marke",
+    "createdAt": "Erstellungsdatum",
+    "updatedAt": "Aktualisierungsdatum",
+    "productFamily": "Produktfamilie",
+    "priceList": "Preisliste",
+    "statusOptions": {
+      "active": "Aktiv",
+      "draft": "Entwurf",
+      "archived": "Archiviert"
+    }
+  },
   "attributes": {
     "title": "Attribut",
     "list": "Attribute",
@@ -131,6 +153,8 @@
   },
   "validation": {
     "required": "{field} ist erforderlich",
+    "min": "{field} muss mindestens {value} sein",
+    "max": "{field} darf höchstens {value} sein",
     "minOneRequired": "Mindestens ein {field} ist erforderlich"
   },
   "common": {
@@ -141,11 +165,14 @@
       "updating": "{field} wird aktualisiert",
       "creating": "{field} wird erstellt",
       "deleting": "{field} wird gelöscht",
+      "adding": "{field} wird hinzugefügt",
       "updateSuccess": "{field} wurde aktualisiert",
       "createSuccess": "{field} wurde erstellt",
+      "addSuccess": "{field} wurde hinzugefügt",
       "deleteSuccess": "{field} wurde gelöscht",
       "updateError": "Fehler beim Aktualisieren von {field}",
       "createError": "Fehler beim Erstellen von {field}",
+      "addError": "Fehler beim Hinzufügen von {field}",
       "deleteError": "Fehler beim Löschen von {field}",
       "fetchError": "Fehler beim Abrufen von {field}",
       "confirmDeleteTitle": "{field} löschen?",

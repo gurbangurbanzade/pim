@@ -138,7 +138,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
         value: value?.trim() !== '' ? value : defaultValue
       }));
 
-      const payload: TProductFamily = {
+      const payload: Omit<TProductFamily, 'id'> = {
         alias: data.alias,
         status: data.status,
         name: nameArray,
