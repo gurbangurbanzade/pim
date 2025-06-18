@@ -33,7 +33,7 @@ export async function productFamilyCreateAction(
 }
 export async function productFamilyUpdateAction(
   id: number,
-  data: TProductFamily
+  data: Omit<TProductFamily, 'id'>
 ) {
   try {
     const resp = await productFamiliesApi.update(id, data);
