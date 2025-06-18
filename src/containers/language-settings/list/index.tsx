@@ -41,6 +41,7 @@ type TProps = {
 };
 
 const ListContainer = ({ languageSettings }: TProps) => {
+  console.log(languageSettings, 'languageSettings');
   const tUi = useTranslations('ui');
   const t = useTranslations('language-settings');
   const tCommon = useTranslations('common');
@@ -66,7 +67,7 @@ const ListContainer = ({ languageSettings }: TProps) => {
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
           <Link
-            href={`/language-settings/${row.original.id}/view`}
+            href={`/language-settings/${row.original.code}/view`}
             onClick={e => {
               e.stopPropagation();
             }}>
@@ -250,7 +251,9 @@ const ListContainer = ({ languageSettings }: TProps) => {
                       data-state={row.getIsSelected() && 'selected'}
                       onClick={e => {
                         e.stopPropagation();
-                        router.push(`/language-settings/${row.original.id}`);
+                        router.push(
+                          `/language-settings/${row.original.code}/view`
+                        );
                       }}>
                       {row.getVisibleCells().map(cell => (
                         <TableCell key={cell.id}>

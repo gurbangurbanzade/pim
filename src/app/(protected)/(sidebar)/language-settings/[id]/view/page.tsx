@@ -1,0 +1,39 @@
+import React from 'react';
+import dynamic from 'next/dynamic';
+import { getTranslations } from 'next-intl/server';
+
+import { languageSettingsApi, permissionsApi, rolesApi } from '@/services/api';
+import Spinner from '@/components/shared/spinner';
+
+const ViewContainer = dynamic(
+  () => import('@/containers/language-settings/view'),
+  {
+    loading: () => <Spinner />
+  }
+);
+
+export async function generateMetadata() {
+  const tCommon = await getTranslations('common');
+  const t = await getTranslations('language-settings');
+
+  return {
+    title: tCommon('actions.update', {
+      field: t('title')
+    })
+  };
+}
+
+type Props = {
+  params: Promise<{
+    id: string;
+  }>;
+};
+
+const ViewPage = async ({ params }: Props) => {
+  const { id } = await params;
+  const languageSettings = await languageSettingsApi.detail(id);
+  console.log(languageSettings, 'languageSettings');
+  return <ViewContainer languageSettings={languageSettings?.data} />;
+};
+
+export default ViewPage;

@@ -34,6 +34,8 @@ import {
 import Breadcrumb from '@/components/shared/breadcrumb';
 import { roleDeleteAction } from '@/app/(protected)/(sidebar)/roles/actions';
 
+import RolesFilter from '../filter';
+
 type TProps = {
   roles: {
     items: TRole[];
@@ -227,7 +229,9 @@ const ListContainer = ({ roles }: TProps) => {
         </Button>
       </div>
       <Card>
-        <CardHeader></CardHeader>
+        <CardHeader>
+          <RolesFilter />
+        </CardHeader>
         <CardContent>
           <div className="rounded-md border">
             <Table>
