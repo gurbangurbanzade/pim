@@ -35,7 +35,6 @@ import {
 import Breadcrumb from '@/components/shared/breadcrumb';
 import { userDeleteAction } from '@/app/(protected)/(sidebar)/users/actions';
 
-import CatalogsFilter from '../filter';
 import UsersFilter from '../filter';
 
 type TProps = {
@@ -48,6 +47,7 @@ type TProps = {
 };
 
 const ListContainer = ({ users, roles }: TProps) => {
+  console.log(users, '');
   const tUi = useTranslations('ui');
   const t = useTranslations('users');
   const tCommon = useTranslations('common');

@@ -37,6 +37,7 @@ const ListPage = async ({ searchParams }: Props) => {
     alias,
     status
   });
+  
   return <ListContainer data={productFamilies.data} />;
 };
 

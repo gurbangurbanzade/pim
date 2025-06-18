@@ -24,10 +24,13 @@ type Props = {
   rolePermissions?: {
     roleId: string;
     permissionId: string;
-  };
+  }[];
 };
 
 const ViewContainer = ({ role, permissions, rolePermissions }: Props) => {
+  console.log(role, 'role');
+  console.log(permissions, 'permissions');
+  console.log(rolePermissions, 'rolePermissions');
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
@@ -121,22 +124,29 @@ const ViewContainer = ({ role, permissions, rolePermissions }: Props) => {
           <ViewList data={data} />
           <div className="mt-3">
             <span className="text-muted-foreground ">{t('permissions')}</span>
-            {/* <div className="grid grid-cols-12 gap-4 mt-2">
-              {permissions &&
-                permissions?.map(
+            <div className="grid grid-cols-12 gap-4 mt-2">
+              {rolePermissions &&
+                rolePermissions?.map(
                   permission =>
-                    rolePermissions?.includes(permission.id) && (
-                      <div key={permission.id} className="col-span-4">
+                    permissions?.find(
+                      perm => perm?.id == Number(permission?.permissionId)
+                    )?.description && (
+                      <div key={permission.permissionId} className="col-span-4">
                         <CheckboxField
                           isDisabled={true}
-                          name={permission.name}
-                          label={permission.description}
+                          name={permission.permissionId}
+                          label={
+                            permissions?.find(
+                              perm =>
+                                perm?.id == Number(permission?.permissionId)
+                            )?.description
+                          }
                           checked={true}
                         />
                       </div>
                     )
                 )}
-            </div> */}
+            </div>
           </div>
         </CardContent>
       </Card>

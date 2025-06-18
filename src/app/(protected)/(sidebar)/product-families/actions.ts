@@ -29,6 +29,33 @@ export async function productFamilyCreateAction(data: TProductFamily) {
     };
   }
 }
+export async function productFamilyUpdateAction(
+  id: number,
+  data: TProductFamily
+) {
+  try {
+    const resp = await productFamiliesApi.update(id, data);
+    if (resp.code === 200) {
+      return {
+        status: resp.status,
+        success: true,
+        message: resp?.data?.message,
+        data: resp?.data
+      };
+    }
+  } catch (error: any) {
+    return {
+      status: error?.code || 500,
+      success: false,
+      message:
+        error?.data?.message ||
+        Object.values(error?.data ?? {})
+          .flat()
+          .join(' '),
+      error: error
+    };
+  }
+}
 
 export async function productFamilyDeleteAction(id: number) {
   try {

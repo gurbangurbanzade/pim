@@ -15,6 +15,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import { ViewList } from '@/components/shared/view-list';
+import { productFamilyDeleteAction } from '@/app/(protected)/(sidebar)/product-families/actions';
 import { userDeleteAction } from '@/app/(protected)/(sidebar)/users/actions';
 
 type Props = {
@@ -22,6 +23,7 @@ type Props = {
 };
 
 const ViewContainer = ({ productFamily }: Props) => {
+  console.log(productFamily, 'productFamily');
   const { settingsLocales } = useLanguageSettings();
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
@@ -31,6 +33,7 @@ const ViewContainer = ({ productFamily }: Props) => {
   const router = useRouter();
   const t = useTranslations('productFamilies');
   const tCommon = useTranslations('common');
+  const tAGroup = useTranslations('attributeGroups');
   useEffect(() => {
     if (!!settingsLocales?.length) {
       setActiveLocale(
@@ -40,7 +43,9 @@ const ViewContainer = ({ productFamily }: Props) => {
   }, [settingsLocales]);
   async function onDeleteConfirm() {
     startTransition(async () => {
-      const resultPromise = userDeleteAction(Number(productFamily?.id) ?? 0);
+      const resultPromise = productFamilyDeleteAction(
+        Number(productFamily?.id) ?? 0
+      );
 
       toast.promise(resultPromise, {
         pending: tCommon('messages.deleting', { field: t('title') })
@@ -86,6 +91,16 @@ const ViewContainer = ({ productFamily }: Props) => {
     {
       label: t('status'),
       value: productFamily?.status
+    },
+    {
+      label: tAGroup('list'),
+      value: productFamily?.attributeGroups.reduce((acc, group, index) => {
+        return (
+          acc +
+          group?.alias +
+          `${index < productFamily?.attributeGroups.length - 1 ? ', ' : ''}`
+        );
+      }, '')
     }
   ];
 
