@@ -44,7 +44,7 @@ type Props = {
   rolePermissions?: {
     roleId: string;
     permissionId: string;
-  };
+  }[];
 };
 
 const RoleFormContainer = ({
@@ -152,11 +152,11 @@ const RoleFormContainer = ({
         : prev.filter(alias => alias !== permissionAlias)
     );
   };
-  // useEffect(() => {
-  //   if (rolePermissions) {
-  //     setSelectedPermissions();
-  //   }
-  // }, [role]);
+  useEffect(() => {
+    if (rolePermissions) {
+      setSelectedPermissions(rolePermissions?.map(p => p.permissionId));
+    }
+  }, [role]);
 
   return (
     <>

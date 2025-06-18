@@ -29,10 +29,13 @@ import { Input } from '@/components/ui/input';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
-import { productFamilyCreateAction } from '@/app/(protected)/(sidebar)/product-families/actions';
+import {
+  productFamilyCreateAction,
+  productFamilyUpdateAction
+} from '@/app/(protected)/(sidebar)/product-families/actions';
 
 type Props = {
-  type?: FormType;
+  type: FormType;
   attributeGroups?: TAttribute[];
   productFamily?: TProductFamily | null;
 };
@@ -49,7 +52,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
   const defaultAttributeGroupOptions =
     attributeGroups?.map(group => ({
       value: group.id || '',
-      label: group.name?.find(n => n.locale === locale)?.value || ''
+      label: group.alias
     })) || [];
 
   const STATUS_OPTIONS = [
@@ -110,12 +113,12 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
       name: defaultNameValues,
       alias: productFamily?.alias || '',
       status: productFamily?.status || 'active',
-      attributeGroups: [
-        {
-          id: 0,
-          isAttributeRequired: false
-        }
-      ]
+      attributeGroups: productFamily?.attributeGroups?.length
+        ? productFamily.attributeGroups.map(group => ({
+            id: group.id || 0,
+            isAttributeRequired: group.isAttributeRequired || false
+          }))
+        : [{ id: 0, isAttributeRequired: false }]
     }
   });
 
@@ -141,8 +144,11 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
         name: nameArray,
         attributeGroups: data.attributeGroups
       };
-
-      const resultPromise = productFamilyCreateAction(payload);
+      console.log(payload, 'payload');
+      const isUpdate = type === FormType.UPDATE;
+      const resultPromise = isUpdate
+        ? productFamilyUpdateAction(productFamily?.id || 0, payload)
+        : productFamilyCreateAction(payload);
 
       toast.promise(resultPromise, {
         pending: tCommon('messages.creating', { field: t('title') })
@@ -163,7 +169,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
 
   async function fetchAttributeGroupOptions(query: string) {
     const result = await getAttributeGroupsWithNameAction(query);
-
+    console.log(result, 'result');
     if (!result?.success || !result?.data?.items) {
       toast.error(
         result?.message ||
@@ -304,6 +310,11 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                           <FormItem className="w-full">
                             <AutocompleteSelect
                               label={tAGroup('title')}
+                              defaultValue={
+                                defaultAttributeGroupOptions.find(
+                                  option => option.value === field.value
+                                )?.label
+                              }
                               name={field.name}
                               defaultOptions={defaultAttributeGroupOptions}
                               placeholder={tCommon('placeholders.search', {
@@ -347,6 +358,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                       )}
                     </div>
                   ))}
+
                   <Button
                     type="button"
                     className="w-fit "

@@ -6,6 +6,8 @@ import { FormType } from '@/types/enums/common';
 import { productFamiliesApi, rolesApi, usersApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
+import { getAttributeGroupsWithNameAction } from '../../../attributes/actions';
+
 const FormContainer = dynamic(
   () => import('@/containers/product-families/form'),
   {
@@ -33,10 +35,17 @@ type Props = {
 const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
 
-  const productFamily = await productFamiliesApi.detail(id);
-
+  const [productFamily, attributeGroups] = await Promise.all([
+    productFamiliesApi.detail(id),
+    getAttributeGroupsWithNameAction('')
+  ]);
+  console.log('productFamily', productFamily?.data);
   return (
-    <FormContainer productFamily={productFamily.data} type={FormType.UPDATE} />
+    <FormContainer
+      attributeGroups={attributeGroups?.data?.items}
+      productFamily={productFamily?.data}
+      type={FormType.UPDATE}
+    />
   );
 };
 
