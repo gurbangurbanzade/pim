@@ -20,6 +20,7 @@ type Props = {
   searchParams: Promise<{
     page?: string;
     limit?: string;
+    name?: string;
   }>;
 };
 const ListPage = async ({ searchParams }: Props) => {
@@ -27,7 +28,8 @@ const ListPage = async ({ searchParams }: Props) => {
 
   const roles = await rolesApi.list({
     page,
-    limit
+    limit,
+    name: ''
   });
   return <ListContainer roles={roles.data} />;
 };
