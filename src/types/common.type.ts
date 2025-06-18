@@ -7,3 +7,8 @@ export type TFilter = {
   limit: string;
   page: string;
 };
+export type TCurrency = {
+  code: string;
+  name: string;
+  symbol: string;
+};

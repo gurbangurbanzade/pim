@@ -138,13 +138,12 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
         value: value?.trim() !== '' ? value : defaultValue
       }));
 
-      const payload: TProductFamily = {
+      const payload: Omit<TProductFamily, 'id'> = {
         alias: data.alias,
         status: data.status,
         name: nameArray,
         attributeGroups: data.attributeGroups
       };
-      console.log(payload, 'payload');
       const isUpdate = type === FormType.UPDATE;
       const resultPromise = isUpdate
         ? productFamilyUpdateAction(productFamily?.id || 0, payload)

@@ -113,29 +113,40 @@ export async function getAttributeGroupsWithNameAction(name: string) {
   }
 }
 
-// export async function attributeValueCreateAction(data: {
-//   attributeId: number;
-// }) {
-//   try {
-//     const resp = await attributeValuesApi.create();
-//     if (resp.code === 200) {
-//       return {
-//         status: resp.status,
-//         success: true,
-//         message: resp?.data?.message,
-//         data: resp?.data
-//       };
-//     }
-//   } catch (error: any) {
-//     return {
-//       status: error?.code || 500,
-//       success: false,
-//       message:
-//         error?.data?.message ||
-//         Object.values(error?.data ?? {})
-//           .flat()
-//           .join(' '),
-//       error: error
-//     };
-//   }
-// }
+export async function attributeValueCreateAction(data: {
+  attributeId: number;
+  value: { value: string; locale: string }[];
+}) {
+  try {
+    console.log('payload', {
+      ...data,
+      entityType: 'attribute',
+      entityId: data.attributeId
+    });
+
+    const resp = await attributeValuesApi.create({
+      ...data,
+      entityType: 'attribute',
+      entityId: data.attributeId
+    });
+    if (resp.code === 200) {
+      return {
+        status: resp.status,
+        success: true,
+        message: resp?.data?.message,
+        data: resp?.data
+      };
+    }
+  } catch (error: any) {
+    return {
+      status: error?.code || 500,
+      success: false,
+      message:
+        error?.data?.message ||
+        Object.values(error?.data ?? {})
+          .flat()
+          .join(' '),
+      error: error
+    };
+  }
+}
