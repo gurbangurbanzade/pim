@@ -120,11 +120,10 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
     defaultValues: {
       name: [],
       alias: attributeGroup?.alias || '',
-      status: attributeGroup?.status || 'active'
+      status: attributeGroup?.status || 'active',
+      attributes: attributeGroup?.attributes?.map(attr => attr.id) || []
     }
   });
-
-  console.log('attribute', attributeGroup);
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
