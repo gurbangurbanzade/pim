@@ -36,4 +36,5 @@ export type TAttributeGroup = {
   }[];
   alias: string;
   status?: 'active' | 'draft' | 'archived';
+  attributes: TAttribute[];
 };

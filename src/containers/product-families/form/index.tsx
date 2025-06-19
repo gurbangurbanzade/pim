@@ -17,6 +17,7 @@ import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Form,
   FormControl,
@@ -31,6 +32,7 @@ import Breadcrumb from '@/components/shared/breadcrumb';
 import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
 import {
   productFamilyCreateAction,
+  productFamilyDeleteAction,
   productFamilyUpdateAction
 } from '@/app/(protected)/(sidebar)/product-families/actions';
 
@@ -44,6 +46,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
   const { settingsLocales } = useLanguageSettings();
   const [isLoading, startTransition] = useTransition();
   const [activeLocale, setActiveLocale] = useState<string | null>(null);
+  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('productFamilies');
   const tAGroup = useTranslations('attributeGroups');
@@ -185,6 +188,35 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
     }));
   }
 
+  async function onDeleteConfirm() {
+    startTransition(async () => {
+      const resultPromise = productFamilyDeleteAction(
+        Number(productFamily?.id) ?? 0
+      );
+
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.deleting', { field: t('title') })
+      });
+      const result = await resultPromise;
+
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.deleteError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(
+          tCommon('messages.deleteSuccess', {
+            field: t('title')
+          })
+        );
+        router.push('/product-families');
+      }
+    });
+  }
+
   useEffect(() => {
     if (!!settingsLocales?.length) {
       form.setValue('name', defaultNameValues);
@@ -216,9 +248,18 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                 </Button>
               ))}
             </div>
-            <Button variant="outline" onClick={router.back}>
-              {tCommon('actions.back')}
-            </Button>
+            <div className="flex gap-2">
+              <Button variant="outline" onClick={router.back}>
+                {tCommon('actions.back')}
+              </Button>
+              <Button
+                variant="destructive"
+                onClick={() => setIsDeleteConfirmOpen(true)}>
+                {tCommon('actions.delete', {
+                  field: t('title')
+                })}
+              </Button>
+            </div>
           </div>
         </CardHeader>
         <CardContent>
@@ -378,6 +419,17 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
           </Form>
         </CardContent>
       </Card>
+      <ConfirmDialog
+        onConfirm={onDeleteConfirm}
+        onOpenChange={setIsDeleteConfirmOpen}
+        open={isDeleteConfirmOpen}
+        title={tCommon('messages.confirmDeleteTitle', {
+          field: t('title')
+        })}
+        description={tCommon('messages.confirmDeleteDescription', {
+          field: t('title')
+        })}
+      />
     </>
   );
 };
