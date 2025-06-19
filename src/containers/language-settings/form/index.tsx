@@ -175,10 +175,12 @@ const FormContainer = ({ type, languageSettings }: Props) => {
       <Card className="pt-4">
         <CardHeader>
           <div className="flex items-center justify-end gap-3">
-            <Button variant="outline" onClick={() => router.push('/language-settings')}>
+            <Button
+              variant="outline"
+              onClick={() => router.push('/language-settings')}>
               {tCommon('actions.back')}
             </Button>
-            {type === FormType.UPDATE && (
+            {/* {type === FormType.UPDATE && (
               <Button
                 variant="destructive"
                 onClick={() => setIsDeleteConfirmOpen(true)}>
@@ -186,7 +188,7 @@ const FormContainer = ({ type, languageSettings }: Props) => {
                   field: t('title')
                 })}
               </Button>
-            )}
+            )} */}
           </div>
         </CardHeader>
 
