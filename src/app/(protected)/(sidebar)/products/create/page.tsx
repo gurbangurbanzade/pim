@@ -34,7 +34,6 @@ const CreatePage = async () => {
     productFamiliesApi.list(),
     priceListsApi.list()
   ]);
-  // const attributeGroups = await getAttributeGroupsWithNameAction('');
 
   return (
     <FormContainer
@@ -43,7 +42,6 @@ const CreatePage = async () => {
       productFamilies={productFamilies.data.items}
       priceLists={priceLists.data.items}
       type={FormType.CREATE}
-      // attributeGroups={attributeGroups?.data?.items}
     />
   );
 };

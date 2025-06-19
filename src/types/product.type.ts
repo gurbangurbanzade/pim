@@ -15,6 +15,7 @@ export type TProduct = {
   familyId?: number;
   brand?: TBrand;
   family?: TProductFamily;
+  createdAt?: string;
 };
 
 export type TPrice = {

@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -21,8 +21,9 @@ interface AutocompleteSelectProps {
   fetchOptions: (query: string) => Promise<Option[]>;
   placeholder?: string;
   disabled?: boolean;
-  defaultValue?: string;
+  defaultValue?: string | number | (string | number)[];
   className?: string;
+  multi?: boolean;
 }
 
 const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
@@ -33,11 +34,14 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   placeholder,
   disabled = false,
   defaultValue = '',
-  className = ''
+  className = '',
+  multi = false
 }) => {
   const t = useTranslations('ui.select');
   const { control } = useFormContext();
-  const [inputValue, setInputValue] = useState(defaultValue);
+  const [inputValue, setInputValue] = useState(
+    typeof defaultValue === 'string' ? defaultValue : ''
+  );
   const [options, setOptions] = useState<Option[]>(defaultOptions);
   const [loading, setLoading] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
@@ -46,7 +50,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
 
   const fetch = (query: string) => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    if (query.length < 3) {
+    if (query.length < 2) {
       setLoading(false);
       setOptions(defaultOptions);
       setShowDropdown(defaultOptions.length > 0);
@@ -75,79 +79,120 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
     <Controller
       name={name}
       control={control}
-      render={({ field }) => (
-        <div
-          ref={ref}
-          className={cn('relative grid gap-x-1.5 gap-y-4', className)}>
-          {label && (
-            <label className="text-sm font-medium leading-none">{label}</label>
-          )}
-          <div
-            className={cn(
-              `relative flex w-full items-center justify-between border border-input bg-transparent text-sm rounded-md focus-within:ring-1 focus-within:ring-ring`,
-              disabled && 'bg-[#F9F9F9] text-gray pointer-events-none'
-            )}>
-            <input
-              id="autocomplete-input"
-              autoComplete="off"
-              value={inputValue}
-              onChange={e => {
-                const val = e.target.value;
-                setInputValue(val);
-                fetch(val);
-              }}
-              onFocus={() => {
-                setShowDropdown(true);
-              }}
-              placeholder={placeholder || t('placeholder')}
-              disabled={disabled}
-              className="w-full bg-transparent py-2 px-4 outline-none text-sm rounded-md placeholder:text-muted-foreground"
-            />
-            <label htmlFor="autocomplete-input" className="absolute right-4">
-              <ChevronDown className="h-4 w-4 text-[#949494]" />
-            </label>
-          </div>
+      defaultValue={
+        multi ? (Array.isArray(defaultValue) ? defaultValue : []) : ''
+      }
+      render={({ field }) => {
+        const selectedValues = multi
+          ? (field.value as (string | number)[])
+          : [field.value];
 
-          {showDropdown && (
-            <ul
+        const handleSelect = (val: string | number) => {
+          if (multi) {
+            if (!selectedValues.includes(val)) {
+              field.onChange([...selectedValues, val]);
+            }
+            setInputValue('');
+          } else {
+            field.onChange(val);
+            setInputValue(options.find(o => o.value === val)?.label || '');
+            setShowDropdown(false);
+          }
+        };
+
+        const handleRemove = (val: string | number) => {
+          if (multi) {
+            field.onChange(selectedValues.filter(v => v !== val));
+          }
+        };
+
+        return (
+          <div
+            ref={ref}
+            className={cn('relative grid gap-x-1.5 gap-y-4', className)}>
+            {label && (
+              <label className="text-sm font-medium leading-none">
+                {label}
+              </label>
+            )}
+            <div
               className={cn(
-                'absolute z-50  mt-1 w-full rounded-md border bg-white max-h-64 overflow-y-auto shadow',
-                label ? 'top-[72px]' : 'top-[40px]'
+                'relative flex flex-wrap gap-1 w-full items-center border border-input rounded-md px-3 py-2',
+                disabled && 'bg-[#F9F9F9] text-gray pointer-events-none'
               )}>
-              {loading ? (
-                <li className="px-3 py-2 text-sm text-gray">
-                  {t('loading')} ...
-                </li>
-              ) : options.length === 0 ? (
-                <li className="px-3 py-2 text-sm text-gray">
-                  {t('noOptions')}
-                </li>
-              ) : (
-                options.map(option => {
-                  const isSelected = field.value === option.value;
+              {multi &&
+                selectedValues.map(val => {
+                  const selectedOption = options.find(o => o.value === val);
                   return (
-                    <li
-                      key={option.value}
-                      onClick={() => {
-                        if (option.disabled) return;
-                        field.onChange(option.value);
-                        setInputValue(option.label);
-                        setShowDropdown(false);
-                      }}
-                      className={cn(
-                        'flex items-center justify-between px-3 py-2 text-sm cursor-pointer hover:bg-accent hover:text-accent-foreground rounded-md',
-                        option.disabled && 'opacity-50 pointer-events-none'
-                      )}>
-                      {option.label}
-                      {isSelected && <Check className="h-4 w-4" />}
-                    </li>
+                    <div
+                      key={val}
+                      className="flex items-center gap-1 px-2 py-0.5 bg-accent text-accent-foreground rounded text-xs">
+                      {selectedOption?.label || val}
+                      <X
+                        className="w-3 h-3 cursor-pointer"
+                        onClick={() => handleRemove(val)}
+                      />
+                    </div>
                   );
-                })
-              )}
-            </ul>
-          )}
-        </div>
-      )}
+                })}
+              <input
+                id="autocomplete-input"
+                autoComplete="off"
+                value={inputValue}
+                onChange={e => {
+                  const val = e.target.value;
+                  setInputValue(val);
+                  fetch(val);
+                }}
+                onFocus={() => setShowDropdown(true)}
+                placeholder={placeholder || t('placeholder')}
+                disabled={disabled}
+                className="flex-1 min-w-[100px] bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+              />
+              <label htmlFor="autocomplete-input" className="absolute right-3">
+                <ChevronDown className="h-4 w-4 text-[#949494]" />
+              </label>
+            </div>
+
+            {showDropdown && (
+              <ul
+                className={cn(
+                  'absolute z-50 mt-1 w-full rounded-md border bg-white max-h-64 overflow-y-auto shadow',
+                  label ? 'top-[72px]' : 'top-[40px]'
+                )}>
+                {loading ? (
+                  <li className="px-3 py-2 text-sm text-gray">
+                    {t('loading')} ...
+                  </li>
+                ) : options.length === 0 ? (
+                  <li className="px-3 py-2 text-sm text-gray">
+                    {t('noOptions')}
+                  </li>
+                ) : (
+                  options.map(option => {
+                    const isSelected = selectedValues.includes(option.value);
+                    return (
+                      <li
+                        key={option.value}
+                        onClick={() => {
+                          if (option.disabled) return;
+                          handleSelect(option.value);
+                        }}
+                        className={cn(
+                          'flex items-center justify-between px-3 py-2 text-sm cursor-pointer hover:bg-accent hover:text-accent-foreground rounded-md',
+                          option.disabled && 'opacity-50 pointer-events-none'
+                        )}>
+                        {option.label}
+                        {isSelected && <Check className="h-4 w-4" />}
+                      </li>
+                    );
+                  })
+                )}
+              </ul>
+            )}
+          </div>
+        );
+      }}
     />
   );
 };
