@@ -23,7 +23,7 @@ interface IMenuItems {
 const menuItems: IMenuItems[] = [
   {
     name: {
-      tr: 'Kontrol Paneli',
+      tr: 'Dashboard',
       en: 'Dashboard',
       de: 'Armaturenbrett'
     },
@@ -71,6 +71,49 @@ const menuItems: IMenuItems[] = [
       }
     ]
   },
+
+  {
+    name: {
+      tr: 'Fiyat Listeleri',
+      en: 'Price Lists',
+      de: 'Preisliste'
+    },
+    path: '/price-lists'
+  },
+  {
+    name: {
+      en: 'Catalog and Brand Management',
+      tr: 'Katalog ve Marka Yönetimi',
+      de: 'Katalog- und Markenverwaltung'
+    },
+    path: '#',
+    children: [
+      {
+        name: {
+          tr: 'Kataloglar',
+          en: 'Catalogs',
+          de: 'Kataloge'
+        },
+        path: '/catalogs'
+      },
+      {
+        name: {
+          tr: 'Marka',
+          en: 'Brands',
+          de: 'Marken'
+        },
+        path: '/brands'
+      }
+    ]
+  },
+  {
+    name: {
+      tr: 'Medya',
+      en: 'Media',
+      de: 'Medien'
+    },
+    path: '#'
+  },
   {
     name: {
       en: 'User Management',
@@ -97,14 +140,7 @@ const menuItems: IMenuItems[] = [
       }
     ]
   },
-    {
-    name: {
-      tr: 'Markalar',
-      en: 'Brands',
-      de: 'Marken'
-    },
-    path: '/brands'
-  },
+
   {
     name: {
       en: 'Settings',
@@ -122,22 +158,6 @@ const menuItems: IMenuItems[] = [
         path: '/language-settings'
       }
     ]
-  },
-  {
-    name: {
-      tr: 'Kataloglar',
-      en: 'Catalogs',
-      de: 'Kataloge'
-    },
-    path: '/catalogs'
-  },
-  {
-    name: {
-      tr: 'Fiyat Listeleri',
-      en: 'Price Lists',
-      de: 'Preisliste'
-    },
-    path: '/price-lists'
   },
 
   {
