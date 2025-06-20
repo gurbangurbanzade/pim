@@ -2,7 +2,7 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
-import { catalogsApi, rolesApi } from '@/services/api';
+import { catalogsApi, productsApi, rolesApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 const ViewContainer = dynamic(() => import('@/containers/catalogs/view'), {
@@ -28,9 +28,12 @@ type Props = {
 
 const ViewPage = async ({ params }: Props) => {
   const { id } = await params;
-  const catalog = await catalogsApi.detail(id);
+  const [catalog, products] = await Promise.all([
+    catalogsApi.detail(id),
+    productsApi.list()
+  ]);
 
-  return <ViewContainer catalog={catalog.data} />;
+  return <ViewContainer products={products.data} catalog={catalog.data} />;
 };
 
 export default ViewPage;

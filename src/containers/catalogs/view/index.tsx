@@ -8,24 +8,32 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { TCatalog } from '@/types/catalog.type';
+import { TProduct } from '@/types/product.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import ProductSelectDialog from '@/components/pages/catalogs/add-product-dialog';
+import AddProductDialog from '@/components/pages/catalogs/add-product-dialog';
+import CatalogProducts from '@/components/pages/catalogs/catalog-products';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import { ViewList } from '@/components/shared/view-list';
 import { catalogDeleteAction } from '@/app/(protected)/(sidebar)/catalogs/actions';
 
 type Props = {
   catalog: TCatalog;
+  products?: TProduct[];
 };
 
-const ViewContainer = ({ catalog }: Props) => {
+const ViewContainer = ({ catalog, products }: Props) => {
+  console.log(catalog, 'catalog');
+  console.log(products, 'products');
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('catalogs');
   const tCommon = useTranslations('common');
-
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [selectedProducts, setSelectedProducts] = useState<any[]>([]);
   async function onDeleteConfirm() {
     startTransition(async () => {
       const resultPromise = catalogDeleteAction(catalog?.id ?? 0);
@@ -86,6 +94,21 @@ const ViewContainer = ({ catalog }: Props) => {
     }
   ];
 
+  const columns = [
+    {
+      accessorKey: 'id',
+      header: 'ID'
+    },
+    {
+      accessorKey: 'sku',
+      header: 'SKU'
+    },
+
+    {
+      accessorKey: 'status',
+      header: t('status')
+    }
+  ];
   return (
     <>
       <Breadcrumb
@@ -120,11 +143,23 @@ const ViewContainer = ({ catalog }: Props) => {
                 })}
               </Button>
             </Link>
+            <Button variant={'success'} onClick={() => setDialogOpen(true)}>
+              {t('addProduct')}
+            </Button>
           </div>
         </CardHeader>
 
         <CardContent>
           <ViewList data={data} />
+          <CatalogProducts data={catalog?.products || []} />
+          <AddProductDialog
+            open={dialogOpen}
+            onOpenChange={setDialogOpen}
+            catalog={catalog}
+            selectedProducts={selectedProducts}
+            setSelectedProducts={setSelectedProducts}
+            extraColumns={columns}
+          />
         </CardContent>
       </Card>
       <ConfirmDialog

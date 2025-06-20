@@ -10,6 +10,7 @@
       "of": "arası",
       "results": "sonuç",
       "noResults": "Sonuç bulunamadı",
+      "noResultsCatalogProducts": "Kataloğa bağlı ürün bulunmamaktadır.",
       "summary": "{start} ile {end} arası gösteriliyor (toplam {total} sonuç)",
       "total": "toplam"
     },
@@ -62,6 +63,12 @@
     "priceList": "Fiyat Listesi",
     "features": "Özellikler",
     "imageAndFile": "Görsel & Dosya",
+    "addProduct": "Ürün Ekle",
+    "selectedProducts": "Seçilen Ürünler",
+    "enter3OrMoreCharacters": "Lütfen 3 veya daha fazla karakter girin",
+    "searchProducts": "Ürünleri ara",
+    "searching": "Ürünler aranıyor...",
+    "add": "Ekle",
     "statusOptions": {
       "active": "Aktif",
       "draft": "Taslak",
@@ -128,16 +135,15 @@
     "file(s)": "Dosya(lar)"
   },
   "brands": {
-  "title": "Marka",
-  "list": "Markalar",
-  "name": "İsim",
-  "status": "Durum",
-  "statusOptions": {
-    "active": "Aktif",
-    "inactive": "Pasif"
-  }
-}
-,
+    "title": "Marka",
+    "list": "Markalar",
+    "name": "İsim",
+    "status": "Durum",
+    "statusOptions": {
+      "active": "Aktif",
+      "inactive": "Pasif"
+    }
+  },
   "catalogs": {
     "title": "Katalog",
     "list": "Kataloglar",
@@ -146,6 +152,7 @@
     "priceList": "Fiyat Listesi",
     "priceListStatus": "Fiyat Listesi Statüsü",
     "priceListCreatedAt": "Fiyat Listesi Oluşturulma Tarihi",
+    "addProduct": "Ürün Ekle",
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif"

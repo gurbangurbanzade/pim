@@ -3,15 +3,17 @@ import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
 import { FormType } from '@/types/enums/common';
-import { attributesApi, catalogsApi, priceListsApi } from '@/services/api';
+import {
+  attributesApi,
+  catalogsApi,
+  priceListsApi,
+  productsApi
+} from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const CatalogFormContainer = dynamic(
-  () => import('@/containers/catalogs/form'),
-  {
-    loading: () => <Spinner />
-  }
-);
+const FormContainer = dynamic(() => import('@/containers/catalogs/form'), {
+  loading: () => <Spinner />
+});
 
 export async function generateMetadata() {
   const tCommon = await getTranslations('common');
@@ -30,21 +32,22 @@ type Props = {
   }>;
 };
 
-const CatalogUpdatePage = async ({ params }: Props) => {
+const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
 
-  const [catalog, priceLists] = await Promise.all([
+  const [catalog, priceLists, products] = await Promise.all([
     catalogsApi.detail(id),
-    priceListsApi.list()
+    priceListsApi.list(),
+    productsApi.list()
   ]);
-
   return (
-    <CatalogFormContainer
+    <FormContainer
       priceLists={priceLists?.data?.items || []}
       type={FormType.UPDATE}
       catalog={catalog.data}
+      products={products.data}
     />
   );
 };
 
-export default CatalogUpdatePage;
+export default UpdatePage;
