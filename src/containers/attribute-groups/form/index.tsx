@@ -292,7 +292,9 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                     </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder={t('name')}
+                        placeholder={tCommon('placeholders.enter', {
+                          field: t('name')
+                        })}
                         {...field}
                         value={field.value ?? ''}
                       />
