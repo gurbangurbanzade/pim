@@ -10,6 +10,7 @@
       "of": "von",
       "results": "Ergebnissen",
       "noResults": "Keine Ergebnisse gefunden",
+      "noResultsCatalogProducts": "Keine Produkte im Katalog verknüpft.",
       "summary": "Ergebnisse {start} bis {end} von (insgesamt {total} werden angezeigt)",
       "total": "insgesamt"
     },
@@ -62,6 +63,12 @@
     "priceList": "Preisliste",
     "features": "Eigenschaften",
     "imageAndFile": "Bild & Datei",
+    "addProduct": "Produkt hinzufügen",
+    "selectedProducts": "Ausgewählte Produkte",
+    "enter3OrMoreCharacters": "Bitte geben Sie mindestens 3 Zeichen ein",
+    "searchProducts": "Produkte suchen",
+    "searching": "Suche...",
+    "add": "Hinzufügen",
     "statusOptions": {
       "active": "Aktiv",
       "draft": "Entwurf",
@@ -137,6 +144,7 @@
     "priceList": "Preisliste",
     "priceListStatus": "Preisliste Status",
     "priceListCreatedAt": "Preisliste erstellt am",
+    "addProduct": "Produkt hinzufügen",
     "statusOptions": {
       "active": "Aktiv",
       "inactive": "Inaktiv"

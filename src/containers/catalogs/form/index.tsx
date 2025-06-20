@@ -41,6 +41,7 @@ type Props = {
   type: FormType;
   catalog?: TCatalog | null;
   priceLists: TPrice[];
+  products?: any[];
 };
 
 const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
@@ -84,7 +85,8 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
       const payload: TCatalog = {
         status: data.status,
         name: data.name,
-        priceListId: Number(data.priceListId)
+        priceListId: Number(data.priceListId),
+        products: catalog?.products || []
       };
 
       const isUpdate = type === FormType.UPDATE;
@@ -273,6 +275,7 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
           </Form>
         </CardContent>
       </Card>
+
       <ConfirmDialog
         onConfirm={onDeleteConfirm}
         onOpenChange={setIsDeleteConfirmOpen}

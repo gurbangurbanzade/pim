@@ -3,15 +3,12 @@ import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
 import { FormType } from '@/types/enums/common';
-import { priceListsApi } from '@/services/api';
+import { priceListsApi, productsApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const CatalogFormContainer = dynamic(
-  () => import('@/containers/catalogs/form'),
-  {
-    loading: () => <Spinner />
-  }
-);
+const FormContainer = dynamic(() => import('@/containers/catalogs/form'), {
+  loading: () => <Spinner />
+});
 
 export async function generateMetadata() {
   const tCommon = await getTranslations('common');
@@ -24,15 +21,15 @@ export async function generateMetadata() {
   };
 }
 
-const AttributeCreatePage = async () => {
+const CreatePage = async () => {
   const priceLists = await priceListsApi.list();
 
   return (
-    <CatalogFormContainer
+    <FormContainer
       priceLists={priceLists?.data?.items || []}
       type={FormType.CREATE}
     />
   );
 };
 
-export default AttributeCreatePage;
+export default CreatePage;

@@ -34,6 +34,7 @@ const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
 
   const languageSettings = await languageSettingsApi.detail(id);
+  console.log(languageSettings, 'languageSettings');
   return (
     <FormContainer
       type={FormType.UPDATE}

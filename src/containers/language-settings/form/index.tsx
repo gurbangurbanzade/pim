@@ -77,10 +77,10 @@ const FormContainer = ({ type, languageSettings }: Props) => {
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      name: '',
-      status: 'active',
-      code: '',
-      isDefault: 'inactive'
+      name: languageSettings?.name || '',
+      status: languageSettings?.status ? 'active' : 'inactive',
+      code: languageSettings?.code || '',
+      isDefault: languageSettings?.isDefault ? 'active' : 'inactive'
     }
   });
 

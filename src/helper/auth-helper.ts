@@ -41,3 +41,11 @@ export async function getCookieByNameServerSide(
   const token = (await cookies()).get(name);
   return token ? token.value : null;
 }
+
+export async function getCookieByName(name: string): Promise<string | null> {
+  if (typeof window === 'undefined') {
+    return await getCookieByNameServerSide(name);
+  } else {
+    return getCookieByNameClientSide(name);
+  }
+}
