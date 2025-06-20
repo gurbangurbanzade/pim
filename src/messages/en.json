@@ -197,9 +197,9 @@
       "returnToList": "Return to {field} list"
     },
     "placeholders": {
-      "enter": "Enter {field}",
-      "select": "Select {field}",
-      "search": "Search {field}"
+      "enter": "{field}",
+      "select": "{field}",
+      "search": "{field}"
     }
   },
   "roles": {

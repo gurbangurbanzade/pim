@@ -1,7 +1,4 @@
-// pages/404.js
 import Link from 'next/link';
-
-import { Button } from '@/components/ui/button';
 
 export default function NotFound() {
   return (
@@ -12,14 +9,14 @@ export default function NotFound() {
           404
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          {"Oops, it looks like the page you're looking for doesn't exist."}
+          Üzgünüz aradığınız sayfa bulunamadı.
         </p>
         <div className="mt-6">
           <Link
             href="/"
             className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
             prefetch={false}>
-            Go to Homepage
+            Anasayfaya Dön
           </Link>
         </div>
       </div>

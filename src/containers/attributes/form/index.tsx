@@ -38,11 +38,14 @@ import {
 } from '@/components/ui/select';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import LanguageFlag from '@/components/shared/language-flag';
 import {
   attributeCreateAction,
   attributeDeleteAction,
   attributeUpdateAction,
   attributeValueCreateAction,
+  attributeValueDeleteAction,
+  attributeValueUpdateAction,
   getAttributeGroupsWithNameAction
 } from '@/app/(protected)/(sidebar)/attributes/actions';
 
@@ -164,6 +167,7 @@ const FormContainer = ({
       attributeGroupId: attribute?.attributeGroup?.id || undefined
     }
   });
+  console.log('attribute', attribute);
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
@@ -174,6 +178,7 @@ const FormContainer = ({
         locale,
         value: value?.trim() !== '' ? value : defaultValue
       }));
+
       const payload: TAttribute = {
         alias: data.alias,
         status: data.status,
@@ -203,14 +208,91 @@ const FormContainer = ({
               ? tCommon('messages.updateError', { field: t('title') })
               : tCommon('messages.createError', { field: t('title') }))
         );
-      } else {
-        toast.success(
-          isUpdate
-            ? tCommon('messages.updateSuccess', { field: t('title') })
-            : tCommon('messages.createSuccess', { field: t('title') })
-        );
-        if (!isUpdate) router.push('/attributes');
+        return;
       }
+
+      if (data.attributeType === 'select') {
+        const attributeId = result.data.id;
+
+        const currentIds = new Set(attributeValues.map(av => String(av.id)));
+
+        const deletedItems = defaultAttributeValues.filter(
+          av => !currentIds.has(String(av.id))
+        );
+
+        const updatedItems = attributeValues.filter(av => {
+          if (av.id.startsWith('temp')) return false;
+          const original = defaultAttributeValues.find(
+            da => String(da.id) === av.id
+          );
+          if (!original) return false;
+
+          const oldMap = new Map(
+            original.value.map(v => [v.locale, v.value.trim()])
+          );
+          const newMap = new Map(av.name.map(v => [v.locale, v.value.trim()]));
+
+          for (const [locale, newVal] of newMap.entries()) {
+            const oldVal = oldMap.get(locale) || '';
+            if (oldVal !== newVal) return true;
+          }
+          return false;
+        });
+
+        const createdItems = attributeValues.filter(av =>
+          av.id.startsWith('temp')
+        );
+
+        for (const av of deletedItems) {
+          await attributeValueDeleteAction(av.id);
+        }
+
+        for (const av of updatedItems) {
+          await attributeValueUpdateAction(Number(av.id), {
+            attributeId,
+            value: av.name.map(n => ({ locale: n.locale, value: n.value }))
+          });
+        }
+
+        if (createdItems.length > 0) {
+          const valuePayload = createdItems.map(av => ({
+            value: av.name.map(n => ({ locale: n.locale, value: n.value }))
+          }));
+          const valuePromise = attributeValueCreateAction({
+            attributeId,
+            value: valuePayload
+          });
+
+          toast.promise(valuePromise, {
+            pending: isUpdate
+              ? tCommon('messages.updating', { field: t('attributeValues') })
+              : tCommon('messages.creating', { field: t('attributeValues') })
+          });
+
+          const valueResult = await valuePromise;
+          if (!valueResult?.success) {
+            toast.error(
+              valueResult?.message ||
+                (isUpdate
+                  ? tCommon('messages.updateError', {
+                      field: t('attributeValues')
+                    })
+                  : tCommon('messages.createError', {
+                      field: t('attributeValues')
+                    }))
+            );
+            return;
+          }
+        }
+      }
+
+      toast.success(
+        isUpdate
+          ? tCommon('messages.updateSuccess', { field: t('title') })
+          : tCommon('messages.createSuccess', { field: t('title') })
+      );
+
+      if (!isUpdate) router.push('/attributes');
     });
   };
 
@@ -257,37 +339,18 @@ const FormContainer = ({
 
   const handleAddValue = () => {
     if (newValue.trim() !== '') {
-      startTransition(async () => {
-        const name = settingsLocales.map(lang => ({
-          locale: lang.code,
-          value: lang.code === activeLocale ? newValue.trim() : 'test'
-        }));
-        const resultPromise = attributeValueCreateAction({
-          attributeId: attribute?.id || 0,
-          value: name
-        });
-        toast.promise(resultPromise, {
-          pending: tCommon('messages.adding', { field: t('attributeValue') })
-        });
-        const result = await resultPromise;
-        if (result?.success) {
-          toast.success(
-            tCommon('messages.addSuccess', { field: t('attributeValue') })
-          );
-          setAttributeValues(prev => [
-            ...prev,
-            {
-              id: Date.now().toString(),
-              name
-            }
-          ]);
-          setNewValue('');
-        } else {
-          toast.error(
-            tCommon('messages.addError', { field: t('attributeValue') })
-          );
+      const name = settingsLocales.map(lang => ({
+        locale: lang.code,
+        value: lang.code === activeLocale ? newValue.trim() : ''
+      }));
+      setAttributeValues(prev => [
+        ...prev,
+        {
+          id: `temp-${Date.now().toString()}`,
+          name
         }
-      });
+      ]);
+      setNewValue('');
     }
   };
 
@@ -352,7 +415,7 @@ const FormContainer = ({
                   key={lang.code}
                   variant={lang.code === activeLocale ? 'default' : 'secondary'}
                   onClick={() => setActiveLocale(lang.code)}>
-                  {lang.name}
+                  <LanguageFlag lang={lang} />
                 </Button>
               ))}
             </div>

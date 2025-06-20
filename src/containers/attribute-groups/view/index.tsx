@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import LanguageFlag from '@/components/shared/language-flag';
 import { ViewList } from '@/components/shared/view-list';
 import { attributeGroupDeleteAction } from '@/app/(protected)/(sidebar)/attribute-groups/actions';
 
@@ -92,7 +93,7 @@ const ViewContainer = ({ attributeGroup }: Props) => {
                   key={lang.code}
                   variant={lang.code === activeLocale ? 'default' : 'secondary'}
                   onClick={() => setActiveLocale(lang.code)}>
-                  {lang.name}
+                  <LanguageFlag lang={lang} />
                 </Button>
               ))}
             </div>

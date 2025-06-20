@@ -207,9 +207,9 @@
       "returnToList": "{field} listesine geri dön"
     },
     "placeholders": {
-      "enter": "{field} girin",
-      "select": "{field} seçin",
-      "search": "{field} arayın"
+      "enter": "{field}",
+      "select": "{field}",
+      "search": "{field}"
     }
   },
   "roles": {

@@ -33,6 +33,7 @@ import {
 } from '@/components/ui/select';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import LanguageFlag from '@/components/shared/language-flag';
 import {
   addAttributeToAttributeGroupAction,
   attributeGroupCreateAction,
@@ -252,7 +253,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                   key={lang.code}
                   variant={lang.code === activeLocale ? 'default' : 'secondary'}
                   onClick={() => setActiveLocale(lang.code)}>
-                  {lang.name}
+                  <LanguageFlag lang={lang} />
                 </Button>
               ))}
             </div>
@@ -291,9 +292,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                     </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder={tCommon('placeholders.enter', {
-                          field: `${t('name')}`
-                        })}
+                        placeholder={t('name')}
                         {...field}
                         value={field.value ?? ''}
                       />

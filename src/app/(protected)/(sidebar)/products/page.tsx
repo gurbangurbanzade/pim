@@ -2,7 +2,11 @@ import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
-import { productFamiliesApi, productsApi } from '@/services/api';
+import {
+  defaultCurrencyApi,
+  productFamiliesApi,
+  productsApi
+} from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 const ListContainer = dynamic(() => import('@/containers/products/list'), {
@@ -35,7 +39,7 @@ const ListPage = async ({ searchParams }: Props) => {
     familyId = ''
   } = await searchParams;
 
-  const [products, productFamilies] = await Promise.all([
+  const [products, productFamilies, defaultCurrency] = await Promise.all([
     productsApi.list({
       page,
       name,
@@ -45,12 +49,14 @@ const ListPage = async ({ searchParams }: Props) => {
     }),
     await productFamiliesApi.list({
       limit: 100
-    })
+    }),
+    await defaultCurrencyApi.list()
   ]);
 
   return (
     <ListContainer
       data={products.data}
+      defaultCurrency={defaultCurrency.data}
       productFamilies={productFamilies.data.items}
     />
   );

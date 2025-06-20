@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { TProduct } from '@/types/product.type';
+import { getCurrencySymbolByCode } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -22,13 +23,15 @@ import { getProductDetailAction } from '@/app/(protected)/(sidebar)/products/act
 type Props = {
   productId?: number;
   onClose?: () => void;
+  defaultCurrencyCode: string;
 };
 
-const ProductPreview = ({ productId, onClose }: Props) => {
+const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [product, setProduct] = useState<TProduct | null>(null);
   const tCommon = useTranslations('common');
   const t = useTranslations('products');
+  const currencySymbol = getCurrencySymbolByCode(defaultCurrencyCode);
 
   useEffect(() => {
     setProduct(null);
@@ -55,8 +58,14 @@ const ProductPreview = ({ productId, onClose }: Props) => {
       key: 'createdAt',
       label: t('createdAt'),
       value: formatDateWithTime(product?.createdAt || '')
+    },
+    {
+      key: 'pricce',
+      label: t('price'),
+      value: ` ${currencySymbol}`
     }
   ];
+  console.log('productFields', product);
 
   return (
     <Sheet open={!!productId} onOpenChange={onClose}>
