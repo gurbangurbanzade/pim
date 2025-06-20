@@ -10,6 +10,7 @@
       "of": "of",
       "results": "results",
       "noResults": "No results found",
+      "noResultsCatalogProducts": "No products linked to the catalog.",
       "summary": "Showing {start} to {end} (total {total} result)"
     },
     "select": {
@@ -59,6 +60,12 @@
     "updatedAt": "Updated At",
     "productFamily": "Product Family",
     "priceList": "Price List",
+    "addProduct": "Add Product",
+    "selectedProducts": "Selected Products",
+    "enter3OrMoreCharacters": "Please enter at least 3 characters",
+    "searchProducts": "Search Products",
+    "searching": "Searching...",
+    "add": "Add",
     "statusOptions": {
       "active": "Active",
       "draft": "Draft",
@@ -135,6 +142,7 @@
     "priceList": "Price List",
     "priceListStatus": "Price List Status",
     "priceListCreatedAt": "Price List Created At",
+    "addProduct": "Add Product",
     "statusOptions": {
       "active": "Active",
       "inactive": "Inactive"
