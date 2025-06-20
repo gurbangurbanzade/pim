@@ -34,6 +34,7 @@ import {
 } from '@/components/ui/select';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import LanguageFlag from '@/components/shared/language-flag';
 import {
   attributeCreateAction,
   attributeDeleteAction,
@@ -231,7 +232,7 @@ const FormContainer = ({ type, media }: Props) => {
                   key={lang.code}
                   variant={lang.code === activeLocale ? 'default' : 'secondary'}
                   onClick={() => setActiveLocale(lang.code)}>
-                  {lang.name}
+                  <LanguageFlag lang={lang} />
                 </Button>
               ))}
             </div>

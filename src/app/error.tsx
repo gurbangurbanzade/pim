@@ -3,8 +3,6 @@
 import { useEffect } from 'react';
 import Link from 'next/link';
 
-import { Button } from '@/components/ui/button';
-
 export default function ErrorPage({ statusCode }) {
   useEffect(() => {
     if (statusCode === 404) {
@@ -22,14 +20,14 @@ export default function ErrorPage({ statusCode }) {
           Oops
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          {"  Oops, it looks like the page you're looking for doesn't exist."}
+          Hata oluştu. Lütfen daha sonra tekrar deneyin.
         </p>
         <div className="mt-6">
           <Link
             href="/"
             className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
             prefetch={false}>
-            Go to Homepage
+            Anasayfaya Dön
           </Link>
         </div>
       </div>

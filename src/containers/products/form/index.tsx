@@ -35,6 +35,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import LanguageFlag from '@/components/shared/language-flag';
 import {
   getBrandsWithNameAction,
   getPriceListsWithNameAction,
@@ -448,7 +449,7 @@ const FormContainer = ({
                   key={lang.code}
                   variant={lang.code === activeLocale ? 'default' : 'secondary'}
                   onClick={() => setActiveLocale(lang.code)}>
-                  {lang.name}
+                  <LanguageFlag lang={lang} />
                 </Button>
               ))}
             </div>
