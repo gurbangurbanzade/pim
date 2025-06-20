@@ -60,7 +60,7 @@ const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
       value: formatDateWithTime(product?.createdAt || '')
     },
     {
-      key: 'pricce',
+      key: 'price',
       label: t('price'),
       value: ` ${currencySymbol}`
     }
