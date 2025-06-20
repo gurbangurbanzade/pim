@@ -167,7 +167,6 @@ const FormContainer = ({
       attributeGroupId: attribute?.attributeGroup?.id || undefined
     }
   });
-  console.log('attribute', attribute);
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {

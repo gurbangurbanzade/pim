@@ -47,10 +47,10 @@ const ListPage = async ({ searchParams }: Props) => {
       status,
       familyId
     }),
-    await productFamiliesApi.list({
+    productFamiliesApi.list({
       limit: 100
     }),
-    await defaultCurrencyApi.list()
+    defaultCurrencyApi.list()
   ]);
 
   return (

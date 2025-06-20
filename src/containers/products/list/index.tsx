@@ -54,7 +54,6 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
   );
-  console.log('settingsLocales', JSON.stringify(settingsLocales));
 
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
