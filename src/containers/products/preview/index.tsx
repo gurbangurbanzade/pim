@@ -60,12 +60,12 @@ const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
       value: formatDateWithTime(product?.createdAt || '')
     },
     {
-      key: 'pricce',
+      key: 'price',
       label: t('price'),
       value: ` ${currencySymbol}`
     }
   ];
-  console.log('productFields', product);
+  
 
   return (
     <Sheet open={!!productId} onOpenChange={onClose}>
