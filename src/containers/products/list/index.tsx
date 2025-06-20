@@ -34,6 +34,7 @@ import Breadcrumb from '@/components/shared/breadcrumb';
 import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
 
 import FilterContainer from '../filter';
+import ProductPreview from '../preview';
 
 type Props = {
   data: {
@@ -53,6 +54,8 @@ const ListContainer = ({ data, productFamilies }: Props) => {
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
+  const [selectedProductIdForPreview, setSelectedProductIdForPreview] =
+    useState<number>();
   const [isLoading, startTransition] = useTransition();
   const tUi = useTranslations('ui');
   const t = useTranslations('products');
@@ -102,15 +105,15 @@ const ListContainer = ({ data, productFamilies }: Props) => {
       header: tCommon('actions.title'),
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
-          <Link
-            href={`/products/${row.original.id}/view`}
-            onClick={e => {
-              e.stopPropagation();
-            }}>
-            <Button variant="view" size="sm">
-              <EyeIcon />
-            </Button>
-          </Link>
+          <Button
+            onClick={() =>
+              setSelectedProductIdForPreview(Number(row.original.id))
+            }
+            variant="view"
+            size="sm">
+            <EyeIcon />
+          </Button>
+
           <Link
             href={`/products/${row.original.id}/edit`}
             onClick={e => {
@@ -347,6 +350,10 @@ const ListContainer = ({ data, productFamilies }: Props) => {
         description={tCommon('messages.confirmDeleteDescription', {
           field: t('title')
         })}
+      />
+      <ProductPreview
+        productId={selectedProductIdForPreview}
+        onClose={() => setSelectedProductIdForPreview(undefined)}
       />
     </>
   );

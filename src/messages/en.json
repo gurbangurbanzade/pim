@@ -60,6 +60,8 @@
     "updatedAt": "Updated At",
     "productFamily": "Product Family",
     "priceList": "Price List",
+    "features": "Features",
+    "imageAndFile": "Image & File",
     "addProduct": "Add Product",
     "selectedProducts": "Selected Products",
     "enter3OrMoreCharacters": "Please enter at least 3 characters",
@@ -184,7 +186,8 @@
       "deleteError": "An error occurred while deleting {field}",
       "fetchError": "An error occurred while fetching {field}",
       "confirmDeleteTitle": "Are you sure you want to delete {field}?",
-      "confirmDeleteDescription": "{field} cannot be recovered once deleted."
+      "confirmDeleteDescription": "{field} cannot be recovered once deleted.",
+      "notFound": "{field} not found"
     },
     "actions": {
       "title": "Actions",

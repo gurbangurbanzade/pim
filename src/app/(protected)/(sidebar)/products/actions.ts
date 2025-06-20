@@ -2,12 +2,9 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { TAttribute } from '@/types/attribute.type';
 import { TProduct } from '@/types/product.type';
 import {
   attributeGroupsApi,
-  attributesApi,
-  attributeValuesApi,
   brandsApi,
   priceListsApi,
   productFamiliesApi,
@@ -93,6 +90,31 @@ export async function productDeleteAction(id: number) {
   }
 }
 
+export async function getProductDetailAction(id: number) {
+  try {
+    const resp = await productsApi.detail(id);
+    if (resp.code === 200) {
+      return {
+        status: resp.status,
+        success: true,
+        message: resp?.data?.message,
+        data: resp?.data
+      };
+    }
+  } catch (error: any) {
+    return {
+      status: error?.code || 500,
+      success: false,
+      message:
+        error?.data?.message ||
+        Object.values(error?.data ?? {})
+          .flat()
+          .join(' '),
+      error: error
+    };
+  }
+}
+
 export async function getAttributeGroupsWithNameAction(name: string) {
   try {
     const resp = await attributeGroupsApi.list({
@@ -148,6 +170,7 @@ export async function getBrandsWithNameAction(name: string) {
     };
   }
 }
+
 export async function getProductFamiliesWithNameAction(name: string) {
   try {
     const resp = await productFamiliesApi.list({
@@ -231,30 +254,3 @@ export async function getProductsWithNameAction(name: string) {
     };
   }
 }
-
-// export async function attributeValueCreateAction(data: {
-//   attributeId: number;
-// }) {
-//   try {
-//     const resp = await attributeValuesApi.create();
-//     if (resp.code === 200) {
-//       return {
-//         status: resp.status,
-//         success: true,
-//         message: resp?.data?.message,
-//         data: resp?.data
-//       };
-//     }
-//   } catch (error: any) {
-//     return {
-//       status: error?.code || 500,
-//       success: false,
-//       message:
-//         error?.data?.message ||
-//         Object.values(error?.data ?? {})
-//           .flat()
-//           .join(' '),
-//       error: error
-//     };
-//   }
-// }

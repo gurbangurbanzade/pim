@@ -61,6 +61,8 @@
     "updatedAt": "Aktualisierungsdatum",
     "productFamily": "Produktfamilie",
     "priceList": "Preisliste",
+    "features": "Eigenschaften",
+    "imageAndFile": "Bild & Datei",
     "addProduct": "Produkt hinzufügen",
     "selectedProducts": "Ausgewählte Produkte",
     "enter3OrMoreCharacters": "Bitte geben Sie mindestens 3 Zeichen ein",
@@ -184,7 +186,8 @@
       "deleteError": "Fehler beim Löschen von {field}",
       "fetchError": "Fehler beim Abrufen von {field}",
       "confirmDeleteTitle": "{field} löschen?",
-      "confirmDeleteDescription": "{field} kann nicht wiederhergestellt werden, wenn es gelöscht wird."
+      "confirmDeleteDescription": "{field} kann nicht wiederhergestellt werden, wenn es gelöscht wird.",
+      "notFound": "{field} nicht gefunden"
     },
     "actions": {
       "title": "Aktionen",
@@ -199,6 +202,7 @@
       "add": "Hinzufügen",
       "remove": "Entfernen",
       "view": "Anzeigen",
+      "detailedView": "Detaillierte Ansicht",
       "returnToList": "Zurück zur {field}-Liste"
     },
     "placeholders": {

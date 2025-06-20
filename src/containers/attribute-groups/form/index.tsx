@@ -10,6 +10,7 @@ import { z, ZodRawShape } from 'zod';
 
 import { TAttribute, TAttributeGroup } from '@/types/attribute.type';
 import { FormType } from '@/types/enums/common';
+import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -30,28 +31,40 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
+import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
+  addAttributeToAttributeGroupAction,
   attributeGroupCreateAction,
   attributeGroupDeleteAction,
-  attributeGroupUpdateAction
+  attributeGroupUpdateAction,
+  getAttributesWithNameAction
 } from '@/app/(protected)/(sidebar)/attribute-groups/actions';
 
 type Props = {
   type: FormType;
   attributeGroup?: TAttributeGroup | null;
+  attributes?: TAttribute[];
 };
 
-const FormContainer = ({ type, attributeGroup }: Props) => {
+const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
   const { settingsLocales } = useLanguageSettings();
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [activeLocale, setActiveLocale] = useState<string | null>(null);
-  const router = useRouter();
-  const t = useTranslations('attributeGroups');
   const tValidation = useTranslations('validation');
+  const tAttribute = useTranslations('attributes');
+  const t = useTranslations('attributeGroups');
   const tCommon = useTranslations('common');
+  const { locale } = useLanguage();
+  const router = useRouter();
+  const isUpdate = type === FormType.UPDATE;
 
+  const defaultAttributeOptions =
+    attributes?.map(attribute => ({
+      value: attribute.id || '',
+      label: attribute.name?.find(n => n.locale === locale)?.value || ''
+    })) || [];
   const STATUS_OPTIONS = [
     { value: 'active', label: t('statusOptions.active') },
     { value: 'draft', label: t('statusOptions.draft') },
@@ -84,7 +97,8 @@ const FormContainer = ({ type, attributeGroup }: Props) => {
       errorMap: () => ({
         message: tValidation('required', { field: t('status') })
       })
-    })
+    }),
+    attributes: z.array(z.number())
   });
 
   const defaultNameValues = useMemo(
@@ -106,7 +120,8 @@ const FormContainer = ({ type, attributeGroup }: Props) => {
     defaultValues: {
       name: [],
       alias: attributeGroup?.alias || '',
-      status: attributeGroup?.status || 'active'
+      status: attributeGroup?.status || 'active',
+      attributes: attributeGroup?.attributes?.map(attr => attr.id) || []
     }
   });
 
@@ -130,7 +145,16 @@ const FormContainer = ({ type, attributeGroup }: Props) => {
         ? attributeGroupUpdateAction(attributeGroup?.id || 0, payload)
         : attributeGroupCreateAction(payload);
 
-      toast.promise(resultPromise, {
+      const promises = [resultPromise];
+      if (isUpdate && data.attributes?.length) {
+        const addAttributePromise = addAttributeToAttributeGroupAction(
+          attributeGroup?.id || 0,
+          data.attributes
+        );
+        promises.push(addAttributePromise);
+      }
+
+      toast.promise(Promise.all(promises), {
         pending: isUpdate
           ? tCommon('messages.updating', { field: t('title') })
           : tCommon('messages.creating', { field: t('title') })
@@ -178,6 +202,24 @@ const FormContainer = ({ type, attributeGroup }: Props) => {
     });
   }
 
+  async function fetchAttributeOptions(query: string) {
+    const result = await getAttributesWithNameAction(query);
+
+    if (!result?.success || !result?.data?.items) {
+      toast.error(
+        result?.message ||
+          tCommon('messages.fetchError', {
+            field: tAttribute('title')
+          })
+      );
+      return [];
+    }
+    return result.data.items.map((item: any) => ({
+      value: item.id,
+      label: item.name?.find((n: any) => n.locale === locale)?.value || ''
+    }));
+  }
+
   useEffect(() => {
     if (!!settingsLocales?.length) {
       form.setValue('name', defaultNameValues);
@@ -186,6 +228,7 @@ const FormContainer = ({ type, attributeGroup }: Props) => {
       );
     }
   }, [settingsLocales]);
+  console.log('FormSchema', form.formState.errors);
 
   return (
     <>
@@ -309,6 +352,31 @@ const FormContainer = ({ type, attributeGroup }: Props) => {
                   </FormItem>
                 )}
               />
+
+              {isUpdate && (
+                <FormField
+                  control={form.control}
+                  name="attributes"
+                  render={({ field }) => (
+                    <FormItem className="md:col-span-2">
+                      <AutocompleteSelect
+                        label={tAttribute('title')}
+                        name={field.name}
+                        multi
+                        defaultOptions={defaultAttributeOptions}
+                        defaultValue={attributeGroup?.attributes?.map(
+                          attr => attr.id || ''
+                        )}
+                        placeholder={tCommon('placeholders.search', {
+                          field: tAttribute('title')
+                        })}
+                        fetchOptions={fetchAttributeOptions}
+                      />
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
 
               <div className="md:col-span-2 flex justify-end">
                 <Button disabled={isLoading} type="submit" className="mt-4">

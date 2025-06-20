@@ -61,6 +61,8 @@
     "updatedAt": "Güncellenme Tarihi",
     "productFamily": "Ürün Ailesi",
     "priceList": "Fiyat Listesi",
+    "features": "Özellikler",
+    "imageAndFile": "Görsel & Dosya",
     "addProduct": "Ürün Ekle",
     "selectedProducts": "Seçilen Ürünler",
     "enter3OrMoreCharacters": "Lütfen 3 veya daha fazla karakter girin",
@@ -192,7 +194,8 @@
       "deleteError": "{field} silinirken hata oluştu",
       "fetchError": "{field} alınırken hata oluştu",
       "confirmDeleteTitle": "{field} silmek istediğinize emin misiniz?",
-      "confirmDeleteDescription": "{field} silindiğinde geri alınamaz."
+      "confirmDeleteDescription": "{field} silindiğinde geri alınamaz.",
+      "notFound": "{field} bulunamadı"
     },
     "actions": {
       "title": "İşlemler",
@@ -207,6 +210,7 @@
       "add": "Ekle",
       "remove": "Kaldır",
       "view": "Görüntüle",
+      "detailedView": "Detaylı Görünüm",
       "returnToList": "{field} listesine geri dön"
     },
     "placeholders": {

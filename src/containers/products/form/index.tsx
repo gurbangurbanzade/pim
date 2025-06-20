@@ -65,8 +65,6 @@ const FormContainer = ({
   const [activeCurrency, setActiveCurrency] = useState(
     currencies[0]?.code || ''
   );
-  console.log('product', product);
-
   const [activeLocale, setActiveLocale] = useState<string | null>(null);
   const [isLoading, startTransition] = useTransition();
   const { settingsLocales } = useLanguageSettings();
