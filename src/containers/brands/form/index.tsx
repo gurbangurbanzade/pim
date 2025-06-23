@@ -80,10 +80,6 @@ const BrandFormContainer = ({ type, brand }: Props) => {
         status: data.status
       };
 
-      if (type === FormType.UPDATE && brand?.name === data.name) {
-        delete payload.name;
-      }
-
       const isUpdate = type === FormType.UPDATE;
       const resultPromise = isUpdate
         ? brandUpdateAction(brand?.id || 0, payload)
