@@ -49,7 +49,7 @@
     "title": "Produkt",
     "list": "Produkte",
     "alias": "Alias",
-    "name": "Name",
+    "name": "Produktname",
     "status": "Status",
     "sku": "SKU",
     "price": "Preis",
@@ -206,9 +206,9 @@
       "returnToList": "Zurück zur {field}-Liste"
     },
     "placeholders": {
-      "enter": "{field} eingeben",
-      "select": "{field} auswählen",
-      "search": "{field} durchsuchen"
+      "enter": "{field}",
+      "select": "{field}",
+      "search": "{field}"
     }
   },
   "roles": {

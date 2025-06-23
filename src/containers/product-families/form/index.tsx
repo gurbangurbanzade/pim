@@ -29,6 +29,7 @@ import {
 import { Input } from '@/components/ui/input';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import LanguageFlag from '@/components/shared/language-flag';
 import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
 import {
   productFamilyCreateAction,
@@ -244,7 +245,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                   key={lang.code}
                   variant={lang.code === activeLocale ? 'default' : 'secondary'}
                   onClick={() => setActiveLocale(lang.code)}>
-                  {lang.name}
+                  <LanguageFlag lang={lang} />
                 </Button>
               ))}
             </div>
@@ -338,11 +339,11 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
               <div className="md:col-span-2 space-y-4 ">
                 <h4 className="text-lg font-medium">{tAGroup('list')}</h4>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 items-center gap-x-8 gap-y-4">
+                <div className="flex flex-col  gap-y-2">
                   {fields.map((field, index) => (
                     <div
                       key={field.id}
-                      className="w-full flex gap-6 relative min-h-[95px]">
+                      className="w-full flex gap-6 relative min-h-[95px] max-w-[360px]">
                       <FormField
                         control={form.control}
                         name={`attributeGroups.${index}.id`}

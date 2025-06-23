@@ -1,5 +1,5 @@
 export type TBrand = {
   id?: number;
-  name: string;
+  name?: string;
   status?: string;
 };

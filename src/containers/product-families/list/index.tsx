@@ -31,6 +31,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import LanguageFlag from '@/components/shared/language-flag';
 import { productFamilyDeleteAction } from '@/app/(protected)/(sidebar)/product-families/actions';
 
 import FilterContainer from '../filter';
@@ -264,7 +265,7 @@ const ListContainer = ({ data }: Props) => {
                 key={lang.code}
                 variant={lang.code === activeLocale ? 'default' : 'secondary'}
                 onClick={() => setActiveLocale(lang.code)}>
-                {lang.name}
+                <LanguageFlag lang={lang} />
               </Button>
             ))}
           </div>

@@ -4,6 +4,8 @@ export const productsApi = createApi('/products');
 
 export const currenciesApi = createApi('/currencies');
 
+export const defaultCurrencyApi = createApi('/default-currency');
+
 export const attributesApi = createApi('/attributes');
 
 export const attributeValuesApi = createApi('/attribute-values');

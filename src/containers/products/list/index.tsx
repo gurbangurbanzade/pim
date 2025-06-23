@@ -17,6 +17,7 @@ import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
+import { TCurrency } from '@/types/common.type';
 import { TProduct, TProductFamily } from '@/types/product.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
@@ -31,6 +32,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import LanguageFlag from '@/components/shared/language-flag';
 import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
 
 import FilterContainer from '../filter';
@@ -44,13 +46,15 @@ type Props = {
       limit: number;
     };
   };
+  defaultCurrency: Omit<TCurrency, 'symbol'>;
   productFamilies: TProductFamily[];
 };
-const ListContainer = ({ data, productFamilies }: Props) => {
+const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
   const { settingsLocales } = useLanguageSettings();
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
   );
+
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
@@ -269,7 +273,7 @@ const ListContainer = ({ data, productFamilies }: Props) => {
                 key={lang.code}
                 variant={lang.code === activeLocale ? 'default' : 'secondary'}
                 onClick={() => setActiveLocale(lang.code)}>
-                {lang.name}
+                <LanguageFlag lang={lang} />
               </Button>
             ))}
           </div>
@@ -353,6 +357,7 @@ const ListContainer = ({ data, productFamilies }: Props) => {
       />
       <ProductPreview
         productId={selectedProductIdForPreview}
+        defaultCurrencyCode={defaultCurrency.code}
         onClose={() => setSelectedProductIdForPreview(undefined)}
       />
     </>
