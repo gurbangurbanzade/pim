@@ -32,6 +32,7 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageFlag from '@/components/shared/language-flag';
+import StatusBadge from '@/components/shared/status-badge';
 import { productFamilyDeleteAction } from '@/app/(protected)/(sidebar)/product-families/actions';
 
 import FilterContainer from '../filter';
@@ -94,14 +95,7 @@ const ListContainer = ({ data }: Props) => {
         const status = row.original.status;
         if (!status) return '-';
         return (
-          <span
-            className={`inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium ${
-              status === 'active'
-                ? 'bg-green-100 text-green-800'
-                : 'bg-red-100 text-red-800'
-            }`}>
-            {t(`statusOptions.${status}`)}
-          </span>
+          <StatusBadge status={status} label={t(`statusOptions.${status}`)} />
         );
       }
     },
