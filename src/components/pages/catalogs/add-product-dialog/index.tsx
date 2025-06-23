@@ -15,7 +15,10 @@ import {
   DialogHeader,
   DialogTitle
 } from '@/components/ui/dialog';
-import { catalogUpdateAction } from '@/app/(protected)/(sidebar)/catalogs/actions';
+import {
+  addProductToCatalogAction,
+  catalogUpdateAction
+} from '@/app/(protected)/(sidebar)/catalogs/actions';
 import {
   getProductsWithNameAction,
   productUpdateAction
@@ -66,22 +69,14 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
   const handleSave = async () => {
     startTransition(async () => {
       const payload = {
-        ...catalog,
-        products: [
-          ...(catalog.products || []),
-          ...selected.map(product => {
-            return {
-              id: product.id,
-              sku: product.sku,
-              status: product.status,
-              createdAt: product.createdAt
-            };
-          })
-        ]
+        products: [...selected.map(product => product.id)]
       };
       console.log(payload, 'payload');
       if (selected.length > 0) {
-        const result = await catalogUpdateAction(catalog.id || 0, payload);
+        const result = await addProductToCatalogAction(
+          catalog.id || 0,
+          payload
+        );
         console.log(result, 'result promise');
         if (!result?.success) {
           toast.error(
@@ -154,7 +149,7 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
           valueKey="id"
           labelKey={item => {
             // Dilə uyğun label seçimi
-            const label = item.name?.find(n => n.locale === 'tr');
+            const label = item.name?.find(n => n?.locale === 'tr');
             return label?.value || '---';
           }}
           placeholder={t('searchProducts')}
