@@ -112,3 +112,11 @@
     @apply bg-background text-foreground;
   }
 }
+
+.ck-editor__editable_inline {
+  min-height: 120px;
+  overflow-y: auto;
+  padding: 12px;
+  font-size: 14px;
+  resize: vertical;
+}
