@@ -35,7 +35,6 @@ const ViewProduct = ({ product }: Props) => {
   const description = product.description?.find(
     d => d?.locale === activeLocale
   )?.value;
-  console.log('product', product);
 
   const data = [
     { label: 'ID', value: product.id },
