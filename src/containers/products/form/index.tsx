@@ -32,8 +32,8 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
+import CkEditor from '@/components/customs/rich-text-editor';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageFlag from '@/components/shared/language-flag';
 import {
@@ -513,12 +513,10 @@ const FormContainer = ({
                         ?.isDefault && ' *'}
                     </FormLabel>
                     <FormControl>
-                      <Textarea
-                        placeholder={tCommon('placeholders.enter', {
-                          field: `${t('description')}`
-                        })}
-                        {...field}
+                      <CkEditor
                         value={field.value ?? ''}
+                        onChange={field.onChange}
+                        className="h-[400px]"
                       />
                     </FormControl>
                     <FormMessage />
