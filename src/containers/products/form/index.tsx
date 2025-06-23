@@ -552,9 +552,11 @@ const FormContainer = ({
               />
 
               <div className="md:col-span-2 flex justify-end gap-4">
-                <Button disabled type="button" variant={'secondary'}>
-                  {tCommon('actions.translate')}
-                </Button>
+                {isUpdate && (
+                  <Button disabled type="button" variant={'secondary'}>
+                    {tCommon('actions.translate')}
+                  </Button>
+                )}
                 <Button disabled={isLoading} type="submit">
                   {tCommon('actions.save')}
                 </Button>

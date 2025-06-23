@@ -141,7 +141,6 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
         name: nameArray
       };
 
-      const isUpdate = type === FormType.UPDATE;
       const resultPromise = isUpdate
         ? attributeGroupUpdateAction(attributeGroup?.id || 0, payload)
         : attributeGroupCreateAction(payload);
@@ -379,8 +378,13 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                 />
               )}
 
-              <div className="md:col-span-2 flex justify-end">
-                <Button disabled={isLoading} type="submit" className="mt-4">
+              <div className="md:col-span-2 flex justify-end gap-x-4">
+                {isUpdate && (
+                  <Button disabled type="button" variant={'secondary'}>
+                    {tCommon('actions.translate')}
+                  </Button>
+                )}
+                <Button disabled={isLoading} type="submit">
                   {tCommon('actions.save')}
                 </Button>
               </div>
