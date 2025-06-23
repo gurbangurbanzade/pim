@@ -202,7 +202,8 @@
       "add": "Add",
       "remove": "Remove",
       "view": "View",
-      "returnToList": "Return to {field} list"
+      "returnToList": "Return to {field} List",
+      "translate": "Translate"
     },
     "placeholders": {
       "enter": "{field}",

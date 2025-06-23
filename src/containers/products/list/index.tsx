@@ -275,16 +275,6 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
       <Card>
         <CardHeader>
           <FilterContainer productFamilies={productFamilies} />
-          <div className="flex flex-wrap gap-2 justify-end mb-1">
-            {settingsLocales.map(lang => (
-              <Button
-                key={lang.code}
-                variant={lang.code === activeLocale ? 'default' : 'secondary'}
-                onClick={() => setActiveLocale(lang.code)}>
-                <LanguageFlag lang={lang} />
-              </Button>
-            ))}
-          </div>
         </CardHeader>
         <CardContent>
           <div className="rounded-md border">

@@ -191,10 +191,10 @@
     },
     "actions": {
       "title": "Aktionen",
-      "create": "{field} erstellen",
-      "update": "{field} aktualisieren",
-      "delete": "{field} löschen",
-      "viewField": "{field} anzeigen",
+      "create": "{field} Erstellen",
+      "update": "{field} Aktualisieren",
+      "delete": "{field} Löschen",
+      "viewField": "{field} Anzeigen",
       "save": "Speichern",
       "back": "Zurück",
       "edit": "Bearbeiten",
@@ -203,7 +203,8 @@
       "remove": "Entfernen",
       "view": "Anzeigen",
       "detailedView": "Detaillierte Ansicht",
-      "returnToList": "Zurück zur {field}-Liste"
+      "returnToList": "Zurück Zur {field}-Liste",
+      "translate": "Übersetzen"
     },
     "placeholders": {
       "enter": "{field}",

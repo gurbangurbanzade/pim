@@ -51,7 +51,6 @@ type Props = {
   currencies: TCurrency[];
   brands: { id: number; name: string }[];
   productFamilies: TProductFamily[];
-  priceLists: TPriceList[];
 };
 
 const FormContainer = ({
@@ -59,13 +58,9 @@ const FormContainer = ({
   product,
   currencies,
   brands,
-  productFamilies,
-  priceLists
+  productFamilies
 }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
-  const [activeCurrency, setActiveCurrency] = useState(
-    currencies[0]?.code || ''
-  );
   const [activeLocale, setActiveLocale] = useState<string | null>(null);
   const [isLoading, startTransition] = useTransition();
   const { settingsLocales } = useLanguageSettings();
@@ -74,6 +69,7 @@ const FormContainer = ({
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
   const t = useTranslations('products');
+  const isUpdate = type === FormType.UPDATE;
 
   const defaultBrandOptions =
     brands?.map(brand => ({
@@ -85,11 +81,7 @@ const FormContainer = ({
       value: pf.id || '',
       label: pf.name?.find(n => n.locale === locale)?.value || ''
     })) || [];
-  const defaultPriceListOptions =
-    priceLists?.map(pf => ({
-      value: pf.id || '',
-      label: pf.name
-    })) || [];
+
   const STATUS_OPTIONS = [
     { value: 'active', label: t('statusOptions.active') },
     { value: 'draft', label: t('statusOptions.draft') },
@@ -155,47 +147,9 @@ const FormContainer = ({
           })
         })
     ),
-    prices: z.array(
-      z.object({
-        currencyCode: z.string(),
-        priceRegular: z.preprocess(
-          val => (val !== '' ? Number(val) : undefined),
-          z
-            .number({
-              invalid_type_error: tValidation('required', {
-                field: 'Regular Price'
-              }),
-              required_error: tValidation('required', {
-                field: 'Regular Price'
-              })
-            })
-            .min(0, {
-              message: tValidation('min', {
-                field: 'Regular Price',
-                value: '0'
-              })
-            })
-        ),
-        priceSale: z.preprocess(
-          val => (val !== '' ? Number(val) : undefined),
-          z
-            .number({
-              invalid_type_error: tValidation('required', {
-                field: 'Sale Price'
-              }),
-              required_error: tValidation('required', {
-                field: 'Sale Price'
-              })
-            })
-            .min(0, {
-              message: tValidation('min', { field: 'Sale Price', value: '0' })
-            })
-        )
-      })
-    ),
+
     brandId: z.number().optional(),
-    familyId: z.number().optional(),
-    priceList: z.number().optional()
+    familyId: z.number().optional()
   });
 
   const defaultNameValues = useMemo(
@@ -251,10 +205,8 @@ const FormContainer = ({
       sku: product?.sku || '',
       status: product?.status || 'active',
       taxRate: defaultTaxRate,
-      prices: defaultPrices,
       brandId: undefined,
-      familyId: undefined,
-      priceList: undefined
+      familyId: undefined
     }
   });
 
@@ -273,42 +225,23 @@ const FormContainer = ({
           value: value?.trim() !== '' ? value : defaultValue
         })
       );
-      const prices = data.prices.flatMap(p => {
-        const base = { currencyCode: p.currencyCode };
-        const list: any[] = [];
 
-        if (p.priceRegular > 0) {
-          list.push({
-            ...base,
-            price: p.priceRegular,
-            priceType: 'regular',
-            taxRate: data.taxRate,
-            priceList: data.priceList
-          });
-        }
-
-        if (p.priceSale > 0) {
-          list.push({
-            ...base,
-            price: p.priceSale,
-            priceType: 'sale',
-            taxRate: data.taxRate,
-            priceList: data.priceList
-          });
-        }
-
-        return list;
-      });
       const payload: Omit<TProduct, 'id'> = {
         name,
-        prices,
         description,
+        prices: [
+          {
+            currencyCode: 'try',
+            priceType: 'regular',
+            price: 0,
+            taxRate: 0
+          }
+        ],
         sku: data.sku,
         status: data.status,
         brandId: data.brandId || undefined,
         familyId: data.familyId || undefined
       };
-      console.log('payload', payload);
 
       const isUpdate = type === FormType.UPDATE;
       const resultPromise = isUpdate
@@ -444,14 +377,17 @@ const FormContainer = ({
         <CardHeader>
           <div className="flex items-center justify-between">
             <div className="flex flex-wrap gap-2">
-              {settingsLocales.map(lang => (
-                <Button
-                  key={lang.code}
-                  variant={lang.code === activeLocale ? 'default' : 'secondary'}
-                  onClick={() => setActiveLocale(lang.code)}>
-                  <LanguageFlag lang={lang} />
-                </Button>
-              ))}
+              {isUpdate &&
+                settingsLocales.map(lang => (
+                  <Button
+                    key={lang.code}
+                    variant={
+                      lang.code === activeLocale ? 'default' : 'secondary'
+                    }
+                    onClick={() => setActiveLocale(lang.code)}>
+                    <LanguageFlag lang={lang} />
+                  </Button>
+                ))}
             </div>
             <div className="flex items-center gap-3">
               <Button variant="outline" onClick={router.back}>
@@ -615,94 +551,10 @@ const FormContainer = ({
                 )}
               />
 
-              <div className="flex flex-wrap gap-2 mt-4 md:col-span-2">
-                {currencies.map(currency => (
-                  <Button
-                    key={currency.code}
-                    type="button"
-                    variant={
-                      currency.code === activeCurrency ? 'default' : 'secondary'
-                    }
-                    onClick={() => setActiveCurrency(currency.code)}>
-                    {currency.name} ({currency.symbol})
-                  </Button>
-                ))}
-              </div>
-
-              {form
-                .watch('prices')
-                .map((priceGroup, index) => ({ ...priceGroup, index }))
-                .filter(p => p.currencyCode === activeCurrency)
-                .map(({ index, currencyCode }) => (
-                  <div key={index} className="grid lg:grid-cols-2  gap-4">
-                    <FormField
-                      control={form.control}
-                      name={`prices.${index}.priceRegular`}
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>
-                            {t('price')} ({currencyCode})
-                          </FormLabel>
-                          <FormControl>
-                            <Input type="number" step="0.01" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name={`prices.${index}.priceSale`}
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>
-                            {t('sale')} {t('price')} ({currencyCode})
-                          </FormLabel>
-                          <FormControl>
-                            <Input type="number" step="0.01" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-                ))}
-              <div className="grid lg:grid-cols-2  gap-4">
-                <FormField
-                  control={form.control}
-                  name="taxRate"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t('taxRate')} (%)</FormLabel>
-                      <FormControl>
-                        <Input type="number" step="0.01" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="priceList"
-                  render={({ field }) => (
-                    <FormItem>
-                      <AutocompleteSelect
-                        label={`${t('priceList')}`}
-                        name={field.name}
-                        defaultOptions={defaultPriceListOptions}
-                        defaultValue={product?.prices[0]?.priceList?.name || ''}
-                        placeholder={tCommon('placeholders.search', {
-                          field: t('priceList')
-                        })}
-                        fetchOptions={fetchPriceListOptions}
-                      />
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-              <div className="md:col-span-2 flex justify-end">
+              <div className="md:col-span-2 flex justify-end gap-4">
+                <Button disabled type="button" variant={'secondary'}>
+                  {tCommon('actions.translate')}
+                </Button>
                 <Button disabled={isLoading} type="submit">
                   {tCommon('actions.save')}
                 </Button>
