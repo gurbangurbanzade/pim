@@ -155,7 +155,7 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
                 </form>
               </Form>
               <div className="flex gap-2 items-center">
-                <Button form="filter-form" type="submit">
+                <Button variant="indigo" form="filter-form" type="submit">
                   {tCommon('actions.filter')}
                 </Button>
                 <Button
