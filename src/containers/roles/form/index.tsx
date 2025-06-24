@@ -175,9 +175,6 @@ const RoleFormContainer = ({
       <Card className="pt-4">
         <CardHeader>
           <div className="flex items-center justify-end gap-3">
-            <Button variant="outline" onClick={() => router.push('/roles')}>
-              {tCommon('actions.back')}
-            </Button>
             {type === FormType.UPDATE && (
               <Button
                 variant="destructive"
@@ -187,6 +184,9 @@ const RoleFormContainer = ({
                 })}
               </Button>
             )}
+            <Button variant="outline" onClick={() => router.push('/roles')}>
+              {tCommon('actions.back')}
+            </Button>
           </div>
         </CardHeader>
 
