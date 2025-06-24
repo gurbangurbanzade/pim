@@ -91,7 +91,7 @@ const ViewContainer = ({ attributeGroup }: Props) => {
               {settingsLocales.map(lang => (
                 <Button
                   key={lang.code}
-                  variant={lang.code === activeLocale ? 'default' : 'secondary'}
+                  variant={lang.code === activeLocale ? 'indigo' : 'secondary'}
                   onClick={() => setActiveLocale(lang.code)}>
                   <LanguageFlag lang={lang} />
                 </Button>
@@ -113,13 +113,9 @@ const ViewContainer = ({ attributeGroup }: Props) => {
                   field: t('title')
                 })}
               </Button>
-              <Link href={`/attribute-groups`}>
-                <Button variant="outline">
-                  {tCommon('actions.returnToList', {
-                    field: t('title')
-                  })}
-                </Button>
-              </Link>
+              <Button onClick={router.back} variant="outline">
+                {tCommon('actions.back')}
+              </Button>
             </div>
           </div>
         </CardHeader>

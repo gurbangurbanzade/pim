@@ -230,7 +230,7 @@ const FormContainer = ({ type, media }: Props) => {
               {settingsLocales.map(lang => (
                 <Button
                   key={lang.code}
-                  variant={lang.code === activeLocale ? 'default' : 'secondary'}
+                  variant={lang.code === activeLocale ? 'indigo' : 'secondary'}
                   onClick={() => setActiveLocale(lang.code)}>
                   <LanguageFlag lang={lang} />
                 </Button>

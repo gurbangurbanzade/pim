@@ -38,14 +38,11 @@ type Props = {
 const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
   const product = await productsApi.detail(id);
-  const [currencies, brands, productFamilies, priceLists] = await Promise.all([
+  const [currencies, brands, productFamilies] = await Promise.all([
     currenciesApi.list(),
     getBrandsWithNameAction((product.data as TProduct).brand?.name || ''),
     getProductFamiliesWithNameAction(
       (product.data as TProduct).family?.name?.[0]?.value || ''
-    ),
-    getPriceListsWithNameAction(
-      (product.data as TProduct).prices?.[0]?.priceList?.name || ''
     )
   ]);
 
@@ -55,7 +52,6 @@ const UpdatePage = async ({ params }: Props) => {
       product={product.data}
       currencies={currencies.data}
       productFamilies={productFamilies?.data?.items || []}
-      priceLists={priceLists?.data?.items || []}
       brands={brands?.data.items || []}
     />
   );

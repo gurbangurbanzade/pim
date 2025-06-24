@@ -71,6 +71,7 @@ const FormContainer = ({
   const t = useTranslations('attributes');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
+  const isUpdate = type === FormType.UPDATE;
   const [attributeValues, setAttributeValues] = useState<
     { id: string; name: { locale: string; value: string }[] }[]
   >(
@@ -188,7 +189,6 @@ const FormContainer = ({
           : {})
       };
 
-      const isUpdate = type === FormType.UPDATE;
       const resultPromise = isUpdate
         ? attributeUpdateAction(attribute?.id || 0, payload)
         : attributeCreateAction(payload);
@@ -409,19 +409,19 @@ const FormContainer = ({
         <CardHeader>
           <div className="flex items-center justify-between">
             <div className="flex flex-wrap gap-2">
-              {settingsLocales.map(lang => (
-                <Button
-                  key={lang.code}
-                  variant={lang.code === activeLocale ? 'default' : 'secondary'}
-                  onClick={() => setActiveLocale(lang.code)}>
-                  <LanguageFlag lang={lang} />
-                </Button>
-              ))}
+              {isUpdate &&
+                settingsLocales.map(lang => (
+                  <Button
+                    key={lang.code}
+                    variant={
+                      lang.code === activeLocale ? 'indigo' : 'secondary'
+                    }
+                    onClick={() => setActiveLocale(lang.code)}>
+                    <LanguageFlag lang={lang} />
+                  </Button>
+                ))}
             </div>
             <div className="flex items-center gap-3">
-              <Button variant="outline" onClick={router.back}>
-                {tCommon('actions.back')}
-              </Button>
               {type === FormType.UPDATE && (
                 <Button
                   variant="destructive"
@@ -429,6 +429,9 @@ const FormContainer = ({
                   {tCommon('actions.delete', { field: t('title') })}
                 </Button>
               )}
+              <Button variant="outline" onClick={router.back}>
+                {tCommon('actions.back')}
+              </Button>
             </div>
           </div>
         </CardHeader>
@@ -579,7 +582,10 @@ const FormContainer = ({
                         field: t('attributeValue')
                       })}
                     />
-                    <Button type="button" onClick={handleAddValue}>
+                    <Button
+                      variant={'success'}
+                      type="button"
+                      onClick={handleAddValue}>
                       {tCommon('actions.add')}
                     </Button>
                   </div>
@@ -623,8 +629,13 @@ const FormContainer = ({
                 </div>
               )}
 
-              <div className="md:col-span-2 flex justify-end">
-                <Button disabled={isLoading} type="submit" className="mt-4">
+              <div className="md:col-span-2 flex justify-end gap-x-4">
+                {isUpdate && (
+                  <Button disabled type="button" variant={'secondary'}>
+                    {tCommon('actions.translate')}
+                  </Button>
+                )}
+                <Button disabled={isLoading} type="submit">
                   {tCommon('actions.save')}
                 </Button>
               </div>

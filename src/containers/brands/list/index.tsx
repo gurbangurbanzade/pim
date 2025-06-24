@@ -30,7 +30,10 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import StatusBadge from '@/components/shared/status-badge';
 import { brandDeleteAction } from '@/app/(protected)/(sidebar)/brands/actions';
+
+import FilterContainer from '../filter';
 
 type TProps = {
   brands: {
@@ -47,7 +50,9 @@ const BrandListContainer = ({ brands }: TProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
-  const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(null);
+  const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
+    null
+  );
 
   const columns: ColumnDef<any>[] = [
     {
@@ -60,42 +65,47 @@ const BrandListContainer = ({ brands }: TProps) => {
     },
     {
       accessorKey: 'status',
-      header: t('status')
+      header: t('status'),
+      cell: ({ row }) => {
+        const status = row.original.status;
+        if (!status) return '-';
+        return (
+          <StatusBadge status={status} label={t(`statusOptions.${status}`)} />
+        );
+      }
     },
     {
       accessorKey: '',
       header: tCommon('actions.title'),
       cell: ({ row }) => (
-  <div className="flex items-center gap-2">
-    <Link
-      href={`/brands/${row.original.id}/view`}
-      onClick={(e) => e.stopPropagation()}   // burası!
-    >
-      <Button variant="view" size="sm">
-        <EyeIcon />
-      </Button>
-    </Link>
-    <Link
-      href={`/brands/${row.original.id}/edit`}
-      onClick={(e) => e.stopPropagation()}   // burası!
-    >
-      <Button variant="warning" size="sm">
-        <PencilIcon />
-      </Button>
-    </Link>
-    <Button
-      variant="destructive"
-      size="sm"
-      onClick={(e) => {
-        e.stopPropagation();                
-        setSelectedIdForDelete(Number(row.original.id));
-      }}
-    >
-      <TrashIcon />
-    </Button>
-  </div>
-)
-
+        <div className="flex items-center gap-2">
+          <Link
+            href={`/brands/${row.original.id}/view`}
+            onClick={e => e.stopPropagation()} // burası!
+          >
+            <Button variant="view" size="sm">
+              <EyeIcon />
+            </Button>
+          </Link>
+          <Link
+            href={`/brands/${row.original.id}/edit`}
+            onClick={e => e.stopPropagation()} // burası!
+          >
+            <Button variant="warning" size="sm">
+              <PencilIcon />
+            </Button>
+          </Link>
+          <Button
+            variant="destructive"
+            size="sm"
+            onClick={e => {
+              e.stopPropagation();
+              setSelectedIdForDelete(Number(row.original.id));
+            }}>
+            <TrashIcon />
+          </Button>
+        </div>
+      )
     }
   ];
 
@@ -115,7 +125,9 @@ const BrandListContainer = ({ brands }: TProps) => {
   };
 
   const renderPaginationButtons = () => {
-    const totalPages = Math.ceil(brands?.pagination.total / brands?.pagination.limit);
+    const totalPages = Math.ceil(
+      brands?.pagination.total / brands?.pagination.limit
+    );
     const buttons: React.JSX.Element[] = [];
     const maxButtons = 5;
 
@@ -159,7 +171,8 @@ const BrandListContainer = ({ brands }: TProps) => {
         );
       }
 
-      if (page < totalPages - 2) buttons.push(<span key="end-ellipsis">...</span>);
+      if (page < totalPages - 2)
+        buttons.push(<span key="end-ellipsis">...</span>);
 
       buttons.push(
         <Button
@@ -187,7 +200,8 @@ const BrandListContainer = ({ brands }: TProps) => {
 
       if (!result?.success) {
         toast.error(
-          result?.message || tCommon('messages.deleteError', { field: t('title') })
+          result?.message ||
+            tCommon('messages.deleteError', { field: t('title') })
         );
       } else {
         toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
@@ -214,7 +228,9 @@ const BrandListContainer = ({ brands }: TProps) => {
         </Button>
       </div>
       <Card>
-        <CardHeader />
+        <CardHeader>
+          <FilterContainer />
+        </CardHeader>
         <CardContent>
           <div className="rounded-md border">
             <Table>
@@ -240,17 +256,24 @@ const BrandListContainer = ({ brands }: TProps) => {
                     <TableRow
                       key={row.id}
                       data-state={row.getIsSelected() && 'selected'}
-                      onClick={() => router.push(`/brands/${row.original.id}/view`)}>
+                      onClick={() =>
+                        router.push(`/brands/${row.original.id}/view`)
+                      }>
                       {row.getVisibleCells().map(cell => (
                         <TableCell key={cell.id}>
-                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                          {flexRender(
+                            cell.column.columnDef.cell,
+                            cell.getContext()
+                          )}
                         </TableCell>
                       ))}
                     </TableRow>
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={columns.length} className="h-24 text-center">
+                    <TableCell
+                      colSpan={columns.length}
+                      className="h-24 text-center">
                       {tUi('pagination.noResults')}
                     </TableCell>
                   </TableRow>

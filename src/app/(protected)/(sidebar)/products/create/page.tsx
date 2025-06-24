@@ -28,11 +28,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const CreatePage = async () => {
-  const [currencies, brands, productFamilies, priceLists] = await Promise.all([
+  const [currencies, brands, productFamilies] = await Promise.all([
     currenciesApi.list(),
     brandsApi.list(),
-    productFamiliesApi.list(),
-    priceListsApi.list()
+    productFamiliesApi.list()
   ]);
 
   return (
@@ -40,7 +39,6 @@ const CreatePage = async () => {
       currencies={currencies.data}
       brands={brands.data.items}
       productFamilies={productFamilies.data.items}
-      priceLists={priceLists.data.items}
       type={FormType.CREATE}
     />
   );

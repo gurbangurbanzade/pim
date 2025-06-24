@@ -2,6 +2,7 @@
 
 import * as AlertDialog from '@radix-ui/react-alert-dialog';
 import { InfoIcon, XIcon } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { Button } from './button';
 
@@ -22,12 +23,13 @@ export function ConfirmDialog({
   subTitle,
   description
 }: ConfirmDialogProps) {
+  const tCommon = useTranslations('common');
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialog.Portal>
         <AlertDialog.Overlay className="fixed inset-0 bg-[#ECECF0B2]" />
 
-        <AlertDialog.Content className="fixed top-1/2 left-1/2 w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white shadow-xl">
+        <AlertDialog.Content className="fixed top-1/2 left-1/2 max-w-[480px] w-full -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white shadow-xl">
           <div className="flex justify-between items-center h-16 border-b border-[#D9D9D9] px-6">
             <div className="text-[#071B3B] text-[16px] font-semibold">
               {title}
@@ -53,15 +55,15 @@ export function ConfirmDialog({
             </AlertDialog.Description>
           </div>
 
-          <div className="flex justify-between bg-[#FBFBFF] py-3 px-6">
+          <div className="flex justify-end gap-x-4 bg-[#FBFBFF] py-3 px-6 rounded-full">
             <AlertDialog.Cancel asChild>
-              <button className="text-[#7B75F6] font-semibold text-[14px]">
-                Vazgeç
-              </button>
+              <Button variant="secondary">{tCommon('actions.cancel')}</Button>
             </AlertDialog.Cancel>
 
             <AlertDialog.Action asChild onClick={onConfirm}>
-              <Button variant="secondary">Onayla</Button>
+              <Button variant="destructive">
+                {tCommon('actions.confirm')}
+              </Button>
             </AlertDialog.Action>
           </div>
         </AlertDialog.Content>
