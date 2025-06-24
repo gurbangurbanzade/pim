@@ -77,7 +77,12 @@ export async function catalogDeleteAction(id: number) {
     };
   }
 }
-export async function addProductToCatalogAction(id: number, data: TCatalog[]) {
+export async function addProductToCatalogAction(
+  id: number,
+  data: {
+    products: number[];
+  }
+) {
   try {
     console.log('data', data);
 

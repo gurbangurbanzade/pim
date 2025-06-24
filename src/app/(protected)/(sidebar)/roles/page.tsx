@@ -24,12 +24,12 @@ type Props = {
   }>;
 };
 const ListPage = async ({ searchParams }: Props) => {
-  const { page = 1, limit = 10 } = await searchParams;
+  const { page = 1, limit = 10, name = '' } = await searchParams;
 
   const roles = await rolesApi.list({
     page,
     limit,
-    name: ''
+    name
   });
   return <ListContainer roles={roles.data} />;
 };

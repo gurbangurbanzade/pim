@@ -143,15 +143,17 @@ const ViewContainer = ({ catalog, products }: Props) => {
                 })}
               </Button>
             </Link>
-            <Button variant={'success'} onClick={() => setDialogOpen(true)}>
-              {t('addProduct')}
-            </Button>
           </div>
         </CardHeader>
 
         <CardContent>
           <ViewList data={data} />
-          <CatalogProducts data={catalog?.products || []} />
+          <div className="mt-5 flex items-center justify-end mb-4">
+            <Button variant={'success'} onClick={() => setDialogOpen(true)}>
+              {t('addProduct')}
+            </Button>
+          </div>
+          <CatalogProducts catalog={catalog} />
           <AddProductDialog
             open={dialogOpen}
             onOpenChange={setDialogOpen}
