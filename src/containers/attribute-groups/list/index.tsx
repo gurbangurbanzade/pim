@@ -31,6 +31,7 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageFlag from '@/components/shared/language-flag';
+import StatusBadge from '@/components/shared/status-badge';
 import { attributeGroupDeleteAction } from '@/app/(protected)/(sidebar)/attribute-groups/actions';
 
 import FilterContainer from '../filter';
@@ -86,6 +87,17 @@ const ListContainer = ({ data }: Props) => {
           {row?.original?.name?.find(l => l.locale === activeLocale)?.value}
         </div>
       )
+    },
+    {
+      accessorKey: 'status',
+      header: t('status'),
+      cell: ({ row }) => {
+        const status = row.original.status;
+        if (!status) return '-';
+        return (
+          <StatusBadge status={status} label={t(`statusOptions.${status}`)} />
+        );
+      }
     },
     {
       accessorKey: '',
@@ -241,7 +253,7 @@ const ListContainer = ({ data }: Props) => {
           items={[{ label: t('list'), href: '#' }]}
         />
         <Button
-          variant="default"
+          variant="success"
           className="w-fit"
           onClick={() => router.push('/attribute-groups/create')}>
           {tCommon('actions.create', {
@@ -249,20 +261,8 @@ const ListContainer = ({ data }: Props) => {
           })}
         </Button>
       </div>
-      <Card>
-        <CardHeader>
-          <FilterContainer />
-          <div className="flex flex-wrap gap-2 justify-end mb-1">
-            {settingsLocales.map(lang => (
-              <Button
-                key={lang.code}
-                variant={lang.code === activeLocale ? 'default' : 'secondary'}
-                onClick={() => setActiveLocale(lang.code)}>
-                <LanguageFlag lang={lang} />
-              </Button>
-            ))}
-          </div>
-        </CardHeader>
+      <FilterContainer />
+      <Card className="pt-6">
         <CardContent>
           <div className="rounded-md border">
             <Table>

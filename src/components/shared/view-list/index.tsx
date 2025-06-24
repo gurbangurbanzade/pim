@@ -15,7 +15,16 @@ export function ViewList({ data }: TProps) {
           key={`${label}-${idx}`}
           className="flex justify-between border-b pb-4 text-sm">
           <span className="text-muted-foreground ">{label}</span>
-          <span className="text-right">{value || '-'}</span>
+          <span
+            dangerouslySetInnerHTML={{
+              __html: value
+                ? typeof value === 'string'
+                  ? value
+                  : String(value)
+                : '-'
+            }}
+            className="text-right"
+          />
         </div>
       ))}
     </div>

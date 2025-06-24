@@ -33,6 +33,7 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageFlag from '@/components/shared/language-flag';
+import StatusBadge from '@/components/shared/status-badge';
 import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
 
 import FilterContainer from '../filter';
@@ -97,7 +98,14 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
 
     {
       accessorKey: 'status',
-      header: t('status')
+      header: t('status'),
+      cell: ({ row }) => {
+        const status = row.original.status;
+        if (!status) return '-';
+        return (
+          <StatusBadge status={status} label={t(`statusOptions.${status}`)} />
+        );
+      }
     },
     {
       accessorKey: 'createdAt',
@@ -267,16 +275,6 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
       <Card>
         <CardHeader>
           <FilterContainer productFamilies={productFamilies} />
-          <div className="flex flex-wrap gap-2 justify-end mb-1">
-            {settingsLocales.map(lang => (
-              <Button
-                key={lang.code}
-                variant={lang.code === activeLocale ? 'default' : 'secondary'}
-                onClick={() => setActiveLocale(lang.code)}>
-                <LanguageFlag lang={lang} />
-              </Button>
-            ))}
-          </div>
         </CardHeader>
         <CardContent>
           <div className="rounded-md border">

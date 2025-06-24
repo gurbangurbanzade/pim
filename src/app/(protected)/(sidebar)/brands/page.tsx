@@ -1,8 +1,7 @@
-import { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
-import { brandsApi, catalogsApi, priceListsApi } from '@/services/api';
+import { brandsApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 const ListContainer = dynamic(() => import('@/containers/brands/list'), {
@@ -32,39 +31,16 @@ type Props = {
   }>;
 };
 const BrandsPage = async ({ searchParams }: Props) => {
-  const {
-    page = 1,
-    limit = 10,
-    name = '',
-    alias = '',
-    status = '',
-    id = '',
-    ids = '',
-    include = '',
-    priceListId = '',
-    externalChannelId = ''
-  } = await searchParams;
+  const { page = 1, limit = 10, name = '', status = '' } = await searchParams;
   const filter = {
     page,
     name,
-    alias,
     status,
-    id,
-    ids,
-    include,
-    priceListId,
-    externalChannelId,
     limit
   };
-  const [brands] = await Promise.all([
-    brandsApi.list(filter),
-  ]);
+  const [brands] = await Promise.all([brandsApi.list(filter)]);
 
-  return (
-    <ListContainer
-      brands={brands.data}
-    />
-  );
+  return <ListContainer brands={brands.data} />;
 };
 
 export default BrandsPage;

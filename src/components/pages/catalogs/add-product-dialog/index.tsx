@@ -68,7 +68,7 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
       if (selected.length > 0) {
         const result = await addProductToCatalogAction(
           catalog.id || 0,
-          payload
+          payload as any
         );
         console.log(result, 'result promise');
         if (!result?.success) {

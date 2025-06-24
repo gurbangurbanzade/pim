@@ -130,11 +130,7 @@ const ViewContainer = ({ productFamily }: Props) => {
               })}
             </Button>
             <Link href={`/product-families`}>
-              <Button variant="outline">
-                {tCommon('actions.returnToList', {
-                  field: t('title')
-                })}
-              </Button>
+              <Button variant="outline">{tCommon('actions.back')}</Button>
             </Link>
           </div>
         </CardHeader>

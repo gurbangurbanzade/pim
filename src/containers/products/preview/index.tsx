@@ -65,7 +65,6 @@ const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
       value: ` ${currencySymbol}`
     }
   ];
-  
 
   return (
     <Sheet open={!!productId} onOpenChange={onClose}>
@@ -123,7 +122,10 @@ const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
                     <h3 className="text-lg font-semibold mb-2">
                       {desc.locale}
                     </h3>
-                    <p>{desc.value}</p>
+                    <div
+                      className="prose max-w-none"
+                      dangerouslySetInnerHTML={{ __html: desc.value }}
+                    />
                   </div>
                 ))}
               </TabsContent>

@@ -176,6 +176,7 @@
     "minOneRequired": "{field} alanı en az bir tane zorunludur"
   },
   "common": {
+    "filter": "Filtre",
     "columns": {
       "createdAt": "Oluşturulma Tarihi"
     },
@@ -199,10 +200,10 @@
     },
     "actions": {
       "title": "İşlemler",
-      "create": "{field} oluştur",
-      "update": "{field} düzenle",
-      "delete": "{field} sil",
-      "viewField": "{field} görüntüle",
+      "create": "{field} Oluştur",
+      "update": "{field} Düzenle",
+      "delete": "{field} Sil",
+      "viewField": "{field} Görüntüle",
       "save": "Kaydet",
       "back": "Geri",
       "edit": "Düzenle",
@@ -211,7 +212,10 @@
       "remove": "Kaldır",
       "view": "Görüntüle",
       "detailedView": "Detaylı Görünüm",
-      "returnToList": "{field} listesine geri dön"
+      "returnToList": "{field} Listesine Geri Dön",
+      "translate": "Tercüme Et",
+      "confirm": "Onayla",
+      "cancel": "İptal"
     },
     "placeholders": {
       "enter": "{field}",

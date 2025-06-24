@@ -35,7 +35,6 @@ const ViewProduct = ({ product }: Props) => {
   const description = product.description?.find(
     d => d?.locale === activeLocale
   )?.value;
-  console.log('product', product);
 
   const data = [
     { label: 'ID', value: product.id },
@@ -91,7 +90,7 @@ const ViewProduct = ({ product }: Props) => {
               {settingsLocales.map(lang => (
                 <Button
                   key={lang.code}
-                  variant={lang.code === activeLocale ? 'default' : 'secondary'}
+                  variant={lang.code === activeLocale ? 'indigo' : 'secondary'}
                   onClick={() => setActiveLocale(lang.code)}>
                   <LanguageFlag lang={lang} />
                 </Button>
@@ -109,11 +108,9 @@ const ViewProduct = ({ product }: Props) => {
                 onClick={() => setIsDeleteConfirmOpen(true)}>
                 {tCommon('actions.delete', { field: t('title') })}
               </Button>
-              <Link href={`/products`}>
-                <Button variant="outline">
-                  {tCommon('actions.returnToList', { field: t('title') })}
-                </Button>
-              </Link>
+              <Button variant="outline" onClick={router.back}>
+                {tCommon('actions.back')}
+              </Button>
             </div>
           </div>
         </CardHeader>
