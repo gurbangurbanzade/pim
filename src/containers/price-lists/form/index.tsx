@@ -31,12 +31,6 @@ import {
 } from '@/components/ui/select';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
-  attributeCreateAction,
-  attributeDeleteAction,
-  attributeUpdateAction,
-  getAttributeGroupsWithNameAction
-} from '@/app/(protected)/(sidebar)/attributes/actions';
-import {
   priceListCreateAction,
   priceListDeleteAction,
   priceListUpdateAction
@@ -160,11 +154,6 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
       <Card className="pt-4">
         <CardHeader>
           <div className="flex items-center justify-end gap-3">
-            <Button
-              variant="outline"
-              onClick={() => router.push('/price-lists')}>
-              {tCommon('actions.back')}
-            </Button>
             {type === FormType.UPDATE && priceList?.id !== 1 ? (
               <Button
                 variant="destructive"
@@ -174,6 +163,9 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
                 })}
               </Button>
             ) : null}
+            <Button variant="outline" onClick={router.back}>
+              {tCommon('actions.back')}
+            </Button>
           </div>
         </CardHeader>
 

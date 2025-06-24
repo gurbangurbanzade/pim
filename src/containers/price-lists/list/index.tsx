@@ -31,6 +31,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import StatusBadge from '@/components/shared/status-badge';
 import { priceListDeleteAction } from '@/app/(protected)/(sidebar)/price-lists/actions';
 
 import PriceListsFilter from '../filter';
@@ -42,7 +43,7 @@ type TProps = {
     filters: TFilter;
   };
 };
-const PriceListsContainer = ({ priceLists }: TProps) => {
+const ListContainer = ({ priceLists }: TProps) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('priceLists');
   const tCommon = useTranslations('common');
@@ -59,7 +60,14 @@ const PriceListsContainer = ({ priceLists }: TProps) => {
     },
     {
       accessorKey: 'status',
-      header: t('status')
+      header: t('status'),
+      cell: ({ row }) => {
+        const status = row.original.status;
+        if (!status) return '-';
+        return (
+          <StatusBadge status={status} label={t(`statusOptions.${status}`)} />
+        );
+      }
     },
     {
       accessorKey: 'createdAt',
@@ -219,7 +227,7 @@ const PriceListsContainer = ({ priceLists }: TProps) => {
           items={[{ label: t('list'), href: '#' }]}
         />
         <Button
-          variant="default"
+          variant="success"
           className="w-fit"
           onClick={() => router.push('/price-lists/create')}>
           {tCommon('actions.create', {
@@ -227,10 +235,8 @@ const PriceListsContainer = ({ priceLists }: TProps) => {
           })}
         </Button>
       </div>
-      <Card>
-        <CardHeader>
-          <PriceListsFilter />
-        </CardHeader>
+      <PriceListsFilter />
+      <Card className="pt-6">
         <CardContent>
           <div className="rounded-md border">
             <Table>
@@ -314,4 +320,4 @@ const PriceListsContainer = ({ priceLists }: TProps) => {
   );
 };
 
-export default PriceListsContainer;
+export default ListContainer;
