@@ -15,8 +15,7 @@ import {
 import FirstCardLine from '@/components/pages/dashboard/first-card-line';
 import SecondCardLine from '@/components/pages/dashboard/second-card-line';
 
-interface IProps {}
-const DashboardContainer = ({}: IProps) => {
+const DashboardContainer = () => {
   const [dateFilter, setDateFilter] = useState<string>('last-month');
 
   return (
