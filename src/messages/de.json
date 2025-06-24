@@ -168,6 +168,7 @@
     "minOneRequired": "Mindestens ein {field} ist erforderlich"
   },
   "common": {
+    "filter": "Filtern",
     "columns": {
       "createdAt": "Erstellt am"
     },
@@ -204,7 +205,9 @@
       "view": "Anzeigen",
       "detailedView": "Detaillierte Ansicht",
       "returnToList": "Zurück Zur {field}-Liste",
-      "translate": "Übersetzen"
+      "translate": "Übersetzen",
+      "confirm": "Bestätigen",
+      "cancel": "Abbrechen"
     },
     "placeholders": {
       "enter": "{field}",

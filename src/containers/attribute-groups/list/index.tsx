@@ -253,7 +253,7 @@ const ListContainer = ({ data }: Props) => {
           items={[{ label: t('list'), href: '#' }]}
         />
         <Button
-          variant="default"
+          variant="success"
           className="w-fit"
           onClick={() => router.push('/attribute-groups/create')}>
           {tCommon('actions.create', {
@@ -261,20 +261,8 @@ const ListContainer = ({ data }: Props) => {
           })}
         </Button>
       </div>
-      <Card>
-        <CardHeader>
-          <FilterContainer />
-          <div className="flex flex-wrap gap-2 justify-end mb-1">
-            {settingsLocales.map(lang => (
-              <Button
-                key={lang.code}
-                variant={lang.code === activeLocale ? 'default' : 'secondary'}
-                onClick={() => setActiveLocale(lang.code)}>
-                <LanguageFlag lang={lang} />
-              </Button>
-            ))}
-          </div>
-        </CardHeader>
+      <FilterContainer />
+      <Card className="pt-6">
         <CardContent>
           <div className="rounded-md border">
             <Table>

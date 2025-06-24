@@ -382,7 +382,7 @@ const FormContainer = ({
                   <Button
                     key={lang.code}
                     variant={
-                      lang.code === activeLocale ? 'default' : 'secondary'
+                      lang.code === activeLocale ? 'indigo' : 'secondary'
                     }
                     onClick={() => setActiveLocale(lang.code)}>
                     <LanguageFlag lang={lang} />
@@ -390,9 +390,6 @@ const FormContainer = ({
                 ))}
             </div>
             <div className="flex items-center gap-3">
-              <Button variant="outline" onClick={router.back}>
-                {tCommon('actions.back')}
-              </Button>
               {type === FormType.UPDATE && (
                 <Button
                   variant="destructive"
@@ -400,6 +397,9 @@ const FormContainer = ({
                   {tCommon('actions.delete', { field: t('title') })}
                 </Button>
               )}
+              <Button variant="outline" onClick={router.back}>
+                {tCommon('actions.back')}
+              </Button>
             </div>
           </div>
         </CardHeader>

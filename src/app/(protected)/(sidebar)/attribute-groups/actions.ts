@@ -66,8 +66,6 @@ export async function addAttributeToAttributeGroupAction(
   data: number[]
 ) {
   try {
-    console.log('data', data);
-
     const resp = await attributeGroupsApi.custom.post(`${id}/attribute`, {
       attributes: data
     });

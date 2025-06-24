@@ -241,25 +241,28 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
         <CardHeader>
           <div className="flex justify-between items-center">
             <div className="flex flex-wrap gap-2">
-              {settingsLocales.map(lang => (
-                <Button
-                  key={lang.code}
-                  variant={lang.code === activeLocale ? 'default' : 'secondary'}
-                  onClick={() => setActiveLocale(lang.code)}>
-                  <LanguageFlag lang={lang} />
-                </Button>
-              ))}
+              {isUpdate &&
+                settingsLocales.map(lang => (
+                  <Button
+                    key={lang.code}
+                    variant={
+                      lang.code === activeLocale ? 'indigo' : 'secondary'
+                    }
+                    onClick={() => setActiveLocale(lang.code)}>
+                    <LanguageFlag lang={lang} />
+                  </Button>
+                ))}
             </div>
             <div className="flex gap-2">
-              <Button variant="outline" onClick={router.back}>
-                {tCommon('actions.back')}
-              </Button>
               <Button
                 variant="destructive"
                 onClick={() => setIsDeleteConfirmOpen(true)}>
                 {tCommon('actions.delete', {
                   field: t('title')
                 })}
+              </Button>
+              <Button variant="outline" onClick={router.back}>
+                {tCommon('actions.back')}
               </Button>
             </div>
           </div>

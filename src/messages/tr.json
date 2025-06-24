@@ -176,6 +176,7 @@
     "minOneRequired": "{field} alanı en az bir tane zorunludur"
   },
   "common": {
+    "filter": "Filtre",
     "columns": {
       "createdAt": "Oluşturulma Tarihi"
     },
@@ -212,7 +213,9 @@
       "view": "Görüntüle",
       "detailedView": "Detaylı Görünüm",
       "returnToList": "{field} Listesine Geri Dön",
-      "translate": "Tercüme Et"
+      "translate": "Tercüme Et",
+      "confirm": "Onayla",
+      "cancel": "İptal"
     },
     "placeholders": {
       "enter": "{field}",

@@ -168,6 +168,7 @@
     "minOneRequired": "At least one {field} is required"
   },
   "common": {
+    "filter": "Filter",
     "columns": {
       "createdAt": "Created At"
     },
@@ -203,7 +204,9 @@
       "remove": "Remove",
       "view": "View",
       "returnToList": "Return to {field} List",
-      "translate": "Translate"
+      "translate": "Translate",
+      "confirm": "Confirm",
+      "cancel": "Cancel"
     },
     "placeholders": {
       "enter": "{field}",
