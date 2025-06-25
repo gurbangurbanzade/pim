@@ -264,7 +264,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
           items={[{ label: t('list'), href: '#' }]}
         />
         <Button
-          variant="default"
+          variant="success"
           className="w-fit"
           onClick={() => router.push('/products/create')}>
           {tCommon('actions.create', {
@@ -272,10 +272,8 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
           })}
         </Button>
       </div>
-      <Card>
-        <CardHeader>
-          <FilterContainer productFamilies={productFamilies} />
-        </CardHeader>
+      <FilterContainer productFamilies={productFamilies} />
+      <Card className="pt-6">
         <CardContent>
           <div className="rounded-md border">
             <Table>
