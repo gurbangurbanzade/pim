@@ -146,7 +146,7 @@ const ListContainer = ({ permissions }: TProps) => {
           items={[{ label: t('list'), href: '#' }]}
         />
         <Button
-          variant="default"
+          variant="success"
           className="w-fit"
           onClick={() => router.push('/permissions/create')}>
           {tCommon('actions.create', {
