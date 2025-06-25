@@ -265,7 +265,9 @@
     "code": "Kod",
     "statusOptions": {
       "active": "Aktif",
-      "inactive": "Pasif"
+      "inactive": "Pasif",
+      "true": "Aktif",
+      "false": "Pasif"
     }
   }
 }

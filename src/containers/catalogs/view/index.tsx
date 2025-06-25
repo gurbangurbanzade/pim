@@ -136,22 +136,20 @@ const ViewContainer = ({ catalog, products }: Props) => {
                 field: t('title')
               })}
             </Button>
-            <Link href={`/catalogs`}>
-              <Button variant="outline">
-                {tCommon('actions.returnToList', {
-                  field: t('title')
-                })}
-              </Button>
-            </Link>
-            <Button variant={'success'} onClick={() => setDialogOpen(true)}>
-              {t('addProduct')}
+            <Button onClick={router.back} variant="outline">
+              {tCommon('actions.back')}
             </Button>
           </div>
         </CardHeader>
 
         <CardContent>
           <ViewList data={data} />
-          <CatalogProducts data={catalog?.products || []} />
+          <div className="mt-5 flex items-center justify-end mb-4">
+            <Button variant={'success'} onClick={() => setDialogOpen(true)}>
+              {t('addProduct')}
+            </Button>
+          </div>
+          <CatalogProducts catalog={catalog} />
           <AddProductDialog
             open={dialogOpen}
             onOpenChange={setDialogOpen}

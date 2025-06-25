@@ -119,13 +119,9 @@ const ViewContainer = ({ user }: Props) => {
                 field: t('title')
               })}
             </Button>
-            <Link href={`/users`}>
-              <Button variant="outline">
-                {tCommon('actions.returnToList', {
-                  field: t('title')
-                })}
-              </Button>
-            </Link>
+            <Button onClick={router.back} variant="outline">
+              {tCommon('actions.back')}
+            </Button>
           </div>
         </CardHeader>
 

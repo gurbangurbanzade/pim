@@ -220,7 +220,7 @@ const ListContainer = ({ roles }: TProps) => {
           items={[{ label: t('list'), href: '#' }]}
         />
         <Button
-          variant="default"
+          variant="success"
           className="w-fit"
           onClick={() => router.push('/roles/create')}>
           {tCommon('actions.create', {
@@ -228,10 +228,9 @@ const ListContainer = ({ roles }: TProps) => {
           })}
         </Button>
       </div>
-      <Card>
-        <CardHeader>
-          <RolesFilter />
-        </CardHeader>
+      <RolesFilter />
+
+      <Card className="pt-6">
         <CardContent>
           <div className="rounded-md border">
             <Table>

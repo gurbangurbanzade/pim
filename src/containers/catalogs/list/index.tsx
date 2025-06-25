@@ -31,6 +31,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import StatusBadge from '@/components/shared/status-badge';
 import { catalogDeleteAction } from '@/app/(protected)/(sidebar)/catalogs/actions';
 
 import CatalogsFilter from '../filter';
@@ -61,7 +62,14 @@ const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
     },
     {
       accessorKey: 'status',
-      header: t('status')
+      header: t('status'),
+      cell: ({ row }) => {
+        const status = row.original.status;
+        if (!status) return '-';
+        return (
+          <StatusBadge status={status} label={t(`statusOptions.${status}`)} />
+        );
+      }
     },
     {
       accessorKey: 'priceList',
@@ -220,7 +228,7 @@ const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
           items={[{ label: t('list'), href: '#' }]}
         />
         <Button
-          variant="default"
+          variant="success"
           className="w-fit"
           onClick={() => router.push('/catalogs/create')}>
           {tCommon('actions.create', {
@@ -228,10 +236,8 @@ const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
           })}
         </Button>
       </div>
-      <Card>
-        <CardHeader>
-          <CatalogsFilter priceLists={priceLists} />
-        </CardHeader>
+      <CatalogsFilter priceLists={priceLists} />
+      <Card className="pt-6">
         <CardContent>
           <div className="rounded-md border">
             <Table>

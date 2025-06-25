@@ -2,13 +2,21 @@
 
 import React from 'react';
 
-type StatusType = 'active' | 'inactive' | 'draft' | 'archived';
+type StatusType =
+  | 'active'
+  | 'inactive'
+  | 'draft'
+  | 'archived'
+  | 'true'
+  | 'false';
 
 const statusStyles: Record<StatusType, string> = {
   active: 'bg-green-100 text-green-800',
   inactive: 'bg-red-100 text-red-800',
   draft: 'bg-yellow-100 text-yellow-800',
-  archived: 'bg-gray-100 text-gray-800'
+  archived: 'bg-gray-100 text-gray-800',
+  true: 'bg-green-100 text-green-800',
+  false: 'bg-red-100 text-red-800'
 };
 
 type Props = {

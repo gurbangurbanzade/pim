@@ -30,6 +30,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import StatusBadge from '@/components/shared/status-badge';
 import { languageSettingsDeleteAction } from '@/app/(protected)/(sidebar)/language-settings/actions';
 
 type TProps = {
@@ -57,9 +58,20 @@ const ListContainer = ({ languageSettings }: TProps) => {
       accessorKey: 'name',
       header: t('name')
     },
+
     {
       accessorKey: 'status',
-      header: t('status')
+      header: t('status'),
+      cell: ({ row }) => {
+        const status: boolean = row.original.status;
+        if (!status) return '-';
+        return (
+          <StatusBadge
+            status={`${status}`}
+            label={t(`statusOptions.${status}`)}
+          />
+        );
+      }
     },
     {
       accessorKey: '',
@@ -212,7 +224,7 @@ const ListContainer = ({ languageSettings }: TProps) => {
           items={[{ label: t('list'), href: '#' }]}
         />
         <Button
-          variant="default"
+          variant="success"
           className="w-fit"
           onClick={() => router.push('/language-settings/create')}>
           {tCommon('actions.create', {

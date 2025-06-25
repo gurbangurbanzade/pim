@@ -255,7 +255,9 @@
     "code": "Code",
     "statusOptions": {
       "active": "Active",
-      "inactive": "Inactive"
+      "inactive": "Inactive",
+      "true": "Active",
+      "false": "Inactive"
     }
   }
 }

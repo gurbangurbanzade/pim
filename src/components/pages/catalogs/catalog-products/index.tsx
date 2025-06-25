@@ -17,7 +17,7 @@ import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
-import { TCatalogProduct } from '@/types/catalog.type';
+import { TCatalog, TCatalogProduct } from '@/types/catalog.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -29,12 +29,13 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table';
+import { addProductToCatalogAction } from '@/app/(protected)/(sidebar)/catalogs/actions';
 import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
 
 type Props = {
-  data: TCatalogProduct[];
+  catalog: TCatalog;
 };
-const CatalogProducts = ({ data }: Props) => {
+const CatalogProducts = ({ catalog }: Props) => {
   const { settingsLocales } = useLanguageSettings();
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
@@ -126,7 +127,7 @@ const CatalogProducts = ({ data }: Props) => {
   ];
 
   const table = useReactTable<any>({
-    data: data || [],
+    data: catalog.products || [],
     columns,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
@@ -135,14 +136,24 @@ const CatalogProducts = ({ data }: Props) => {
   });
 
   async function onDeleteConfirm() {
+    console.log('selectedIdForDelete', selectedIdForDelete);
     startTransition(async () => {
-      const resultPromise = productDeleteAction(selectedIdForDelete ?? 0);
+      const payload = {
+        products: [
+          ...(catalog?.products
+            ?.filter(product => product.id !== selectedIdForDelete)
+            .map(product => product.id) || [])
+        ]
+      };
+      const resultPromise = addProductToCatalogAction(
+        catalog?.id || 0,
+        payload
+      );
 
       toast.promise(resultPromise, {
         pending: tCommon('messages.deleting', { field: t('title') })
       });
       const result = await resultPromise;
-
       if (!result?.success) {
         toast.error(
           result?.message ||
@@ -153,6 +164,7 @@ const CatalogProducts = ({ data }: Props) => {
       } else {
         toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
         setSelectedIdForDelete(null);
+        router.push(`/catalogs/${catalog?.id}/view`);
       }
     });
   }
