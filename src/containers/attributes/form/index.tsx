@@ -135,14 +135,16 @@ const FormContainer = ({
     }),
     attributeType: z
       .enum(['text', 'number', 'boolean', 'image', 'file', 'date', 'select'])
-      .optional(),
-    attributeGroupId: z
-      .number({
-        required_error: tValidation('required', { field: t('group') })
-      })
-      .min(0, {
-        message: tValidation('required', { field: t('group') })
-      })
+      .optional()
+    // attributeGroupIds: z.array(
+    //   z
+    //     .number({
+    //       required_error: tValidation('required', { field: t('group') })
+    //     })
+    //     .min(0, {
+    //       message: tValidation('required', { field: t('group') })
+    //     })
+    // )
   });
 
   const defaultNameValues = useMemo(
@@ -164,8 +166,8 @@ const FormContainer = ({
       name: [],
       alias: attribute?.alias || '',
       status: attribute?.status || 'active',
-      attributeType: attribute?.attributeType || 'text',
-      attributeGroupId: attribute?.attributeGroup?.id || undefined
+      attributeType: attribute?.attributeType || 'text'
+      // attributeGroupIds: []
     }
   });
 
@@ -183,10 +185,7 @@ const FormContainer = ({
         alias: data.alias,
         status: data.status,
         name: nameArray,
-        ...(data.attributeType ? { attributeType: data.attributeType } : {}),
-        ...(data.attributeGroupId
-          ? { attributeGroupId: data.attributeGroupId }
-          : {})
+        ...(data.attributeType ? { attributeType: data.attributeType } : {})
       };
 
       const resultPromise = isUpdate
@@ -519,29 +518,6 @@ const FormContainer = ({
               />
               <FormField
                 control={form.control}
-                name="attributeGroupId"
-                render={({ field }) => (
-                  <FormItem>
-                    <AutocompleteSelect
-                      label={`${t('group')} *`}
-                      name={field.name}
-                      defaultOptions={defaultAttributeGroupOptions}
-                      defaultValue={
-                        attribute?.attributeGroup?.name?.find(
-                          n => n.locale === locale
-                        )?.value || ''
-                      }
-                      placeholder={tCommon('placeholders.search', {
-                        field: t('group')
-                      })}
-                      fetchOptions={fetchAttributeGroupOptions}
-                    />
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
                 name="attributeType"
                 render={({ field }) => (
                   <FormItem>
@@ -568,8 +544,31 @@ const FormContainer = ({
                   </FormItem>
                 )}
               />
+              {/* <FormField
+                control={form.control}
+                name="attributeGroupIds"
+                render={({ field }) => (
+                  <FormItem className="md:col-span-2">
+                    <AutocompleteSelect
+                      multi
+                      label={`${t('group')} *`}
+                      name={field.name}
+                      defaultOptions={defaultAttributeGroupOptions}
+                      // defaultValue={
+                      //   attribute?.attributeGroup?.name?.find(
+                      //     n => n.locale === locale
+                      //   )?.value || ''
+                      // }
+                      placeholder={tCommon('placeholders.search', {
+                        field: t('group')
+                      })}
+                      fetchOptions={fetchAttributeGroupOptions}
+                    />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              /> */}
 
-              <div></div>
               {form.watch('attributeType') === 'select' && (
                 <div className=" space-y-2">
                   <FormLabel>{t('attributeValues')}</FormLabel>

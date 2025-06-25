@@ -219,7 +219,7 @@ const BrandListContainer = ({ brands }: TProps) => {
           items={[{ label: t('list'), href: '#' }]}
         />
         <Button
-          variant="default"
+          variant="success"
           className="w-fit"
           onClick={() => router.push('/brands/create')}>
           {tCommon('actions.create', {
@@ -227,10 +227,8 @@ const BrandListContainer = ({ brands }: TProps) => {
           })}
         </Button>
       </div>
-      <Card>
-        <CardHeader>
-          <FilterContainer />
-        </CardHeader>
+      <FilterContainer />
+      <Card className="pt-6">
         <CardContent>
           <div className="rounded-md border">
             <Table>
