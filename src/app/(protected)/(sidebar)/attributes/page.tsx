@@ -22,7 +22,6 @@ type Props = {
     page?: string;
     name?: string;
     attributeType?: string;
-    alias?: string;
     status?: string;
     attributeGroupId?: string;
   }>;
@@ -32,7 +31,6 @@ const ListPage = async ({ searchParams }: Props) => {
     page = 1,
     name = '',
     attributeType = '',
-    alias = '',
     status = '',
     attributeGroupId = ''
   } = await searchParams;
@@ -41,7 +39,6 @@ const ListPage = async ({ searchParams }: Props) => {
     page,
     name,
     attributeType,
-    alias,
     status,
     attributeGroupId
   });

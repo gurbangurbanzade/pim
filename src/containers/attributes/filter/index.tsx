@@ -37,7 +37,6 @@ const FilterContainer = () => {
       name: searchParams.get('name') || '',
       status: searchParams.get('status') || '',
       attributeType: searchParams.get('attributeType') || '',
-      alias: searchParams.get('alias') || '',
       attributeGroupId: ''
     }
   });
@@ -45,13 +44,11 @@ const FilterContainer = () => {
   function onSubmit(data: any) {
     const params = new URLSearchParams();
 
-    ['name', 'attributeType', 'alias', 'attributeGroupId', 'status'].forEach(
-      param => {
-        if (data[param]) {
-          params.append(param, data[param].trim());
-        }
+    ['name', 'attributeType', 'attributeGroupId', 'status'].forEach(param => {
+      if (data[param]) {
+        params.append(param, data[param].trim());
       }
-    );
+    });
 
     router.push(`/attributes?${params.toString()}`);
   }
@@ -118,22 +115,6 @@ const FilterContainer = () => {
                           <Input
                             placeholder={tCommon('placeholders.enter', {
                               field: t('name')
-                            })}
-                            {...field}
-                          />
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="alias"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Input
-                            placeholder={tCommon('placeholders.enter', {
-                              field: t('alias')
                             })}
                             {...field}
                           />
