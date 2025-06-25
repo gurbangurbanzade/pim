@@ -113,11 +113,7 @@ const ViewContainer = ({ languageSettings }: Props) => {
               })}
             </Button> */}
             <Link href={`/language-settings`}>
-              <Button variant="outline">
-                {tCommon('actions.returnToList', {
-                  field: t('title')
-                })}
-              </Button>
+              <Button variant="outline">{tCommon('actions.back')}</Button>
             </Link>
           </div>
         </CardHeader>
