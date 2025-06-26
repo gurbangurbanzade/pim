@@ -24,6 +24,8 @@ interface AutocompleteSelectProps {
   defaultValue?: string | number | (string | number)[];
   className?: string;
   multi?: boolean;
+  chips?: boolean;
+  onValueChange?: (values: (string | number)[]) => void;
 }
 
 const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
@@ -35,7 +37,9 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   disabled = false,
   defaultValue = '',
   className = '',
-  multi = false
+  multi = false,
+  chips = true,
+  onValueChange
 }) => {
   const t = useTranslations('ui.select');
   const { control } = useFormContext();
@@ -91,10 +95,15 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
           if (multi) {
             if (!selectedValues.includes(val)) {
               field.onChange([...selectedValues, val]);
+              onValueChange?.([...selectedValues, val]);
+            } else {
+              field.onChange(selectedValues.filter(v => v !== val));
+              onValueChange?.(selectedValues.filter(v => v !== val));
             }
             setInputValue('');
           } else {
             field.onChange(val);
+            onValueChange?.([val]);
             setInputValue(options.find(o => o.value === val)?.label || '');
             setShowDropdown(false);
           }
@@ -121,6 +130,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
                 disabled && 'bg-[#F9F9F9] text-gray pointer-events-none'
               )}>
               {multi &&
+                chips &&
                 selectedValues.map(val => {
                   const selectedOption = options.find(o => o.value === val);
                   return (

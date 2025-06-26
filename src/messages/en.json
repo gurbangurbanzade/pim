@@ -106,6 +106,7 @@
     "alias": "Alias",
     "name": "Name",
     "status": "Status",
+    "required": "Required",
     "statusOptions": {
       "active": "Active",
       "draft": "Draft",
