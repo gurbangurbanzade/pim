@@ -24,20 +24,18 @@ type Props = {
   searchParams: Promise<{
     page?: string;
     name?: string;
-    alias?: string;
     status?: string;
   }>;
 };
 const ListPage = async ({ searchParams }: Props) => {
-  const { page = 1, name = '', alias = '', status = '' } = await searchParams;
+  const { page = 1, name = '', status = '' } = await searchParams;
 
   const productFamilies = await productFamiliesApi.list({
     page,
     name,
-    alias,
     status
   });
-  
+
   return <ListContainer data={productFamilies.data} />;
 };
 

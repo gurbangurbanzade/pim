@@ -163,7 +163,7 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
       <Card className="pt-4">
         <CardHeader>
           <div className="flex items-center justify-end gap-3">
-            <Button variant="outline" onClick={() => router.push('/catalogs')}>
+            <Button variant="outline" onClick={router.back}>
               {tCommon('actions.back')}
             </Button>
             {type === FormType.UPDATE && catalog?.id !== 1 ? (

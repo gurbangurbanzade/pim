@@ -110,13 +110,9 @@ const ViewContainer = ({ role, permissions, rolePermissions }: Props) => {
                 field: t('title')
               })}
             </Button>
-            <Link href={`/roles`}>
-              <Button variant="outline">
-                {tCommon('actions.returnToList', {
-                  field: t('title')
-                })}
-              </Button>
-            </Link>
+            <Button onClick={router.back} variant="outline">
+              {tCommon('actions.back')}
+            </Button>
           </div>
         </CardHeader>
 

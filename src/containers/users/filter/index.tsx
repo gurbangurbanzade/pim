@@ -7,7 +7,14 @@ import { useForm } from 'react-hook-form';
 import { TPrice } from '@/types/price.type';
 import { TRole } from '@/types/role.type';
 import { useLanguage } from '@/hooks/use-language';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger
+} from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import {
@@ -56,120 +63,133 @@ const UsersFilter = ({ roles }: TProps) => {
   }
 
   return (
-    <div className="grid grid-cols-[1fr,140px] gap-x-6 items-end">
-      <Form {...form}>
-        <form
-          id="filter-form"
-          onSubmit={form.handleSubmit(onSubmit)}
-          className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-          <FormField
-            control={form.control}
-            name="username"
-            render={({ field }) => (
-              <FormItem>
-                <FormControl>
-                  <Input
-                    placeholder={tCommon('placeholders.enter', {
-                      field: t('username')
-                    })}
-                    {...field}
+    <Card className="mb-4">
+      <Accordion type="single" collapsible className="w-full">
+        <AccordionItem value="item-1">
+          <AccordionTrigger className="px-6 !no-underline">
+            {tCommon('filter')}
+          </AccordionTrigger>
+          <AccordionContent>
+            <CardContent className="grid grid-cols-[1fr,164px] gap-x-6 items-end py-4">
+              <Form {...form}>
+                <form
+                  id="filter-form"
+                  onSubmit={form.handleSubmit(onSubmit)}
+                  className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+                  <FormField
+                    control={form.control}
+                    name="username"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormControl>
+                          <Input
+                            placeholder={tCommon('placeholders.enter', {
+                              field: t('username')
+                            })}
+                            {...field}
+                          />
+                        </FormControl>
+                      </FormItem>
+                    )}
                   />
-                </FormControl>
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="firstName"
-            render={({ field }) => (
-              <FormItem>
-                <FormControl>
-                  <Input
-                    placeholder={tCommon('placeholders.enter', {
-                      field: t('first_name')
-                    })}
-                    {...field}
+                  <FormField
+                    control={form.control}
+                    name="firstName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormControl>
+                          <Input
+                            placeholder={tCommon('placeholders.enter', {
+                              field: t('first_name')
+                            })}
+                            {...field}
+                          />
+                        </FormControl>
+                      </FormItem>
+                    )}
                   />
-                </FormControl>
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="lastName"
-            render={({ field }) => (
-              <FormItem>
-                <FormControl>
-                  <Input
-                    placeholder={tCommon('placeholders.enter', {
-                      field: t('last_name')
-                    })}
-                    {...field}
+                  <FormField
+                    control={form.control}
+                    name="lastName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormControl>
+                          <Input
+                            placeholder={tCommon('placeholders.enter', {
+                              field: t('last_name')
+                            })}
+                            {...field}
+                          />
+                        </FormControl>
+                      </FormItem>
+                    )}
                   />
-                </FormControl>
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="email"
-            render={({ field }) => (
-              <FormItem>
-                <FormControl>
-                  <Input
-                    placeholder={tCommon('placeholders.enter', {
-                      field: t('email')
-                    })}
-                    {...field}
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormControl>
+                          <Input
+                            placeholder={tCommon('placeholders.enter', {
+                              field: t('email')
+                            })}
+                            {...field}
+                          />
+                        </FormControl>
+                      </FormItem>
+                    )}
                   />
-                </FormControl>
-              </FormItem>
-            )}
-          />
 
-          <FormField
-            control={form.control}
-            name="roleId"
-            render={({ field }) => (
-              <FormItem>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={`${field.value}`}>
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue
-                        placeholder={tCommon('placeholders.select', {
-                          field: t('role')
-                        })}
-                      />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {roles.map(option => (
-                      <SelectItem key={option.id} value={`${option.id}`}>
-                        {option.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </FormItem>
-            )}
-          />
-        </form>
-      </Form>
-      <div className="flex gap-2 items-center">
-        <Button form="filter-form" type="submit">
-          {tCommon('actions.filter')}
-        </Button>
-        <Button
-          type="button"
-          disabled={searchParams.size < 1}
-          variant="outline"
-          onClick={handleReset}>
-          <FilterXIcon className="!w-5 !h-5" />
-        </Button>
-      </div>
-    </div>
+                  <FormField
+                    control={form.control}
+                    name="roleId"
+                    render={({ field }) => (
+                      <FormItem>
+                        <Select
+                          onValueChange={field.onChange}
+                          defaultValue={`${field.value}`}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue
+                                placeholder={tCommon('placeholders.select', {
+                                  field: t('role')
+                                })}
+                              />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {roles.map(option => (
+                              <SelectItem
+                                key={option.id}
+                                value={`${option.id}`}>
+                                {option.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </FormItem>
+                    )}
+                  />
+                </form>
+              </Form>
+              <div className="flex gap-2 items-center">
+                <Button variant="indigo" form="filter-form" type="submit">
+                  {tCommon('actions.filter')}
+                </Button>
+                <Button
+                  type="button"
+                  disabled={searchParams.size < 1}
+                  variant="outline"
+                  onClick={handleReset}>
+                  <FilterXIcon className="!w-5 !h-5" />
+                </Button>
+              </div>
+            </CardContent>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    </Card>
   );
 };
 

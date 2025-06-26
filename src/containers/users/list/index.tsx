@@ -14,15 +14,13 @@ import {
 } from '@tanstack/react-table';
 import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { toast, ToastContainer } from 'react-toastify';
+import { toast } from 'react-toastify';
 
-import { TCatalog } from '@/types/catalog.type';
 import { TFilter, TPagination } from '@/types/common.type';
-import { TPrice } from '@/types/price.type';
 import { TRole } from '@/types/role.type';
 import { TUser } from '@/types/user.type';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Table,
@@ -33,6 +31,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import StatusBadge from '@/components/shared/status-badge';
 import { userDeleteAction } from '@/app/(protected)/(sidebar)/users/actions';
 
 import UsersFilter from '../filter';
@@ -47,7 +46,6 @@ type TProps = {
 };
 
 const ListContainer = ({ users, roles }: TProps) => {
-  console.log(users, '');
   const tUi = useTranslations('ui');
   const t = useTranslations('users');
   const tCommon = useTranslations('common');
@@ -63,7 +61,7 @@ const ListContainer = ({ users, roles }: TProps) => {
       header: t('username')
     },
     {
-      accessorKey: '',
+      accessorKey: 'nameSurname',
       header: t('nameSurname'),
       cell: ({ row }) => (
         <span>
@@ -78,11 +76,18 @@ const ListContainer = ({ users, roles }: TProps) => {
 
     {
       accessorKey: 'status',
-      header: t('status')
+      header: t('status'),
+      cell: ({ row }) => {
+        const status = row.original.status;
+        if (!status) return '-';
+        return (
+          <StatusBadge status={status} label={t(`statusOptions.${status}`)} />
+        );
+      }
     },
 
     {
-      accessorKey: '',
+      accessorKey: 'role',
       header: t('role'),
       cell: ({ row }) => <span>{row.original?.role?.name || '-'}</span>
     },
@@ -238,7 +243,7 @@ const ListContainer = ({ users, roles }: TProps) => {
           items={[{ label: t('list'), href: '#' }]}
         />
         <Button
-          variant="default"
+          variant="success"
           className="w-fit"
           onClick={() => router.push('/users/create')}>
           {tCommon('actions.create', {
@@ -246,10 +251,9 @@ const ListContainer = ({ users, roles }: TProps) => {
           })}
         </Button>
       </div>
-      <Card>
-        <CardHeader>
-          <UsersFilter roles={roles} />
-        </CardHeader>
+      <UsersFilter roles={roles} />
+
+      <Card className="pt-6">
         <CardContent>
           <div className="rounded-md border">
             <Table>

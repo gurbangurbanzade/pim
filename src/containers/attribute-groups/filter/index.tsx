@@ -30,15 +30,14 @@ const FilterContainer = () => {
   const form = useForm({
     defaultValues: {
       name: searchParams.get('name') || '',
-      status: searchParams.get('status') || '',
-      alias: searchParams.get('alias') || ''
+      status: searchParams.get('status') || ''
     }
   });
 
   function onSubmit(data: any) {
     const params = new URLSearchParams();
 
-    ['name', 'alias', 'status'].forEach(param => {
+    ['name', 'status'].forEach(param => {
       if (data[param]) {
         params.append(param, data[param].trim());
       }
@@ -81,22 +80,6 @@ const FilterContainer = () => {
                           <Input
                             placeholder={tCommon('placeholders.enter', {
                               field: t('name')
-                            })}
-                            {...field}
-                          />
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="alias"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Input
-                            placeholder={tCommon('placeholders.enter', {
-                              field: t('alias')
                             })}
                             {...field}
                           />

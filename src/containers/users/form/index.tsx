@@ -179,9 +179,6 @@ const FormContainer = ({ type, user, roles }: Props) => {
       <Card className="pt-4">
         <CardHeader>
           <div className="flex items-center justify-end gap-3">
-            <Button variant="outline" onClick={() => router.push('/users')}>
-              {tCommon('actions.back')}
-            </Button>
             {type === FormType.UPDATE && (
               <Button
                 variant="destructive"
@@ -191,6 +188,9 @@ const FormContainer = ({ type, user, roles }: Props) => {
                 })}
               </Button>
             )}
+            <Button variant="outline" onClick={router.back}>
+              {tCommon('actions.back')}
+            </Button>
           </div>
         </CardHeader>
 
