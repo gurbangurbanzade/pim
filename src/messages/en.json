@@ -11,6 +11,7 @@
       "results": "results",
       "noResults": "No results found",
       "noResultsCatalogProducts": "No products linked to the catalog.",
+      "noResultsPriceListProducts": "No products linked to the price list.",
       "summary": "Showing {start} to {end} (total {total} result)"
     },
     "select": {
@@ -156,6 +157,7 @@
     "name": "Name",
     "status": "Status",
     "createdAt": "Created At",
+    "addProduct": "Add Product",
     "statusOptions": {
       "active": "Active",
       "inactive": "Inactive"

@@ -7,27 +7,32 @@ import { formatDateWithTime } from '@/helper/date';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
-import { TCatalog } from '@/types/catalog.type';
 import { TPrice } from '@/types/price.type';
+import { TProduct } from '@/types/product.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import AddProductDialog from '@/components/pages/price-lists/add-product-dialog';
+import PriceListProducts from '@/components/pages/price-lists/price-list-products';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import { ViewList } from '@/components/shared/view-list';
-import { catalogDeleteAction } from '@/app/(protected)/(sidebar)/catalogs/actions';
 import { priceListDeleteAction } from '@/app/(protected)/(sidebar)/price-lists/actions';
 
 type Props = {
   priceList: TPrice;
+  products?: TProduct[];
 };
 
-const ViewContainer = ({ priceList }: Props) => {
+const ViewContainer = ({ priceList, products }: Props) => {
+  console.log(priceList, 'priceList');
+  console.log(products, 'products');
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('priceLists');
   const tCommon = useTranslations('common');
-
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [selectedProducts, setSelectedProducts] = useState<any[]>([]);
   async function onDeleteConfirm() {
     startTransition(async () => {
       const resultPromise = priceListDeleteAction(priceList?.id ?? 0);
@@ -74,6 +79,22 @@ const ViewContainer = ({ priceList }: Props) => {
     }
   ];
 
+  const columns = [
+    {
+      accessorKey: 'id',
+      header: 'ID'
+    },
+    {
+      accessorKey: 'sku',
+      header: 'SKU'
+    },
+
+    {
+      accessorKey: 'status',
+      header: t('status')
+    }
+  ];
+
   return (
     <>
       <Breadcrumb
@@ -109,6 +130,25 @@ const ViewContainer = ({ priceList }: Props) => {
 
         <CardContent>
           <ViewList data={data} />
+          <div className="mt-5 flex items-center justify-end mb-4">
+            <Button
+              variant={'success'}
+              onClick={() => {
+                console.log('salam');
+                setDialogOpen(true);
+              }}>
+              {t('addProduct')}
+            </Button>
+          </div>
+          {/* <PriceListProducts priceList={priceList} /> */}
+          <AddProductDialog
+            open={dialogOpen}
+            onOpenChange={setDialogOpen}
+            priceList={priceList}
+            selectedProducts={selectedProducts}
+            setSelectedProducts={setSelectedProducts}
+            extraColumns={columns}
+          />
         </CardContent>
       </Card>
       <ConfirmDialog

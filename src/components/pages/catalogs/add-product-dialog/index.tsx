@@ -18,7 +18,7 @@ import {
 import { addProductToCatalogAction } from '@/app/(protected)/(sidebar)/catalogs/actions';
 import { getProductsWithNameAction } from '@/app/(protected)/(sidebar)/products/actions';
 
-import { MultiSelectSearch } from '../add-product';
+import { MultiSelectSearch } from '../../../shared/multi-select-seacrh';
 
 type Product = {
   id: number;
