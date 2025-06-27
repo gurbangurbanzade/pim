@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
@@ -14,6 +15,7 @@ import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Form,
@@ -31,9 +33,19 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
+} from '@/components/ui/table';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageFlag from '@/components/shared/language-flag';
+import StatusBadge from '@/components/shared/status-badge';
 import {
   addAttributeToAttributeGroupAction,
   attributeGroupCreateAction,
@@ -61,11 +73,6 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
   const router = useRouter();
   const isUpdate = type === FormType.UPDATE;
 
-  const defaultAttributeOptions =
-    attributes?.map(attribute => ({
-      value: attribute.id || '',
-      label: attribute.name?.find(n => n.locale === locale)?.value || ''
-    })) || [];
   const STATUS_OPTIONS = [
     { value: 'active', label: t('statusOptions.active') },
     { value: 'draft', label: t('statusOptions.draft') },
@@ -99,7 +106,13 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
         message: tValidation('required', { field: t('status') })
       })
     }),
-    attributes: z.array(z.number())
+    attributes: z.array(
+      z.object({
+        id: z.number(),
+        required: z.boolean()
+      })
+    ),
+    attributesRaw: z.any().optional()
   });
 
   const defaultNameValues = useMemo(
@@ -122,9 +135,22 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
       name: [],
       alias: attributeGroup?.alias || '',
       status: attributeGroup?.status || 'active',
-      attributes: attributeGroup?.attributes?.map(attr => attr.id) || []
+      attributes:
+        attributeGroup?.attributes?.map(attr => ({
+          id: attr.id,
+          required: attr.required
+        })) || []
     }
   });
+
+  const defaultAttributeOptions = useMemo(
+    () =>
+      attributes?.map(attribute => ({
+        value: attribute.id || '',
+        label: attribute.name?.find(n => n.locale === locale)?.value || ''
+      })) || [],
+    [attributes, locale]
+  );
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
@@ -146,7 +172,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
         : attributeGroupCreateAction(payload);
 
       const promises = [resultPromise];
-      if (isUpdate && data.attributes?.length) {
+      if (isUpdate) {
         const addAttributePromise = addAttributeToAttributeGroupAction(
           attributeGroup?.id || 0,
           data.attributes
@@ -228,7 +254,6 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
       );
     }
   }, [settingsLocales]);
-  console.log('FormSchema', form.formState.errors);
 
   return (
     <>
@@ -356,29 +381,115 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                 )}
               />
 
+              <div></div>
               {isUpdate && (
-                <FormField
-                  control={form.control}
-                  name="attributes"
-                  render={({ field }) => (
-                    <FormItem className="md:col-span-2">
-                      <AutocompleteSelect
-                        label={tAttribute('title')}
-                        name={field.name}
-                        multi
-                        defaultOptions={defaultAttributeOptions}
-                        defaultValue={attributeGroup?.attributes?.map(
-                          attr => attr.id || ''
-                        )}
-                        placeholder={tCommon('placeholders.search', {
-                          field: tAttribute('title')
+                <>
+                  <FormField
+                    control={form.control}
+                    name="attributesRaw"
+                    render={({ field }) => (
+                      <FormItem>
+                        <AutocompleteSelect
+                          multi
+                          chips={false}
+                          label={tAttribute('title')}
+                          name={field.name}
+                          defaultOptions={defaultAttributeOptions}
+                          defaultValue={attributeGroup?.attributes?.map(
+                            attr => attr.id || ''
+                          )}
+                          placeholder={tCommon('placeholders.search', {
+                            field: tAttribute('title')
+                          })}
+                          fetchOptions={fetchAttributeOptions}
+                          onValueChange={selected => {
+                            const formatted = selected.map(v => ({
+                              id: Number(v),
+                              required: false
+                            }));
+                            form.setValue('attributes', formatted);
+                          }}
+                        />
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <div></div>
+                  <div className="rounded-md border mt-5">
+                    <Table>
+                      <TableCaption className="mb-2">
+                        {tAttribute('list')}
+                      </TableCaption>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead className="w-16">
+                            {t('required')}
+                          </TableHead>
+                          <TableHead>{tAttribute('name')}</TableHead>
+                          <TableHead>{tAttribute('type')}</TableHead>
+                          <TableHead>{tAttribute('status')}</TableHead>
+                          <TableHead></TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {form.watch('attributes')?.map((attrObj, index) => {
+                          const matched = attributes?.find(
+                            a => a.id === attrObj.id
+                          );
+                          const name =
+                            matched?.name?.find(n => n.locale === activeLocale)
+                              ?.value || '-';
+                          const status = matched?.status;
+                          const type = matched?.attributeType;
+
+                          return (
+                            <TableRow key={attrObj.id}>
+                              <TableCell className="text-center">
+                                <Checkbox
+                                  checked={attrObj.required}
+                                  onCheckedChange={(checked: boolean) => {
+                                    const updated = [
+                                      ...form.watch('attributes')
+                                    ];
+                                    updated[index].required = checked;
+                                    form.setValue('attributes', updated);
+                                  }}
+                                />
+                              </TableCell>
+                              <TableCell>{name}</TableCell>
+                              <TableCell>{type || '-'}</TableCell>
+                              <TableCell>
+                                {status ? (
+                                  <StatusBadge
+                                    status={status}
+                                    label={t(`statusOptions.${status}`)}
+                                  />
+                                ) : (
+                                  '-'
+                                )}
+                              </TableCell>
+                              <TableCell>
+                                <Button
+                                  type="button"
+                                  variant="destructive"
+                                  size={'sm'}
+                                  className="w-7 h-7"
+                                  onClick={() => {
+                                    const updated = form
+                                      .watch('attributes')
+                                      .filter((_, i) => i !== index);
+                                    form.setValue('attributes', updated);
+                                  }}>
+                                  <TrashIcon className="w-4 h-4 text-white" />
+                                </Button>
+                              </TableCell>
+                            </TableRow>
+                          );
                         })}
-                        fetchOptions={fetchAttributeOptions}
-                      />
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                      </TableBody>
+                    </Table>
+                  </div>
+                </>
               )}
 
               <div className="md:col-span-2 flex justify-end gap-x-4">

@@ -107,6 +107,7 @@
     "alias": "Alias",
     "name": "Ad",
     "status": "Statü",
+    "required": "Zorunlu",
     "statusOptions": {
       "active": "Aktif",
       "draft": "Taslak",

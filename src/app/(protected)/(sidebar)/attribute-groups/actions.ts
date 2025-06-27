@@ -63,7 +63,7 @@ export async function attributeGroupUpdateAction(
 
 export async function addAttributeToAttributeGroupAction(
   id: number,
-  data: number[]
+  data: { id: number; required: boolean }[]
 ) {
   try {
     const resp = await attributeGroupsApi.custom.post(`${id}/attribute`, {
