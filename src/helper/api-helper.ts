@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { deleteCookie } from 'cookies-next';
+
 import { getCookieByName, getTokenFromCookies } from './auth-helper';
 
 const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -96,6 +97,7 @@ export async function postFormData(
 export async function put(url: string, data: any, config: RequestInit = {}) {
   const language = (await getCookieByName('locale')) || 'tr';
   const token = await getTokenFromCookies();
+
   const response = await fetch(`${API_URL}${url}`, {
     method: 'PUT',
     headers: {
