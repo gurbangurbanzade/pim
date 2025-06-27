@@ -46,6 +46,7 @@ type TProps = {
 };
 
 const ListContainer = ({ users, roles }: TProps) => {
+  console.log(users, 'users');
   const tUi = useTranslations('ui');
   const t = useTranslations('users');
   const tCommon = useTranslations('common');
@@ -64,9 +65,7 @@ const ListContainer = ({ users, roles }: TProps) => {
       accessorKey: 'nameSurname',
       header: t('nameSurname'),
       cell: ({ row }) => (
-        <span>
-          {row.original?.first_name + ' - ' + row.original?.last_name}
-        </span>
+        <span>{row.original?.firstName + ' - ' + row.original?.lastName}</span>
       )
     },
     {

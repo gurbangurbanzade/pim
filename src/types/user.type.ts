@@ -4,9 +4,9 @@ export type TUser = {
   authId?: string;
   createdAt?: string;
   email: string;
-  first_name: string;
+  firstName: string;
   id?: string;
-  last_name: string;
+  lastName: string;
   role?: TRole;
   roleId: number;
   status: 'active' | 'inactive';

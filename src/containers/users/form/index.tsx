@@ -44,6 +44,7 @@ type Props = {
 };
 
 const FormContainer = ({ type, user, roles }: Props) => {
+  console.log(user, 'user');
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
@@ -57,10 +58,10 @@ const FormContainer = ({ type, user, roles }: Props) => {
   ];
 
   const FormSchema = z.object({
-    first_name: z.string().min(1, {
+    firstName: z.string().min(1, {
       message: tValidation('required', { field: t('first_name') })
     }),
-    last_name: z.string().min(1, {
+    lastName: z.string().min(1, {
       message: tValidation('required', { field: t('last_name') })
     }),
     username: z.string().min(1, {
@@ -88,8 +89,8 @@ const FormContainer = ({ type, user, roles }: Props) => {
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      first_name: user?.first_name || '',
-      last_name: user?.last_name || '',
+      firstName: user?.firstName || '',
+      lastName: user?.lastName || '',
       username: user?.username || '',
       email: user?.email || '',
       password: user?.password || '',
@@ -202,7 +203,7 @@ const FormContainer = ({ type, user, roles }: Props) => {
               <FormField
                 control={form.control}
                 disabled={isLoading}
-                name="first_name"
+                name="firstName"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('first_name')} *</FormLabel>
@@ -221,7 +222,7 @@ const FormContainer = ({ type, user, roles }: Props) => {
               <FormField
                 control={form.control}
                 disabled={isLoading}
-                name="last_name"
+                name="lastName"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('last_name')} *</FormLabel>
