@@ -125,9 +125,6 @@ const FormContainer = ({
 
   const FormSchema = z.object({
     name: z.object(nameShape),
-    alias: z.string().min(1, {
-      message: tValidation('required', { field: t('alias') })
-    }),
     status: z.enum(['active', 'draft', 'archived'], {
       errorMap: () => ({
         message: tValidation('required', { field: t('status') })
@@ -164,7 +161,6 @@ const FormContainer = ({
     resolver: zodResolver(FormSchema),
     defaultValues: {
       name: [],
-      alias: attribute?.alias || '',
       status: attribute?.status || 'active',
       attributeType: attribute?.attributeType || 'text'
       // attributeGroupIds: []
@@ -182,7 +178,6 @@ const FormContainer = ({
       }));
 
       const payload: TAttribute = {
-        alias: data.alias,
         status: data.status,
         name: nameArray,
         ...(data.attributeType ? { attributeType: data.attributeType } : {})
@@ -460,25 +455,6 @@ const FormContainer = ({
                         })}
                         {...field}
                         value={field.value ?? ''}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="alias"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{`${t('alias')} *`}</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder={tCommon('placeholders.enter', {
-                          field: t('alias')
-                        })}
-                        {...field}
                       />
                     </FormControl>
                     <FormMessage />

@@ -1,6 +1,6 @@
 export type TAttribute = {
   id?: number;
-  alias: string;
+  alias?: string;
   status: 'active' | 'draft' | 'archived';
   name: {
     value: string;
