@@ -34,7 +34,7 @@ export type TAttributeGroup = {
     value: string;
     locale: string;
   }[];
-  alias: string;
+  alias?: string;
   status?: 'active' | 'draft' | 'archived';
   attributes: (TAttribute & { required: boolean })[];
 };
