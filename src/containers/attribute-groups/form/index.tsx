@@ -390,7 +390,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                       </FormItem>
                     )}
                   />
-                  <div></div>
+
                   <div className="rounded-md border mt-5">
                     <Table>
                       <TableCaption className="mb-2">

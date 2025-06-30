@@ -141,14 +141,14 @@ const ViewContainer = ({ priceList, products }: Props) => {
             </Button>
           </div>
           {/* <PriceListProducts priceList={priceList} /> */}
-          {/* <AddProductDialog
+          <AddProductDialog
             open={dialogOpen}
             onOpenChange={setDialogOpen}
             priceList={priceList}
             selectedProducts={selectedProducts}
             setSelectedProducts={setSelectedProducts}
             extraColumns={columns}
-          /> */}
+          />
         </CardContent>
       </Card>
       <ConfirmDialog
