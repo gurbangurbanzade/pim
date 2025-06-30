@@ -3,4 +3,5 @@ export type TPrice = {
   status: 'active' | 'inactive';
   id?: number;
   createdAt?: string;
+  products?: any;
 };

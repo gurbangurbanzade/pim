@@ -68,10 +68,11 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
     startTransition(async () => {
       const payload = {
         products: [
-          ...(priceList?.products?.map(product => product.id) || []),
-          ...selected.map(product => product.id)
+          // ...(priceList?.products || []),
+          // ...selected.map(product => product.id)
         ]
       };
+      console.log(selected, 'selected');
       console.log(payload, 'payload');
       if (selected.length > 0) {
         const result = await addProductToPriceListAction(

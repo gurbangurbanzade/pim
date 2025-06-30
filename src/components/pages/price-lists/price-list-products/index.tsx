@@ -129,7 +129,7 @@ const PriceListProducts = ({ priceList }: Props) => {
   ];
 
   const table = useReactTable<any>({
-    data: priceList.products || [],
+    data: priceList?.products || [],
     columns,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
