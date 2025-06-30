@@ -54,7 +54,7 @@ type Props = {
 const LanguageFlag: React.FC<Props> = ({ lang, className = '' }) => {
   const countryCode = flagMap[lang.flag || lang.code];
 
-  if (lang.flag && countryCode) {
+  if (countryCode) {
     return (
       <img
         src={`https://flagcdn.com/w40/${countryCode}.png`}
