@@ -57,7 +57,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
   const defaultAttributeGroupOptions =
     attributeGroups?.map(group => ({
       value: group.id || '',
-      label: group.alias
+      label: group.alias ?? ''
     })) || [];
 
   const STATUS_OPTIONS = [

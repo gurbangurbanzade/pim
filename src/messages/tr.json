@@ -11,6 +11,7 @@
       "results": "sonuç",
       "noResults": "Sonuç bulunamadı",
       "noResultsCatalogProducts": "Kataloğa bağlı ürün bulunmamaktadır.",
+      "noResultsPriceListProducts": "Fiyat listesine bağlı ürün bulunmamaktadır.",
       "summary": "{start} ile {end} arası gösteriliyor (toplam {total} sonuç)",
       "total": "toplam"
     },
@@ -165,6 +166,7 @@
     "name": "Ad",
     "status": "Statü",
     "createdAt": "Oluşturulma Tarihi",
+    "addProduct": "Ürün Ekle",
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif"

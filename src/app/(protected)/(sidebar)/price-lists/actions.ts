@@ -78,3 +78,35 @@ export async function priceListDeleteAction(id: number) {
     };
   }
 }
+
+export async function addProductToPriceListAction(
+  id: number,
+  data: {
+    products: number[];
+  }
+) {
+  try {
+    console.log('data', data);
+
+    const resp = await priceListsApi.custom.post(`${id}/product`, data);
+    if (resp.code === 200) {
+      return {
+        status: resp.status,
+        success: true,
+        message: resp?.data?.message,
+        data: resp?.data
+      };
+    }
+  } catch (error: any) {
+    return {
+      status: error?.code || 500,
+      success: false,
+      message:
+        error?.data?.message ||
+        Object.values(error?.data ?? {})
+          .flat()
+          .join(' '),
+      error: error
+    };
+  }
+}

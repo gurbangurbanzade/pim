@@ -30,7 +30,6 @@ import {
   TableRow
 } from '@/components/ui/table';
 import { addProductToCatalogAction } from '@/app/(protected)/(sidebar)/catalogs/actions';
-import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
 
 type Props = {
   catalog: TCatalog;

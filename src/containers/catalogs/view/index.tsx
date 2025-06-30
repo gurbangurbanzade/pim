@@ -12,7 +12,6 @@ import { TProduct } from '@/types/product.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
-import ProductSelectDialog from '@/components/pages/catalogs/add-product-dialog';
 import AddProductDialog from '@/components/pages/catalogs/add-product-dialog';
 import CatalogProducts from '@/components/pages/catalogs/catalog-products';
 import Breadcrumb from '@/components/shared/breadcrumb';
@@ -160,6 +159,7 @@ const ViewContainer = ({ catalog, products }: Props) => {
           />
         </CardContent>
       </Card>
+
       <ConfirmDialog
         onConfirm={onDeleteConfirm}
         onOpenChange={setIsDeleteConfirmOpen}

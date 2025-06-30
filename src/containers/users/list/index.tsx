@@ -46,6 +46,7 @@ type TProps = {
 };
 
 const ListContainer = ({ users, roles }: TProps) => {
+  console.log(users, 'users');
   const tUi = useTranslations('ui');
   const t = useTranslations('users');
   const tCommon = useTranslations('common');

@@ -64,11 +64,11 @@ const ViewContainer = ({ user }: Props) => {
     },
     {
       label: t('first_name'),
-      value: user?.first_name
+      value: user?.firstName
     },
     {
       label: t('last_name'),
-      value: user?.last_name
+      value: user?.lastName
     },
     {
       label: t('email'),
