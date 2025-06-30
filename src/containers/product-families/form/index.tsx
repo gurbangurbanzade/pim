@@ -57,7 +57,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
   const defaultAttributeGroupOptions =
     attributeGroups?.map(group => ({
       value: group.id || '',
-      label: group.alias ?? ''
+      label: group.name?.find(n => n.locale === locale)?.value || ''
     })) || [];
 
   const STATUS_OPTIONS = [
@@ -79,9 +79,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
 
   const FormSchema = z.object({
     name: z.object(nameShape),
-    alias: z.string().min(1, {
-      message: tValidation('required', { field: t('alias') })
-    }),
+
     status: z.enum(['active', 'draft', 'archived'], {
       errorMap: () => ({
         message: tValidation('required', { field: t('status') })
@@ -116,7 +114,6 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
     resolver: zodResolver(FormSchema),
     defaultValues: {
       name: defaultNameValues,
-      alias: productFamily?.alias || '',
       status: productFamily?.status || 'active',
       attributeGroups: productFamily?.attributeGroups?.length
         ? productFamily.attributeGroups.map(group => ({
@@ -144,7 +141,6 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
       }));
 
       const payload: Omit<TProductFamily, 'id'> = {
-        alias: data.alias,
         status: data.status,
         name: nameArray,
         attributeGroups: data.attributeGroups
@@ -292,25 +288,6 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                         })}
                         {...field}
                         value={field.value ?? ''}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="alias"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('alias')} *</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder={tCommon('placeholders.enter', {
-                          field: t('alias')
-                        })}
-                        {...field}
                       />
                     </FormControl>
                     <FormMessage />
