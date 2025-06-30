@@ -41,7 +41,7 @@ export type TPriceList = {
 
 export type TProductFamily = {
   id: number;
-  alias: string;
+  alias?: string;
   status: 'active' | 'draft' | 'archived';
   createdAt?: string;
   name: {
