@@ -149,6 +149,8 @@
     "priceListStatus": "Preisliste Status",
     "priceListCreatedAt": "Preisliste erstellt am",
     "addProduct": "Produkt hinzufügen",
+    "confirmEditTitle": "Der Katalog, den Sie bearbeiten, ist Ihr Hauptkatalog.",
+    "confirmEditDescription": "Alle Produkte werden automatisch diesem Katalog hinzugefügt.",
     "statusOptions": {
       "active": "Aktiv",
       "inactive": "Inaktiv"

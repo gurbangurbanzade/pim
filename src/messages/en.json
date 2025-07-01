@@ -149,6 +149,8 @@
     "priceListStatus": "Price List Status",
     "priceListCreatedAt": "Price List Created At",
     "addProduct": "Add Product",
+    "confirmEditTitle": "The catalog you are editing is the main catalog of your products.",
+    "confirmEditDescription": "All products are automatically added to this catalog.",
     "statusOptions": {
       "active": "Active",
       "inactive": "Inactive"

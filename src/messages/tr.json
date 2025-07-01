@@ -157,6 +157,8 @@
     "priceListStatus": "Fiyat Listesi Statüsü",
     "priceListCreatedAt": "Fiyat Listesi Oluşturulma Tarihi",
     "addProduct": "Ürün Ekle",
+    "confirmEditTitle": "Düzenlemekte olduğunuz katalog ürünlerinizin ana kataloğudur.",
+    "confirmEditDescription": "Tüm ürünler otomatik olarak bu kataloğa eklenir.",
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif"
