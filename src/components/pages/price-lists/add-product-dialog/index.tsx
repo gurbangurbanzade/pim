@@ -12,7 +12,6 @@ import { toast } from 'react-toastify';
 
 import { TCatalog } from '@/types/catalog.type';
 import { TPrice } from '@/types/price.type';
-import { TPriceList } from '@/types/product.type';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,

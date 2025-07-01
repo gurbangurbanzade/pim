@@ -1,6 +1,6 @@
 'use server';
 
-import { TPrice } from '@/types/price.type';
+import { TPrice, TProductPrice } from '@/types/price.type';
 import { priceListsApi } from '@/services/api';
 
 export async function priceListCreateAction(data: TPrice) {
@@ -82,11 +82,7 @@ export async function addProductToPriceListAction(
   priceListId: number,
   productId: number,
   data: {
-    prices: {
-      price: number;
-      priceType: 'cost' | 'regular' | 'sale';
-      taxRate: number;
-    }[];
+    prices: TProductPrice[];
   }
 ) {
   try {
