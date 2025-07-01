@@ -29,6 +29,7 @@ const ViewProduct = ({ product }: Props) => {
   );
   const router = useRouter();
   const t = useTranslations('products');
+  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
 
   const name = product.name?.find(n => n?.locale === activeLocale)?.value;
@@ -78,8 +79,14 @@ const ViewProduct = ({ product }: Props) => {
       <Breadcrumb
         title={tCommon('actions.viewField', { field: t('title') })}
         items={[
+          { label: tMenu('productManagement'), href: '/products' },
           { label: t('list'), href: '/products' },
-          { label: t('title'), href: '#' }
+          {
+            label:
+              product?.name.find(l => l.locale === activeLocale)?.value ||
+              tCommon('actions.viewField', { field: t('title') }),
+            href: '#'
+          }
         ]}
       />
 
@@ -90,7 +97,7 @@ const ViewProduct = ({ product }: Props) => {
               {settingsLocales.map(lang => (
                 <Button
                   key={lang.code}
-                  variant={lang.code === activeLocale ? 'indigo' : 'secondary'}
+                  variant={lang.code === activeLocale ? 'primary' : 'secondary'}
                   onClick={() => setActiveLocale(lang.code)}>
                   <LanguageFlag lang={lang} />
                 </Button>

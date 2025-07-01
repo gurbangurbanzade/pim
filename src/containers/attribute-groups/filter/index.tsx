@@ -122,7 +122,7 @@ const FilterContainer = () => {
               </Form>
               <div className="flex gap-2 items-center">
                 <Button
-                  variant="indigo"
+                  variant="primary"
                   form="filter-form"
                   type="submit"
                   className="w-full ">
