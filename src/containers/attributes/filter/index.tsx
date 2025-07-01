@@ -206,7 +206,7 @@ const FilterContainer = () => {
                 <Button
                   form="filter-form"
                   type="submit"
-                  variant="indigo"
+                  variant="primary"
                   className="w-full">
                   {tCommon('actions.filter')}
                 </Button>

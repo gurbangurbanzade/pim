@@ -31,7 +31,6 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import LanguageFlag from '@/components/shared/language-flag';
 import StatusBadge from '@/components/shared/status-badge';
 import { productFamilyDeleteAction } from '@/app/(protected)/(sidebar)/product-families/actions';
 
@@ -51,12 +50,13 @@ const ListContainer = ({ data }: Props) => {
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
-  const [isLoading, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
   );
   const tUi = useTranslations('ui');
   const t = useTranslations('productFamilies');
+  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -249,7 +249,10 @@ const ListContainer = ({ data }: Props) => {
       <div className="flex justify-between">
         <Breadcrumb
           title={t('list')}
-          items={[{ label: t('list'), href: '#' }]}
+          items={[
+            { label: tMenu('productManagement'), href: '#' },
+            { label: t('list'), href: '#' }
+          ]}
         />
         <Button
           variant="success"
@@ -260,9 +263,11 @@ const ListContainer = ({ data }: Props) => {
           })}
         </Button>
       </div>
-      <FilterContainer />
 
-      <Card className="pt-6">
+      <Card>
+        <CardHeader>
+          <FilterContainer />
+        </CardHeader>
         <CardContent>
           <div className="rounded-md border">
             <Table>

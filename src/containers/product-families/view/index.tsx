@@ -25,10 +25,11 @@ const ViewContainer = ({ productFamily }: Props) => {
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
   );
-  const [isLoading, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('productFamilies');
+  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
   const tAGroup = useTranslations('attributeGroups');
   useEffect(() => {
@@ -106,8 +107,14 @@ const ViewContainer = ({ productFamily }: Props) => {
       <Breadcrumb
         title={tCommon('actions.viewField', { field: t('title') })}
         items={[
-          { label: t('list'), href: '/users' },
-          { label: t('title'), href: '#' }
+          { label: tMenu('productManagement'), href: '/product-families' },
+          { label: t('list'), href: '/product-families' },
+          {
+            label:
+              productFamily?.name.find(l => l.locale === activeLocale)?.value ||
+              tCommon('actions.viewField', { field: t('title') }),
+            href: '#'
+          }
         ]}
       />
 

@@ -18,7 +18,8 @@
     "select": {
       "placeholder": "Auswählen",
       "noOptions": "Keine Ergebnisse gefunden",
-      "loading": "Lädt"
+      "loading": "Lädt",
+      "searchInTable": "In Tabelle suchen"
     }
   },
   "login-page": {
@@ -49,6 +50,7 @@
   "products": {
     "title": "Produkt",
     "list": "Produkte",
+    "image": "Bild",
     "alias": "Alias",
     "name": "Produktname",
     "status": "Status",
@@ -269,5 +271,27 @@
       "true": "Aktiv",
       "false": "Inaktiv"
     }
+  },
+  "menu": {
+    "dashboard": "Dashboard",
+    "productManagement": "Produktverwaltung",
+    "products": "Produkte",
+    "productFamilies": "Produktfamilien",
+    "attributeGroups": "Attributgruppen",
+    "attributes": "Attribute",
+    "priceLists": "Preislisten",
+    "catalogAndBrandManagement": "Katalog- und Markenverwaltung",
+    "catalogs": "Kataloge",
+    "brands": "Marken",
+    "medias": "Medien",
+    "userManagement": "Benutzerverwaltung",
+    "users": "Benutzer",
+    "roles": "Rollen",
+    "settings": "Einstellungen",
+    "languageSettings": "Spracheinstellungen",
+    "tools": "Werkzeuge",
+    "permissions": "Berechtigungen"
+
+
   }
 }
