@@ -544,7 +544,7 @@ const FormContainer = ({
                   </FormItem>
                 )}
               /> */}
-
+              <div></div>
               {form.watch('attributeType') === 'select' && (
                 <div className=" space-y-2">
                   <FormLabel>{t('attributeValues')}</FormLabel>

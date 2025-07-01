@@ -2,8 +2,14 @@
 
 import React, { useEffect, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import {
+  DragDropContext,
+  Draggable,
+  Droppable,
+  DropResult
+} from '@hello-pangea/dnd';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { TrashIcon } from 'lucide-react';
+import { GripVerticalIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
@@ -11,6 +17,7 @@ import { z, ZodRawShape } from 'zod';
 
 import { TAttribute, TAttributeGroup } from '@/types/attribute.type';
 import { FormType } from '@/types/enums/common';
+import { cn } from '@/lib/utils';
 import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
@@ -357,7 +364,6 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                 )}
               />
 
-              <div></div>
               {isUpdate && (
                 <>
                   <FormField
@@ -398,6 +404,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                       </TableCaption>
                       <TableHeader>
                         <TableRow>
+                          <TableHead></TableHead>
                           <TableHead className="w-16">
                             {t('required')}
                           </TableHead>
@@ -407,62 +414,124 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                           <TableHead></TableHead>
                         </TableRow>
                       </TableHeader>
-                      <TableBody>
-                        {form.watch('attributes')?.map((attrObj, index) => {
-                          const matched = attributes?.find(
-                            a => a.id === attrObj.id
+                      <DragDropContext
+                        onDragEnd={(result: DropResult) => {
+                          if (!result.destination) return;
+                          const items = Array.from(form.watch('attributes'));
+                          const [movedItem] = items.splice(
+                            result.source.index,
+                            1
                           );
-                          const name =
-                            matched?.name?.find(n => n.locale === activeLocale)
-                              ?.value || '-';
-                          const status = matched?.status;
-                          const type = matched?.attributeType;
+                          items.splice(result.destination.index, 0, movedItem);
+                          form.setValue('attributes', items);
+                        }}>
+                        <Droppable droppableId="attributes">
+                          {provided => (
+                            <TableBody
+                              ref={provided.innerRef}
+                              {...provided.droppableProps}>
+                              {form
+                                .watch('attributes')
+                                ?.map((attrObj, index) => {
+                                  const matched = attributes?.find(
+                                    a => a.id === attrObj.id
+                                  );
+                                  const name =
+                                    matched?.name?.find(
+                                      n => n.locale === activeLocale
+                                    )?.value || '-';
+                                  const status = matched?.status;
+                                  const type = matched?.attributeType;
 
-                          return (
-                            <TableRow key={attrObj.id}>
-                              <TableCell className="text-center">
-                                <Checkbox
-                                  checked={attrObj.required}
-                                  onCheckedChange={(checked: boolean) => {
-                                    const updated = [
-                                      ...form.watch('attributes')
-                                    ];
-                                    updated[index].required = checked;
-                                    form.setValue('attributes', updated);
-                                  }}
-                                />
-                              </TableCell>
-                              <TableCell>{name}</TableCell>
-                              <TableCell>{type || '-'}</TableCell>
-                              <TableCell>
-                                {status ? (
-                                  <StatusBadge
-                                    status={status}
-                                    label={t(`statusOptions.${status}`)}
-                                  />
-                                ) : (
-                                  '-'
-                                )}
-                              </TableCell>
-                              <TableCell>
-                                <Button
-                                  type="button"
-                                  variant="destructive"
-                                  size={'sm'}
-                                  className="w-7 h-7"
-                                  onClick={() => {
-                                    const updated = form
-                                      .watch('attributes')
-                                      .filter((_, i) => i !== index);
-                                    form.setValue('attributes', updated);
-                                  }}>
-                                  <TrashIcon className="w-4 h-4 text-white" />
-                                </Button>
-                              </TableCell>
-                            </TableRow>
-                          );
-                        })}
-                      </TableBody>
+                                  return (
+                                    <Draggable
+                                      key={attrObj.id.toString()}
+                                      draggableId={attrObj.id.toString()}
+                                      index={index}>
+                                      {(provided, snapshot) => (
+                                        <TableRow
+                                          ref={provided.innerRef}
+                                          className={cn(
+                                            'align-middle',
+                                            snapshot.isDragging &&
+                                              'bg-muted pt-1.5'
+                                          )}
+                                          {...provided.draggableProps}>
+                                          <TableCell
+                                            {...provided.dragHandleProps}
+                                            className="w-10 text-center">
+                                            <GripVerticalIcon className="w-4 h-4 text-muted-foreground cursor-move" />
+                                          </TableCell>
+                                          {!snapshot.isDragging && (
+                                            <TableCell className="text-center">
+                                              <Checkbox
+                                                checked={attrObj.required}
+                                                onCheckedChange={(
+                                                  checked: boolean
+                                                ) => {
+                                                  const updated = [
+                                                    ...form.watch('attributes')
+                                                  ];
+                                                  updated[index].required =
+                                                    checked;
+                                                  form.setValue(
+                                                    'attributes',
+                                                    updated
+                                                  );
+                                                }}
+                                              />
+                                            </TableCell>
+                                          )}
+                                          <TableCell>{name}</TableCell>
+                                          {!snapshot.isDragging && (
+                                            <>
+                                              <TableCell>
+                                                {type || '-'}
+                                              </TableCell>
+                                              <TableCell>
+                                                {status ? (
+                                                  <StatusBadge
+                                                    status={status}
+                                                    label={t(
+                                                      `statusOptions.${status}`
+                                                    )}
+                                                  />
+                                                ) : (
+                                                  '-'
+                                                )}
+                                              </TableCell>
+                                              <TableCell>
+                                                <Button
+                                                  type="button"
+                                                  variant="destructive"
+                                                  size={'sm'}
+                                                  className="w-7 h-7"
+                                                  onClick={() => {
+                                                    const updated = form
+                                                      .watch('attributes')
+                                                      .filter(
+                                                        (_, i) => i !== index
+                                                      );
+                                                    form.setValue(
+                                                      'attributes',
+                                                      updated
+                                                    );
+                                                  }}>
+                                                  <TrashIcon className="w-4 h-4 text-white" />
+                                                </Button>
+                                              </TableCell>
+                                            </>
+                                          )}
+                                        </TableRow>
+                                      )}
+                                    </Draggable>
+                                  );
+                                })}
+                              {provided.placeholder}
+                            </TableBody>
+                          )}
+                        </Droppable>
+                      </DragDropContext>
                     </Table>
                   </div>
                 </>
