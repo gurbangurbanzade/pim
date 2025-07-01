@@ -112,7 +112,7 @@ const menuItems: IMenuItems[] = [
       en: 'Media',
       de: 'Medien'
     },
-    path: '#'
+    path: '/medias'
   },
   {
     name: {

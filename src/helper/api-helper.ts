@@ -45,6 +45,7 @@ export async function get(url: string, config: RequestInit = {}) {
       },
       ...config
     });
+    console.log(response, 'response');
 
     return handleResponse(response);
   } catch (error) {

@@ -7,7 +7,7 @@ import { FormType } from '@/types/enums/common';
 import { mediasApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const FormContainer = dynamic(() => import('@/containers/medias/form'), {
+const ViewContainer = dynamic(() => import('@/containers/medias/view'), {
   loading: () => <Spinner />
 });
 
@@ -32,7 +32,7 @@ const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
   const media = await mediasApi.detail(id);
 
-  return <FormContainer type={FormType.UPDATE} media={media.data} />;
+  return <ViewContainer media={media.data} />;
 };
 
 export default UpdatePage;
