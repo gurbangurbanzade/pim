@@ -163,6 +163,8 @@
     "status": "Status",
     "createdAt": "Erstellt am",
     "addProduct": "Produkt hinzufügen",
+    "confirmEditTitle": "Die Preisliste, die Sie bearbeiten, ist Ihre Hauptpreisliste.",
+    "confirmEditDescription": "Alle Produkte werden automatisch dieser Preisliste hinzugefügt.",
     "statusOptions": {
       "active": "Aktiv",
       "inactive": "Inaktiv"

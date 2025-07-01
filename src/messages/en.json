@@ -163,6 +163,8 @@
     "status": "Status",
     "createdAt": "Created At",
     "addProduct": "Add Product",
+    "confirmEditTitle": "The price list you are editing is the main price list of your products.",
+    "confirmEditDescription": "All products are automatically added to this price list.",
     "statusOptions": {
       "active": "Active",
       "inactive": "Inactive"

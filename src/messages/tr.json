@@ -171,7 +171,8 @@
     "status": "Statü",
     "createdAt": "Oluşturulma Tarihi",
     "addProduct": "Ürün Ekle",
-
+    "confirmEditTitle": "Düzenlemekte olduğunuz liste ana fiyat listesidir.",
+    "confirmEditDescription": "Tüm ürünler otomatik olarak bu listeye eklenir.",
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif"
