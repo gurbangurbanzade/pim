@@ -44,7 +44,6 @@ type Props = {
 };
 
 const FormContainer = ({ type, user, roles }: Props) => {
-  console.log(user, ' user');
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
@@ -106,8 +105,6 @@ const FormContainer = ({ type, user, roles }: Props) => {
         roleId: Number(data.roleId)
       };
 
- 
-
       const isUpdate = type === FormType.UPDATE;
       const resultPromise = isUpdate
         ? userUpdateAction(Number(user?.id) || 0, payload)
@@ -164,7 +161,6 @@ const FormContainer = ({ type, user, roles }: Props) => {
       }
     });
   }
-
 
   return (
     <>
@@ -387,7 +383,6 @@ const FormContainer = ({ type, user, roles }: Props) => {
           field: t('title')
         })}
       />
-   
     </>
   );
 };
