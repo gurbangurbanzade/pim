@@ -44,7 +44,6 @@ type Props = {
 };
 
 const FormContainer = ({ type, user, roles }: Props) => {
-  console.log(user, 'user');
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();

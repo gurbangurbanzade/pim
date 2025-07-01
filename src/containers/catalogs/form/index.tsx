@@ -47,6 +47,8 @@ type Props = {
 const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+  const [isEditConfirmOpen, setIsEditConfirmOpen] = useState(false);
+
   const router = useRouter();
   const t = useTranslations('catalogs');
   const tValidation = useTranslations('validation');
@@ -79,8 +81,15 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
       priceListId: catalog ? String(catalog?.priceList?.id) : '1'
     }
   });
+  const onSubmit = (data: z.infer<typeof FormSchema>) => {
+    if (catalog?.id === 1) {
+      setIsEditConfirmOpen(true);
+      return;
+    }
 
-  const onSubmit = async (data: z.infer<typeof FormSchema>) => {
+    handleSubmit(data);
+  };
+  const handleSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
       const payload: TCatalog = {
         status: data.status,
@@ -101,6 +110,7 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
       });
 
       const result = await resultPromise;
+
       if (!result?.success) {
         toast.error(
           result?.message ||
@@ -145,6 +155,11 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
       }
     });
   }
+  const onEditConfirm = () => {
+    const data = form.getValues();
+    handleSubmit(data);
+    setIsEditConfirmOpen(false);
+  };
 
   return (
     <>
@@ -286,6 +301,13 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
         description={tCommon('messages.confirmDeleteDescription', {
           field: t('title')
         })}
+      />
+      <ConfirmDialog
+        onConfirm={onEditConfirm}
+        onOpenChange={setIsEditConfirmOpen}
+        open={isEditConfirmOpen}
+        title={t('confirmEditTitle')}
+        description={t('confirmEditDescription')}
       />
     </>
   );

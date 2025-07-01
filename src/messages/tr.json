@@ -55,6 +55,8 @@
     "status": "Statü",
     "sku": "SKU",
     "price": "Fiyat",
+    "prices": "Fiyatlar",
+    "enterPrice": "Fiyat girin",
     "sale": "İndirimli",
     "description": "Açıklama",
     "taxRate": "Vergi Oranı",
@@ -156,6 +158,8 @@
     "priceListStatus": "Fiyat Listesi Statüsü",
     "priceListCreatedAt": "Fiyat Listesi Oluşturulma Tarihi",
     "addProduct": "Ürün Ekle",
+    "confirmEditTitle": "Düzenlemekte olduğunuz katalog ürünlerinizin ana kataloğudur.",
+    "confirmEditDescription": "Tüm ürünler otomatik olarak bu kataloğa eklenir.",
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif"
@@ -168,6 +172,8 @@
     "status": "Statü",
     "createdAt": "Oluşturulma Tarihi",
     "addProduct": "Ürün Ekle",
+    "confirmEditTitle": "Düzenlemekte olduğunuz liste ana fiyat listesidir.",
+    "confirmEditDescription": "Tüm ürünler otomatik olarak bu listeye eklenir.",
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif"

@@ -1,7 +1,7 @@
 'use server';
 
 import { TCatalog, TCatalogProduct } from '@/types/catalog.type';
-import { catalogApi, catalogsApi } from '@/services/api';
+import { catalogsApi } from '@/services/api';
 
 export async function catalogCreateAction(data: TCatalog) {
   try {
@@ -84,8 +84,6 @@ export async function addProductToCatalogAction(
   }
 ) {
   try {
-    console.log('data', data);
-
     const resp = await catalogsApi.custom.post(`${id}/product`, data);
     if (resp.code === 200) {
       return {

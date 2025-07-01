@@ -39,7 +39,6 @@ const UpdatePage = async ({ params }: Props) => {
     productFamiliesApi.detail(id),
     getAttributeGroupsWithNameAction('')
   ]);
-  console.log('productFamily', productFamily?.data);
   return (
     <FormContainer
       attributeGroups={attributeGroups?.data?.items}

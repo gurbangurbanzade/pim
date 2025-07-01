@@ -19,9 +19,9 @@ export type TProduct = {
 };
 
 export type TPrice = {
-  currencyCode: string;
+  currencyCode?: string;
   price: number;
-  priceType: 'regular' | 'sale';
+  priceType: 'regular' | 'sale' | 'cost';
   taxRate: number;
   priceList?: TPriceList;
 };

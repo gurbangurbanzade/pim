@@ -55,6 +55,8 @@
     "status": "Status",
     "sku": "SKU",
     "price": "Price",
+    "prices": "Prices",
+    "enterPrice": "Enter Price",
     "sale": "Sale",
     "description": "Description",
     "taxRate": "Tax Rate",
@@ -149,6 +151,8 @@
     "priceListStatus": "Price List Status",
     "priceListCreatedAt": "Price List Created At",
     "addProduct": "Add Product",
+    "confirmEditTitle": "The catalog you are editing is the main catalog of your products.",
+    "confirmEditDescription": "All products are automatically added to this catalog.",
     "statusOptions": {
       "active": "Active",
       "inactive": "Inactive"
@@ -161,6 +165,8 @@
     "status": "Status",
     "createdAt": "Created At",
     "addProduct": "Add Product",
+    "confirmEditTitle": "The price list you are editing is the main price list of your products.",
+    "confirmEditDescription": "All products are automatically added to this price list.",
     "statusOptions": {
       "active": "Active",
       "inactive": "Inactive"
