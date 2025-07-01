@@ -54,6 +54,8 @@
     "status": "Statü",
     "sku": "SKU",
     "price": "Fiyat",
+    "prices": "Fiyatlar",
+    "enterPrice": "Fiyat girin",
     "sale": "İndirimli",
     "description": "Açıklama",
     "taxRate": "Vergi Oranı",
@@ -167,6 +169,7 @@
     "status": "Statü",
     "createdAt": "Oluşturulma Tarihi",
     "addProduct": "Ürün Ekle",
+
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif"

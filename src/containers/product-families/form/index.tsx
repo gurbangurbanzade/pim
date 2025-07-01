@@ -169,7 +169,6 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
 
   async function fetchAttributeGroupOptions(query: string) {
     const result = await getAttributeGroupsWithNameAction(query);
-    console.log(result, 'result');
     if (!result?.success || !result?.data?.items) {
       toast.error(
         result?.message ||

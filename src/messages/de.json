@@ -54,6 +54,8 @@
     "status": "Status",
     "sku": "SKU",
     "price": "Preis",
+    "prices": "Preise",
+    "enterPrice": "Preis eingeben",
     "sale": "Angebot",
     "description": "Beschreibung",
     "taxRate": "Steuersatz",

@@ -53,6 +53,8 @@
     "status": "Status",
     "sku": "SKU",
     "price": "Price",
+    "prices": "Prices",
+    "enterPrice": "Enter Price",
     "sale": "Sale",
     "description": "Description",
     "taxRate": "Tax Rate",

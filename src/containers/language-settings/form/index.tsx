@@ -85,17 +85,14 @@ const FormContainer = ({ type, languageSettings }: Props) => {
   });
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
-    console.log(data, 'data');
     startTransition(async () => {
       const payload: any = {
         ...data,
         status: data.status === 'active' ? true : false,
         isDefault: data.isDefault === 'active' ? true : false
       };
-      console.log(payload, 'payload');
 
       const isUpdate = type === FormType.UPDATE;
-      console.log(isUpdate, 'isUpdate');
       const resultPromise = isUpdate
         ? languageSettingsUpdateAction(
             Number(languageSettings?.id) || 0,
@@ -110,7 +107,6 @@ const FormContainer = ({ type, languageSettings }: Props) => {
       });
 
       const result = await resultPromise;
-      console.log(result, 'result');
       if (!result?.success) {
         toast.error(
           result?.message ||

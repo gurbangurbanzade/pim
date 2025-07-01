@@ -65,13 +65,15 @@ export const SingleSelectSearch = ({
   return (
     <div className="space-y-2">
       {selected && (
-        <div className="text-sm text-gray-700 dark:text-gray-200">
+        <div className="text-sm flex items-center text-gray-700 dark:text-gray-200">
           <span className="font-medium">{getLabel(selected)}</span>
-          <button
-            onClick={() => onChange(null)}
-            className=" mx-1 text-xs text-red-500 hover:underline">
-            <Trash size={16} />
-          </button>
+          {selected.id && (
+            <button
+              onClick={() => onChange(null)}
+              className=" mx-1 text-xs text-red-500 hover:underline">
+              <Trash size={16} />
+            </button>
+          )}
         </div>
       )}
       <Input

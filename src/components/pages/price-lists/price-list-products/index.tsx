@@ -138,37 +138,35 @@ const PriceListProducts = ({ priceList }: Props) => {
   });
 
   async function onDeleteConfirm() {
-    console.log('selectedIdForDelete', selectedIdForDelete);
-    startTransition(async () => {
-      const payload = {
-        products: [
-          ...(priceList?.products
-            ?.filter(product => product.id !== selectedIdForDelete)
-            .map(product => product.id) || [])
-        ]
-      };
-      const resultPromise = addProductToPriceListAction(
-        priceList?.id || 0,
-        payload
-      );
-
-      toast.promise(resultPromise, {
-        pending: tCommon('messages.deleting', { field: t('title') })
-      });
-      const result = await resultPromise;
-      if (!result?.success) {
-        toast.error(
-          result?.message ||
-            tCommon('messages.deleteError', {
-              field: t('title')
-            })
-        );
-      } else {
-        toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
-        setSelectedIdForDelete(null);
-        router.push(`/price-lists/${priceList?.id}/view`);
-      }
-    });
+    // startTransition(async () => {
+    //   const payload = {
+    //     products: [
+    //       ...(priceList?.products
+    //         ?.filter(product => product.id !== selectedIdForDelete)
+    //         .map(product => product.id) || [])
+    //     ]
+    //   };
+    //   const resultPromise = addProductToPriceListAction(
+    //     priceList?.id || 0,
+    //     payload
+    //   );
+    //   toast.promise(resultPromise, {
+    //     pending: tCommon('messages.deleting', { field: t('title') })
+    //   });
+    //   const result = await resultPromise;
+    //   if (!result?.success) {
+    //     toast.error(
+    //       result?.message ||
+    //         tCommon('messages.deleteError', {
+    //           field: t('title')
+    //         })
+    //     );
+    //   } else {
+    //     toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
+    //     setSelectedIdForDelete(null);
+    //     router.push(`/price-lists/${priceList?.id}/view`);
+    //   }
+    // });
   }
 
   return (

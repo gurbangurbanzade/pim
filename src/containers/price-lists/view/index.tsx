@@ -24,8 +24,6 @@ type Props = {
 };
 
 const ViewContainer = ({ priceList, products }: Props) => {
-  console.log(priceList, 'priceList');
-  console.log(products, 'products');
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
@@ -134,7 +132,6 @@ const ViewContainer = ({ priceList, products }: Props) => {
             <Button
               variant={'success'}
               onClick={() => {
-                console.log('salam');
                 setDialogOpen(true);
               }}>
               {t('addProduct')}

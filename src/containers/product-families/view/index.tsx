@@ -21,7 +21,6 @@ type Props = {
 };
 
 const ViewContainer = ({ productFamily }: Props) => {
-  console.log(productFamily, 'productFamily');
   const { settingsLocales } = useLanguageSettings();
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'

@@ -155,11 +155,7 @@ export async function attributeValueUpdateAction(
     value: { value: string; locale: string }[];
   }
 ) {
-  console.log(id, {
-    ...data,
-    entityType: 'attribute',
-    entityId: data.attributeId
-  });
+
 
   try {
     const resp = await attributeValuesApi.update(id, {

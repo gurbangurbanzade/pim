@@ -82,17 +82,19 @@ export async function addProductToPriceListAction(
   priceListId: number,
   productId: number,
   data: {
-    products: number[];
+    prices: {
+      price: number;
+      priceType: 'cost' | 'regular' | 'sale';
+      taxRate: number;
+    }[];
   }
 ) {
   try {
-    console.log('data', data);
-
     const resp = await priceListsApi.custom.post(
       `${priceListId}/products/${productId}`,
       data
     );
-    console.log(resp, 'resp from add product to price list');
+
     if (resp.code === 200) {
       return {
         status: resp.status,

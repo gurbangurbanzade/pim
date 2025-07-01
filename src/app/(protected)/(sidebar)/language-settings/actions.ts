@@ -5,10 +5,8 @@ import { TUser } from '@/types/user.type';
 import { languageSettingsApi } from '@/services/api';
 
 export async function languageSettingsCreateAction(data: TLanguageSetting) {
-  console.log(data, 'data in action');
   try {
     const resp = await languageSettingsApi.create(data);
-    console.log(resp, 'resp in action');
 
     if (resp.code === 200) {
       return {
