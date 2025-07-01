@@ -11,9 +11,9 @@ type StatusType =
   | 'false';
 
 const statusStyles: Record<StatusType, string> = {
-  active: 'bg-green-100 text-green-800',
-  inactive: 'bg-red-100 text-red-800',
-  draft: 'bg-yellow-100 text-yellow-800',
+  active: 'bg-[#DCFCE7] text-[#367C50]',
+  inactive: 'bg-[#FFD0D0] text-[#EF4444]',
+  draft: 'bg-[#FEF9C3] text-[#8A561A]',
   archived: 'bg-gray-100 text-gray-800',
   true: 'bg-green-100 text-green-800',
   false: 'bg-red-100 text-red-800'
@@ -27,7 +27,7 @@ type Props = {
 const StatusBadge: React.FC<Props> = ({ status, label }) => {
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium ${statusStyles[status]}`}>
+      className={`inline-flex items-center px-3 py-2 rounded text-xs font-medium ${statusStyles[status]}`}>
       {label}
     </span>
   );

@@ -122,7 +122,7 @@ const PriceListsFilter = () => {
                 </form>
               </Form>
               <div className="flex gap-2 items-center">
-                <Button variant="indigo" form="filter-form" type="submit">
+                <Button variant="primary" form="filter-form" type="submit">
                   {tCommon('actions.filter')}
                 </Button>
                 <Button

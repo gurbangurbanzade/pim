@@ -124,7 +124,7 @@ const FilterContainer = () => {
               <div className="flex gap-2 items-center">
                 <Button
                   form="filter-form"
-                  variant={'indigo'}
+                  variant={'primary'}
                   type="submit"
                   className="w-full">
                   {tCommon('actions.filter')}

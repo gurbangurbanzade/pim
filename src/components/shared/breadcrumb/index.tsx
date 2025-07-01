@@ -15,37 +15,40 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, title }) => {
   return (
     <nav className="flex flex-col ms-1 mb-3" aria-label="Breadcrumb">
       {title && (
-        <h2 className="text-md font-bold  text-gray-700 ms-2">{title}</h2>
+        <h2 className="text-base font-bold  text-gray-700 ms-2">{title}</h2>
       )}
-      <ol className="inline-flex items-center  ">
+      <ol className="inline-flex items-center pl-2">
         <svg
-          className="w-6 h-6 text-gray-400"
-          fill="currentColor"
-          viewBox="0 0 20 20"
-          xmlns="http://www.w3.org/2000/svg">
+          width="5"
+          height="8"
+          viewBox="0 0 5 8"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="mr-[5px]">
           <path
-            fillRule="evenodd"
-            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-            clipRule="evenodd"
+            d="M5.39924e-08 0.715152L0.758355 3.70816e-07L5 4L0.758356 8L5.49991e-07 7.28485L3.48329 4L5.39924e-08 0.715152Z"
+            fill="#2B3A4A"
           />
         </svg>
+
         {items.map((item, index) => (
-          <li key={index} className="inline-flex items-center ">
+          <li key={index} className="inline-flex items-center">
             {index > 0 && (
               <svg
-                className="w-6 h-6 text-gray-400"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-                xmlns="http://www.w3.org/2000/svg">
+                width="5"
+                height="8"
+                viewBox="0 0 5 8"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="mx-[5px]">
                 <path
-                  fillRule="evenodd"
-                  d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                  clipRule="evenodd"
+                  d="M5.39924e-08 0.715152L0.758355 3.70816e-07L5 4L0.758356 8L5.49991e-07 7.28485L3.48329 4L5.39924e-08 0.715152Z"
+                  fill="#2B3A4A"
                 />
               </svg>
             )}
             <Link
-              className="text-sm font-medium text-gray-700 hover:text-gray-900"
+              className="text-xs font-medium text-gray-700 hover:text-gray-900"
               href={item.href}>
               {item.label}
             </Link>

@@ -279,7 +279,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                   <Button
                     key={lang.code}
                     variant={
-                      lang.code === activeLocale ? 'indigo' : 'secondary'
+                      lang.code === activeLocale ? 'primary' : 'secondary'
                     }
                     onClick={() => setActiveLocale(lang.code)}>
                     <LanguageFlag lang={lang} />

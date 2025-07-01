@@ -109,7 +109,7 @@ const ViewContainer = ({ attribute }: Props) => {
               {settingsLocales.map(lang => (
                 <Button
                   key={lang.code}
-                  variant={lang.code === activeLocale ? 'indigo' : 'secondary'}
+                  variant={lang.code === activeLocale ? 'primary' : 'secondary'}
                   onClick={() => setActiveLocale(lang.code)}>
                   <LanguageFlag lang={lang} />
                 </Button>

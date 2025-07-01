@@ -69,6 +69,7 @@ const FormContainer = ({
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
   const t = useTranslations('products');
+  const tMenu = useTranslations('menu');
   const isUpdate = type === FormType.UPDATE;
 
   const defaultBrandOptions =
@@ -369,8 +370,15 @@ const FormContainer = ({
             : tCommon('actions.update', { field: t('title') })
         }
         items={[
+          { label: tMenu('productManagement'), href: '/products' },
           { label: t('list'), href: '/products' },
-          { label: t('title'), href: '#' }
+          {
+            label:
+              type === FormType.CREATE
+                ? tCommon('actions.create', { field: t('title') })
+                : product?.name.find(n => n.locale === locale)?.value || '',
+            href: '#'
+          }
         ]}
       />
       <Card>
@@ -382,7 +390,7 @@ const FormContainer = ({
                   <Button
                     key={lang.code}
                     variant={
-                      lang.code === activeLocale ? 'indigo' : 'secondary'
+                      lang.code === activeLocale ? 'primary' : 'secondary'
                     }
                     onClick={() => setActiveLocale(lang.code)}>
                     <LanguageFlag lang={lang} />

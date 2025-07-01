@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
+import ImagePlaceholder from '@/assets/images/icons/image-placeholder.svg';
 import { formatDateWithTime } from '@/helper/date';
 import {
   ColumnDef,
@@ -32,7 +33,6 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import LanguageFlag from '@/components/shared/language-flag';
 import StatusBadge from '@/components/shared/status-badge';
 import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
 
@@ -65,6 +65,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('products');
   const tCommon = useTranslations('common');
+  const tMenu = useTranslations('menu');
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
@@ -79,8 +80,27 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
 
   const columns: ColumnDef<any>[] = [
     {
-      accessorKey: 'id',
-      header: 'ID'
+      accessorKey: 'image',
+      header: t('image'),
+      cell: ({ row }) => {
+        const image = row.original.image;
+        return (
+          <div className="p-1 border border-[#E5E5E5] w-fit rounded-[3px]">
+            <img
+              src={image || '/images/icons/image-placeholder.svg'}
+              alt={
+                row.original.name?.find(l => l?.locale === activeLocale)
+                  ?.value || ''
+              }
+              onError={e => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = '/images/icons/image-placeholder.svg';
+              }}
+              className="w-6 h-6 object-contain"
+            />
+          </div>
+        );
+      }
     },
     {
       accessorKey: 'sku',
@@ -261,7 +281,10 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
       <div className="flex justify-between">
         <Breadcrumb
           title={t('list')}
-          items={[{ label: t('list'), href: '#' }]}
+          items={[
+            { label: tMenu('productManagement'), href: '#' },
+            { label: t('list'), href: '#' }
+          ]}
         />
         <Button
           variant="success"
@@ -272,55 +295,55 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
           })}
         </Button>
       </div>
-      <FilterContainer productFamilies={productFamilies} />
-      <Card className="pt-6">
+      <Card>
+        <CardHeader>
+          <FilterContainer productFamilies={productFamilies} />
+        </CardHeader>
         <CardContent>
-          <div className="rounded-md border">
-            <Table>
-              <TableHeader>
-                {table.getHeaderGroups().map(headerGroup => (
-                  <TableRow key={headerGroup.id}>
-                    {headerGroup.headers.map(header => (
-                      <TableHead className="whitespace-nowrap" key={header.id}>
-                        {header.isPlaceholder
-                          ? null
-                          : flexRender(
-                              header.column.columnDef.header,
-                              header.getContext()
-                            )}
-                      </TableHead>
+          <Table>
+            <TableHeader>
+              {table.getHeaderGroups().map(headerGroup => (
+                <TableRow key={headerGroup.id}>
+                  {headerGroup.headers.map(header => (
+                    <TableHead className="whitespace-nowrap" key={header.id}>
+                      {header.isPlaceholder
+                        ? null
+                        : flexRender(
+                            header.column.columnDef.header,
+                            header.getContext()
+                          )}
+                    </TableHead>
+                  ))}
+                </TableRow>
+              ))}
+            </TableHeader>
+            <TableBody>
+              {table && table?.getRowModel().rows?.length ? (
+                table.getRowModel().rows.map(row => (
+                  <TableRow
+                    key={row.id}
+                    data-state={row.getIsSelected() && 'selected'}>
+                    {row.getVisibleCells().map(cell => (
+                      <TableCell key={cell.id}>
+                        {flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext()
+                        )}
+                      </TableCell>
                     ))}
                   </TableRow>
-                ))}
-              </TableHeader>
-              <TableBody>
-                {table && table?.getRowModel().rows?.length ? (
-                  table.getRowModel().rows.map(row => (
-                    <TableRow
-                      key={row.id}
-                      data-state={row.getIsSelected() && 'selected'}>
-                      {row.getVisibleCells().map(cell => (
-                        <TableCell key={cell.id}>
-                          {flexRender(
-                            cell.column.columnDef.cell,
-                            cell.getContext()
-                          )}
-                        </TableCell>
-                      ))}
-                    </TableRow>
-                  ))
-                ) : (
-                  <TableRow>
-                    <TableCell
-                      colSpan={columns.length}
-                      className="h-24 text-center">
-                      {tUi('pagination.noResults')}
-                    </TableCell>
-                  </TableRow>
-                )}
-              </TableBody>
-            </Table>
-          </div>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell
+                    colSpan={columns.length}
+                    className="h-24 text-center">
+                    {tUi('pagination.noResults')}
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
 
           <div className="flex items-center justify-between space-x-2 py-4">
             <div className="text-sm font-medium text-gray-700">
