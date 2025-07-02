@@ -33,3 +33,5 @@ export const usersApi = createApi('/users');
 export const permissionsApi = createApi('/permissions');
 
 export const brandsApi = createApi('/brands');
+
+export const authApi = createApi('/auth/login');

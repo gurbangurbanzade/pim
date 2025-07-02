@@ -101,6 +101,9 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
       });
 
       const result = await resultPromise;
+      const resultPromises = await priceListDeleteAction(8);
+      console.log(resultPromises, 'resultPromises');
+
       if (!result?.success) {
         toast.error(
           result?.message ||
