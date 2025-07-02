@@ -363,24 +363,33 @@ const FormContainer = ({
 
   return (
     <>
-      <Breadcrumb
-        title={
-          type === FormType.CREATE
-            ? tCommon('actions.create', { field: t('title') })
-            : tCommon('actions.update', { field: t('title') })
-        }
-        items={[
-          { label: tMenu('productManagement'), href: '/products' },
-          { label: t('list'), href: '/products' },
-          {
-            label:
-              type === FormType.CREATE
-                ? tCommon('actions.create', { field: t('title') })
-                : product?.name.find(n => n.locale === locale)?.value || '',
-            href: '#'
+      <div className="flex justify-between">
+        <Breadcrumb
+          title={
+            type === FormType.CREATE
+              ? tCommon('actions.create', { field: t('title') })
+              : tCommon('actions.update', { field: t('title') })
           }
-        ]}
-      />
+          items={[
+            { label: tMenu('productManagement'), href: '/products' },
+            { label: t('list'), href: '/products' },
+            {
+              label:
+                type === FormType.CREATE
+                  ? tCommon('actions.create', { field: t('title') })
+                  : product?.name.find(n => n.locale === locale)?.value || '',
+              href: '#'
+            }
+          ]}
+        />
+        <Button
+          form="product-form"
+          disabled={isLoading}
+          variant="purple"
+          type="submit">
+          {tCommon('actions.save')}
+        </Button>
+      </div>
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
@@ -415,6 +424,7 @@ const FormContainer = ({
         <CardContent>
           <Form {...form}>
             <form
+              id="product-form"
               onSubmit={form.handleSubmit(onSubmit)}
               className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <FormField
@@ -565,9 +575,6 @@ const FormContainer = ({
                     {tCommon('actions.translate')}
                   </Button>
                 )}
-                <Button disabled={isLoading} type="submit">
-                  {tCommon('actions.save')}
-                </Button>
               </div>
             </form>
           </Form>

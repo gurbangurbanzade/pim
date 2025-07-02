@@ -116,7 +116,7 @@ const FilterContainer = ({ productFamilies }: Props) => {
           />
 
           {/* Status */}
-          <Select
+          {/* <Select
             value={status}
             onValueChange={val => form.setValue('status', val)}>
             <SelectTrigger>
@@ -133,7 +133,16 @@ const FilterContainer = ({ productFamilies }: Props) => {
                 </SelectItem>
               ))}
             </SelectContent>
-          </Select>
+          </Select> */}
+          <AutocompleteSelect
+            name="status"
+            defaultValue={status}
+            defaultOptions={STATUS_OPTIONS}
+            placeholder={tCommon('placeholders.search', {
+              field: t('status')
+            })}
+            fetchOptions={fetchProductFamilyOptions}
+          />
 
           {/* Product Family */}
           <AutocompleteSelect

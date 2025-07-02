@@ -299,7 +299,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
         <CardHeader>
           <FilterContainer productFamilies={productFamilies} />
         </CardHeader>
-        <CardContent>
+        <CardContent className="pb-[0px]">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map(headerGroup => (
@@ -344,9 +344,8 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
               )}
             </TableBody>
           </Table>
-
-          <div className="flex items-center justify-between space-x-2 py-4">
-            <div className="text-sm font-medium text-gray-700">
+          <div className="flex items-center justify-between space-x-2 py-5">
+            <div className="text-sm font-medium text-[#8799AD]">
               {data?.pagination?.total > 0 ? (
                 <>
                   {tUi('pagination.summary', {

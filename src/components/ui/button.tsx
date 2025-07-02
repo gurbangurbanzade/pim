@@ -22,7 +22,8 @@ const buttonVariants = cva(
         secondary: 'bg-[#F5F5F5] text-black shadow-sm hover:bg-secondary/80',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         link: 'text-primary underline-offset-4 hover:underline',
-        view: 'bg-[#3C82F6] text-white shadow-sm hover:bg-blue-600'
+        view: 'bg-[#3C82F6] text-white shadow-sm hover:bg-blue-600',
+        purple: 'bg-[#6F42C1] text-white shadow-sm hover:bg-[#6e42c1c9]'
       },
       size: {
         default: 'h-9 p-[10px] text-[12px] font-[500]',
