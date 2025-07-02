@@ -42,7 +42,6 @@ type TProps = {
 };
 
 const ListContainer = ({ languageSettings }: TProps) => {
-  console.log(languageSettings, 'languageSettings');
   const tUi = useTranslations('ui');
   const t = useTranslations('language-settings');
   const tCommon = useTranslations('common');

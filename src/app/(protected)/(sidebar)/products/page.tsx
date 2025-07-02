@@ -24,26 +24,18 @@ export async function generateMetadata(): Promise<Metadata> {
 type Props = {
   searchParams: Promise<{
     page?: string;
-    name?: string;
-    sku?: string;
+    q?: string;
     status?: string;
     familyId?: string;
   }>;
 };
 const ListPage = async ({ searchParams }: Props) => {
-  const {
-    page = 1,
-    name = '',
-    sku = '',
-    status = '',
-    familyId = ''
-  } = await searchParams;
+  const { page = 1, q = '', status = '', familyId = '' } = await searchParams;
 
   const [products, productFamilies, defaultCurrency] = await Promise.all([
     productsApi.list({
       page,
-      name,
-      sku,
+      q,
       status,
       familyId
     }),

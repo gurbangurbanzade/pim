@@ -18,7 +18,8 @@
     "select": {
       "placeholder": "Auswählen",
       "noOptions": "Keine Ergebnisse gefunden",
-      "loading": "Lädt"
+      "loading": "Lädt",
+      "searchInTable": "In Tabelle suchen"
     }
   },
   "login-page": {
@@ -49,11 +50,14 @@
   "products": {
     "title": "Produkt",
     "list": "Produkte",
+    "image": "Bild",
     "alias": "Alias",
     "name": "Produktname",
     "status": "Status",
     "sku": "SKU",
     "price": "Preis",
+    "prices": "Preise",
+    "enterPrice": "Preis eingeben",
     "sale": "Angebot",
     "description": "Beschreibung",
     "taxRate": "Steuersatz",
@@ -147,6 +151,8 @@
     "priceListStatus": "Preisliste Status",
     "priceListCreatedAt": "Preisliste erstellt am",
     "addProduct": "Produkt hinzufügen",
+    "confirmEditTitle": "Der Katalog, den Sie bearbeiten, ist Ihr Hauptkatalog.",
+    "confirmEditDescription": "Alle Produkte werden automatisch diesem Katalog hinzugefügt.",
     "statusOptions": {
       "active": "Aktiv",
       "inactive": "Inaktiv"
@@ -159,6 +165,8 @@
     "status": "Status",
     "createdAt": "Erstellt am",
     "addProduct": "Produkt hinzufügen",
+    "confirmEditTitle": "Die Preisliste, die Sie bearbeiten, ist Ihre Hauptpreisliste.",
+    "confirmEditDescription": "Alle Produkte werden automatisch dieser Preisliste hinzugefügt.",
     "statusOptions": {
       "active": "Aktiv",
       "inactive": "Inaktiv"
@@ -263,5 +271,27 @@
       "true": "Aktiv",
       "false": "Inaktiv"
     }
+  },
+  "menu": {
+    "dashboard": "Dashboard",
+    "productManagement": "Produktverwaltung",
+    "products": "Produkte",
+    "productFamilies": "Produktfamilien",
+    "attributeGroups": "Attributgruppen",
+    "attributes": "Attribute",
+    "priceLists": "Preislisten",
+    "catalogAndBrandManagement": "Katalog- und Markenverwaltung",
+    "catalogs": "Kataloge",
+    "brands": "Marken",
+    "medias": "Medien",
+    "userManagement": "Benutzerverwaltung",
+    "users": "Benutzer",
+    "roles": "Rollen",
+    "settings": "Einstellungen",
+    "languageSettings": "Spracheinstellungen",
+    "tools": "Werkzeuge",
+    "permissions": "Berechtigungen"
+
+
   }
 }

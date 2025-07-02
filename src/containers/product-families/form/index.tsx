@@ -50,6 +50,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('productFamilies');
+  const tMenu = useTranslations('menu');
   const tAGroup = useTranslations('attributeGroups');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
@@ -169,7 +170,6 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
 
   async function fetchAttributeGroupOptions(query: string) {
     const result = await getAttributeGroupsWithNameAction(query);
-    console.log(result, 'result');
     if (!result?.success || !result?.data?.items) {
       toast.error(
         result?.message ||
@@ -227,10 +227,22 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
   return (
     <>
       <Breadcrumb
-        title={tCommon('actions.create', { field: t('title') })}
+        title={
+          type === FormType.CREATE
+            ? tCommon('actions.create', { field: t('title') })
+            : tCommon('actions.update', { field: t('title') })
+        }
         items={[
+          { label: tMenu('productManagement'), href: '/product-families' },
           { label: t('list'), href: '/product-families' },
-          { label: t('title'), href: '#' }
+          {
+            label:
+              type === FormType.CREATE
+                ? tCommon('actions.create', { field: t('title') })
+                : productFamily?.name.find(n => n.locale === locale)?.value ||
+                  '',
+            href: '#'
+          }
         ]}
       />
       <Card>
@@ -242,7 +254,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                   <Button
                     key={lang.code}
                     variant={
-                      lang.code === activeLocale ? 'indigo' : 'secondary'
+                      lang.code === activeLocale ? 'primary' : 'secondary'
                     }
                     onClick={() => setActiveLocale(lang.code)}>
                     <LanguageFlag lang={lang} />

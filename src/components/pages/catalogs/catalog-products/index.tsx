@@ -135,7 +135,7 @@ const CatalogProducts = ({ catalog }: Props) => {
   });
 
   async function onDeleteConfirm() {
-    console.log('selectedIdForDelete', selectedIdForDelete);
+  
     startTransition(async () => {
       const payload = {
         products: [

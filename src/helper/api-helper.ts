@@ -69,7 +69,6 @@ export async function post(url: string, data: any, config: RequestInit = {}) {
     body: JSON.stringify(data),
     ...config
   });
-  console.log(response, 'response');
 
   return handleResponse(response);
 }

@@ -49,11 +49,14 @@
   "products": {
     "title": "Ürün",
     "list": "Ürünler",
+    "image": "Görsel",
     "alias": "Alias",
     "name": "Ürün Adı",
     "status": "Statü",
     "sku": "SKU",
     "price": "Fiyat",
+    "prices": "Fiyatlar",
+    "enterPrice": "Fiyat girin",
     "sale": "İndirimli",
     "description": "Açıklama",
     "taxRate": "Vergi Oranı",
@@ -155,6 +158,8 @@
     "priceListStatus": "Fiyat Listesi Statüsü",
     "priceListCreatedAt": "Fiyat Listesi Oluşturulma Tarihi",
     "addProduct": "Ürün Ekle",
+    "confirmEditTitle": "Düzenlemekte olduğunuz katalog ürünlerinizin ana kataloğudur.",
+    "confirmEditDescription": "Tüm ürünler otomatik olarak bu kataloğa eklenir.",
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif"
@@ -167,6 +172,8 @@
     "status": "Statü",
     "createdAt": "Oluşturulma Tarihi",
     "addProduct": "Ürün Ekle",
+    "confirmEditTitle": "Düzenlemekte olduğunuz liste ana fiyat listesidir.",
+    "confirmEditDescription": "Tüm ürünler otomatik olarak bu listeye eklenir.",
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif"
@@ -203,7 +210,7 @@
     },
     "actions": {
       "title": "İşlemler",
-      "create": "{field} Oluştur",
+      "create": "{field} Ekle",
       "update": "{field} Düzenle",
       "delete": "{field} Sil",
       "viewField": "{field} Görüntüle",
@@ -223,7 +230,8 @@
     "placeholders": {
       "enter": "{field}",
       "select": "{field}",
-      "search": "{field}"
+      "search": "{field}",
+      "searchInTable": "Tabloda arama yapın"
     }
   },
   "roles": {
@@ -272,5 +280,25 @@
       "true": "Aktif",
       "false": "Pasif"
     }
+  },
+  "menu": {
+    "dashboard": "Dashboard",
+    "productManagement": "Ürün Yönetimi",
+    "products": "Ürünler",
+    "productFamilies": "Ürün Aileleri",
+    "attributeGroups": "Nitelik Grupları",
+    "attributes": "Nitelikler",
+    "priceLists": "Fiyat Listeleri",
+    "catalogAndBrandManagement": "Katalog ve Marka Yönetimi",
+    "catalogs": "Kataloglar",
+    "brands": "Markalar",
+    "medias": "Medyalar",
+    "userManagement": "Kullanıcı Yönetimi",
+    "users": "Kullanıcılar",
+    "roles": "Roller",
+    "settings": "Ayarlar",
+    "languageSettings": "Dil Ayarları",
+    "tools": "Araçlar",
+    "permissions": "İzinler"
   }
 }

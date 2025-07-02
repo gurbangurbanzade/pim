@@ -1,18 +1,13 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FilterXIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useForm } from 'react-hook-form';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger
-} from '@/components/ui/accordion';
+import { useDebounce } from '@/hooks/use-debounce';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Form, FormControl, FormField, FormItem } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -25,8 +20,9 @@ import {
 const FilterContainer = () => {
   const tCommon = useTranslations('common');
   const t = useTranslations('attributes');
-  const searchParams = useSearchParams();
   const router = useRouter();
+  const searchParams = useSearchParams();
+
   const form = useForm({
     defaultValues: {
       name: searchParams.get('name') || '',
@@ -34,22 +30,41 @@ const FilterContainer = () => {
     }
   });
 
-  function onSubmit(data: any) {
-    const params = new URLSearchParams();
+  const { control, reset } = form;
 
-    ['name', 'status'].forEach(param => {
-      if (data[param]) {
-        params.append(param, data[param].trim());
-      }
+  const name = useWatch({ control, name: 'name' });
+  const status = useWatch({ control, name: 'status' });
+  const debouncedName = useDebounce(name, 300);
+
+  const updateQuery = (key: string, value?: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (value && value !== '') {
+      params.set(key, value);
+    } else {
+      params.delete(key);
+    }
+    router.replace(`/product-families?${params.toString()}`);
+  };
+
+  useEffect(() => {
+    if (debouncedName && debouncedName.length >= 3) {
+      updateQuery('name', debouncedName);
+    } else if (!debouncedName) {
+      updateQuery('name', '');
+    }
+  }, [debouncedName]);
+
+  useEffect(() => {
+    updateQuery('status', status);
+  }, [status]);
+
+  const handleReset = () => {
+    reset({
+      name: '',
+      status: ''
     });
-
-    router.push(`/product-families?${params.toString()}`);
-  }
-
-  function handleReset() {
-    form.reset();
-    router.push('/product-families');
-  }
+    router.replace('/product-families');
+  };
 
   const STATUS_OPTIONS = [
     { value: 'active', label: t('statusOptions.active') },
@@ -58,89 +73,46 @@ const FilterContainer = () => {
   ];
 
   return (
-    <Card className="mb-4">
-      <Accordion type="single" collapsible className="w-full">
-        <AccordionItem value="item-1">
-          <AccordionTrigger className="px-6 !no-underline">
-            {tCommon('filter')}
-          </AccordionTrigger>
-          <AccordionContent>
-            <CardContent className="grid grid-cols-[1fr,164px] gap-x-6 items-end py-4">
-              <Form {...form}>
-                <form
-                  id="filter-form"
-                  onSubmit={form.handleSubmit(onSubmit)}
-                  className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Input
-                            placeholder={tCommon('placeholders.enter', {
-                              field: t('name')
-                            })}
-                            {...field}
-                          />
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
+    <FormProvider {...form}>
+      <div className="grid grid-cols-[1fr,auto] gap-x-6 items-end">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+          {/* Name */}
+          <Input
+            placeholder={tCommon('placeholders.searchInTable')}
+            {...form.register('name')}
+          />
 
-                  <FormField
-                    control={form.control}
-                    name="status"
-                    render={({ field }) => (
-                      <FormItem>
-                        <Select
-                          onValueChange={field.onChange}
-                          value={field.value}>
-                          <FormControl>
-                            <SelectTrigger>
-                              <SelectValue
-                                placeholder={tCommon('placeholders.select', {
-                                  field: t('status')
-                                })}
-                              />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            {STATUS_OPTIONS.map(option => (
-                              <SelectItem
-                                key={option.value}
-                                value={option.value}>
-                                {option.label}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </FormItem>
-                    )}
-                  />
-                </form>
-              </Form>
-              <div className="flex gap-2 items-center">
-                <Button
-                  form="filter-form"
-                  variant={'indigo'}
-                  type="submit"
-                  className="w-full">
-                  {tCommon('actions.filter')}
-                </Button>
-                <Button
-                  type="button"
-                  disabled={searchParams.size < 1}
-                  variant="outline"
-                  onClick={handleReset}>
-                  <FilterXIcon className="!w-5 !h-5" />
-                </Button>
-              </div>
-            </CardContent>
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
-    </Card>
+          {/* Status */}
+          <Select
+            value={status}
+            onValueChange={val => form.setValue('status', val)}>
+            <SelectTrigger>
+              <SelectValue
+                placeholder={tCommon('placeholders.select', {
+                  field: t('status')
+                })}
+              />
+            </SelectTrigger>
+            <SelectContent>
+              {STATUS_OPTIONS.map(option => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Reset */}
+        <Button
+          type="button"
+          disabled={searchParams.size < 1}
+          variant="outline"
+          onClick={handleReset}>
+          <FilterXIcon className="!w-5 !h-5" />
+        </Button>
+      </div>
+    </FormProvider>
   );
 };
 

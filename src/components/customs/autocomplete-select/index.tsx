@@ -25,7 +25,7 @@ interface AutocompleteSelectProps {
   className?: string;
   multi?: boolean;
   chips?: boolean;
-  onValueChange?: (values: (string | number)[]) => void;
+  onValueChange?: (values: (string | number)[] | string | number) => void;
 }
 
 const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
@@ -103,7 +103,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
             setInputValue('');
           } else {
             field.onChange(val);
-            onValueChange?.([val]);
+            onValueChange?.(val);
             setInputValue(options.find(o => o.value === val)?.label || '');
             setShowDropdown(false);
           }
@@ -126,8 +126,9 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
             )}
             <div
               className={cn(
-                'relative flex flex-wrap gap-1 w-full items-center border border-input rounded-md px-3 py-2',
-                disabled && 'bg-[#F9F9F9] text-gray pointer-events-none'
+                'relative flex flex-wrap gap-1 w-full items-center border border-input rounded-[3px] px-3 py-2',
+                disabled && 'bg-[#F9F9F9] text-gray pointer-events-none',
+                showDropdown && 'border-[#6F42C1]'
               )}>
               {multi &&
                 chips &&
@@ -136,7 +137,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
                   return (
                     <div
                       key={val}
-                      className="flex items-center gap-1 px-2 py-0.5 bg-accent text-accent-foreground rounded text-xs">
+                      className="flex items-center gap-1 px-2 py-0.5 bg-accent text-accent-foreground rounded-[3px] text-xs">
                       {selectedOption?.label || val}
                       <X
                         className="w-3 h-3 cursor-pointer"

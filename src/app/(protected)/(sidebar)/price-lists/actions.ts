@@ -1,8 +1,7 @@
 'use server';
-import { TPrice } from '@/types/price.type';
-import {
-  priceListsApi
-} from '@/services/api';
+
+import { TPrice, TProductPrice } from '@/types/price.type';
+import { priceListsApi } from '@/services/api';
 
 export async function priceListCreateAction(data: TPrice) {
   try {
@@ -80,15 +79,18 @@ export async function priceListDeleteAction(id: number) {
 }
 
 export async function addProductToPriceListAction(
-  id: number,
+  priceListId: number,
+  productId: number,
   data: {
-    products: number[];
+    prices: TProductPrice[];
   }
 ) {
   try {
-    console.log('data', data);
+    const resp = await priceListsApi.custom.post(
+      `${priceListId}/products/${productId}`,
+      data
+    );
 
-    const resp = await priceListsApi.custom.post(`${id}/product`, data);
     if (resp.code === 200) {
       return {
         status: resp.status,

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { ChevronDown, ChevronRight } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/hooks/use-language';
@@ -11,169 +12,93 @@ import { useLanguage } from '@/hooks/use-language';
 import logo from '/public/machinarium-logo-white.png';
 
 interface IMenuItems {
-  name: {
-    tr: string;
-    en: string;
-    de: string;
-  };
+  name: string;
   path: string;
   children?: IMenuItems[];
 }
 
 const menuItems: IMenuItems[] = [
   {
-    name: {
-      tr: 'Dashboard',
-      en: 'Dashboard',
-      de: 'Armaturenbrett'
-    },
+    name: 'dashboard',
     path: '/'
   },
   {
-    name: {
-      en: 'Product Management',
-      tr: 'Ürün Yönetimi',
-      de: 'Produktverwaltung'
-    },
+    name: 'productManagement',
     path: '#',
     children: [
       {
-        name: {
-          tr: 'Ürünler',
-          en: 'Products',
-          de: 'Produkte'
-        },
+        name: 'products',
         path: '/products'
       },
       {
-        name: {
-          tr: 'Ürün Aileleri',
-          en: 'Product Families',
-          de: 'Produktfamilien'
-        },
+        name: 'productFamilies',
         path: '/product-families'
       },
       {
-        name: {
-          tr: 'Nitelik Grupları',
-          en: 'Attribute Groups',
-          de: 'Attributgruppen'
-        },
+        name: 'attributeGroups',
         path: '/attribute-groups'
       },
       {
-        name: {
-          tr: 'Nitelikler',
-          en: 'Attributes',
-          de: 'Attribute'
-        },
+        name: 'attributes',
         path: '/attributes'
       }
     ]
   },
 
   {
-    name: {
-      tr: 'Fiyat Listeleri',
-      en: 'Price Lists',
-      de: 'Preisliste'
-    },
+    name: 'priceLists',
     path: '/price-lists'
   },
   {
-    name: {
-      en: 'Catalog and Brand Management',
-      tr: 'Katalog ve Marka Yönetimi',
-      de: 'Katalog- und Markenverwaltung'
-    },
+    name: 'catalogAndBrandManagement',
     path: '#',
     children: [
       {
-        name: {
-          tr: 'Kataloglar',
-          en: 'Catalogs',
-          de: 'Kataloge'
-        },
+        name: 'catalogs',
         path: '/catalogs'
       },
       {
-        name: {
-          tr: 'Marka',
-          en: 'Brands',
-          de: 'Marken'
-        },
+        name: 'brands',
         path: '/brands'
       }
     ]
   },
   {
-    name: {
-      tr: 'Medya',
-      en: 'Media',
-      de: 'Medien'
-    },
+    name: 'medias',
     path: '/medias'
   },
   {
-    name: {
-      en: 'User Management',
-      tr: 'Kullanıcı Yönetimi',
-      de: 'Benutzerverwaltung'
-    },
+    name: 'userManagement',
     path: '#',
     children: [
       {
-        name: {
-          tr: 'Kullanıcılar',
-          en: 'Users',
-          de: 'Benutzer'
-        },
+        name: 'users',
         path: '/users'
       },
       {
-        name: {
-          tr: 'Roller',
-          en: 'Roles',
-          de: 'Rollen'
-        },
+        name: 'roles',
         path: '/roles'
       }
     ]
   },
 
   {
-    name: {
-      en: 'Settings',
-      tr: 'Ayarlar',
-      de: 'Einstellungen'
-    },
+    name: 'settings',
     path: '#',
     children: [
       {
-        name: {
-          tr: 'Dil Ayarları',
-          en: 'Language Settings',
-          de: 'Spracheinstellungen'
-        },
+        name: 'languageSettings',
         path: '/language-settings'
       }
     ]
   },
 
   {
-    name: {
-      en: 'Tools',
-      tr: 'Araçlar',
-      de: 'Werkzeuge'
-    },
+    name: 'tools',
     path: '#',
     children: [
       {
-        name: {
-          tr: 'İzinler',
-          en: 'Permissions',
-          de: 'Berechtigungen'
-        },
+        name: 'permissions',
         path: '/permissions'
       }
     ]
@@ -181,6 +106,7 @@ const menuItems: IMenuItems[] = [
 ];
 
 export default function Sidebar() {
+  const t = useTranslations('menu');
   const router = useRouter();
   const { locale } = useLanguage();
   const pathname = usePathname();
@@ -216,11 +142,11 @@ export default function Sidebar() {
             pathname === item.path;
 
           return (
-            <li key={item.name[locale]}>
+            <li key={item.name}>
               <button
                 onClick={() => {
                   if (item.children) {
-                    toggleMenu(item.name[locale]);
+                    toggleMenu(item.name);
                   } else {
                     handleNavigation(item.path);
                   }
@@ -230,19 +156,21 @@ export default function Sidebar() {
                   'hover:text-white',
                   isParentActive ? 'bg-[#263442] text-white' : ''
                 )}>
-                <span>{item.name[locale]}</span>
+                <span className="block max-w-[180px] text-left">
+                  {t(item.name)}
+                </span>
                 {item.children &&
-                  (openMenu === item.name[locale] ? (
+                  (openMenu === item.name ? (
                     <ChevronDown size={16} />
                   ) : (
                     <ChevronRight size={16} />
                   ))}
               </button>
 
-              {item.children && openMenu === item.name[locale] && (
+              {item.children && openMenu === item.name && (
                 <ul className="ml-6 mt-1 space-y-1">
                   {item.children.map(subItem => (
-                    <li key={subItem.name[locale]}>
+                    <li key={subItem.name}>
                       <button
                         onClick={() => handleNavigation(subItem.path)}
                         className={cn(
@@ -250,7 +178,7 @@ export default function Sidebar() {
                           'hover:text-white',
                           pathname === subItem.path ? 'text-white' : ''
                         )}>
-                        {subItem.name[locale]}
+                        {t(subItem.name)}
                       </button>
                     </li>
                   ))}

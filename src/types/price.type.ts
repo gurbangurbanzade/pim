@@ -5,3 +5,9 @@ export type TPrice = {
   createdAt?: string;
   products?: any;
 };
+
+export type TProductPrice = {
+  price: number;
+  priceType: 'regular' | 'sale' | 'cost';
+  taxRate?: number;
+};

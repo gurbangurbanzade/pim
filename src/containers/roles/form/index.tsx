@@ -53,9 +53,6 @@ const RoleFormContainer = ({
   permissions,
   rolePermissions
 }: Props) => {
-  console.log(role, 'role');
-  console.log(permissions, 'permissions');
-  console.log(rolePermissions, 'rolePermissions');
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();

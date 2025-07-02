@@ -279,7 +279,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                   <Button
                     key={lang.code}
                     variant={
-                      lang.code === activeLocale ? 'indigo' : 'secondary'
+                      lang.code === activeLocale ? 'primary' : 'secondary'
                     }
                     onClick={() => setActiveLocale(lang.code)}>
                     <LanguageFlag lang={lang} />
@@ -385,7 +385,9 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                           })}
                           fetchOptions={fetchAttributeOptions}
                           onValueChange={selected => {
-                            const formatted = selected.map(v => ({
+                            const formatted = (
+                              selected as (string | number)[]
+                            ).map(v => ({
                               id: Number(v),
                               required: false
                             }));
@@ -396,7 +398,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                       </FormItem>
                     )}
                   />
-                  <div></div>
+
                   <div className="rounded-md border mt-5">
                     <Table>
                       <TableCaption className="mb-2">

@@ -64,13 +64,11 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
           ...selected.map(product => product.id)
         ]
       };
-      console.log(payload, 'payload');
       if (selected.length > 0) {
         const result = await addProductToCatalogAction(
           catalog.id || 0,
           payload
         );
-        console.log(result, 'result promise');
         if (!result?.success) {
           toast.error(
             result?.message ||
@@ -94,7 +92,6 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
   const fetchOptions = async (search: string) => {
     setIsLoading(true);
     const res = await getProductsWithNameAction(search);
-    console.log(res?.data?.items, 'fetch options');
 
     setOptions(res?.data?.items);
     setIsLoading(false);

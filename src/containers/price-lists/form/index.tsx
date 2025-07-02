@@ -44,6 +44,7 @@ type Props = {
 const PriceListFormContainer = ({ type, priceList }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+  const [isEditConfirmOpen, setIsEditConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('priceLists');
   const tValidation = useTranslations('validation');
@@ -73,7 +74,15 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
     }
   });
 
-  const onSubmit = async (data: z.infer<typeof FormSchema>) => {
+  const onSubmit = (data: z.infer<typeof FormSchema>) => {
+    if (priceList?.id === 1) {
+      setIsEditConfirmOpen(true);
+      return;
+    }
+
+    handleSubmit(data);
+  };
+  const handleSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
       const payload: TPrice = {
         status: data.status,
@@ -136,6 +145,11 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
       }
     });
   }
+  const onEditConfirm = () => {
+    const data = form.getValues();
+    handleSubmit(data);
+    setIsEditConfirmOpen(false);
+  };
 
   return (
     <>
@@ -245,6 +259,13 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
         description={tCommon('messages.confirmDeleteDescription', {
           field: t('title')
         })}
+      />
+      <ConfirmDialog
+        onConfirm={onEditConfirm}
+        onOpenChange={setIsEditConfirmOpen}
+        open={isEditConfirmOpen}
+        title={t('confirmEditTitle')}
+        description={t('confirmEditDescription')}
       />
     </>
   );
