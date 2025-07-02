@@ -22,11 +22,11 @@ const buttonVariants = cva(
         secondary: 'bg-[#F5F5F5] text-black shadow-sm hover:bg-secondary/80',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         link: 'text-primary underline-offset-4 hover:underline',
-        view: 'bg-blue-500 text-white shadow-sm hover:bg-blue-600'
+        view: 'bg-[#3C82F6] text-white shadow-sm hover:bg-blue-600'
       },
       size: {
-        default: 'h-9 px-4 py-2',
-        sm: 'h-8 rounded-md px-3 text-xs',
+        default: 'h-9 p-[10px] text-[12px] font-[500]',
+        sm: 'h-8 rounded-[3px] px-3 text-xs',
         lg: 'h-10 rounded-md px-8',
         icon: 'h-9 w-9'
       }

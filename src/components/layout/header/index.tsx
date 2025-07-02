@@ -19,7 +19,7 @@ interface IProps {
 const Header = ({ toggleSidebar, className = '' }: IProps) => {
   return (
     <header
-      className={`flex h-16 shrink-0 items-center border-b-2 border-b-muted justify-between gap-2 transition-all duration-300 ease-in-out px-4 bg-card ${className}`}>
+      className={`flex pt-[16px] pb-[39px] shrink-0 items-center  justify-between gap-2 transition-all duration-300 ease-in-out px-4 bg-card ${className}`}>
       <div className="flex items-center gap-2">
         <button
           onClick={toggleSidebar}
@@ -27,7 +27,7 @@ const Header = ({ toggleSidebar, className = '' }: IProps) => {
           <PanelLeft size={20} />
         </button>
       </div>
-      <div className="pe-12 flex flex-row items-center gap-x-2">
+      <div className=" flex flex-row items-center gap-[16px]">
         <LanguageSwitcher />
         <UserNav />
         <Rightbar />

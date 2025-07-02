@@ -58,7 +58,7 @@ export default function DashboardLayout({
           toggleSidebar={toggleSidebar}
           className={showSidebar ? 'pl-0' : ''}
         />
-        <Container className="py-4 md:py-8">{children}</Container>
+        <Container className="pb-4 md:pb-8">{children}</Container>
       </div>
     </main>
   );
