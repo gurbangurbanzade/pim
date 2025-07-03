@@ -426,13 +426,13 @@ const FormContainer = ({
             <form
               id="product-form"
               onSubmit={form.handleSubmit(onSubmit)}
-              className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              className="grid grid-cols-1 gap-4 md:grid-cols-4">
               <FormField
                 control={form.control}
                 key={`${activeLocale}-name`}
                 name={`name.${activeLocale}` as const}
                 render={({ field }) => (
-                  <FormItem>
+                  <FormItem className="md:col-span-4">
                     <FormLabel>
                       {t('name')} (
                       {settingsLocales.find(l => l.code === activeLocale)?.name}
@@ -447,30 +447,6 @@ const FormContainer = ({
                         })}
                         {...field}
                         value={field.value ?? ''}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                key={`${activeLocale}-description`}
-                name={`description.${activeLocale}` as const}
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>
-                      {t('description')} (
-                      {settingsLocales.find(l => l.code === activeLocale)?.name}
-                      )
-                      {settingsLocales.find(l => l.code === activeLocale)
-                        ?.isDefault && ' *'}
-                    </FormLabel>
-                    <FormControl>
-                      <CkEditor
-                        value={field.value ?? ''}
-                        onChange={field.onChange}
-                        className="h-[400px]"
                       />
                     </FormControl>
                     <FormMessage />
@@ -564,6 +540,30 @@ const FormContainer = ({
                       })}
                       fetchOptions={fetchProductFamilyOptions}
                     />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                key={`${activeLocale}-description`}
+                name={`description.${activeLocale}` as const}
+                render={({ field }) => (
+                  <FormItem className="md:col-span-4">
+                    <FormLabel>
+                      {t('description')} (
+                      {settingsLocales.find(l => l.code === activeLocale)?.name}
+                      )
+                      {settingsLocales.find(l => l.code === activeLocale)
+                        ?.isDefault && ' *'}
+                    </FormLabel>
+                    <FormControl>
+                      <CkEditor
+                        value={field.value ?? ''}
+                        onChange={field.onChange}
+                        className="h-[400px]"
+                      />
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
