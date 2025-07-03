@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 interface BreadcrumbItem {
@@ -13,23 +14,33 @@ interface BreadcrumbProps {
 
 const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, title }) => {
   return (
-    <nav className="flex flex-col ms-1 mb-3" aria-label="Breadcrumb">
+    <nav className="flex flex-col mb-[20px]" aria-label="Breadcrumb">
       {title && (
-        <h2 className="text-base font-bold  text-gray-700 ms-2">{title}</h2>
+        <h2 className="text-[16px] font-[700]  text-[#2B3A4A] mb-[6px]">
+          {title}
+        </h2>
       )}
-      <ol className="inline-flex items-center pl-2">
-        <img src="/images/icons/breadcrumb-arrow.svg" className="mr-[5px]" />
-
+      <ol className="inline-flex items-center">
+        <Image
+          src="/images/icons/breadcrumb-arrow.svg"
+          alt="arrow"
+          width={5}
+          height={8}
+          className="me-[5px]"
+        />
         {items.map((item, index) => (
           <li key={index} className="inline-flex items-center">
             {index > 0 && (
-              <img
+              <Image
                 src="/images/icons/breadcrumb-arrow.svg"
+                alt="arrow"
+                width={5}
+                height={8}
                 className="mx-[5px]"
               />
             )}
             <Link
-              className="text-xs font-medium text-gray-700 hover:text-gray-900"
+              className="text-[12px] font-[500] text-[#2B3A4A]  hover:text-gray-900"
               href={item.href}>
               {item.label}
             </Link>

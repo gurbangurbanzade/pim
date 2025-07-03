@@ -10,11 +10,7 @@ const Container = ({
   children: ReactNode;
 }) => {
   return (
-    <div
-      className={cn(
-        'ps-[10px] pe-[10px] max-w-9xl mx-auto w-full ',
-        className
-      )}>
+    <div className={cn('px-[16px] max-w-9xl mx-auto w-full ', className)}>
       {children}
     </div>
   );

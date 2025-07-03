@@ -65,7 +65,7 @@ const menuItems: IMenuItems[] = [
   },
   {
     name: 'medias',
-    path: '#'
+    path: '/medias'
   },
   {
     name: 'userManagement',
