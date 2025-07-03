@@ -110,12 +110,13 @@ const FilterContainer = ({ productFamilies }: Props) => {
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3">
           {/* Genel Arama */}
           <Input
+            searchIcon={true}
             placeholder={tCommon('placeholders.searchInTable')}
             {...form.register('q')}
           />
 
           {/* Status */}
-          <Select
+          {/* <Select
             value={status}
             onValueChange={val => form.setValue('status', val)}>
             <SelectTrigger>
@@ -132,7 +133,16 @@ const FilterContainer = ({ productFamilies }: Props) => {
                 </SelectItem>
               ))}
             </SelectContent>
-          </Select>
+          </Select> */}
+          <AutocompleteSelect
+            name="status"
+            defaultValue={status}
+            defaultOptions={STATUS_OPTIONS}
+            placeholder={tCommon('placeholders.search', {
+              field: t('status')
+            })}
+            fetchOptions={fetchProductFamilyOptions}
+          />
 
           {/* Product Family */}
           <AutocompleteSelect

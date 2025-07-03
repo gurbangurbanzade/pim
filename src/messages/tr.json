@@ -167,7 +167,7 @@
   },
   "priceLists": {
     "title": "Fiyat Listesi",
-    "list": "Fiyat Listeleri",
+    "list": "Fiyat Listesi",
     "name": "Ad",
     "status": "Statü",
     "createdAt": "Oluşturulma Tarihi",
@@ -288,7 +288,7 @@
     "productFamilies": "Ürün Aileleri",
     "attributeGroups": "Nitelik Grupları",
     "attributes": "Nitelikler",
-    "priceLists": "Fiyat Listeleri",
+    "priceLists": "Fiyat Listesi",
     "catalogAndBrandManagement": "Katalog ve Marka Yönetimi",
     "catalogs": "Kataloglar",
     "brands": "Markalar",

@@ -363,24 +363,33 @@ const FormContainer = ({
 
   return (
     <>
-      <Breadcrumb
-        title={
-          type === FormType.CREATE
-            ? tCommon('actions.create', { field: t('title') })
-            : tCommon('actions.update', { field: t('title') })
-        }
-        items={[
-          { label: tMenu('productManagement'), href: '/products' },
-          { label: t('list'), href: '/products' },
-          {
-            label:
-              type === FormType.CREATE
-                ? tCommon('actions.create', { field: t('title') })
-                : product?.name.find(n => n.locale === locale)?.value || '',
-            href: '#'
+      <div className="flex justify-between">
+        <Breadcrumb
+          title={
+            type === FormType.CREATE
+              ? tCommon('actions.create', { field: t('title') })
+              : tCommon('actions.update', { field: t('title') })
           }
-        ]}
-      />
+          items={[
+            { label: tMenu('productManagement'), href: '/products' },
+            { label: t('list'), href: '/products' },
+            {
+              label:
+                type === FormType.CREATE
+                  ? tCommon('actions.create', { field: t('title') })
+                  : product?.name.find(n => n.locale === locale)?.value || '',
+              href: '#'
+            }
+          ]}
+        />
+        <Button
+          form="product-form"
+          disabled={isLoading}
+          variant="purple"
+          type="submit">
+          {tCommon('actions.save')}
+        </Button>
+      </div>
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
@@ -415,14 +424,15 @@ const FormContainer = ({
         <CardContent>
           <Form {...form}>
             <form
+              id="product-form"
               onSubmit={form.handleSubmit(onSubmit)}
-              className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              className="grid grid-cols-1 gap-4 md:grid-cols-4">
               <FormField
                 control={form.control}
                 key={`${activeLocale}-name`}
                 name={`name.${activeLocale}` as const}
                 render={({ field }) => (
-                  <FormItem>
+                  <FormItem className="md:col-span-4">
                     <FormLabel>
                       {t('name')} (
                       {settingsLocales.find(l => l.code === activeLocale)?.name}
@@ -437,30 +447,6 @@ const FormContainer = ({
                         })}
                         {...field}
                         value={field.value ?? ''}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                key={`${activeLocale}-description`}
-                name={`description.${activeLocale}` as const}
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>
-                      {t('description')} (
-                      {settingsLocales.find(l => l.code === activeLocale)?.name}
-                      )
-                      {settingsLocales.find(l => l.code === activeLocale)
-                        ?.isDefault && ' *'}
-                    </FormLabel>
-                    <FormControl>
-                      <CkEditor
-                        value={field.value ?? ''}
-                        onChange={field.onChange}
-                        className="h-[400px]"
                       />
                     </FormControl>
                     <FormMessage />
@@ -558,6 +544,30 @@ const FormContainer = ({
                   </FormItem>
                 )}
               />
+              <FormField
+                control={form.control}
+                key={`${activeLocale}-description`}
+                name={`description.${activeLocale}` as const}
+                render={({ field }) => (
+                  <FormItem className="md:col-span-4">
+                    <FormLabel>
+                      {t('description')} (
+                      {settingsLocales.find(l => l.code === activeLocale)?.name}
+                      )
+                      {settingsLocales.find(l => l.code === activeLocale)
+                        ?.isDefault && ' *'}
+                    </FormLabel>
+                    <FormControl>
+                      <CkEditor
+                        value={field.value ?? ''}
+                        onChange={field.onChange}
+                        className="h-[400px]"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
               <div className="md:col-span-2 flex justify-end gap-4">
                 {isUpdate && (
@@ -565,9 +575,6 @@ const FormContainer = ({
                     {tCommon('actions.translate')}
                   </Button>
                 )}
-                <Button disabled={isLoading} type="submit">
-                  {tCommon('actions.save')}
-                </Button>
               </div>
             </form>
           </Form>

@@ -216,7 +216,7 @@ const ListContainer = ({ data }: Props) => {
                       data-state={row.getIsSelected() && 'selected'}
                       onClick={e => {
                         e.stopPropagation();
-                        router.push(`/medias/${row.original.id}`);
+                        router.push(`/medias/${row.original.id}/view`);
                       }}>
                       {row.getVisibleCells().map(cell => (
                         <TableCell key={cell.id}>
