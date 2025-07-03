@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Trash2Icon, XIcon } from 'lucide-react';
+import { Trash2Icon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
@@ -69,6 +69,7 @@ const FormContainer = ({
   const [activeLocale, setActiveLocale] = useState<string | null>(null);
   const router = useRouter();
   const t = useTranslations('attributes');
+  const tMenu = useTranslations('menu');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
   const isUpdate = type === FormType.UPDATE;
@@ -395,8 +396,15 @@ const FormContainer = ({
             : tCommon('actions.update', { field: t('title') })
         }
         items={[
+          { label: tMenu('productManagement'), href: '/attributes' },
           { label: t('list'), href: '/attributes' },
-          { label: t('title'), href: '#' }
+          {
+            label:
+              type === FormType.CREATE
+                ? tCommon('actions.create', { field: t('title') })
+                : attribute?.name.find(n => n.locale === locale)?.value || '',
+            href: '#'
+          }
         ]}
       />
       <Card>

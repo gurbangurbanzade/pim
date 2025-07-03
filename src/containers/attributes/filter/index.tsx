@@ -1,20 +1,15 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FilterXIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useForm } from 'react-hook-form';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { toast } from 'react-toastify';
 
+import { useDebounce } from '@/hooks/use-debounce';
 import { useLanguage } from '@/hooks/use-language';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger
-} from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Form, FormControl, FormField, FormItem } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -32,35 +27,67 @@ const FilterContainer = () => {
   const searchParams = useSearchParams();
   const { locale } = useLanguage();
   const router = useRouter();
+
   const form = useForm({
     defaultValues: {
       name: searchParams.get('name') || '',
       status: searchParams.get('status') || '',
       attributeType: searchParams.get('attributeType') || '',
-      attributeGroupId: ''
+      attributeGroupId: searchParams.get('attributeGroupId') || ''
     }
   });
 
-  function onSubmit(data: any) {
-    const params = new URLSearchParams();
+  const { control, reset, register, setValue } = form;
 
-    ['name', 'attributeType', 'attributeGroupId', 'status'].forEach(param => {
-      if (data[param]) {
-        params.append(param, data[param].trim());
-      }
+  const name = useWatch({ control, name: 'name' });
+  const status = useWatch({ control, name: 'status' });
+  const attributeType = useWatch({ control, name: 'attributeType' });
+  const attributeGroupId = useWatch({ control, name: 'attributeGroupId' });
+
+  const debouncedName = useDebounce(name, 300);
+
+  const updateQuery = (key: string, value?: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (value && value !== '') {
+      params.set(key, value);
+    } else {
+      params.delete(key);
+    }
+    router.replace(`/attributes?${params.toString()}`);
+  };
+
+  useEffect(() => {
+    if (debouncedName && debouncedName.length >= 3) {
+      updateQuery('name', debouncedName);
+    } else if (!debouncedName) {
+      updateQuery('name', '');
+    }
+  }, [debouncedName]);
+
+  useEffect(() => {
+    updateQuery('status', status);
+  }, [status]);
+
+  useEffect(() => {
+    updateQuery('attributeType', attributeType);
+  }, [attributeType]);
+
+  useEffect(() => {
+    updateQuery('attributeGroupId', attributeGroupId);
+  }, [attributeGroupId]);
+
+  const handleReset = () => {
+    reset({
+      name: '',
+      status: '',
+      attributeType: '',
+      attributeGroupId: ''
     });
+    router.replace('/attributes');
+  };
 
-    router.push(`/attributes?${params.toString()}`);
-  }
-
-  function handleReset() {
-    form.reset();
-    router.push('/attributes');
-  }
-
-  async function fetchAttributeGroupOptions(query: string) {
+  const fetchAttributeGroupOptions = async (query: string) => {
     const result = await getAttributeGroupsWithNameAction(query);
-
     if (!result?.success || !result?.data?.items) {
       toast.error(
         result?.message ||
@@ -74,7 +101,7 @@ const FilterContainer = () => {
       value: item.id,
       label: item.name?.find((n: any) => n.locale === locale)?.value || ''
     }));
-  }
+  };
 
   const ATTRIBUTE_TYPE_OPTIONS = [
     { value: 'text', label: t('typeOptions.text') },
@@ -93,136 +120,76 @@ const FilterContainer = () => {
   ];
 
   return (
-    <Card className="mb-4">
-      <Accordion type="single" collapsible className="w-full">
-        <AccordionItem value="item-1">
-          <AccordionTrigger className="px-6 !no-underline">
-            {tCommon('filter')}
-          </AccordionTrigger>
-          <AccordionContent>
-            <CardContent className="grid grid-cols-[1fr,164px] gap-x-6 items-end py-4">
-              <Form {...form}>
-                <form
-                  id="filter-form"
-                  onSubmit={form.handleSubmit(onSubmit)}
-                  className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Input
-                            placeholder={tCommon('placeholders.enter', {
-                              field: t('name')
-                            })}
-                            {...field}
-                          />
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
+    <FormProvider {...form}>
+      <div className="grid grid-cols-[1fr,auto] gap-x-4 items-end">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+          {/* Name */}
+          <Input
+            placeholder={tCommon('placeholders.enter', {
+              field: t('name')
+            })}
+            {...register('name')}
+          />
 
-                  <FormField
-                    control={form.control}
-                    name="status"
-                    render={({ field }) => (
-                      <FormItem>
-                        <Select
-                          onValueChange={field.onChange}
-                          value={field.value}>
-                          <FormControl>
-                            <SelectTrigger>
-                              <SelectValue
-                                placeholder={tCommon('placeholders.select', {
-                                  field: t('status')
-                                })}
-                              />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            {STATUS_OPTIONS.map(option => (
-                              <SelectItem
-                                key={option.value}
-                                value={option.value}>
-                                {option.label}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </FormItem>
-                    )}
-                  />
+          {/* Status */}
+          <Select value={status} onValueChange={val => setValue('status', val)}>
+            <SelectTrigger>
+              <SelectValue
+                placeholder={tCommon('placeholders.select', {
+                  field: t('status')
+                })}
+              />
+            </SelectTrigger>
+            <SelectContent>
+              {STATUS_OPTIONS.map(option => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
-                  <FormField
-                    control={form.control}
-                    name="attributeType"
-                    render={({ field }) => (
-                      <FormItem>
-                        <Select
-                          onValueChange={field.onChange}
-                          value={field.value}>
-                          <FormControl>
-                            <SelectTrigger>
-                              <SelectValue
-                                placeholder={tCommon('placeholders.select', {
-                                  field: t('type')
-                                })}
-                              />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            {ATTRIBUTE_TYPE_OPTIONS.map(option => (
-                              <SelectItem
-                                key={option.value}
-                                value={option.value}>
-                                {option.label}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </FormItem>
-                    )}
-                  />
+          {/* Attribute Type */}
+          <Select
+            value={attributeType}
+            onValueChange={val => setValue('attributeType', val)}>
+            <SelectTrigger>
+              <SelectValue
+                placeholder={tCommon('placeholders.select', {
+                  field: t('type')
+                })}
+              />
+            </SelectTrigger>
+            <SelectContent>
+              {ATTRIBUTE_TYPE_OPTIONS.map(option => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
-                  <FormField
-                    control={form.control}
-                    name="attributeGroupId"
-                    render={({ field }) => (
-                      <FormItem>
-                        <AutocompleteSelect
-                          name={field.name}
-                          placeholder={tCommon('placeholders.search', {
-                            field: t('group')
-                          })}
-                          fetchOptions={fetchAttributeGroupOptions}
-                        />
-                      </FormItem>
-                    )}
-                  />
-                </form>
-              </Form>
-              <div className="flex gap-2 items-center">
-                <Button
-                  form="filter-form"
-                  type="submit"
-                  variant="primary"
-                  className="w-full">
-                  {tCommon('actions.filter')}
-                </Button>
-                <Button
-                  type="button"
-                  disabled={searchParams.size < 1}
-                  variant="outline"
-                  onClick={handleReset}>
-                  <FilterXIcon className="!w-5 !h-5" />
-                </Button>
-              </div>
-            </CardContent>
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
-    </Card>
+          {/* Attribute Group */}
+          <AutocompleteSelect
+            name="attributeGroupId"
+            defaultValue={attributeGroupId}
+            fetchOptions={fetchAttributeGroupOptions}
+            placeholder={tCommon('placeholders.search', {
+              field: t('group')
+            })}
+          />
+        </div>
+
+        {/* Reset Button */}
+        <Button
+          type="button"
+          disabled={searchParams.size < 1}
+          variant="outline"
+          onClick={handleReset}>
+          <FilterXIcon className="!w-5 !h-5" />
+        </Button>
+      </div>
+    </FormProvider>
   );
 };
 

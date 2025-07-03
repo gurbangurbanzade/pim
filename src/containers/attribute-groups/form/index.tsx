@@ -75,6 +75,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
   const tValidation = useTranslations('validation');
   const tAttribute = useTranslations('attributes');
   const t = useTranslations('attributeGroups');
+  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
   const { locale } = useLanguage();
   const router = useRouter();
@@ -266,8 +267,16 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
             : tCommon('actions.update', { field: t('title') })
         }
         items={[
+          { label: tMenu('productManagement'), href: '/attribute-groups' },
           { label: t('list'), href: '/attribute-groups' },
-          { label: t('title'), href: '#' }
+          {
+            label:
+              type === FormType.CREATE
+                ? tCommon('actions.create', { field: t('title') })
+                : attributeGroup?.name.find(n => n.locale === locale)?.value ||
+                  '',
+            href: '#'
+          }
         ]}
       />
       <Card>
@@ -398,7 +407,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                       </FormItem>
                     )}
                   />
-
+                  <div></div>
                   <div className="rounded-md border mt-5">
                     <Table>
                       <TableCaption className="mb-2">

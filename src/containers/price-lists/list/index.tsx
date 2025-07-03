@@ -235,8 +235,10 @@ const ListContainer = ({ priceLists }: TProps) => {
           })}
         </Button>
       </div>
-      <PriceListsFilter />
-      <Card className="pt-6">
+      <Card>
+        <CardHeader>
+          <PriceListsFilter />
+        </CardHeader>
         <CardContent>
           <div className="rounded-md border">
             <Table>

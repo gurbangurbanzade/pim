@@ -30,6 +30,7 @@ const ViewContainer = ({ attribute }: Props) => {
   );
   const router = useRouter();
   const t = useTranslations('attributes');
+  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
 
   const data = [
@@ -97,8 +98,13 @@ const ViewContainer = ({ attribute }: Props) => {
       <Breadcrumb
         title={tCommon('actions.viewField', { field: t('title') })}
         items={[
-          { label: t('list'), href: '/roles' },
-          { label: t('title'), href: '#' }
+          { label: tMenu('productManagement'), href: '/attributes' },
+          { label: t('list'), href: '/attributes' },
+          {
+            label:
+              attribute?.name.find(n => n.locale === activeLocale)?.value || '',
+            href: '#'
+          }
         ]}
       />
 
