@@ -235,7 +235,7 @@
   },
   "users": {
     "title": "User",
-    "list": "User List",
+    "list": "Users",
     "username": "Username",
     "nameSurname": "Name Surname",
     "email": "Email",
@@ -258,8 +258,8 @@
     "createdAt": "Created At"
   },
   "language-settings": {
-    "title": "Language Settings",
-    "list": "Languages",
+    "title": "Language",
+    "list": "Language Settings",
     "name": "Name",
     "status": "Status",
     "isDefault": "Default",

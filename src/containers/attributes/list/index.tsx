@@ -255,7 +255,6 @@ const ListContainer = ({ data }: Props) => {
           title={t('list')}
           items={[
             { label: tMenu('productManagement'), href: '#' },
-
             { label: t('list'), href: '#' }
           ]}
         />

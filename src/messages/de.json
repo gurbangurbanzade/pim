@@ -259,8 +259,8 @@
     "createdAt": "Erstellt am"
   },
   "language-settings": {
-    "title": "Spracheinstellungen",
-    "list": "Sprachen",
+    "title": "Sprache",
+    "list": "Spracheinstellungen",
     "name": "Name",
     "status": "Status",
     "isDefault": "Standard",

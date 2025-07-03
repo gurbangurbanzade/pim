@@ -48,6 +48,7 @@ const FormContainer = ({ type, user, roles }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('users');
+  const tMenu = useTranslations('menu');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
 
@@ -171,8 +172,15 @@ const FormContainer = ({ type, user, roles }: Props) => {
             : tCommon('actions.update', { field: t('title') })
         }
         items={[
+          { label: tMenu('productManagement'), href: '/users' },
           { label: t('list'), href: '/users' },
-          { label: t('title'), href: '#' }
+          {
+            label:
+              type === FormType.CREATE
+                ? tCommon('actions.create', { field: t('title') })
+                : `${user?.firstName || ''} ${user?.lastName || ''}`,
+            href: '#'
+          }
         ]}
       />
 

@@ -46,6 +46,7 @@ type TProps = {
 const BrandListContainer = ({ brands }: TProps) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('brands');
+  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -216,7 +217,11 @@ const BrandListContainer = ({ brands }: TProps) => {
       <div className="flex justify-between">
         <Breadcrumb
           title={t('list')}
-          items={[{ label: t('list'), href: '#' }]}
+          items={[
+            { label: tMenu('catalogAndBrandManagement'), href: '/brands' },
+
+            { label: t('list'), href: '#' }
+          ]}
         />
         <Button
           variant="success"
@@ -227,8 +232,10 @@ const BrandListContainer = ({ brands }: TProps) => {
           })}
         </Button>
       </div>
-      <FilterContainer />
-      <Card className="pt-6">
+      <Card>
+        <CardHeader>
+          <FilterContainer />
+        </CardHeader>
         <CardContent>
           <div className="rounded-md border">
             <Table>

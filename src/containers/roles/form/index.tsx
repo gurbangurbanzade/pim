@@ -57,6 +57,7 @@ const RoleFormContainer = ({
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('roles');
+  const tMenu = useTranslations('menu');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
   const [selectedPermissions, setSelectedPermissions] = useState<string[]>([]);
@@ -164,8 +165,15 @@ const RoleFormContainer = ({
             : tCommon('actions.update', { field: t('title') })
         }
         items={[
+          { label: tMenu('userManagement'), href: '/roles' },
           { label: t('list'), href: '/roles' },
-          { label: t('title'), href: '#' }
+          {
+            label:
+              type === FormType.CREATE
+                ? tCommon('actions.create', { field: t('title') })
+                : role?.name || '',
+            href: '#'
+          }
         ]}
       />
 
