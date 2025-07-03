@@ -49,10 +49,10 @@ const ViewProduct = ({ product }: Props) => {
       label: t('productFamily'),
       value: product.family?.name?.find(n => n.locale === activeLocale)?.value
     },
-    ...product.prices.map(p => ({
+    ...(product.prices?.map(p => ({
       label: `${p.currencyCode} - ${p.priceType === 'sale' ? `${t('sale')}` : ''} ${t('price')}`,
       value: p.price
-    }))
+    })) || [])
   ];
 
   async function onDeleteConfirm() {
