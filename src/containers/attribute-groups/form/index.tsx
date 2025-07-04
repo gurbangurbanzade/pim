@@ -15,6 +15,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
+import { getStatusOptions } from '@/constants/statusOptions';
 import { TAttribute, TAttributeGroup } from '@/types/attribute.type';
 import { FormType } from '@/types/enums/common';
 import { cn } from '@/lib/utils';
@@ -81,11 +82,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
   const router = useRouter();
   const isUpdate = type === FormType.UPDATE;
 
-  const STATUS_OPTIONS = [
-    { value: 'active', label: t('statusOptions.active') },
-    { value: 'draft', label: t('statusOptions.draft') },
-    { value: 'archived', label: t('statusOptions.archived') }
-  ];
+  const STATUS_OPTIONS = getStatusOptions(t, ['active', 'draft', 'archived']);
 
   const nameShape: ZodRawShape = {};
   settingsLocales.forEach(lang => {

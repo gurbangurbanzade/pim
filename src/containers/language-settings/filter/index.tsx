@@ -4,6 +4,7 @@ import { FilterXIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 
+import { getStatusOptions } from '@/constants/statusOptions';
 import { TPrice } from '@/types/price.type';
 import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
@@ -27,6 +28,7 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
   const t = useTranslations('catalogs');
   const searchParams = useSearchParams();
   const router = useRouter();
+  const STATUS_OPTIONS = getStatusOptions(t, ['active', 'inactive']);
   const form = useForm({
     defaultValues: {
       name: searchParams.get('name') || '',
@@ -51,11 +53,6 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
     form.reset();
     router.push('/catalogs');
   }
-
-  const STATUS_OPTIONS = [
-    { value: 'active', label: t('statusOptions.active') },
-    { value: 'inactive', label: t('statusOptions.inactive') }
-  ];
 
   return (
     <div className="grid grid-cols-[1fr,140px] gap-x-6 items-end">

@@ -9,6 +9,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
+import { getStatusOptions } from '@/constants/statusOptions';
 import {
   TAttribute,
   TAttributeGroup,
@@ -85,6 +86,7 @@ const FormContainer = ({
     }))
   );
   const [newValue, setNewValue] = useState('');
+  const STATUS_OPTIONS = getStatusOptions(t, ['active', 'draft', 'archived']);
   const defaultAttributeGroupOptions =
     attributeGroups?.map(group => ({
       value: group.id || '',
@@ -99,12 +101,6 @@ const FormContainer = ({
     { value: 'file', label: t('typeOptions.file') },
     { value: 'date', label: t('typeOptions.date') },
     { value: 'select', label: t('typeOptions.select') }
-  ];
-
-  const STATUS_OPTIONS = [
-    { value: 'active', label: t('statusOptions.active') },
-    { value: 'draft', label: t('statusOptions.draft') },
-    { value: 'archived', label: t('statusOptions.archived') }
   ];
 
   const nameShape: ZodRawShape = {};

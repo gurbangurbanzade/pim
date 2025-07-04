@@ -8,6 +8,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
+import { getStatusOptions } from '@/constants/statusOptions';
 import { TAttribute } from '@/types/attribute.type';
 import { FormType } from '@/types/enums/common';
 import { TMedia } from '@/types/media.type';
@@ -57,6 +58,7 @@ const FormContainer = ({ type, media }: Props) => {
   const t = useTranslations('medias');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
+  const STATUS_OPTIONS = getStatusOptions(t, ['active', 'draft', 'archived']);
 
   const ATTRIBUTE_TYPE_OPTIONS = [
     { value: 'text', label: t('typeOptions.text') },
@@ -66,12 +68,6 @@ const FormContainer = ({ type, media }: Props) => {
     { value: 'file', label: t('typeOptions.file') },
     { value: 'date', label: t('typeOptions.date') },
     { value: 'select', label: t('typeOptions.select') }
-  ];
-
-  const STATUS_OPTIONS = [
-    { value: 'active', label: t('statusOptions.active') },
-    { value: 'draft', label: t('statusOptions.draft') },
-    { value: 'archived', label: t('statusOptions.archived') }
   ];
 
   const nameShape: ZodRawShape = {};

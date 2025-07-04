@@ -8,6 +8,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z } from 'zod';
 
+import { getStatusOptions } from '@/constants/statusOptions';
 import { TBrand } from '@/types/brand.type';
 import { FormType } from '@/types/enums/common';
 import { Button } from '@/components/ui/button';
@@ -49,11 +50,7 @@ const BrandFormContainer = ({ type, brand }: Props) => {
   const tMenu = useTranslations('menu');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
-
-  const STATUS_OPTIONS = [
-    { value: 'active', label: t('statusOptions.active') },
-    { value: 'inactive', label: t('statusOptions.inactive') }
-  ];
+  const STATUS_OPTIONS = getStatusOptions(t, ['active', 'inactive']);
 
   const FormSchema = z.object({
     name: z.string().min(1, {

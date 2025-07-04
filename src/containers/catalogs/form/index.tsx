@@ -8,6 +8,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z } from 'zod';
 
+import { getStatusOptions } from '@/constants/statusOptions';
 import { TCatalog } from '@/types/catalog.type';
 import { FormType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
@@ -55,10 +56,7 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
 
-  const STATUS_OPTIONS = [
-    { value: 'active', label: t('statusOptions.active') },
-    { value: 'inactive', label: t('statusOptions.inactive') }
-  ];
+  const STATUS_OPTIONS = getStatusOptions(t, ['active', 'inactive']);
 
   const FormSchema = z.object({
     name: z.string().min(1, {

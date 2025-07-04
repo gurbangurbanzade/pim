@@ -19,6 +19,11 @@
       "placeholder": "Seçiniz",
       "noOptions": "Sonuç yok",
       "loading": "Yükleniyor"
+    },
+    "statusOptions": {
+      "active": "Aktif",
+      "draft": "Taslak",
+      "archived": "Arşivlenmiş"
     }
   },
   "login-page": {

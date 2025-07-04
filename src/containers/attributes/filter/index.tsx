@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { toast } from 'react-toastify';
 
+import { getStatusOptions } from '@/constants/statusOptions';
 import { useDebounce } from '@/hooks/use-debounce';
 import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
@@ -27,6 +28,7 @@ const FilterContainer = () => {
   const searchParams = useSearchParams();
   const { locale } = useLanguage();
   const router = useRouter();
+  const STATUS_OPTIONS = getStatusOptions(t, ['active', 'draft', 'archived']);
 
   const form = useForm({
     defaultValues: {
@@ -111,12 +113,6 @@ const FilterContainer = () => {
     { value: 'file', label: t('typeOptions.file') },
     { value: 'date', label: t('typeOptions.date') },
     { value: 'select', label: t('typeOptions.select') }
-  ];
-
-  const STATUS_OPTIONS = [
-    { value: 'active', label: t('statusOptions.active') },
-    { value: 'draft', label: t('statusOptions.draft') },
-    { value: 'archived', label: t('statusOptions.archived') }
   ];
 
   return (
