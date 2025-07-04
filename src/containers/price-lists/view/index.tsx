@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import AddProductDialog from '@/components/pages/price-lists/add-product-dialog';
+import PriceListProducts from '@/components/pages/price-lists/price-list-products';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import { ViewList } from '@/components/shared/view-list';
 import { priceListDeleteAction } from '@/app/(protected)/(sidebar)/price-lists/actions';
@@ -20,9 +21,10 @@ import { priceListDeleteAction } from '@/app/(protected)/(sidebar)/price-lists/a
 type Props = {
   priceList: TPrice;
   products?: TProduct[];
+  priceListProducts?: TProduct[];
 };
 
-const ViewContainer = ({ priceList, products }: Props) => {
+const ViewContainer = ({ priceList, products, priceListProducts }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
@@ -139,7 +141,10 @@ const ViewContainer = ({ priceList, products }: Props) => {
               {t('addProduct')}
             </Button>
           </div>
-          {/* <PriceListProducts priceList={priceList} /> */}
+          <PriceListProducts
+            priceList={priceList}
+            products={priceListProducts}
+          />
           <AddProductDialog
             open={dialogOpen}
             onOpenChange={setDialogOpen}

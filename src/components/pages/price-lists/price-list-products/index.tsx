@@ -19,7 +19,7 @@ import { toast } from 'react-toastify';
 
 import { TCatalogProduct } from '@/types/catalog.type';
 import { TPrice } from '@/types/price.type';
-import { TPriceList } from '@/types/product.type';
+import { TPriceList, TProduct } from '@/types/product.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -31,13 +31,17 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table';
-import { addProductToPriceListAction } from '@/app/(protected)/(sidebar)/price-lists/actions';
+import {
+  addProductToPriceListAction,
+  deleteProductToPriceListAction
+} from '@/app/(protected)/(sidebar)/price-lists/actions';
 import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
 
 type Props = {
   priceList: TPrice;
+  products?: TProduct[];
 };
-const PriceListProducts = ({ priceList }: Props) => {
+const PriceListProducts = ({ priceList, products }: Props) => {
   const { settingsLocales } = useLanguageSettings();
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
@@ -129,7 +133,7 @@ const PriceListProducts = ({ priceList }: Props) => {
   ];
 
   const table = useReactTable<any>({
-    data: priceList?.products || [],
+    data: products || [],
     columns,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
@@ -138,35 +142,28 @@ const PriceListProducts = ({ priceList }: Props) => {
   });
 
   async function onDeleteConfirm() {
-    // startTransition(async () => {
-    //   const payload = {
-    //     products: [
-    //       ...(priceList?.products
-    //         ?.filter(product => product.id !== selectedIdForDelete)
-    //         .map(product => product.id) || [])
-    //     ]
-    //   };
-    //   const resultPromise = addProductToPriceListAction(
-    //     priceList?.id || 0,
-    //     payload
-    //   );
-    //   toast.promise(resultPromise, {
-    //     pending: tCommon('messages.deleting', { field: t('title') })
-    //   });
-    //   const result = await resultPromise;
-    //   if (!result?.success) {
-    //     toast.error(
-    //       result?.message ||
-    //         tCommon('messages.deleteError', {
-    //           field: t('title')
-    //         })
-    //     );
-    //   } else {
-    //     toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
-    //     setSelectedIdForDelete(null);
-    //     router.push(`/price-lists/${priceList?.id}/view`);
-    //   }
-    // });
+    startTransition(async () => {
+      const resultPromise = deleteProductToPriceListAction(
+        priceList?.id || 0,
+        selectedIdForDelete || 0
+      );
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.deleting', { field: t('title') })
+      });
+      const result = await resultPromise;
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.deleteError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
+        setSelectedIdForDelete(null);
+        router.push(`/price-lists/${priceList?.id}/view`);
+      }
+    });
   }
 
   return (

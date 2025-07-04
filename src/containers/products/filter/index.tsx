@@ -19,6 +19,7 @@ import {
   SelectValue
 } from '@/components/ui/select';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
+import SearchIcon from '@/components/icons/search-icon';
 import { getProductFamiliesWithNameAction } from '@/app/(protected)/(sidebar)/products/actions';
 
 type Props = {
@@ -110,7 +111,7 @@ const FilterContainer = ({ productFamilies }: Props) => {
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3">
           {/* Genel Arama */}
           <Input
-            searchIcon={true}
+            leftIcon={<SearchIcon />}
             placeholder={tCommon('placeholders.searchInTable')}
             {...form.register('q')}
           />
