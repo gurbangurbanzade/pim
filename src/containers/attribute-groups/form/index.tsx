@@ -44,13 +44,13 @@ import {
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
   TableRow
 } from '@/components/ui/table';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
+import DragIcon from '@/components/icons/drag-icon';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageFlag from '@/components/shared/language-flag';
 import StatusBadge from '@/components/shared/status-badge';
@@ -81,6 +81,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
   const { locale } = useLanguage();
   const router = useRouter();
   const isUpdate = type === FormType.UPDATE;
+  const [searchTerm, setSearchTerm] = useState('');
 
   const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);
 
@@ -143,6 +144,18 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
         })) || []
     }
   });
+
+  const attributeValues = form.watch('attributes') || [];
+
+  const filteredAttributes = useMemo(() => {
+    const search = searchTerm.toLowerCase();
+    return attributeValues?.filter(attrObj => {
+      const matched = attributes?.find(a => a.id === attrObj.id);
+      const name =
+        matched?.name?.find(n => n.locale === activeLocale)?.value || '';
+      return name.toLowerCase().includes(search);
+    });
+  }, [searchTerm, attributeValues, attributes, activeLocale]);
 
   const defaultAttributeOptions = useMemo(
     () =>
@@ -257,25 +270,46 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
 
   return (
     <>
-      <Breadcrumb
-        title={
-          type === FormType.CREATE
-            ? tCommon('actions.create', { field: t('title') })
-            : tCommon('actions.update', { field: t('title') })
-        }
-        items={[
-          { label: tMenu('productManagement'), href: '/attribute-groups' },
-          { label: t('list'), href: '/attribute-groups' },
-          {
-            label:
-              type === FormType.CREATE
-                ? tCommon('actions.create', { field: t('title') })
-                : attributeGroup?.name.find(n => n.locale === locale)?.value ||
-                  '',
-            href: '#'
+      <div className="flex items-start justify-between">
+        <Breadcrumb
+          title={
+            type === FormType.CREATE
+              ? tCommon('actions.create', { field: t('title') })
+              : tCommon('actions.update', { field: t('title') })
           }
-        ]}
-      />
+          items={[
+            { label: tMenu('productManagement'), href: '/attribute-groups' },
+            { label: t('list'), href: '/attribute-groups' },
+            {
+              label:
+                type === FormType.CREATE
+                  ? tCommon('actions.create', { field: t('title') })
+                  : attributeGroup?.name.find(n => n.locale === locale)
+                      ?.value || '',
+              href: '#'
+            }
+          ]}
+        />
+        <div className="flex items-center gap-3">
+          <Button variant="outline" onClick={router.back}>
+            {tCommon('actions.back')}
+          </Button>
+          {type === FormType.UPDATE && (
+            <Button
+              variant="destructive"
+              onClick={() => setIsDeleteConfirmOpen(true)}>
+              {tCommon('actions.delete', { field: t('title') })}
+            </Button>
+          )}
+          <Button
+            variant="primary"
+            disabled={isLoading}
+            type="submit"
+            form="attribute-group-form">
+            {tCommon('actions.save')}
+          </Button>
+        </div>
+      </div>
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
@@ -293,16 +327,14 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                 ))}
             </div>
             <div className="flex items-center gap-3">
-              {type === FormType.UPDATE && (
+              {isUpdate && (
                 <Button
-                  variant="destructive"
-                  onClick={() => setIsDeleteConfirmOpen(true)}>
-                  {tCommon('actions.delete', { field: t('title') })}
+                  type="button"
+                  variant={'outline'}
+                  className="border-[#8799AD] text-[#8799AD]">
+                  {tCommon('actions.translate')}
                 </Button>
               )}
-              <Button variant="outline" onClick={router.back}>
-                {tCommon('actions.back')}
-              </Button>
             </div>
           </div>
         </CardHeader>
@@ -310,6 +342,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
         <CardContent>
           <Form {...form}>
             <form
+              id="attribute-group-form"
               onSubmit={form.handleSubmit(onSubmit)}
               className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <FormField
@@ -376,7 +409,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                     control={form.control}
                     name="attributesRaw"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem className="md:col-span-2">
                         <AutocompleteSelect
                           multi
                           chips={false}
@@ -404,43 +437,55 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                       </FormItem>
                     )}
                   />
-                  <div></div>
-                  <div className="rounded-md border mt-5">
-                    <Table>
-                      <TableCaption className="mb-2">
-                        {tAttribute('list')}
-                      </TableCaption>
-                      <TableHeader>
-                        <TableRow>
-                          <TableHead></TableHead>
-                          <TableHead className="w-16">
-                            {t('required')}
-                          </TableHead>
-                          <TableHead>{tAttribute('name')}</TableHead>
-                          <TableHead>{tAttribute('type')}</TableHead>
-                          <TableHead>{tAttribute('status')}</TableHead>
-                          <TableHead></TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <DragDropContext
-                        onDragEnd={(result: DropResult) => {
-                          if (!result.destination) return;
-                          const items = Array.from(form.watch('attributes'));
-                          const [movedItem] = items.splice(
-                            result.source.index,
-                            1
-                          );
-                          items.splice(result.destination.index, 0, movedItem);
-                          form.setValue('attributes', items);
-                        }}>
-                        <Droppable droppableId="attributes">
-                          {provided => (
-                            <TableBody
-                              ref={provided.innerRef}
-                              {...provided.droppableProps}>
-                              {form
-                                .watch('attributes')
-                                ?.map((attrObj, index) => {
+                  {attributeValues.length > 0 && (
+                    <div className="rounded-md border mt-5 md:col-span-2">
+                      <Table aria-label={tCommon('labels.attributesTable')}>
+                        <TableHeader className="bg-white">
+                          <TableRow className="hover:bg-transparent">
+                            <TableHead></TableHead>
+                            <TableHead className="w-16">
+                              {t('required')}
+                            </TableHead>
+                            <TableHead className="w-[240px]">
+                              {tAttribute('name')}
+                            </TableHead>
+                            <TableHead className="w-40">
+                              {tAttribute('type')}
+                            </TableHead>
+                            <TableHead>{tAttribute('status')}</TableHead>
+                            <TableHead>
+                              <Input
+                                placeholder={tCommon('placeholders.search', {
+                                  field: tAttribute('title')
+                                })}
+                                value={searchTerm}
+                                onChange={e => setSearchTerm(e.target.value)}
+                                className="max-w-[200px] ml-auto"
+                              />
+                            </TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <DragDropContext
+                          onDragEnd={(result: DropResult) => {
+                            if (!result.destination) return;
+                            const items = Array.from(form.watch('attributes'));
+                            const [movedItem] = items.splice(
+                              result.source.index,
+                              1
+                            );
+                            items.splice(
+                              result.destination.index,
+                              0,
+                              movedItem
+                            );
+                            form.setValue('attributes', items);
+                          }}>
+                          <Droppable droppableId="attributes">
+                            {provided => (
+                              <TableBody
+                                ref={provided.innerRef}
+                                {...provided.droppableProps}>
+                                {filteredAttributes?.map((attrObj, index) => {
                                   const matched = attributes?.find(
                                     a => a.id === attrObj.id
                                   );
@@ -460,18 +505,18 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                                         <TableRow
                                           ref={provided.innerRef}
                                           className={cn(
-                                            'align-middle',
+                                            'align-middle !bg-white',
                                             snapshot.isDragging &&
                                               'bg-muted pt-1.5'
                                           )}
                                           {...provided.draggableProps}>
                                           <TableCell
                                             {...provided.dragHandleProps}
-                                            className="w-10 text-center">
-                                            <GripVerticalIcon className="w-4 h-4 text-muted-foreground cursor-move" />
+                                            className="w-14 text-center">
+                                            <DragIcon className="cursor-grab" />
                                           </TableCell>
                                           {!snapshot.isDragging && (
-                                            <TableCell className="text-center">
+                                            <TableCell>
                                               <Checkbox
                                                 checked={attrObj.required}
                                                 onCheckedChange={(
@@ -508,12 +553,12 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                                                   '-'
                                                 )}
                                               </TableCell>
-                                              <TableCell>
+                                              <TableCell className="text-end pr-4">
                                                 <Button
                                                   type="button"
                                                   variant="destructive"
                                                   size={'sm'}
-                                                  className="w-7 h-7"
+                                                  className="w-10 h-8 px-4 py-2"
                                                   onClick={() => {
                                                     const updated = form
                                                       .watch('attributes')
@@ -535,26 +580,16 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                                     </Draggable>
                                   );
                                 })}
-                              {provided.placeholder}
-                            </TableBody>
-                          )}
-                        </Droppable>
-                      </DragDropContext>
-                    </Table>
-                  </div>
+                                {provided.placeholder}
+                              </TableBody>
+                            )}
+                          </Droppable>
+                        </DragDropContext>
+                      </Table>
+                    </div>
+                  )}
                 </>
               )}
-
-              <div className="md:col-span-2 flex justify-end gap-x-4">
-                {isUpdate && (
-                  <Button disabled type="button" variant={'secondary'}>
-                    {tCommon('actions.translate')}
-                  </Button>
-                )}
-                <Button disabled={isLoading} type="submit">
-                  {tCommon('actions.save')}
-                </Button>
-              </div>
             </form>
           </Form>
         </CardContent>
