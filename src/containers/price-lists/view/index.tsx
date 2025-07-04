@@ -20,9 +20,10 @@ import { priceListDeleteAction } from '@/app/(protected)/(sidebar)/price-lists/a
 type Props = {
   priceList: TPrice;
   products?: TProduct[];
+  priceListProducts?: TProduct[];
 };
 
-const ViewContainer = ({ priceList, products }: Props) => {
+const ViewContainer = ({ priceList, products, priceListProducts }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
@@ -139,7 +140,10 @@ const ViewContainer = ({ priceList, products }: Props) => {
               {t('addProduct')}
             </Button>
           </div>
-          {/* <PriceListProducts priceList={priceList} /> */}
+          <PriceListProducts
+            priceList={priceList}
+            products={priceListProducts}
+          />
           <AddProductDialog
             open={dialogOpen}
             onOpenChange={setDialogOpen}

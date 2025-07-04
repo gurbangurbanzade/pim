@@ -2,7 +2,7 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
-import { priceListsApi, productsApi } from '@/services/api';
+import { priceListsApi, pricesApi, productsApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 const ViewContainer = dynamic(() => import('@/containers/price-lists/view'), {
@@ -28,12 +28,21 @@ type Props = {
 
 const ViewPage = async ({ params }: Props) => {
   const { id } = await params;
-  const [priceList, products] = await Promise.all([
+  const [priceList, products, priceListProducts] = await Promise.all([
     priceListsApi.detail(id),
-    productsApi.list()
+    productsApi.list(),
+    pricesApi.list({
+      priceListId: id
+    })
   ]);
 
-  return <ViewContainer priceList={priceList.data} products={products.data} />;
+  return (
+    <ViewContainer
+      priceList={priceList.data}
+      products={products.data}
+      priceListProducts={priceListProducts.data.items}
+    />
+  );
 };
 
 export default ViewPage;
