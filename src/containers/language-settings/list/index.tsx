@@ -44,6 +44,7 @@ type TProps = {
 const ListContainer = ({ languageSettings }: TProps) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('language-settings');
+  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -220,7 +221,10 @@ const ListContainer = ({ languageSettings }: TProps) => {
       <div className="flex justify-between">
         <Breadcrumb
           title={t('list')}
-          items={[{ label: t('list'), href: '#' }]}
+          items={[
+            { label: tMenu('settings'), href: '#' },
+            { label: t('list'), href: '#' }
+          ]}
         />
         <Button
           variant="success"

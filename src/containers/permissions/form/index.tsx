@@ -33,6 +33,7 @@ const RoleFormContainer = ({ type }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const router = useRouter();
   const t = useTranslations('permissions');
+  const tMenu = useTranslations('menu');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
 
@@ -97,8 +98,15 @@ const RoleFormContainer = ({ type }: Props) => {
             : tCommon('actions.update', { field: t('title') })
         }
         items={[
+          { label: tMenu('tools'), href: '/permissions' },
           { label: t('list'), href: '/permissions' },
-          { label: t('title'), href: '#' }
+          {
+            label:
+              type === FormType.CREATE
+                ? tCommon('actions.create', { field: t('title') })
+                : tCommon('actions.update', { field: t('title') }),
+            href: '#'
+          }
         ]}
       />
 

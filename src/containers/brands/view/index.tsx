@@ -24,6 +24,7 @@ const BrandViewContainer = ({ brand }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('brands');
+  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
 
   async function onDeleteConfirm() {
@@ -73,8 +74,12 @@ const BrandViewContainer = ({ brand }: Props) => {
       <Breadcrumb
         title={tCommon('actions.viewField', { field: t('title') })}
         items={[
+          { label: tMenu('productManagement'), href: '/brands' },
           { label: t('list'), href: '/brands' },
-          { label: t('title'), href: '#' }
+          {
+            label: brand?.name || '',
+            href: '#'
+          }
         ]}
       />
 

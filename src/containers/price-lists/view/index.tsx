@@ -13,7 +13,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import AddProductDialog from '@/components/pages/price-lists/add-product-dialog';
-import PriceListProducts from '@/components/pages/price-lists/price-list-products';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import { ViewList } from '@/components/shared/view-list';
 import { priceListDeleteAction } from '@/app/(protected)/(sidebar)/price-lists/actions';
@@ -99,8 +98,11 @@ const ViewContainer = ({ priceList, products, priceListProducts }: Props) => {
       <Breadcrumb
         title={tCommon('actions.viewField', { field: t('title') })}
         items={[
-          { label: t('list'), href: '/roles' },
-          { label: t('title'), href: '#' }
+          { label: t('list'), href: '/price-lists' },
+          {
+            label: priceList.name || '',
+            href: '#'
+          }
         ]}
       />
 

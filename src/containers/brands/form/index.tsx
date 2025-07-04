@@ -46,6 +46,7 @@ const BrandFormContainer = ({ type, brand }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('brands');
+  const tMenu = useTranslations('menu');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
 
@@ -146,8 +147,15 @@ const BrandFormContainer = ({ type, brand }: Props) => {
             : tCommon('actions.update', { field: t('title') })
         }
         items={[
+          { label: tMenu('catalogAndBrandManagement'), href: '/brands' },
           { label: t('list'), href: '/brands' },
-          { label: t('title'), href: '#' }
+          {
+            label:
+              type === FormType.CREATE
+                ? tCommon('actions.create', { field: t('title') })
+                : brand?.name || '',
+            href: '#'
+          }
         ]}
       />
 

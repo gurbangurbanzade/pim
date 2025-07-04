@@ -220,7 +220,13 @@ const FormContainer = ({ type, media }: Props) => {
         }
         items={[
           { label: t('list'), href: '/medias' },
-          { label: t('title'), href: '#' }
+          {
+            label:
+              type === FormType.CREATE
+                ? tCommon('actions.create', { field: t('title') })
+                : tCommon('actions.update', { field: t('title') }),
+            href: '#'
+          }
         ]}
       />
       <Card>

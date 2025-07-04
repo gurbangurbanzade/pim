@@ -245,7 +245,7 @@
   },
   "users": {
     "title": "Kullanıcı",
-    "list": "Kullanıcı Listesi",
+    "list": "Kullanıcılar",
     "username": "Kullanıcı Adı",
     "nameSurname": "Adı Soyadı",
     "email": "E-posta",
@@ -268,8 +268,8 @@
     "createdAt": "Oluşturulma Tarihi"
   },
   "language-settings": {
-    "title": "Dil Ayarları",
-    "list": "Dil Listesi",
+    "title": "Dil",
+    "list": "Dil Ayarları",
     "name": "Ad",
     "status": "Statü",
     "isDefault": "Varsayılan",

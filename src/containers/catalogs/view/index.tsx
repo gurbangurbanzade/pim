@@ -28,6 +28,7 @@ const ViewContainer = ({ catalog, products }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('catalogs');
+  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selectedProducts, setSelectedProducts] = useState<any[]>([]);
@@ -111,8 +112,12 @@ const ViewContainer = ({ catalog, products }: Props) => {
       <Breadcrumb
         title={tCommon('actions.viewField', { field: t('title') })}
         items={[
-          { label: t('list'), href: '/roles' },
-          { label: t('title'), href: '#' }
+          { label: tMenu('productManagement'), href: '/catalogs' },
+          { label: t('list'), href: '/catalogs' },
+          {
+            label: catalog?.name || '',
+            href: '#'
+          }
         ]}
       />
 

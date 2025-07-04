@@ -20,7 +20,7 @@ import { TFilter, TPagination } from '@/types/common.type';
 import { TRole } from '@/types/role.type';
 import { TUser } from '@/types/user.type';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Table,
@@ -48,6 +48,7 @@ type TProps = {
 const ListContainer = ({ users, roles }: TProps) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('users');
+  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -239,7 +240,10 @@ const ListContainer = ({ users, roles }: TProps) => {
       <div className="flex justify-between">
         <Breadcrumb
           title={t('list')}
-          items={[{ label: t('list'), href: '#' }]}
+          items={[
+            { label: tMenu('userManagement'), href: '#' },
+            { label: t('list'), href: '#' }
+          ]}
         />
         <Button
           variant="success"
@@ -250,9 +254,11 @@ const ListContainer = ({ users, roles }: TProps) => {
           })}
         </Button>
       </div>
-      <UsersFilter roles={roles} />
 
-      <Card className="pt-6">
+      <Card>
+        <CardHeader>
+          <UsersFilter roles={roles} />
+        </CardHeader>
         <CardContent>
           <div className="rounded-md border">
             <Table>

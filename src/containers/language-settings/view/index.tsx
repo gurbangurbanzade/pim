@@ -29,6 +29,7 @@ const ViewContainer = ({ languageSettings }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('language-settings');
+  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
 
   // async function onDeleteConfirm() {
@@ -90,8 +91,12 @@ const ViewContainer = ({ languageSettings }: Props) => {
       <Breadcrumb
         title={tCommon('actions.viewField', { field: t('title') })}
         items={[
+          { label: tMenu('settings'), href: '/language-settings' },
           { label: t('list'), href: '/language-settings' },
-          { label: t('title'), href: '#' }
+          {
+            label: languageSettings?.name || '',
+            href: '#'
+          }
         ]}
       />
 

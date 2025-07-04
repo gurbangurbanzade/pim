@@ -163,7 +163,13 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
         }
         items={[
           { label: t('list'), href: '/price-lists' },
-          { label: t('title'), href: '#' }
+          {
+            label:
+              type === FormType.CREATE
+                ? tCommon('actions.create', { field: t('title') })
+                : priceList?.name || '',
+            href: '#'
+          }
         ]}
       />
 
