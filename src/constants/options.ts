@@ -1,5 +1,3 @@
-import { getTranslations } from 'next-intl/server';
-
 export const STATUS_OPTIONS = [
   { value: 'active', labelKey: 'statusOptions.active' },
   { value: 'inactive', labelKey: 'statusOptions.inactive' },

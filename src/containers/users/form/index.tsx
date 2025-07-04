@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z } from 'zod';
 
-import { getOptions } from '@/constants/statusOptions';
+import { getOptions } from '@/constants/options';
 import { FormType } from '@/types/enums/common';
 import { TRole } from '@/types/role.type';
 import { TUser } from '@/types/user.type';

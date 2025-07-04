@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
-import { getOptions } from '@/constants/statusOptions';
+import { getOptions } from '@/constants/options';
 import { TCurrency } from '@/types/common.type';
 import { FormType } from '@/types/enums/common';
 import { TPriceList, TProduct, TProductFamily } from '@/types/product.type';

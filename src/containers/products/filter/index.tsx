@@ -6,7 +6,7 @@ import { FilterXIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 
-import { getOptions } from '@/constants/statusOptions';
+import { getOptions } from '@/constants/options';
 import { TProductFamily } from '@/types/product.type';
 import { useDebounce } from '@/hooks/use-debounce';
 import { useLanguage } from '@/hooks/use-language';

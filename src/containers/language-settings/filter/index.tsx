@@ -4,7 +4,7 @@ import { FilterXIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 
-import { getOptions } from '@/constants/statusOptions';
+import { getOptions } from '@/constants/options';
 import { TPrice } from '@/types/price.type';
 import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';

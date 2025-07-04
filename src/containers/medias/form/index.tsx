@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
-import { getOptions } from '@/constants/statusOptions';
+import { getOptions } from '@/constants/options';
 import { TAttribute } from '@/types/attribute.type';
 import { FormType } from '@/types/enums/common';
 import { TMedia } from '@/types/media.type';
