@@ -36,6 +36,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         />
         {clearable && value && (
           <button
+            type="button"
             className="absolute right-[9px] top-1/2 -translate-y-1/2 "
             onClick={() => {
               if (props.onChange) {
