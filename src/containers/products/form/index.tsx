@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
-import { getStatusOptions } from '@/constants/statusOptions';
+import { getOptions } from '@/constants/statusOptions';
 import { TCurrency } from '@/types/common.type';
 import { FormType } from '@/types/enums/common';
 import { TPriceList, TProduct, TProductFamily } from '@/types/product.type';
@@ -72,7 +72,7 @@ const FormContainer = ({
   const t = useTranslations('products');
   const tMenu = useTranslations('menu');
   const isUpdate = type === FormType.UPDATE;
-  const STATUS_OPTIONS = getStatusOptions(t, ['active', 'draft', 'archived']);
+  const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);
   const defaultBrandOptions =
     brands?.map(brand => ({
       value: brand.id || '',

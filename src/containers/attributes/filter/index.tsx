@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { toast } from 'react-toastify';
 
-import { getStatusOptions } from '@/constants/statusOptions';
+import { getOptions } from '@/constants/statusOptions';
 import { useDebounce } from '@/hooks/use-debounce';
 import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
@@ -28,7 +28,12 @@ const FilterContainer = () => {
   const searchParams = useSearchParams();
   const { locale } = useLanguage();
   const router = useRouter();
-  const STATUS_OPTIONS = getStatusOptions(t, ['active', 'draft', 'archived']);
+  const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);
+  const ATTRIBUTE_TYPE_OPTIONS = getOptions(
+    t,
+    ['text', 'number', 'boolean', 'image', 'file', 'date', 'select'],
+    'ATTRIBUTE_TYPE'
+  );
 
   const form = useForm({
     defaultValues: {
@@ -104,16 +109,6 @@ const FilterContainer = () => {
       label: item.name?.find((n: any) => n.locale === locale)?.value || ''
     }));
   };
-
-  const ATTRIBUTE_TYPE_OPTIONS = [
-    { value: 'text', label: t('typeOptions.text') },
-    { value: 'number', label: t('typeOptions.number') },
-    { value: 'boolean', label: t('typeOptions.boolean') },
-    { value: 'image', label: t('typeOptions.image') },
-    { value: 'file', label: t('typeOptions.file') },
-    { value: 'date', label: t('typeOptions.date') },
-    { value: 'select', label: t('typeOptions.select') }
-  ];
 
   return (
     <FormProvider {...form}>

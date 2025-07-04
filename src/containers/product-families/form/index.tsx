@@ -9,7 +9,7 @@ import { useFieldArray, useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
-import { getStatusOptions } from '@/constants/statusOptions';
+import { getOptions } from '@/constants/statusOptions';
 import { TAttribute } from '@/types/attribute.type';
 import { FormType } from '@/types/enums/common';
 import { TProductFamily } from '@/types/product.type';
@@ -61,7 +61,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
       value: group.id || '',
       label: group.name?.find(n => n.locale === locale)?.value || ''
     })) || [];
-  const STATUS_OPTIONS = getStatusOptions(t, ['active', 'draft', 'archived']);
+  const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);
 
   const nameShape: ZodRawShape = {};
   settingsLocales.forEach(lang => {

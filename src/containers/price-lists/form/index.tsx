@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z } from 'zod';
 
-import { getStatusOptions } from '@/constants/statusOptions';
+import { getOptions } from '@/constants/statusOptions';
 import { FormType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
 import { Button } from '@/components/ui/button';
@@ -50,7 +50,7 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
   const t = useTranslations('priceLists');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
-  const STATUS_OPTIONS = getStatusOptions(t, ['active', 'inactive']);
+  const STATUS_OPTIONS = getOptions(t, ['active', 'inactive']);
 
   const FormSchema = z.object({
     name: z.string().min(1, {

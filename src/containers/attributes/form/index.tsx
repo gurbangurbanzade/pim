@@ -9,7 +9,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
-import { getStatusOptions } from '@/constants/statusOptions';
+import { getOptions } from '@/constants/statusOptions';
 import {
   TAttribute,
   TAttributeGroup,
@@ -86,22 +86,17 @@ const FormContainer = ({
     }))
   );
   const [newValue, setNewValue] = useState('');
-  const STATUS_OPTIONS = getStatusOptions(t, ['active', 'draft', 'archived']);
+  const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);
+  const ATTRIBUTE_TYPE_OPTIONS = getOptions(
+    t,
+    ['text', 'number', 'boolean', 'image', 'file', 'date', 'select'],
+    'ATTRIBUTE_TYPE'
+  );
   const defaultAttributeGroupOptions =
     attributeGroups?.map(group => ({
       value: group.id || '',
       label: group.name?.find(n => n.locale === locale)?.value || ''
     })) || [];
-
-  const ATTRIBUTE_TYPE_OPTIONS = [
-    { value: 'text', label: t('typeOptions.text') },
-    { value: 'number', label: t('typeOptions.number') },
-    { value: 'boolean', label: t('typeOptions.boolean') },
-    { value: 'image', label: t('typeOptions.image') },
-    { value: 'file', label: t('typeOptions.file') },
-    { value: 'date', label: t('typeOptions.date') },
-    { value: 'select', label: t('typeOptions.select') }
-  ];
 
   const nameShape: ZodRawShape = {};
   settingsLocales.forEach(lang => {

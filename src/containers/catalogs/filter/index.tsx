@@ -6,7 +6,7 @@ import { FilterXIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 
-import { getStatusOptions } from '@/constants/statusOptions';
+import { getOptions } from '@/constants/statusOptions';
 import { TPrice } from '@/types/price.type';
 import { useDebounce } from '@/hooks/use-debounce';
 import { Button } from '@/components/ui/button';
@@ -28,7 +28,7 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
   const t = useTranslations('catalogs');
   const searchParams = useSearchParams();
   const router = useRouter();
-  const STATUS_OPTIONS = getStatusOptions(t, ['active', 'inactive']);
+  const STATUS_OPTIONS = getOptions(t, ['active', 'inactive']);
 
   const form = useForm({
     defaultValues: {
