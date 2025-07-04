@@ -363,7 +363,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                       {settingsLocales.find(l => l.code === activeLocale)
                         ?.isDefault && ' *'}
                     </FormLabel>
-                    <FormControl className="">
+                    <FormControl>
                       <Input
                         placeholder={tCommon('placeholders.enter', {
                           field: t('name')
