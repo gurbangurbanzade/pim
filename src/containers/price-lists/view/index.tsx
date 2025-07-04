@@ -25,6 +25,7 @@ type Props = {
 };
 
 const ViewContainer = ({ priceList, products, priceListProducts }: Props) => {
+
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
