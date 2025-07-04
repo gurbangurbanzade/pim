@@ -155,8 +155,6 @@ export async function attributeValueUpdateAction(
     value: { value: string; locale: string }[];
   }
 ) {
-
-
   try {
     const resp = await attributeValuesApi.update(id, {
       ...data,

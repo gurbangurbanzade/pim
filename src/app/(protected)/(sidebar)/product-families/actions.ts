@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 
 import { TProductFamily } from '@/types/product.type';
-import { productFamiliesApi, productsApi } from '@/services/api';
+import { productFamiliesApi } from '@/services/api';
 
 export async function productFamilyCreateAction(
   data: Omit<TProductFamily, 'id'>
