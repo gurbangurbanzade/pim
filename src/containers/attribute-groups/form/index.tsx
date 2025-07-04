@@ -82,8 +82,6 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
   const isUpdate = type === FormType.UPDATE;
   const [searchTerm, setSearchTerm] = useState('');
 
-  // useMemo ile filtreleme:
-
   const STATUS_OPTIONS = [
     { value: 'active', label: t('statusOptions.active') },
     { value: 'draft', label: t('statusOptions.draft') },
