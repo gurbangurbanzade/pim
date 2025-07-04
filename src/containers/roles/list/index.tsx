@@ -46,6 +46,7 @@ type TProps = {
 const ListContainer = ({ roles }: TProps) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('roles');
+  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
   const [, startTransition] = useTransition();
   const router = useRouter();
@@ -217,7 +218,10 @@ const ListContainer = ({ roles }: TProps) => {
       <div className="flex justify-between">
         <Breadcrumb
           title={t('list')}
-          items={[{ label: t('list'), href: '#' }]}
+          items={[
+            { label: tMenu('userManagement'), href: '#' },
+            { label: t('list'), href: '#' }
+          ]}
         />
         <Button
           variant="success"
@@ -228,9 +232,11 @@ const ListContainer = ({ roles }: TProps) => {
           })}
         </Button>
       </div>
-      <RolesFilter />
 
-      <Card className="pt-6">
+      <Card>
+        <CardHeader>
+          <RolesFilter />
+        </CardHeader>
         <CardContent>
           <div className="rounded-md border">
             <Table>

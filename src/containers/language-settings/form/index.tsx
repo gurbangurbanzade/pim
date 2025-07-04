@@ -47,6 +47,7 @@ const FormContainer = ({ type, languageSettings }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('language-settings');
+  const tMenu = useTranslations('menu');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
 
@@ -163,8 +164,15 @@ const FormContainer = ({ type, languageSettings }: Props) => {
             : tCommon('actions.update', { field: t('title') })
         }
         items={[
+          { label: tMenu('settings'), href: '/language-settings' },
           { label: t('list'), href: '/language-settings' },
-          { label: t('title'), href: '#' }
+          {
+            label:
+              type === FormType.CREATE
+                ? tCommon('actions.create', { field: t('title') })
+                : languageSettings?.name || '',
+            href: '#'
+          }
         ]}
       />
 

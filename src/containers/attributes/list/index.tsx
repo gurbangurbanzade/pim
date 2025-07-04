@@ -56,6 +56,7 @@ const ListContainer = ({ data }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const tUi = useTranslations('ui');
   const t = useTranslations('attributes');
+  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -252,7 +253,10 @@ const ListContainer = ({ data }: Props) => {
       <div className="flex justify-between">
         <Breadcrumb
           title={t('list')}
-          items={[{ label: t('list'), href: '#' }]}
+          items={[
+            { label: tMenu('productManagement'), href: '#' },
+            { label: t('list'), href: '#' }
+          ]}
         />
         <Button
           variant="success"
@@ -263,8 +267,11 @@ const ListContainer = ({ data }: Props) => {
           })}
         </Button>
       </div>
-      <FilterContainer />
-      <Card className="pt-6">
+
+      <Card>
+        <CardHeader>
+          <FilterContainer />
+        </CardHeader>
         <CardContent>
           <div className="rounded-md border">
             <Table>

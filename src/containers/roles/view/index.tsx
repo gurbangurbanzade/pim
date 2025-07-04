@@ -12,7 +12,6 @@ import { TRole } from '@/types/role.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
-import { FormLabel } from '@/components/ui/form';
 import CheckboxField from '@/components/customs/checkbox-field';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import { ViewList } from '@/components/shared/view-list';
@@ -32,6 +31,7 @@ const ViewContainer = ({ role, permissions, rolePermissions }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('roles');
+  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
 
   async function onDeleteConfirm() {
@@ -85,8 +85,12 @@ const ViewContainer = ({ role, permissions, rolePermissions }: Props) => {
       <Breadcrumb
         title={tCommon('actions.viewField', { field: t('title') })}
         items={[
+          { label: tMenu('productManagement'), href: '/roles' },
           { label: t('list'), href: '/roles' },
-          { label: t('title'), href: '#' }
+          {
+            label: role.name || '',
+            href: '#'
+          }
         ]}
       />
 

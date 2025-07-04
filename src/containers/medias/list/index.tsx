@@ -179,7 +179,7 @@ const ListContainer = ({ data }: Props) => {
           items={[{ label: t('list'), href: '#' }]}
         />
         <Button
-          variant="default"
+          variant="success"
           className="w-fit"
           onClick={() => router.push('/medias/create')}>
           {tCommon('actions.create', {

@@ -1,21 +1,14 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FilterXIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useForm } from 'react-hook-form';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 
-import { TPrice } from '@/types/price.type';
 import { TRole } from '@/types/role.type';
-import { useLanguage } from '@/hooks/use-language';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger
-} from '@/components/ui/accordion';
+import { useDebounce } from '@/hooks/use-debounce';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Form, FormControl, FormField, FormItem } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -24,17 +17,17 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
-import AutocompleteSelect from '@/components/customs/autocomplete-select';
-import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
 
 type TProps = {
   roles: TRole[];
 };
+
 const UsersFilter = ({ roles }: TProps) => {
   const tCommon = useTranslations('common');
   const t = useTranslations('users');
   const searchParams = useSearchParams();
   const router = useRouter();
+
   const form = useForm({
     defaultValues: {
       username: searchParams.get('username') || '',
@@ -45,151 +38,141 @@ const UsersFilter = ({ roles }: TProps) => {
     }
   });
 
-  function onSubmit(data: any) {
-    const params = new URLSearchParams();
+  const { control, register, setValue, reset } = form;
 
-    ['username', 'firstName', 'lastName', 'email', 'roleId'].forEach(param => {
-      if (data[param]) {
-        params.append(param, data[param]);
-      }
+  const username = useWatch({ control, name: 'username' });
+  const firstName = useWatch({ control, name: 'firstName' });
+  const lastName = useWatch({ control, name: 'lastName' });
+  const email = useWatch({ control, name: 'email' });
+  const roleId = useWatch({ control, name: 'roleId' });
+
+  const debouncedUsername = useDebounce(username, 300);
+  const debouncedFirstName = useDebounce(firstName, 300);
+  const debouncedLastName = useDebounce(lastName, 300);
+  const debouncedEmail = useDebounce(email, 300);
+
+  const updateQuery = (key: string, value?: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (value && value !== '') {
+      params.set(key, value);
+    } else {
+      params.delete(key);
+    }
+    router.replace(`/users?${params.toString()}`);
+  };
+
+  useEffect(() => {
+    if (debouncedUsername && debouncedUsername.length >= 3) {
+      updateQuery('username', debouncedUsername);
+    } else if (!debouncedUsername) {
+      updateQuery('username', '');
+    }
+  }, [debouncedUsername]);
+
+  useEffect(() => {
+    if (debouncedFirstName && debouncedFirstName.length >= 3) {
+      updateQuery('firstName', debouncedFirstName);
+    } else if (!debouncedFirstName) {
+      updateQuery('firstName', '');
+    }
+  }, [debouncedFirstName]);
+
+  useEffect(() => {
+    if (debouncedLastName && debouncedLastName.length >= 3) {
+      updateQuery('lastName', debouncedLastName);
+    } else if (!debouncedLastName) {
+      updateQuery('lastName', '');
+    }
+  }, [debouncedLastName]);
+
+  useEffect(() => {
+    if (debouncedEmail && debouncedEmail.length >= 3) {
+      updateQuery('email', debouncedEmail);
+    } else if (!debouncedEmail) {
+      updateQuery('email', '');
+    }
+  }, [debouncedEmail]);
+
+  useEffect(() => {
+    updateQuery('roleId', roleId);
+  }, [roleId]);
+
+  const handleReset = () => {
+    reset({
+      username: '',
+      firstName: '',
+      lastName: '',
+      email: '',
+      roleId: ''
     });
-
-    router.push(`/users?${params.toString()}`);
-  }
-
-  function handleReset() {
-    form.reset();
-    router.push('/users');
-  }
+    router.replace('/users');
+  };
 
   return (
-    <Card className="mb-4">
-      <Accordion type="single" collapsible className="w-full">
-        <AccordionItem value="item-1">
-          <AccordionTrigger className="px-6 !no-underline">
-            {tCommon('filter')}
-          </AccordionTrigger>
-          <AccordionContent>
-            <CardContent className="grid grid-cols-[1fr,164px] gap-x-6 items-end py-4">
-              <Form {...form}>
-                <form
-                  id="filter-form"
-                  onSubmit={form.handleSubmit(onSubmit)}
-                  className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-                  <FormField
-                    control={form.control}
-                    name="username"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Input
-                            placeholder={tCommon('placeholders.enter', {
-                              field: t('username')
-                            })}
-                            {...field}
-                          />
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="firstName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Input
-                            placeholder={tCommon('placeholders.enter', {
-                              field: t('first_name')
-                            })}
-                            {...field}
-                          />
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="lastName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Input
-                            placeholder={tCommon('placeholders.enter', {
-                              field: t('last_name')
-                            })}
-                            {...field}
-                          />
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormControl>
-                          <Input
-                            placeholder={tCommon('placeholders.enter', {
-                              field: t('email')
-                            })}
-                            {...field}
-                          />
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
+    <FormProvider {...form}>
+      <div className="grid grid-cols-[1fr,auto] gap-x-6 items-end">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+          {/* Username */}
+          <Input
+            placeholder={tCommon('placeholders.enter', {
+              field: t('username')
+            })}
+            {...register('username')}
+          />
 
-                  <FormField
-                    control={form.control}
-                    name="roleId"
-                    render={({ field }) => (
-                      <FormItem>
-                        <Select
-                          onValueChange={field.onChange}
-                          defaultValue={`${field.value}`}>
-                          <FormControl>
-                            <SelectTrigger>
-                              <SelectValue
-                                placeholder={tCommon('placeholders.select', {
-                                  field: t('role')
-                                })}
-                              />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            {roles.map(option => (
-                              <SelectItem
-                                key={option.id}
-                                value={`${option.id}`}>
-                                {option.name}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </FormItem>
-                    )}
-                  />
-                </form>
-              </Form>
-              <div className="flex gap-2 items-center">
-                <Button variant="primary" form="filter-form" type="submit">
-                  {tCommon('actions.filter')}
-                </Button>
-                <Button
-                  type="button"
-                  disabled={searchParams.size < 1}
-                  variant="outline"
-                  onClick={handleReset}>
-                  <FilterXIcon className="!w-5 !h-5" />
-                </Button>
-              </div>
-            </CardContent>
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
-    </Card>
+          {/* First Name */}
+          <Input
+            placeholder={tCommon('placeholders.enter', {
+              field: t('first_name')
+            })}
+            {...register('firstName')}
+          />
+
+          {/* Last Name */}
+          <Input
+            placeholder={tCommon('placeholders.enter', {
+              field: t('last_name')
+            })}
+            {...register('lastName')}
+          />
+
+          {/* Email */}
+          <Input
+            placeholder={tCommon('placeholders.enter', {
+              field: t('email')
+            })}
+            {...register('email')}
+          />
+
+          {/* Role */}
+          <Select value={roleId} onValueChange={val => setValue('roleId', val)}>
+            <SelectTrigger>
+              <SelectValue
+                placeholder={tCommon('placeholders.select', {
+                  field: t('role')
+                })}
+              />
+            </SelectTrigger>
+            <SelectContent>
+              {roles.map(role => (
+                <SelectItem key={role.id} value={`${role.id}`}>
+                  {role.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Reset Button */}
+        <Button
+          type="button"
+          disabled={searchParams.size < 1}
+          variant="outline"
+          onClick={handleReset}>
+          <FilterXIcon className="!w-5 !h-5" />
+        </Button>
+      </div>
+    </FormProvider>
   );
 };
 

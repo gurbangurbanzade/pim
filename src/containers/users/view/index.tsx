@@ -24,6 +24,7 @@ const ViewContainer = ({ user }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('users');
+  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
 
   async function onDeleteConfirm() {
@@ -97,8 +98,12 @@ const ViewContainer = ({ user }: Props) => {
       <Breadcrumb
         title={tCommon('actions.viewField', { field: t('title') })}
         items={[
+          { label: tMenu('userManagement'), href: '/users' },
           { label: t('list'), href: '/users' },
-          { label: t('title'), href: '#' }
+          {
+            label: `${user?.firstName} ${user?.lastName}`,
+            href: '#'
+          }
         ]}
       />
 

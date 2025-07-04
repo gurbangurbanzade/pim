@@ -51,6 +51,7 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
 
   const router = useRouter();
   const t = useTranslations('catalogs');
+  const tMenu = useTranslations('menu');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
 
@@ -170,8 +171,15 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
             : tCommon('actions.update', { field: t('title') })
         }
         items={[
+          { label: tMenu('catalogAndBrandManagement'), href: '/catalogs' },
           { label: t('list'), href: '/catalogs' },
-          { label: t('title'), href: '#' }
+          {
+            label:
+              type === FormType.CREATE
+                ? tCommon('actions.create', { field: t('title') })
+                : catalog?.name || '',
+            href: '#'
+          }
         ]}
       />
 

@@ -30,7 +30,7 @@ const FilterContainer = () => {
     }
   });
 
-  const { control, reset } = form;
+  const { control, reset, register, setValue } = form;
 
   const name = useWatch({ control, name: 'name' });
   const status = useWatch({ control, name: 'status' });
@@ -79,13 +79,11 @@ const FilterContainer = () => {
           {/* Name */}
           <Input
             placeholder={tCommon('placeholders.searchInTable')}
-            {...form.register('name')}
+            {...register('name')}
           />
 
           {/* Status */}
-          <Select
-            value={status}
-            onValueChange={val => form.setValue('status', val)}>
+          <Select value={status} onValueChange={val => setValue('status', val)}>
             <SelectTrigger>
               <SelectValue
                 placeholder={tCommon('placeholders.select', {
