@@ -442,7 +442,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                   />
                   {attributeValues.length > 0 && (
                     <div className="rounded-md border mt-5 md:col-span-2">
-                      <Table>
+                      <Table aria-label={tCommon('labels.attributesTable')}>
                         <TableHeader className="bg-white">
                           <TableRow className="hover:bg-transparent">
                             <TableHead></TableHead>
