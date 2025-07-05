@@ -543,7 +543,7 @@ const FormContainer = ({
                 control={form.control}
                 name="attributeGroupIds"
                 render={({ field }) => (
-                  <FormItem className="">
+                  <FormItem>
                     <AutocompleteSelect
                       multi
                       label={`${t('group')} *`}
@@ -558,7 +558,7 @@ const FormContainer = ({
                   </FormItem>
                 )}
               />
-              {/* <div></div> */}
+
               {form.watch('attributeType') === 'select' && (
                 <div className=" space-y-2">
                   <FormLabel>{t('attributeValues')}</FormLabel>
