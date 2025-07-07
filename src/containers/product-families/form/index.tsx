@@ -38,6 +38,7 @@ import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import SearchIcon from '@/components/icons/search-icon';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageFlag from '@/components/shared/language-flag';
+import StatusBadge from '@/components/shared/status-badge';
 import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
 import {
   productFamilyCreateAction,
@@ -376,7 +377,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                 )}
               />
 
-              <div>
+              <div className="col-span-2">
                 <FormField
                   control={form.control}
                   name="attributeGroupsRaw"
@@ -416,7 +417,14 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                       <TableHeader className="bg-white">
                         <TableRow className="hover:bg-transparent">
                           <TableHead className="w-[240px]">
-                            {tAGroup('name')}
+                            {tAGroup('title')} {tAGroup('name')}
+                            {isUpdate &&
+                              settingsLocales &&
+                              activeLocale &&
+                              ` (${settingsLocales.find(l => l.code === activeLocale)?.name})`}
+                          </TableHead>
+                          <TableHead className="w-[240px]">
+                            {tAGroup('status')}
                           </TableHead>
 
                           <TableHead className="pr-5">
@@ -443,11 +451,24 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                             matched?.name?.find(n => n.locale === activeLocale)
                               ?.value || '-';
 
+                          const status = matched?.status;
+                          console.log('matched', matched);
+
                           return (
                             <TableRow
                               key={index}
                               className={'align-middle !bg-white'}>
-                              <TableCell>{name}</TableCell>
+                              <TableCell className="w-2/5">{name}</TableCell>
+                              <TableCell>
+                                {status ? (
+                                  <StatusBadge
+                                    status={status}
+                                    label={t(`statusOptions.${status}`)}
+                                  />
+                                ) : (
+                                  '-'
+                                )}
+                              </TableCell>
                               <TableCell className="text-end pr-5">
                                 <Button
                                   type="button"
