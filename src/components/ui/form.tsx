@@ -96,6 +96,7 @@ const FormLabel = React.forwardRef<
     <Label
       ref={ref}
       className={cn(
+        'text-[12px] font-[700]',
         // error && 'text-destructive'
         className
       )}
@@ -161,7 +162,7 @@ const FormMessage = React.forwardRef<
     <p
       ref={ref}
       id={formMessageId}
-      className={cn('text-[0.8rem] font-medium text-destructive', className)}
+      className={cn('text-[10px] font-[500] text-destructive', className)}
       {...props}>
       {body}
     </p>

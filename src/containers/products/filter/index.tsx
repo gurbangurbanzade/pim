@@ -6,6 +6,7 @@ import { FilterXIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 
+import { getOptions } from '@/constants/options';
 import { TProductFamily } from '@/types/product.type';
 import { useDebounce } from '@/hooks/use-debounce';
 import { useLanguage } from '@/hooks/use-language';
@@ -25,7 +26,7 @@ const FilterContainer = ({ productFamilies }: Props) => {
   const { locale } = useLanguage();
   const router = useRouter();
   const searchParams = useSearchParams();
-
+  const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);
   const form = useForm({
     defaultValues: {
       q: searchParams.get('q') || '',
@@ -92,12 +93,6 @@ const FilterContainer = ({ productFamilies }: Props) => {
       label: item.name?.find((n: any) => n.locale === locale)?.value || ''
     }));
   };
-
-  const STATUS_OPTIONS = [
-    { value: 'active', label: t('statusOptions.active') },
-    { value: 'draft', label: t('statusOptions.draft') },
-    { value: 'archived', label: t('statusOptions.archived') }
-  ];
 
   return (
     <FormProvider {...form}>
