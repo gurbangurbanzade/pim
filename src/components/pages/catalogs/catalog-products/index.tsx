@@ -88,7 +88,8 @@ const CatalogProducts = ({ catalog }: Props) => {
     },
     {
       accessorKey: '',
-      header: tCommon('actions.title'),
+      header: '',
+      id: 'actions',
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
           <Link

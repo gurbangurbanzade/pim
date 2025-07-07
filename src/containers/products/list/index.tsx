@@ -85,7 +85,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
       cell: ({ row }) => {
         const image = row.original.image;
         return (
-          <div className="p-1 border border-[#E5E5E5] w-fit rounded-[3px]">
+          <div className="w-8 h-8 p-1 border border-[#E5E5E5] flex items-center justify-center rounded-[3px]">
             <img
               src={image || '/images/icons/image-placeholder.svg'}
               alt={
@@ -96,7 +96,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
                 e.currentTarget.onerror = null;
                 e.currentTarget.src = '/images/icons/image-placeholder.svg';
               }}
-              className="w-6 h-6 object-contain"
+              className="w-[18px] h-[18px] object-contain"
             />
           </div>
         );
@@ -134,7 +134,8 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
     },
     {
       accessorKey: '',
-      header: tCommon('actions.title'),
+      header: '',
+      id: 'actions',
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
           <Button
@@ -305,7 +306,9 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
               {table.getHeaderGroups().map(headerGroup => (
                 <TableRow key={headerGroup.id}>
                   {headerGroup.headers.map(header => (
-                    <TableHead className="whitespace-nowrap" key={header.id}>
+                    <TableHead
+                      className="whitespace-nowrap last:text-center"
+                      key={header.id}>
                       {header.isPlaceholder
                         ? null
                         : flexRender(
@@ -324,7 +327,9 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
                     key={row.id}
                     data-state={row.getIsSelected() && 'selected'}>
                     {row.getVisibleCells().map(cell => (
-                      <TableCell key={cell.id}>
+                      <TableCell
+                        key={cell.id}
+                        className="last:flex last:justify-end last:pr-5">
                         {flexRender(
                           cell.column.columnDef.cell,
                           cell.getContext()
@@ -345,7 +350,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
             </TableBody>
           </Table>
           <div className="flex items-center justify-between space-x-2 py-5">
-            <div className="text-sm font-medium text-[#8799AD]">
+            <div className="text-xs font-medium text-[#8799AD]">
               {data?.pagination?.total > 0 ? (
                 <>
                   {tUi('pagination.summary', {

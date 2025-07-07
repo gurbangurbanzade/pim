@@ -17,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
+import SearchIcon from '@/components/icons/search-icon';
 
 type TProps = {
   priceLists: TPrice[];
@@ -46,6 +47,7 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
 
   const updateQuery = (key: string, value?: string) => {
     const params = new URLSearchParams(searchParams.toString());
+    params.delete('page');
     if (value && value !== '') {
       params.set(key, value);
     } else {
@@ -90,6 +92,7 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
         <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
           {/* Name */}
           <Input
+            leftIcon={<SearchIcon />}
             placeholder={tCommon('placeholders.enter', {
               field: t('name')
             })}

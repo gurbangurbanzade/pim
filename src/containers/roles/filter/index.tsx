@@ -9,6 +9,7 @@ import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useDebounce } from '@/hooks/use-debounce';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import SearchIcon from '@/components/icons/search-icon';
 
 const RolesFilter = () => {
   const tCommon = useTranslations('common');
@@ -28,6 +29,7 @@ const RolesFilter = () => {
 
   const updateQuery = (key: string, value?: string) => {
     const params = new URLSearchParams(searchParams.toString());
+    params.delete('page');
     if (value && value !== '') {
       params.set(key, value);
     } else {
@@ -54,6 +56,7 @@ const RolesFilter = () => {
       <div className="grid grid-cols-[1fr,auto] gap-x-6 items-end">
         <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
           <Input
+            leftIcon={<SearchIcon />}
             placeholder={tCommon('placeholders.enter', {
               field: t('name')
             })}

@@ -16,7 +16,6 @@ import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { Checkbox } from '@/components/ui/checkbox';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Form,
@@ -162,7 +161,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
         name: nameArray,
         attributeGroups: data.attributeGroups
       };
-      const isUpdate = type === FormType.UPDATE;
+
       const resultPromise = isUpdate
         ? productFamilyUpdateAction(productFamily?.id || 0, payload)
         : productFamilyCreateAction(payload);
@@ -276,7 +275,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
           <Button variant="outline" onClick={router.back}>
             {tCommon('actions.back')}
           </Button>
-          {type === FormType.UPDATE && (
+          {isUpdate && (
             <Button
               variant="destructive"
               onClick={() => setIsDeleteConfirmOpen(true)}>
@@ -333,9 +332,11 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      {t('name')} (
-                      {settingsLocales.find(l => l.code === activeLocale)?.name}
-                      )
+                      {t('name')}
+                      {isUpdate &&
+                        settingsLocales &&
+                        activeLocale &&
+                        ` (${settingsLocales.find(l => l.code === activeLocale)?.name})`}
                       {settingsLocales.find(l => l.code === activeLocale)
                         ?.isDefault && ' *'}
                     </FormLabel>
@@ -418,7 +419,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                             {tAGroup('name')}
                           </TableHead>
 
-                          <TableHead>
+                          <TableHead className="pr-5">
                             <Input
                               clearable
                               leftIcon={<SearchIcon />}
@@ -447,7 +448,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                               key={index}
                               className={'align-middle !bg-white'}>
                               <TableCell>{name}</TableCell>
-                              <TableCell className="text-end pr-4">
+                              <TableCell className="text-end pr-5">
                                 <Button
                                   type="button"
                                   variant="destructive"

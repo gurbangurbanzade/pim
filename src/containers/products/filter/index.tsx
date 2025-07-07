@@ -11,13 +11,6 @@ import { useDebounce } from '@/hooks/use-debounce';
 import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from '@/components/ui/select';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import SearchIcon from '@/components/icons/search-icon';
 import { getProductFamiliesWithNameAction } from '@/app/(protected)/(sidebar)/products/actions';
@@ -51,6 +44,7 @@ const FilterContainer = ({ productFamilies }: Props) => {
 
   const updateURL = (key: string, value?: string) => {
     const params = new URLSearchParams(searchParams.toString());
+    params.delete('page');
     if (value && value !== '') {
       params.set(key, value);
     } else {

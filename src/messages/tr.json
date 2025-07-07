@@ -142,7 +142,7 @@
   "brands": {
     "title": "Marka",
     "list": "Markalar",
-    "name": "İsim",
+    "name": "Ad",
     "status": "Durum",
     "statusOptions": {
       "active": "Aktif",

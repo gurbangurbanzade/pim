@@ -19,6 +19,7 @@ import {
   SelectValue
 } from '@/components/ui/select';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
+import SearchIcon from '@/components/icons/search-icon';
 import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
 
 const FilterContainer = () => {
@@ -48,6 +49,7 @@ const FilterContainer = () => {
 
   const updateQuery = (key: string, value?: string) => {
     const params = new URLSearchParams(searchParams.toString());
+    params.delete('page');
     if (value && value !== '') {
       params.set(key, value);
     } else {
@@ -125,6 +127,7 @@ const FilterContainer = () => {
         <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
           {/* Name */}
           <Input
+            leftIcon={<SearchIcon />}
             placeholder={tCommon('placeholders.enter', {
               field: t('name')
             })}
