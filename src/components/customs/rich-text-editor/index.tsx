@@ -27,6 +27,24 @@ export default function CkEditorInner({
       setEditorClass(() => mod?.default || mod);
     });
   }, []);
+  useEffect(() => {
+    const style = document.createElement('style');
+    style.innerHTML = `
+      .ck-editor__editable {
+        font-size: 12px !important;
+        font-weight: 500 !important;
+      }
+      .ck-content * {
+        font-size: 12px !important;
+         font-weight: 500 !important;
+      }
+    `;
+    document.head.appendChild(style);
+
+    return () => {
+      document.head.removeChild(style);
+    };
+  }, []);
 
   if (!EditorClass) return null;
 
