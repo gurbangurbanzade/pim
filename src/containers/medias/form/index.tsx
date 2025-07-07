@@ -8,6 +8,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
+import { getOptions } from '@/constants/options';
 import { TAttribute } from '@/types/attribute.type';
 import { FormType } from '@/types/enums/common';
 import { TMedia } from '@/types/media.type';
@@ -57,22 +58,7 @@ const FormContainer = ({ type, media }: Props) => {
   const t = useTranslations('medias');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
-
-  const ATTRIBUTE_TYPE_OPTIONS = [
-    { value: 'text', label: t('typeOptions.text') },
-    { value: 'number', label: t('typeOptions.number') },
-    { value: 'boolean', label: t('typeOptions.boolean') },
-    { value: 'image', label: t('typeOptions.image') },
-    { value: 'file', label: t('typeOptions.file') },
-    { value: 'date', label: t('typeOptions.date') },
-    { value: 'select', label: t('typeOptions.select') }
-  ];
-
-  const STATUS_OPTIONS = [
-    { value: 'active', label: t('statusOptions.active') },
-    { value: 'draft', label: t('statusOptions.draft') },
-    { value: 'archived', label: t('statusOptions.archived') }
-  ];
+  const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);
 
   const nameShape: ZodRawShape = {};
   settingsLocales.forEach(lang => {

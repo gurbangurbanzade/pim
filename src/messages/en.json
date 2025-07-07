@@ -19,6 +19,11 @@
       "noOptions": "No results found",
       "loading": "Loading",
       "searchInTable": "Search in table"
+    },
+    "statusOptions": {
+      "active": "Active",
+      "draft": "Draft",
+      "archived": "Archived"
     }
   },
   "login-page": {

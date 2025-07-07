@@ -20,6 +20,11 @@
       "noOptions": "Keine Ergebnisse gefunden",
       "loading": "Lädt",
       "searchInTable": "In Tabelle suchen"
+    },
+    "statusOptions": {
+      "active": "Aktiv",
+      "draft": "Entwurf",
+      "archived": "Archiviert"
     }
   },
   "login-page": {
@@ -291,7 +296,5 @@
     "languageSettings": "Spracheinstellungen",
     "tools": "Werkzeuge",
     "permissions": "Berechtigungen"
-
-
   }
 }
