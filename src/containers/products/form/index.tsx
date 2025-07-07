@@ -431,7 +431,7 @@ const FormContainer = ({
                 control={form.control}
                 key={`${activeLocale}-name`}
                 name={`name.${activeLocale}` as const}
-                render={({ field }) => (
+                render={({ field, fieldState }) => (
                   <FormItem className="md:col-span-4">
                     <FormLabel>
                       {t('name')} (
@@ -447,6 +447,7 @@ const FormContainer = ({
                         })}
                         {...field}
                         value={field.value ?? ''}
+                        error={fieldState.invalid}
                       />
                     </FormControl>
                     <FormMessage />
@@ -548,7 +549,7 @@ const FormContainer = ({
                 control={form.control}
                 key={`${activeLocale}-description`}
                 name={`description.${activeLocale}` as const}
-                render={({ field }) => (
+                render={({ field, fieldState }) => (
                   <FormItem className="md:col-span-4">
                     <FormLabel>
                       {t('description')} (
@@ -562,6 +563,8 @@ const FormContainer = ({
                         value={field.value ?? ''}
                         onChange={field.onChange}
                         className="h-[400px]"
+                        error={fieldState.invalid}
+                        errorMessage={fieldState.error?.message}
                       />
                     </FormControl>
                     <FormMessage />

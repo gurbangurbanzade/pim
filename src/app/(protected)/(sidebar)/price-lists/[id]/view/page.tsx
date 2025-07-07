@@ -33,8 +33,10 @@ const ViewPage = async ({ params }: Props) => {
     productsApi.list(),
     pricesApi.list({
       priceListId: id
+      // include: true
     })
   ]);
+
 
   return (
     <ViewContainer
