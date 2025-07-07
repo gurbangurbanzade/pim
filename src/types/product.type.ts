@@ -50,7 +50,7 @@ export type TProductFamily = {
   }[];
   attributeGroups: {
     id: number;
-    isAttributeRequired: boolean;
+    isAttributeRequired?: boolean;
     alias?: string;
   }[];
 

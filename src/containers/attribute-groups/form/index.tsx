@@ -51,6 +51,7 @@ import {
 } from '@/components/ui/table';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import DragIcon from '@/components/icons/drag-icon';
+import SearchIcon from '@/components/icons/search-icon';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageFlag from '@/components/shared/language-flag';
 import StatusBadge from '@/components/shared/status-badge';
@@ -115,7 +116,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
         required: z.boolean()
       })
     ),
-    attributesRaw: z.any().optional()
+    attributesRaw: z.number().array()
   });
 
   const defaultNameValues = useMemo(
@@ -141,7 +142,8 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
         attributeGroup?.attributes?.map(attr => ({
           id: attr.id,
           required: attr.required
-        })) || []
+        })) || [],
+      attributesRaw: attributeGroup?.attributes?.map(attr => attr.id) || []
     }
   });
 
@@ -431,6 +433,10 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                               required: false
                             }));
                             form.setValue('attributes', formatted);
+                            form.setValue(
+                              'attributesRaw',
+                              selected as number[]
+                            );
                           }}
                         />
                         <FormMessage />
@@ -438,8 +444,8 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                     )}
                   />
                   {attributeValues.length > 0 && (
-                    <div className="rounded-md border mt-5 md:col-span-2">
-                      <Table aria-label={tCommon('labels.attributesTable')}>
+                    <div className="mt-5 md:col-span-2">
+                      <Table>
                         <TableHeader className="bg-white">
                           <TableRow className="hover:bg-transparent">
                             <TableHead></TableHead>
@@ -455,12 +461,14 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                             <TableHead>{tAttribute('status')}</TableHead>
                             <TableHead>
                               <Input
+                                clearable
+                                leftIcon={<SearchIcon />}
                                 placeholder={tCommon('placeholders.search', {
                                   field: tAttribute('title')
                                 })}
                                 value={searchTerm}
                                 onChange={e => setSearchTerm(e.target.value)}
-                                className="max-w-[200px] ml-auto"
+                                wrapperClassName="max-w-[200px] ml-auto font-medium"
                               />
                             </TableHead>
                           </TableRow>
@@ -568,6 +576,10 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                                                     form.setValue(
                                                       'attributes',
                                                       updated
+                                                    );
+                                                    form.setValue(
+                                                      'attributesRaw',
+                                                      updated.map(a => a.id)
                                                     );
                                                   }}>
                                                   <TrashIcon className="w-4 h-4 text-white" />
