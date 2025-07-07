@@ -3,9 +3,9 @@
 import React, { useEffect, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Trash2Icon } from 'lucide-react';
+import { TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useFieldArray, useForm } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
@@ -28,7 +28,16 @@ import {
   FormMessage
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
+} from '@/components/ui/table';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
+import SearchIcon from '@/components/icons/search-icon';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageFlag from '@/components/shared/language-flag';
 import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
@@ -49,6 +58,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [activeLocale, setActiveLocale] = useState<string | null>(null);
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
   const router = useRouter();
   const t = useTranslations('productFamilies');
   const tMenu = useTranslations('menu');
@@ -82,18 +92,15 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
         message: tValidation('required', { field: t('status') })
       })
     }),
-    attributeGroups: z
-      .array(
-        z.object({
-          id: z.number().min(1, {
-            message: tValidation('required', { field: tAGroup('title') })
-          }),
-          isAttributeRequired: z.boolean()
-        })
-      )
-      .min(1, {
-        message: tValidation('minOneRequired', { field: tAGroup('title') })
+    attributeGroups: z.array(
+      z.object({
+        id: z.number().min(1, {
+          message: tValidation('required', { field: tAGroup('title') })
+        }),
+        isAttributeRequired: z.boolean()
       })
+    ),
+    attributeGroupsRaw: z.number().array()
   });
 
   const defaultNameValues = useMemo(() => {
@@ -117,14 +124,23 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
             id: group.id || 0,
             isAttributeRequired: group.isAttributeRequired || false
           }))
-        : [{ id: 0, isAttributeRequired: false }]
+        : [],
+      attributeGroupsRaw:
+        productFamily?.attributeGroups?.map(group => group.id) || []
     }
   });
 
-  const { fields, append, remove } = useFieldArray({
-    control: form.control,
-    name: 'attributeGroups'
-  });
+  const attributeGroupValues = form.watch('attributeGroups') || [];
+
+  const filteredAttributeGroups = useMemo(() => {
+    const search = searchTerm.toLowerCase();
+    return attributeGroupValues?.filter(attrGObj => {
+      const matched = attributeGroups?.find(a => a.id === attrGObj.id);
+      const name =
+        matched?.name?.find(n => n.locale === activeLocale)?.value || '';
+      return name.toLowerCase().includes(search);
+    });
+  }, [searchTerm, attributeGroupValues, attributeGroups, activeLocale]);
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
@@ -148,18 +164,28 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
         : productFamilyCreateAction(payload);
 
       toast.promise(resultPromise, {
-        pending: tCommon('messages.creating', { field: t('title') })
+        pending: isUpdate
+          ? tCommon('messages.updating', { field: t('title') })
+          : tCommon('messages.creating', { field: t('title') })
       });
 
       const result = await resultPromise;
       if (!result?.success) {
         toast.error(
           result?.message ||
-            tCommon('messages.createError', { field: t('title') })
+            (isUpdate
+              ? tCommon('messages.updateError', { field: t('title') })
+              : tCommon('messages.createError', { field: t('title') }))
         );
       } else {
-        toast.success(tCommon('messages.createSuccess', { field: t('title') }));
-        router.push('/product-families');
+        toast.success(
+          isUpdate
+            ? tCommon('messages.updateSuccess', { field: t('title') })
+            : tCommon('messages.createSuccess', { field: t('title') })
+        );
+        if (!isUpdate) {
+          router.push('/product-families');
+        }
       }
     });
   };
@@ -222,25 +248,46 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
 
   return (
     <>
-      <Breadcrumb
-        title={
-          type === FormType.CREATE
-            ? tCommon('actions.create', { field: t('title') })
-            : tCommon('actions.update', { field: t('title') })
-        }
-        items={[
-          { label: tMenu('productManagement'), href: '/product-families' },
-          { label: t('list'), href: '/product-families' },
-          {
-            label:
-              type === FormType.CREATE
-                ? tCommon('actions.create', { field: t('title') })
-                : productFamily?.name.find(n => n.locale === locale)?.value ||
-                  '',
-            href: '#'
+      <div className="flex items-start justify-between">
+        <Breadcrumb
+          title={
+            type === FormType.CREATE
+              ? tCommon('actions.create', { field: t('title') })
+              : tCommon('actions.update', { field: t('title') })
           }
-        ]}
-      />
+          items={[
+            { label: tMenu('productManagement'), href: '/product-families' },
+            { label: t('list'), href: '/product-families' },
+            {
+              label:
+                type === FormType.CREATE
+                  ? tCommon('actions.create', { field: t('title') })
+                  : productFamily?.name.find(n => n.locale === locale)?.value ||
+                    '',
+              href: '#'
+            }
+          ]}
+        />
+        <div className="flex items-center gap-3">
+          <Button variant="outline" onClick={router.back}>
+            {tCommon('actions.back')}
+          </Button>
+          {type === FormType.UPDATE && (
+            <Button
+              variant="destructive"
+              onClick={() => setIsDeleteConfirmOpen(true)}>
+              {tCommon('actions.delete', { field: t('title') })}
+            </Button>
+          )}
+          <Button
+            variant="primary"
+            disabled={isLoading}
+            type="submit"
+            form="product-family-form">
+            {tCommon('actions.save')}
+          </Button>
+        </div>
+      </div>
       <Card>
         <CardHeader>
           <div className="flex justify-between items-center">
@@ -257,23 +304,22 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                   </Button>
                 ))}
             </div>
-            <div className="flex gap-2">
-              <Button
-                variant="destructive"
-                onClick={() => setIsDeleteConfirmOpen(true)}>
-                {tCommon('actions.delete', {
-                  field: t('title')
-                })}
-              </Button>
-              <Button variant="outline" onClick={router.back}>
-                {tCommon('actions.back')}
-              </Button>
+            <div className="flex items-center gap-3">
+              {isUpdate && (
+                <Button
+                  type="button"
+                  variant={'outline'}
+                  className="border-[#8799AD] text-[#8799AD]">
+                  {tCommon('actions.translate')}
+                </Button>
+              )}
             </div>
           </div>
         </CardHeader>
         <CardContent>
           <Form {...form}>
             <form
+              id="product-family-form"
               onSubmit={form.handleSubmit(onSubmit)}
               className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField
@@ -325,90 +371,108 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                 )}
               />
 
-              <div className="md:col-span-2 space-y-4 ">
-                <h4 className="text-lg font-medium">{tAGroup('list')}</h4>
+              <div>
+                <FormField
+                  control={form.control}
+                  name="attributeGroupsRaw"
+                  render={({ field }) => (
+                    <FormItem>
+                      <AutocompleteSelect
+                        multi
+                        chips={false}
+                        label={tAGroup('title')}
+                        name={field.name}
+                        defaultOptions={defaultAttributeGroupOptions}
+                        placeholder={tCommon('placeholders.search', {
+                          field: tAGroup('title')
+                        })}
+                        fetchOptions={fetchAttributeGroupOptions}
+                        onValueChange={selected => {
+                          const formatted = (
+                            selected as (string | number)[]
+                          ).map(v => ({
+                            id: Number(v),
+                            isAttributeRequired: false
+                          }));
+                          form.setValue('attributeGroups', formatted);
+                          form.setValue(
+                            'attributeGroupsRaw',
+                            selected as number[]
+                          );
+                        }}
+                      />
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                {attributeGroupValues.length > 0 && (
+                  <div className="mt-5">
+                    <Table>
+                      <TableHeader className="bg-white">
+                        <TableRow className="hover:bg-transparent">
+                          <TableHead className="w-[240px]">
+                            {tAGroup('name')}
+                          </TableHead>
 
-                <div className="flex flex-col  gap-y-2">
-                  {fields.map((field, index) => (
-                    <div
-                      key={field.id}
-                      className="w-full flex gap-6 relative min-h-[95px] max-w-[360px]">
-                      <FormField
-                        control={form.control}
-                        name={`attributeGroups.${index}.id`}
-                        render={({ field }) => (
-                          <FormItem className="w-full">
-                            <AutocompleteSelect
-                              label={tAGroup('title')}
-                              defaultValue={
-                                defaultAttributeGroupOptions.find(
-                                  option => option.value === field.value
-                                )?.label
-                              }
-                              name={field.name}
-                              defaultOptions={defaultAttributeGroupOptions}
+                          <TableHead>
+                            <Input
+                              clearable
+                              leftIcon={<SearchIcon />}
                               placeholder={tCommon('placeholders.search', {
                                 field: tAGroup('title')
                               })}
-                              fetchOptions={fetchAttributeGroupOptions}
-                              className="w-full"
+                              value={searchTerm}
+                              onChange={e => setSearchTerm(e.target.value)}
+                              wrapperClassName="max-w-[200px] ml-auto font-medium"
                             />
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
+                          </TableHead>
+                        </TableRow>
+                      </TableHeader>
 
-                      <FormField
-                        control={form.control}
-                        name={`attributeGroups.${index}.isAttributeRequired`}
-                        render={({ field }) => (
-                          <FormItem className="mt-9 min-w-[110px]">
-                            <FormControl>
-                              <Checkbox
-                                checked={field.value}
-                                onCheckedChange={field.onChange}
-                                className="translate-y-0.5"
-                              />
-                            </FormControl>
-                            <FormLabel className="ml-2">
-                              {t('required')}
-                            </FormLabel>
-                          </FormItem>
-                        )}
-                      />
-                      {index > 0 && (
-                        <Button
-                          type="button"
-                          size="icon"
-                          variant="link"
-                          onClick={() => remove(index)}
-                          className="p-0 absolute -top-3 -right-2">
-                          <Trash2Icon className="w-2 h-2 text-red-600" />
-                        </Button>
-                      )}
-                    </div>
-                  ))}
+                      <TableBody>
+                        {filteredAttributeGroups?.map((attrObj, index) => {
+                          const matched = attributeGroups?.find(
+                            a => a.id === attrObj.id
+                          );
+                          const name =
+                            matched?.name?.find(n => n.locale === activeLocale)
+                              ?.value || '-';
 
-                  <Button
-                    type="button"
-                    className="w-fit "
-                    onClick={() =>
-                      append({ id: 0, isAttributeRequired: false })
-                    }>
-                    + {tCommon('actions.add')}
-                  </Button>
-                </div>
-              </div>
-
-              <div className="md:col-span-2 flex justify-end gap-x-4">
-                {isUpdate && (
-                  <Button disabled type="button" variant={'secondary'}>
-                    {tCommon('actions.translate')}
-                  </Button>
+                          return (
+                            <TableRow
+                              key={index}
+                              className={'align-middle !bg-white'}>
+                              <TableCell>{name}</TableCell>
+                              <TableCell className="text-end pr-4">
+                                <Button
+                                  type="button"
+                                  variant="destructive"
+                                  size={'sm'}
+                                  className="w-10 h-8 px-4 py-2"
+                                  onClick={() => {
+                                    const updatedGroups =
+                                      attributeGroupValues.filter(
+                                        (_, i) => i !== index
+                                      );
+                                    form.setValue(
+                                      'attributeGroups',
+                                      updatedGroups
+                                    );
+                                    form.setValue(
+                                      'attributeGroupsRaw',
+                                      updatedGroups.map(g => g.id)
+                                    );
+                                  }}>
+                                  <TrashIcon className="w-4 h-4 text-white" />
+                                </Button>
+                              </TableCell>
+                            </TableRow>
+                          );
+                        })}
+                      </TableBody>
+                    </Table>
+                  </div>
                 )}
-                <Button disabled={isLoading} type="submit">
-                  {tCommon('actions.save')}
-                </Button>
               </div>
             </form>
           </Form>

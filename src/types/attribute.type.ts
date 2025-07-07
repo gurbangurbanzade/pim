@@ -16,6 +16,7 @@ export type TAttribute = {
     | 'select';
   attributeGroupId?: number;
   attributeGroup?: TAttributeGroup;
+  attributeGroups?: { id: number }[];
 };
 
 export type TAttributeValue = {
