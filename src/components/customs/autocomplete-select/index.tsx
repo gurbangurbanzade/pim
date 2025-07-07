@@ -158,7 +158,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
                 onFocus={() => setShowDropdown(true)}
                 placeholder={placeholder || t('placeholder')}
                 disabled={disabled}
-                className="flex-1 min-w-[100px] bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                className="flex-1 min-w-[100px] bg-transparent  outline-none placeholder:text-muted-foreground text-[12px] font-[500] "
               />
               <label htmlFor="autocomplete-input" className="absolute right-3">
                 <ChevronDown className="h-4 w-4 text-[#949494]" />

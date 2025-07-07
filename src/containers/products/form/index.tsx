@@ -377,20 +377,34 @@ const FormContainer = ({
             }
           ]}
         />
-        <Button
-          form="product-form"
-          disabled={isLoading}
-          variant="purple"
-          type="submit">
-          {tCommon('actions.save')}
-        </Button>
+        <div className="flex items-center gap-[10px]">
+          {type === FormType.UPDATE && (
+            <Button
+              className="w-[75px]"
+              variant="destructive"
+              onClick={() => setIsDeleteConfirmOpen(true)}>
+              {tCommon('actions.delete', { field: t('title') })}
+            </Button>
+          )}
+          <Button
+            className="w-[75px]"
+            form="product-form"
+            disabled={isLoading}
+            variant="purple"
+            type="submit">
+            {tCommon('actions.save')}
+          </Button>
+          <Button variant="outline" onClick={router.back}>
+            {tCommon('actions.back')}
+          </Button>
+        </div>
       </div>
-      <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <div className="flex flex-wrap gap-2">
-              {isUpdate &&
-                settingsLocales.map(lang => (
+      <Card className="">
+        {isUpdate && (
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div className="flex flex-wrap gap-2">
+                {settingsLocales.map(lang => (
                   <Button
                     key={lang.code}
                     variant={
@@ -400,28 +414,17 @@ const FormContainer = ({
                     <LanguageFlag lang={lang} />
                   </Button>
                 ))}
+              </div>
             </div>
-            <div className="flex items-center gap-3">
-              {type === FormType.UPDATE && (
-                <Button
-                  variant="destructive"
-                  onClick={() => setIsDeleteConfirmOpen(true)}>
-                  {tCommon('actions.delete', { field: t('title') })}
-                </Button>
-              )}
-              <Button variant="outline" onClick={router.back}>
-                {tCommon('actions.back')}
-              </Button>
-            </div>
-          </div>
-        </CardHeader>
+          </CardHeader>
+        )}
 
-        <CardContent>
+        <CardContent className="py-5">
           <Form {...form}>
             <form
               id="product-form"
               onSubmit={form.handleSubmit(onSubmit)}
-              className="grid grid-cols-1 gap-4 md:grid-cols-4">
+              className="grid grid-cols-1 gap-6 md:grid-cols-4">
               <FormField
                 control={form.control}
                 key={`${activeLocale}-name`}
@@ -429,9 +432,10 @@ const FormContainer = ({
                 render={({ field, fieldState }) => (
                   <FormItem className="md:col-span-4">
                     <FormLabel>
-                      {t('name')} (
+                      {t('name')}
+                      {/* (
                       {settingsLocales.find(l => l.code === activeLocale)?.name}
-                      )
+                      ) */}
                       {settingsLocales.find(l => l.code === activeLocale)
                         ?.isDefault && ' *'}
                     </FormLabel>
@@ -557,7 +561,7 @@ const FormContainer = ({
                       <CkEditor
                         value={field.value ?? ''}
                         onChange={field.onChange}
-                        className="h-[400px]"
+                        className="h-[400px] "
                         error={fieldState.invalid}
                         errorMessage={fieldState.error?.message}
                       />
