@@ -431,7 +431,7 @@ const FormContainer = ({
                 <Button
                   type="button"
                   variant={'outline'}
-                  className="border-[#8799AD] text-[#8799AD]">
+                  className="border-coolSlate text-coolSlate">
                   {tCommon('actions.translate')}
                 </Button>
               )}
@@ -452,9 +452,11 @@ const FormContainer = ({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      {t('name')} (
-                      {settingsLocales.find(l => l.code === activeLocale)?.name}
-                      )
+                      {t('name')}
+                      {isUpdate &&
+                        settingsLocales &&
+                        activeLocale &&
+                        ` (${settingsLocales.find(l => l.code === activeLocale)?.name})`}
                       {settingsLocales.find(l => l.code === activeLocale)
                         ?.isDefault && ' *'}
                     </FormLabel>
@@ -571,7 +573,7 @@ const FormContainer = ({
                     </Button>
                   </div>
                   {attributeValues.length > 0 && (
-                    <div className="rounded-md border mt-5">
+                    <div className="!mt-5">
                       <Table>
                         <TableHeader className="bg-white">
                           <TableRow className="hover:bg-transparent">
@@ -589,8 +591,7 @@ const FormContainer = ({
                                 <TableCell>
                                   {attributeValue.name[0].value || '-'}
                                 </TableCell>
-
-                                <TableCell className="text-end pr-4">
+                                <TableCell className="text-end pr-5">
                                   <Button
                                     type="button"
                                     variant="destructive"

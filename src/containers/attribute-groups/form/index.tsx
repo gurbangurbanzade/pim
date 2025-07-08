@@ -333,7 +333,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                 <Button
                   type="button"
                   variant={'outline'}
-                  className="border-[#8799AD] text-[#8799AD]">
+                  className="border-coolSlate text-coolSlate">
                   {tCommon('actions.translate')}
                 </Button>
               )}
@@ -354,9 +354,11 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      {t('name')} (
-                      {settingsLocales.find(l => l.code === activeLocale)?.name}
-                      )
+                      {t('name')}
+                      {isUpdate &&
+                        settingsLocales &&
+                        activeLocale &&
+                        ` (${settingsLocales.find(l => l.code === activeLocale)?.name})`}
                       {settingsLocales.find(l => l.code === activeLocale)
                         ?.isDefault && ' *'}
                     </FormLabel>
@@ -445,7 +447,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                   />
                   {attributeValues.length > 0 && (
                     <div className="mt-5 md:col-span-2">
-                      <Table>
+                      <Table className="text-xs">
                         <TableHeader className="bg-white">
                           <TableRow className="hover:bg-transparent">
                             <TableHead></TableHead>
@@ -459,7 +461,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                               {tAttribute('type')}
                             </TableHead>
                             <TableHead>{tAttribute('status')}</TableHead>
-                            <TableHead>
+                            <TableHead className="!pr-5">
                               <Input
                                 clearable
                                 leftIcon={<SearchIcon />}
@@ -513,7 +515,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                                         <TableRow
                                           ref={provided.innerRef}
                                           className={cn(
-                                            'align-middle !bg-white',
+                                            'align-middle !bg-white font-medium',
                                             snapshot.isDragging &&
                                               'bg-muted pt-1.5'
                                           )}
@@ -561,7 +563,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                                                   '-'
                                                 )}
                                               </TableCell>
-                                              <TableCell className="text-end pr-4">
+                                              <TableCell className="text-end pr-5">
                                                 <Button
                                                   type="button"
                                                   variant="destructive"

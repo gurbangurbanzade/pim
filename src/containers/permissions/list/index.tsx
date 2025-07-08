@@ -213,7 +213,7 @@ const ListContainer = ({ permissions }: TProps) => {
           </div>
 
           <div className="flex items-center justify-between space-x-2 py-4">
-            <div className="text-sm font-medium text-gray-700">
+            <div className="text-xs font-medium text-coolSlate">
               {permissions?.pagination?.total > 0 ? (
                 <>
                   {tUi('pagination.summary', {

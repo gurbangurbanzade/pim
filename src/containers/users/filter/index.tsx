@@ -53,6 +53,7 @@ const UsersFilter = ({ roles }: TProps) => {
 
   const updateQuery = (key: string, value?: string) => {
     const params = new URLSearchParams(searchParams.toString());
+    params.delete('page');
     if (value && value !== '') {
       params.set(key, value);
     } else {

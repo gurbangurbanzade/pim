@@ -101,7 +101,7 @@
     "title": "Nitelik",
     "list": "Nitelikler",
     "alias": "Alias",
-    "name": "Ad",
+    "name": "Adı",
     "status": "Statü",
     "type": "Nitelik Tipi",
     "group": "Nitelik Grubu",
@@ -127,7 +127,7 @@
     "title": "Nitelik Grubu",
     "list": "Nitelik Grupları",
     "alias": "Alias",
-    "name": "Ad",
+    "name": "Adı",
     "status": "Statü",
     "required": "Zorunluluk",
     "statusOptions": {
@@ -140,7 +140,7 @@
     "title": "Ürün Ailesi",
     "list": "Ürün Aileleri",
     "alias": "Alias",
-    "name": "Ad",
+    "name": "Adı",
     "status": "Statü",
     "required": "Zorunlu",
     "statusOptions": {
@@ -160,7 +160,7 @@
   "brands": {
     "title": "Marka",
     "list": "Markalar",
-    "name": "İsim",
+    "name": "Adı",
     "status": "Durum",
     "statusOptions": {
       "active": "Aktif",
@@ -170,7 +170,7 @@
   "catalogs": {
     "title": "Katalog",
     "list": "Kataloglar",
-    "name": "Ad",
+    "name": "Adı",
     "status": "Statü",
     "priceList": "Fiyat Listesi",
     "priceListStatus": "Fiyat Listesi Statüsü",
@@ -186,7 +186,7 @@
   "priceLists": {
     "title": "Fiyat Listesi",
     "list": "Fiyat Listesi",
-    "name": "Ad",
+    "name": "Adı",
     "status": "Statü",
     "createdAt": "Oluşturulma Tarihi",
     "addProduct": "Ürün Ekle",
@@ -257,7 +257,7 @@
     "title": "Rol",
     "list": "Rol Listesi",
     "id": "ID",
-    "name": "Ad",
+    "name": "Adı",
     "createdAt": "Oluşturulma Tarihi",
     "description": "Açıklama",
     "permissions": "İzinler"
@@ -268,7 +268,7 @@
     "username": "Kullanıcı Adı",
     "nameSurname": "Adı Soyadı",
     "email": "E-posta",
-    "first_name": "Ad",
+    "first_name": "Adı",
     "last_name": "Soyad",
     "status": "Statü",
     "password": "Parola",
@@ -282,14 +282,14 @@
   "permissions": {
     "title": "İzinler",
     "list": "İzin Listesi",
-    "name": "Ad",
+    "name": "Adı",
     "description": "Açıklama",
     "createdAt": "Oluşturulma Tarihi"
   },
   "language-settings": {
     "title": "Dil",
     "list": "Dil Ayarları",
-    "name": "Ad",
+    "name": "Adı",
     "status": "Statü",
     "isDefault": "Varsayılan",
     "code": "Kod",

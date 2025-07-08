@@ -77,7 +77,8 @@ const BrandListContainer = ({ brands }: TProps) => {
     },
     {
       accessorKey: '',
-      header: tCommon('actions.title'),
+      header: '',
+      id: 'actions',
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
           <Link
@@ -265,7 +266,9 @@ const BrandListContainer = ({ brands }: TProps) => {
                         router.push(`/brands/${row.original.id}/view`)
                       }>
                       {row.getVisibleCells().map(cell => (
-                        <TableCell key={cell.id}>
+                        <TableCell
+                          key={cell.id}
+                          className="last:flex last:justify-end last:pr-5">
                           {flexRender(
                             cell.column.columnDef.cell,
                             cell.getContext()
@@ -288,7 +291,7 @@ const BrandListContainer = ({ brands }: TProps) => {
           </div>
 
           <div className="flex items-center justify-between space-x-2 py-4">
-            <div className="text-sm font-medium text-gray-700">
+            <div className="text-xs font-medium text-coolSlate">
               {brands?.pagination?.total > 0 ? (
                 <>
                   {tUi('pagination.summary', {
