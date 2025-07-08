@@ -13,7 +13,12 @@ import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Dialog, DialogContent, DialogHeader } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle
+} from '@/components/ui/dialog';
 import ImgIcon from '@/components/icons/image-icon';
 import PlusIcon from '@/components/icons/plus-icon';
 import WarningIcon from '@/components/icons/warning-icon';
@@ -189,6 +194,7 @@ const MediaUploader = ({
       <Dialog open={!!previewImage} onOpenChange={() => setPreviewImage(null)}>
         <DialogContent className="max-w-[500px] rounded-[3px] h-[389px] flex flex-col gap-[20px] justify-start p-0 overflow-hidden">
           <DialogHeader className="relative space-y-0 p-5 h-auto pb-[10px] border-b-[1px] border-[#E5E5E5]">
+            <DialogTitle></DialogTitle>
             <p className="font-[700] text-[12px]">{t('previewImage')}</p>
             <div className="absolute top-2 right-2 z-10">
               <button onClick={() => setPreviewImage(null)} className="p-2">
@@ -213,6 +219,9 @@ const MediaUploader = ({
       <Dialog
         open={deleteImageIndex !== null}
         onOpenChange={open => !open && setDeleteImageIndex(null)}>
+        <DialogHeader className="space-y-0 p-0 ">
+          <DialogTitle></DialogTitle>
+        </DialogHeader>
         <DialogContent className="max-w-[270px] rounded-[3px] flex flex-col gap-[16px] justify-start p-0 overflow-hidden">
           <div className="p-5 flex flex-col gap-[16px]">
             <p className="font-[700] text-[12px] pb-[10px] border-b-[1px] border-[#E5E5E5] flex items-center gap-[7px] ">
