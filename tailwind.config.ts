@@ -53,6 +53,7 @@ export default {
           DEFAULT: '#dc3545',
           foreground: '#ffffff'
         },
+        coolSlate: 'hsl(var(--cool-slate))',
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',

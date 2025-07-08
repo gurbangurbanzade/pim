@@ -333,7 +333,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                 <Button
                   type="button"
                   variant={'outline'}
-                  className="border-[#8799AD] text-[#8799AD]">
+                  className="border-coolSlate text-coolSlate">
                   {tCommon('actions.translate')}
                 </Button>
               )}

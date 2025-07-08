@@ -350,7 +350,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
             </TableBody>
           </Table>
           <div className="flex items-center justify-between space-x-2 py-5">
-            <div className="text-xs font-medium text-[#8799AD]">
+            <div className="text-xs font-medium text-coolSlate">
               {data?.pagination?.total > 0 ? (
                 <>
                   {tUi('pagination.summary', {
