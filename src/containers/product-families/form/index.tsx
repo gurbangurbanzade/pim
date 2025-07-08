@@ -17,7 +17,6 @@ import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { Checkbox } from '@/components/ui/checkbox';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Form,
@@ -40,6 +39,7 @@ import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import SearchIcon from '@/components/icons/search-icon';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageFlag from '@/components/shared/language-flag';
+import StatusBadge from '@/components/shared/status-badge';
 import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
 import {
   productFamilyCreateAction,
@@ -158,7 +158,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
         name: nameArray,
         attributeGroups: data.attributeGroups
       };
-      const isUpdate = type === FormType.UPDATE;
+
       const resultPromise = isUpdate
         ? productFamilyUpdateAction(productFamily?.id || 0, payload)
         : productFamilyCreateAction(payload);
@@ -272,7 +272,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
           <Button variant="outline" onClick={router.back}>
             {tCommon('actions.back')}
           </Button>
-          {type === FormType.UPDATE && (
+          {isUpdate && (
             <Button
               variant="destructive"
               onClick={() => setIsDeleteConfirmOpen(true)}>
@@ -309,7 +309,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                 <Button
                   type="button"
                   variant={'outline'}
-                  className="border-[#8799AD] text-[#8799AD]">
+                  className="border-coolSlate text-coolSlate">
                   {tCommon('actions.translate')}
                 </Button>
               )}
@@ -329,9 +329,11 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      {t('name')} (
-                      {settingsLocales.find(l => l.code === activeLocale)?.name}
-                      )
+                      {t('name')}
+                      {isUpdate &&
+                        settingsLocales &&
+                        activeLocale &&
+                        ` (${settingsLocales.find(l => l.code === activeLocale)?.name})`}
                       {settingsLocales.find(l => l.code === activeLocale)
                         ?.isDefault && ' *'}
                     </FormLabel>
@@ -371,7 +373,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                 )}
               />
 
-              <div>
+              <div className="col-span-2">
                 <FormField
                   control={form.control}
                   name="attributeGroupsRaw"
@@ -411,10 +413,17 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                       <TableHeader className="bg-white">
                         <TableRow className="hover:bg-transparent">
                           <TableHead className="w-[240px]">
-                            {tAGroup('name')}
+                            {tAGroup('title')} {tAGroup('name')}
+                            {isUpdate &&
+                              settingsLocales &&
+                              activeLocale &&
+                              ` (${settingsLocales.find(l => l.code === activeLocale)?.name})`}
+                          </TableHead>
+                          <TableHead className="w-[240px]">
+                            {tAGroup('status')}
                           </TableHead>
 
-                          <TableHead>
+                          <TableHead className="pr-5">
                             <Input
                               clearable
                               leftIcon={<SearchIcon />}
@@ -438,12 +447,25 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                             matched?.name?.find(n => n.locale === activeLocale)
                               ?.value || '-';
 
+                          const status = matched?.status;
+                          console.log('matched', matched);
+
                           return (
                             <TableRow
                               key={index}
                               className={'align-middle !bg-white'}>
-                              <TableCell>{name}</TableCell>
-                              <TableCell className="text-end pr-4">
+                              <TableCell className="w-2/5">{name}</TableCell>
+                              <TableCell>
+                                {status ? (
+                                  <StatusBadge
+                                    status={status}
+                                    label={t(`statusOptions.${status}`)}
+                                  />
+                                ) : (
+                                  '-'
+                                )}
+                              </TableCell>
+                              <TableCell className="text-end pr-5">
                                 <Button
                                   type="button"
                                   variant="destructive"
