@@ -21,57 +21,53 @@ import {
 
 interface IProps {
   dateFilter: string;
-  totalOrderCount: number;
-  totalOrderAmount: number;
-  totalOrdersShipped: number;
-  totalProductsCount: number;
+  totalProductCount: number;
+  lastSevenDaysProductCount: number;
+  totalBrandCount: number;
+  productsWithoutMediaCount: number;
 }
 const FirstCardLine = ({
   dateFilter,
-  totalOrderCount,
-  totalOrderAmount,
-  totalOrdersShipped,
-  totalProductsCount
+  totalProductCount,
+  lastSevenDaysProductCount,
+  totalBrandCount,
+  productsWithoutMediaCount
 }: IProps) => {
   const cardData = [
     {
-      title: `Toplam Sipariş Sayısı`,
-      href: '/order-management/orders',
-      value: totalOrderCount,
+      title: `Toplam Ürün Sayısı`,
+      // href: '/order-management/orders',
+      value: totalProductCount,
       icon: <ListOrdered className="w-4 h-4 " />
     },
     {
-      title: `Toplam Sipariş Tutarı`,
-      href: '/order-management/orders',
-      value: `${totalOrderAmount} TL`,
+      title: `Yeni eklenen ürün (Son 7gün)`,
+      // href: '/order-management/orders',
+      value: lastSevenDaysProductCount,
       icon: <Briefcase className="w-4 h-4" />
     },
     {
-      title: 'Kargolanan Paket Adedi',
-      href: '/order-management/packages',
-      value: totalOrdersShipped,
+      title: 'Toplam marka sayısı.',
+      // href: '/order-management/packages',
+      value: totalBrandCount,
       icon: <Package className="w-4 h-4" />
     },
     {
-      title: 'Toplam Ürün Sayısı',
-      href: '/product-management',
-      value: totalProductsCount,
+      title: 'Resimsiz ürün sayısı',
+      // href: '/product-management',
+      value: productsWithoutMediaCount,
       icon: <Calculator className="w-4 h-4" />
     }
   ];
   return (
     <div className="grid gap-4 pb-2 md:grid-cols-2 xl:grid-cols-4">
       {cardData.map((card, index) => (
-        <Link key={index} href={card.href || '#'}>
+        <Link key={index} href={'#'}>
           <Card className="relative">
             <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-              <CardTitle className="text-sm font-medium">
+              <CardTitle className="text-sm font-medium flex flex-col items-start gap-2">
                 {card.title}{' '}
-                {index !== 3 && (
-                  <Badge className="ms-1">
-                    {getDateRange(dateFilter).value}
-                  </Badge>
-                )}
+                <Badge className="ms-1">{getDateRange(dateFilter).value}</Badge>
               </CardTitle>
               {card.icon}
             </CardHeader>

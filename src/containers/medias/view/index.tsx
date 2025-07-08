@@ -24,6 +24,7 @@ type Props = {
 };
 
 const ViewContainer = ({ media }: Props) => {
+  console.log(media, ' media');
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
@@ -68,9 +69,7 @@ const ViewContainer = ({ media }: Props) => {
           </div>
         </CardHeader>
 
-        <CardContent>
-          <ViewList data={data} />
-        </CardContent>
+        <CardContent>{/* <ViewList data={data} /> */}</CardContent>
       </Card>
     </>
   );

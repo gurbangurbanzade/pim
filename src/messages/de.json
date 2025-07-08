@@ -1,7 +1,12 @@
 {
   "dashboard-page": {
     "title": "Dashboard DE",
-    "description": "de Des."
+    "description": "de Des.",
+    "id": "ID",
+    "mainId": "Main ID",
+    "brandId": "Brand ID",
+    "familyId": "Family ID",
+    "sku": "SKU"
   },
   "ui": {
     "pagination": {

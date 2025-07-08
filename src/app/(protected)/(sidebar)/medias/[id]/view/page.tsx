@@ -30,7 +30,7 @@ const ViewPage = async ({ params }: Props) => {
   const { id } = await params;
   const media = await mediasApi.detail(id);
 
-  return <ViewContainer media={media?.data?.role} />;
+  return <ViewContainer media={media?.data} />;
 };
 
 export default ViewPage;
