@@ -1,7 +1,12 @@
 {
   "dashboard-page": {
     "title": "Dashboard sayfasi",
-    "description": "Bu, dashboard sayfasidir."
+    "description": "Bu, dashboard sayfasidir.",
+    "id": "ID",
+    "mainId": "Ana ID",
+    "brandId": "Marka ID",
+    "familyId": "Aile ID",
+    "sku": "SKU"
   },
   "ui": {
     "pagination": {

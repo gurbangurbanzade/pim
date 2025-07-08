@@ -1,7 +1,12 @@
 {
   "dashboard-page": {
     "title": "Dashboard Page",
-    "description": "This is the dashboard page."
+    "description": "This is the dashboard page.",
+    "id": "ID",
+    "mainId": "Main ID",
+    "brandId": "Brand ID",
+    "familyId": "Family ID",
+    "sku": "SKU"
   },
   "ui": {
     "pagination": {
