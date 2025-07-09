@@ -25,7 +25,6 @@ type Props = {
 };
 
 const ViewContainer = ({ priceList, products, priceListProducts }: Props) => {
-
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
@@ -68,6 +67,10 @@ const ViewContainer = ({ priceList, products, priceListProducts }: Props) => {
     {
       label: t('name'),
       value: priceList?.name
+    },
+    {
+      label: t('currencyCode'),
+      value: priceList?.currencyCode
     },
     {
       label: tCommon('columns.createdAt'),

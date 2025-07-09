@@ -39,10 +39,6 @@ const ViewContainer = ({ attribute }: Props) => {
       value: attribute?.id
     },
     {
-      label: t('alias'),
-      value: attribute?.alias
-    },
-    {
       label: t('name'),
       value: attribute?.name?.find(l => l.locale === activeLocale)?.value
     },

@@ -183,6 +183,7 @@
     "list": "Price Lists",
     "name": "Name",
     "status": "Status",
+    "currencyCode": "Currency Code",
     "createdAt": "Created At",
     "addProduct": "Add Product",
     "confirmEditTitle": "The price list you are editing is the main price list of your products.",

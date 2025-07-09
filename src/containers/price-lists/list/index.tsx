@@ -59,6 +59,10 @@ const ListContainer = ({ priceLists }: TProps) => {
       header: t('name')
     },
     {
+      accessorKey: 'currencyCode',
+      header: t('currencyCode')
+    },
+    {
       accessorKey: 'status',
       header: t('status'),
       cell: ({ row }) => {
