@@ -54,6 +54,7 @@ export default {
           foreground: '#ffffff'
         },
         coolSlate: 'hsl(var(--cool-slate))',
+        softGray: 'hsl(var(--soft-gray))',
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',

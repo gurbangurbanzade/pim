@@ -91,6 +91,8 @@
     "searchProducts": "Produkte suchen",
     "searching": "Suche...",
     "add": "Hinzufügen",
+    "edit-info": "Produktinformationen bearbeiten",
+    "edit-attributes": "Produktattribute bearbeiten",
     "media": "Medien",
     "statusOptions": {
       "active": "Aktiv",
@@ -225,6 +227,7 @@
       "update": "{field} Aktualisieren",
       "delete": "{field} Löschen",
       "viewField": "{field} Anzeigen",
+      "preview": "{field} Vorschau",
       "save": "Speichern",
       "back": "Zurück",
       "edit": "Bearbeiten",
