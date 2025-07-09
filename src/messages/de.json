@@ -183,6 +183,7 @@
     "list": "Preisliste",
     "name": "Name",
     "status": "Status",
+    "currencyCode": "Währungscode",
     "createdAt": "Erstellt am",
     "addProduct": "Produkt hinzufügen",
     "confirmEditTitle": "Die Preisliste, die Sie bearbeiten, ist Ihre Hauptpreisliste.",

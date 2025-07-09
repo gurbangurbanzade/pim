@@ -4,6 +4,7 @@ export type TPrice = {
   id?: number;
   createdAt?: string;
   products?: any;
+  currencyCode?: string;
 };
 
 export type TProductPrice = {

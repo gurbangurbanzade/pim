@@ -190,6 +190,7 @@
     "list": "Fiyat Listesi",
     "name": "Adı",
     "status": "Statü",
+    "currencyCode": "Para Birimi Kodu",
     "createdAt": "Oluşturulma Tarihi",
     "addProduct": "Ürün Ekle",
     "confirmEditTitle": "Düzenlemekte olduğunuz liste ana fiyat listesidir.",
