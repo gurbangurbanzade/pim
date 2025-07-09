@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/sheet';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Spinner from '@/components/shared/spinner';
+import StatusBadge from '@/components/shared/status-badge';
 import { getProductDetailAction } from '@/app/(protected)/(sidebar)/products/actions';
 
 type Props = {
@@ -65,34 +66,31 @@ const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
       value: ` ${currencySymbol}`
     }
   ];
+  console.log('product', product);
 
   return (
     <Sheet open={!!productId} onOpenChange={onClose}>
-      <SheetContent className="w-full sm:max-w-[800px] py-10">
+      <SheetContent className="w-full sm:max-w-[720px] p-6 md:p-[34px]">
         {isLoading ? (
           <SheetTitle>
             <Spinner className="mt-40" />
           </SheetTitle>
         ) : product ? (
           <SheetBody className="gap-y-4">
-            <div className="flex gap-2 justify-between">
-              <SheetTitle className="max-w-[480px]">
-                {product.name.filter(Boolean)[0].value}
-              </SheetTitle>
-              <div className="flex  gap-2">
-                <Link href={`/products/${productId}/view`}>
-                  <Button variant="outline">
-                    <EyeIcon />
-                  </Button>
-                </Link>
-                <Link href={`/products/${productId}/edit`}>
-                  <Button>
-                    <Edit2Icon />
-                  </Button>
-                </Link>
-              </div>
+            <SheetTitle className="w-full pb-2.5 border-b border-softGray">
+              {tCommon('actions.preview', {
+                field: t('title')
+              })}
+            </SheetTitle>
+            <div className="my-5 flex justify-end gap-x-2.5">
+              <Link href={`/products/${productId}/view`}>
+                <Button variant="orange">{t('edit-info')}</Button>
+              </Link>
+              <Link href={`/products/${productId}/edit`}>
+                <Button variant="view">{t('edit-attributes')}</Button>
+              </Link>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3  md:grid-cols-5 gap-2">
+            {/* <div className="grid grid-cols-2 sm:grid-cols-3  md:grid-cols-5 gap-2">
               {productFields.map(field => (
                 <div
                   key={field.key}
@@ -103,6 +101,50 @@ const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
                   <div className="text-sm font-semibold">{field.value}</div>
                 </div>
               ))}
+            </div> */}
+            <div className="grid md:grid-cols-[180px,1fr] gap-5">
+              <div className="w-full h-[180px] border border-softGray rounded-[3px] p-4 md:p-[23px]">
+                <img
+                  src={'/images/icons/image-placeholder.svg'}
+                  onError={e => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = '/images/icons/image-placeholder.svg';
+                  }}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div>
+                <h2 className="font-bold text-lg text-black tracking-[0%]">
+                  {product.name.filter(Boolean)[0].value}
+                </h2>
+                <div className="mt-4 mb-2.5 text-xs flex gap-x-2.5 items-center">
+                  <span className="text-black font-bold">{t('status')}: </span>
+                  <StatusBadge
+                    status={product.status}
+                    label={t(`statusOptions.${product.status}`)}
+                  />
+                </div>
+                <div className="flex gap-x-[30px] items-center flex-wrap text-xs">
+                  <div className="flex gap-x-2.5 items-center">
+                    <span className="text-black font-bold">{t('sku')}: </span>
+                    <span className="font-medium">{product.sku}</span>
+                  </div>
+                  <div className="flex gap-x-2.5 items-center">
+                    <span className="text-black font-bold">{t('brand')}: </span>
+                    <span className="font-medium">
+                      {product.brand?.name || '-'}
+                    </span>
+                  </div>
+                  <div className="flex gap-x-2.5 items-center">
+                    <span className="text-black font-bold">
+                      {t('productFamily')}:{' '}
+                    </span>
+                    <span className="font-medium">
+                      {product.family?.name?.[0]?.value || '-'}
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
             <Tabs defaultValue="features" className="w-full ">
               <TabsList className="w-full">

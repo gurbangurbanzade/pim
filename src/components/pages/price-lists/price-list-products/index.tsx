@@ -4,6 +4,7 @@ import { useEffect, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { formatDateWithTime } from '@/helper/date';
+import { truncateText } from '@/utils';
 import {
   ColumnDef,
   flexRender,
@@ -79,7 +80,9 @@ const PriceListProducts = ({ priceList, products }: Props) => {
       header: t('name'),
       cell: ({ row }) => (
         <div>
-          {row?.original?.name?.find(l => l?.locale === activeLocale)?.value}
+          {truncateText(
+            row?.original?.name?.find(l => l?.locale === activeLocale)?.value
+          )}
         </div>
       )
     },

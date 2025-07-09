@@ -78,6 +78,8 @@
     "searchProducts": "Ürünleri ara",
     "searching": "Ürünler aranıyor...",
     "add": "Ekle",
+    "edit-info": "Ürün Bilgilerini Düzenle",
+    "edit-attributes": "Ürün Niteliklerini Düzenle",
     "statusOptions": {
       "active": "Aktif",
       "draft": "Taslak",
@@ -219,6 +221,7 @@
       "update": "{field} Düzenle",
       "delete": "{field} Sil",
       "viewField": "{field} Görüntüle",
+      "preview": "{field} Önizleme",
       "save": "Kaydet",
       "back": "Geri",
       "edit": "Düzenle",
