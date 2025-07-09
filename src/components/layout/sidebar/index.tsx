@@ -99,6 +99,11 @@ const menuItems: IMenuItems[] = [
         path: '/permissions'
       }
     ]
+  },
+
+  {
+    name: 'merchants',
+    path: '/merchants'
   }
 ];
 

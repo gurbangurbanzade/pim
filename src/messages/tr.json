@@ -318,6 +318,25 @@
     "settings": "Ayarlar",
     "languageSettings": "Dil Ayarları",
     "tools": "Araçlar",
-    "permissions": "İzinler"
+    "permissions": "İzinler",
+    "merchants": "Satıcılar"
+  },
+  "merchants": {
+    "title": "Satıcı",
+    "list": "Satıcılar",
+    "nameSurname": "Adı Soyadı",
+    "taxNumber": "Vergi Numarası",
+    "email": "E-posta",
+    "phoneNumber": "Telefon",
+    "merchantType": "Satıcı Tipi",
+    "address": "Adres",
+    "firstName": "Satıcı Adı",
+    "lastName": "Satıcı Soyadı",
+    "name": "Adı",
+    "supplier": "Satıcı",
+    "producer": "Tedarikçi",
+    "type": "Tip",
+    "phoneErrorMessage": "Telefon numarası en az 15 karakter olmalıdır.",
+    "phoneValidationMessage": " 'Geçerli bir telefon numarası giriniz. Sadece rakam ve +, (), - karakterleri kullanılabilir.'"
   }
 }
