@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { getDateRange } from '@/helper/date';
+import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 
+import { TProduct } from '@/types/product.type';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
   Select,
@@ -13,10 +15,29 @@ import {
   SelectValue
 } from '@/components/ui/select';
 import FirstCardLine from '@/components/pages/dashboard/first-card-line';
-import SecondCardLine from '@/components/pages/dashboard/second-card-line';
+import SimpleTable, { TColumn } from '@/components/shared/simple-table';
 
-const DashboardContainer = () => {
+type TProps = {
+  dashboardData: {
+    totalProductCount: number;
+    lastSevenDaysProductCount: number;
+    totalBrandCount: number;
+    productsWithoutMediaCount: number;
+    lastTenProducts: TProduct[];
+  };
+};
+const DashboardContainer = ({ dashboardData }: TProps) => {
+  console.log(dashboardData, 'dashboardData');
   const [dateFilter, setDateFilter] = useState<string>('last-month');
+  const t = useTranslations('dashboard-page');
+
+  const columns: TColumn[] = [
+    { key: 'sku', header: t('sku') },
+    { key: 'id', header: t('id') },
+    { key: 'mainId', header: t('mainId') },
+    { key: 'brandId', header: t('brandId') },
+    { key: 'familyId', header: t('familyId') }
+  ];
 
   return (
     <>
@@ -38,20 +59,29 @@ const DashboardContainer = () => {
               </SelectContent>
             </Select>
           </div>
-          {/* <FirstCardLine
+          <FirstCardLine
             dateFilter={dateFilter}
-            totalOrderCount={0}
-            totalOrderAmount={0}
-            totalOrdersShipped={0}
-            totalProductsCount={0}
+            totalProductCount={dashboardData?.totalProductCount || 0}
+            lastSevenDaysProductCount={
+              dashboardData?.lastSevenDaysProductCount || 0
+            }
+            totalBrandCount={dashboardData?.totalBrandCount || 0}
+            productsWithoutMediaCount={
+              dashboardData?.productsWithoutMediaCount || 0
+            }
           />
-          <SecondCardLine
-            dateFilter={dateFilter}
-            totalStockCount={0}
-            totalLocationCount={0}
-            totalChannelCount={0}
-          /> */}
         </CardHeader>
+        <CardContent>
+          <SimpleTable
+            data={dashboardData?.lastTenProducts || []}
+            columns={columns}
+            // rowClickHandler={row => router.push(`/products/${row.id}/view`)}
+            tableClassName="my-4"
+            rowClassName={row =>
+              row.status === 'inactive' ? 'opacity-60' : ''
+            }
+          />
+        </CardContent>
       </Card>
     </>
   );

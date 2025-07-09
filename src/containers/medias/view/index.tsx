@@ -68,9 +68,7 @@ const ViewContainer = ({ media }: Props) => {
           </div>
         </CardHeader>
 
-        <CardContent>
-          <ViewList data={data} />
-        </CardContent>
+        <CardContent>{/* <ViewList data={data} /> */}</CardContent>
       </Card>
     </>
   );

@@ -1,7 +1,12 @@
 {
   "dashboard-page": {
     "title": "Dashboard DE",
-    "description": "de Des."
+    "description": "de Des.",
+    "id": "ID",
+    "mainId": "Main ID",
+    "brandId": "Brand ID",
+    "familyId": "Family ID",
+    "sku": "SKU"
   },
   "ui": {
     "pagination": {
@@ -25,6 +30,13 @@
       "active": "Aktiv",
       "draft": "Entwurf",
       "archived": "Archiviert"
+    },
+    "media": {
+      "browseFiles": "Dateien durchsuchen",
+      "maxFilesAllowed": "Sie können Dateien mit einer Größe von bis zu 7 MB im .jpeg, .jpg, .png, .webp oder .mp4 Format hochladen.",
+      "add": "Hinzufügen",
+      "previewImage": "Vorschau-Bild",
+      "areYouSure": "Sind Sie sicher, dass Sie dieses Bild löschen möchten?"
     }
   },
   "login-page": {
@@ -81,6 +93,7 @@
     "add": "Hinzufügen",
     "edit-info": "Produktinformationen bearbeiten",
     "edit-attributes": "Produktattribute bearbeiten",
+    "media": "Medien",
     "statusOptions": {
       "active": "Aktiv",
       "draft": "Entwurf",
@@ -226,7 +239,8 @@
       "returnToList": "Zurück Zur {field}-Liste",
       "translate": "Übersetzen",
       "confirm": "Bestätigen",
-      "cancel": "Abbrechen"
+      "cancel": "Abbrechen",
+      "del": "Löschen"
     },
     "placeholders": {
       "enter": "{field}",

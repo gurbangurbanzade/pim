@@ -31,7 +31,6 @@ type Props = {
 const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
   const media = await mediasApi.detail(id);
-
   return <ViewContainer media={media.data} />;
 };
 

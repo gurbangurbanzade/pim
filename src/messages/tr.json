@@ -1,7 +1,12 @@
 {
   "dashboard-page": {
     "title": "Dashboard sayfasi",
-    "description": "Bu, dashboard sayfasidir."
+    "description": "Bu, dashboard sayfasidir.",
+    "id": "ID",
+    "mainId": "Ana ID",
+    "brandId": "Marka ID",
+    "familyId": "Aile ID",
+    "sku": "SKU"
   },
   "ui": {
     "pagination": {
@@ -24,6 +29,13 @@
       "active": "Aktif",
       "draft": "Taslak",
       "archived": "Arşivlenmiş"
+    },
+    "media": {
+      "browseFiles": "Görsel & Dosya Ekle",
+      "maxFilesAllowed": "Maksimum 7MB boyutunda .jpeg, .jpg, .png, .webp ya da .mp4 türlerinde dosya yükleyebilirsiniz.",
+      "add": "Ekle",
+      "previewImage": "Görsel Önizleme",
+      "areYouSure": "Görsel silinecek? Emin misiniz?"
     }
   },
   "login-page": {
@@ -80,6 +92,7 @@
     "add": "Ekle",
     "edit-info": "Ürün Bilgilerini Düzenle",
     "edit-attributes": "Ürün Niteliklerini Düzenle",
+    "media": "Medya",
     "statusOptions": {
       "active": "Aktif",
       "draft": "Taslak",
@@ -233,7 +246,8 @@
       "returnToList": "{field} Listesine Geri Dön",
       "translate": "Tercüme Et",
       "confirm": "Onayla",
-      "cancel": "İptal"
+      "cancel": "İptal",
+      "del": "Sil"
     },
     "placeholders": {
       "enter": "{field}",
