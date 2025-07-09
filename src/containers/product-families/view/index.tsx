@@ -78,10 +78,6 @@ const ViewContainer = ({ productFamily }: Props) => {
       value: productFamily?.name.find(l => l.locale === activeLocale)?.value
     },
     {
-      label: t('alias'),
-      value: productFamily?.alias
-    },
-    {
       label: tCommon('columns.createdAt'),
       value:
         productFamily?.createdAt && formatDateWithTime(productFamily?.createdAt)

@@ -77,10 +77,6 @@ const ListContainer = ({ data }: Props) => {
       header: 'ID'
     },
     {
-      accessorKey: 'alias',
-      header: t('alias')
-    },
-    {
       accessorKey: 'name',
       header: t('name'),
       cell: ({ row }) => (
