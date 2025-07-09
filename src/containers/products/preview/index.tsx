@@ -66,7 +66,6 @@ const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
       value: ` ${currencySymbol}`
     }
   ];
-  console.log('product', product);
 
   return (
     <Sheet open={!!productId} onOpenChange={onClose}>
