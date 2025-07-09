@@ -62,12 +62,12 @@ export default function CkEditorInner({
           config={{}}
         />
       </div>
-      {error && (
+      {/* {error && (
         <div className="flex items-center gap-1 mt-1 text-red-500 text-xs ">
           <ErrorIcon className={'absolute top-[15px] right-[11px]'} />
           <span>{errorMessage}</span>
         </div>
-      )}
+      )} */}
     </div>
   );
 }
