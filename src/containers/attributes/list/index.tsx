@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { truncateText } from '@/utils';
 import {
   ColumnDef,
   flexRender,
@@ -76,15 +77,13 @@ const ListContainer = ({ data }: Props) => {
       header: 'ID'
     },
     {
-      accessorKey: 'alias',
-      header: t('alias')
-    },
-    {
       accessorKey: 'name',
       header: t('name'),
       cell: ({ row }) => (
         <div>
-          {row?.original?.name?.find(l => l.locale === activeLocale)?.value}
+          {truncateText(
+            row?.original?.name?.find(l => l.locale === activeLocale)?.value
+          )}
         </div>
       )
     },

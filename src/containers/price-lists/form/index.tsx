@@ -56,6 +56,9 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
     name: z.string().min(1, {
       message: tValidation('required', { field: t('name') })
     }),
+    currencyCode: z.string().min(1, {
+      message: tValidation('required', { field: t('currencyCode') })
+    }),
     status: z.enum(['active', 'inactive'], {
       errorMap: () => ({
         message: tValidation('required', { field: t('status') })
@@ -67,7 +70,8 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
     resolver: zodResolver(FormSchema),
     defaultValues: {
       name: priceList?.name || '',
-      status: priceList?.status || 'active'
+      status: priceList?.status || 'active',
+      currencyCode: priceList?.currencyCode || ''
     }
   });
 
@@ -83,7 +87,8 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
     startTransition(async () => {
       const payload: TPrice = {
         status: data.status,
-        name: data.name
+        name: data.name,
+        currencyCode: data.currencyCode
       };
 
       const isUpdate = type === FormType.UPDATE;
@@ -203,6 +208,25 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
                       <Input
                         placeholder={tCommon('placeholders.enter', {
                           field: t('name')
+                        })}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                disabled={isLoading}
+                name="currencyCode"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('currencyCode')} *</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={tCommon('placeholders.enter', {
+                          field: t('currencyCode')
                         })}
                         {...field}
                       />
