@@ -10,6 +10,7 @@ import { z } from 'zod';
 
 import { getOptions } from '@/constants/options';
 import { FormType } from '@/types/enums/common';
+import { TMerchant } from '@/types/merchant.type';
 import { TRole } from '@/types/role.type';
 import { TUser } from '@/types/user.type';
 import { Button } from '@/components/ui/button';
@@ -34,6 +35,10 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
+  merchantCreateAction,
+  merchantDeleteAction
+} from '@/app/(protected)/(sidebar)/merchants/actions';
+import {
   userCreateAction,
   userDeleteAction,
   userUpdateAction
@@ -57,96 +62,125 @@ const FormContainer = ({ type, user }: Props) => {
     { value: 'supplier', name: t('supplier') },
     { value: 'producer', name: t('producer') }
   ];
-  const FormSchema = z.object({
-    name: z
-      .string()
-      .min(1, {
-        message: tValidation('required', { field: t('firstName') })
-      })
-      .max(50, {
-        message: tValidation('max', {
-          field: t('name'),
-          max: 50
+  const FormSchema = z
+    .object({
+      name: z
+        .string()
+        .min(1, {
+          message: tValidation('required', { field: t('firstName') })
+        })
+        .max(50, {
+          message: tValidation('max', {
+            field: t('name'),
+            value: 50
+          })
+        }),
+      merchantType: z.enum(['supplier', 'producer'], {
+        errorMap: () => ({
+          message: tValidation('required', { field: t('type') })
         })
       }),
-    type: z.enum(['supplier', 'producer'], {
-      errorMap: () => ({
-        message: tValidation('required', { field: t('type') })
-      })
-    }),
-    taxNumber: z
-      .string()
-      .min(10, {
-        message: tValidation('required', { field: t('taxNumber') })
-      })
-      .max(11, {
-        message: tValidation('max', {
-          field: t('taxNumber'),
-          max: 11
+      taxNumber: z
+        .string()
+        .min(10, {
+          message: tValidation('required', { field: t('taxNumber') })
         })
+        .max(11, {
+          message: tValidation('max', {
+            field: t('taxNumber'),
+            value: 11
+          })
+        }),
+      email: z.string().min(1, {
+        message: tValidation('required', { field: t('email') })
       }),
-    email: z.string().min(1, {
-      message: tValidation('required', { field: t('email') })
-    }),
-    address: z
-      .string()
-      .min(1, {
-        message: tValidation('required', { field: t('address') })
-      })
-      .max(255, {
-        message: tValidation('max', {
-          field: t('address'),
-          max: 255
+      address: z
+        .string()
+        .min(1, {
+          message: tValidation('required', { field: t('address') })
         })
-      }),
-    firstName: z
-      .string()
-      .min(1, {
-        message: tValidation('required', { field: t('firstName') })
-      })
-      .max(50, {
-        message: tValidation('max', {
-          field: t('firstName'),
-          max: 30
+        .max(255, {
+          message: tValidation('max', {
+            field: t('address'),
+            value: 255
+          })
+        }),
+      firstName: z
+        .string()
+        .min(1, {
+          message: tValidation('required', { field: t('firstName') })
         })
-      }),
-    lastName: z
-      .string()
-      .min(1, {
-        message: tValidation('required', { field: t('lastName') })
-      })
-      .max(50, {
-        message: tValidation('max', {
-          field: t('lastName'),
-          max: 30
+        .max(50, {
+          message: tValidation('max', {
+            field: t('firstName'),
+            value: 50
+          })
+        }),
+
+      lastName: z
+        .string()
+        .min(1, {
+          message: tValidation('required', { field: t('lastName') })
         })
-      }),
-    username: z.string().min(1, {
-      message: tValidation('required', { field: t('username') })
-    }),
-    phoneNumber: z
-      .string()
-      .min(1, {
-        message: tValidation('required', { field: t('phoneNumber') })
-      })
-      .regex(/^[0-9+ ()-]+$/, {
-        message: t('phoneValidationMessage', { field: t('phoneNumber') })
-      })
-      .min(15, {
-        message: t('phoneErrorMessage', { field: t('phoneNumber') })
-      })
-  });
+        .max(50, {
+          message: tValidation('max', {
+            field: t('lastName'),
+            value: 50
+          })
+        }),
+      phoneCode: z
+        .string()
+        .startsWith('+', {
+          message: t('phoneCodeStartWithPlus')
+        })
+        .min(3, {
+          // + və ən azı 2 rəqəm
+          message: tValidation('min', { field: t('phoneCode'), value: 2 })
+        })
+        .max(5, {
+          // + və ən çoxu 4 rəqəm
+          message: tValidation('max', { field: t('phoneCode'), value: 4 })
+        })
+        .regex(/^\+\d{2,4}$/, {
+          message: t('phoneCodeValidationMessage')
+        }),
+
+      phoneNumber: z
+        .string()
+        .min(4, {
+          message: tValidation('min', { field: t('phoneNumber'), value: 4 })
+        })
+        .max(14, {
+          message: tValidation('max', { field: t('phoneNumber'), value: 14 })
+        })
+        .regex(/^\d+$/, {
+          message: t('phoneNumberOnlyDigits')
+        })
+    })
+    .refine(
+      data => {
+        // Telefon kodu və nömrəsinin uzunluğu birlikdə 15-i keçməməlidir
+        const totalLength =
+          (data.phoneCode?.length || 0) + (data.phoneNumber?.length || 0);
+        return totalLength <= 15;
+      },
+      {
+        message: t('phoneTotalLengthError'),
+        path: ['phoneNumber']
+      }
+    );
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
       name: user?.name || '',
-      type: user?.type || 'supplier',
+      merchantType: user?.type || 'supplier',
       taxNumber: user?.taxNumber || '',
       email: user?.email || '',
       firstName: user?.firstName || '',
       lastName: user?.lastName || '',
-      username: user?.username || ''
+      phoneCode: user?.phoneCode || '+',
+      phoneNumber: user?.phoneNumber || ''
       // password: '',
       // status: user?.status || 'active'
       // roleId: user?.roleId ? String(user.roleId) : ''
@@ -155,14 +189,21 @@ const FormContainer = ({ type, user }: Props) => {
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
-      const payload: TUser = {
-        ...data
+      console.log(data, 'data');
+      const payload: TMerchant = {
+        ...data,
+        phoneCode: data.phoneCode,
+        phoneNumber: data.phoneNumber,
+        authorizedPerson: {
+          firstName: data.firstName,
+          lastName: data.lastName
+        }
       };
 
       const isUpdate = type === FormType.UPDATE;
       const resultPromise = isUpdate
         ? userUpdateAction(Number(user?.id) || 0, payload)
-        : userCreateAction(payload);
+        : merchantCreateAction(payload);
 
       toast.promise(resultPromise, {
         pending: isUpdate
@@ -191,7 +232,7 @@ const FormContainer = ({ type, user }: Props) => {
 
   async function onDeleteConfirm() {
     startTransition(async () => {
-      const resultPromise = userDeleteAction(Number(user?.id) ?? 0);
+      const resultPromise = merchantDeleteAction(Number(user?.id) ?? 0);
 
       toast.promise(resultPromise, {
         pending: tCommon('messages.deleting', { field: t('title') })
@@ -215,16 +256,6 @@ const FormContainer = ({ type, user }: Props) => {
       }
     });
   }
-  const handlePhoneInput = (e: React.FormEvent<HTMLInputElement>) => {
-    const input = e.currentTarget;
-    const value = input.value;
-
-    const filtered = value.replace(/[^\d+ ()-]/g, '');
-    // Fərq varsa, formdakı dəyəri yenilə
-    if (filtered !== value) {
-      form.setValue('phoneNumber', filtered, { shouldValidate: true });
-    }
-  };
 
   return (
     <>
@@ -235,8 +266,8 @@ const FormContainer = ({ type, user }: Props) => {
             : tCommon('actions.update', { field: t('title') })
         }
         items={[
-          { label: tMenu('userManagement'), href: '/users' },
-          { label: t('list'), href: '/users' },
+          { label: tMenu('userManagement'), href: '/merchants' },
+          { label: t('list'), href: '/merchants' },
           {
             label:
               type === FormType.CREATE
@@ -292,7 +323,8 @@ const FormContainer = ({ type, user }: Props) => {
               <FormField
                 control={form.control}
                 disabled={isLoading}
-                name="type"
+                s
+                name="merchantType"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('type')} *</FormLabel>
@@ -419,8 +451,7 @@ const FormContainer = ({ type, user }: Props) => {
                   </FormItem>
                 )}
               />
-
-              <FormField
+              {/* <FormField
                 control={form.control}
                 name="phoneNumber"
                 render={({ field }) => (
@@ -444,8 +475,64 @@ const FormContainer = ({ type, user }: Props) => {
                     <FormMessage />
                   </FormItem>
                 )}
-              />
+              /> */}
+              <div className="grid grid-cols-12 gap-2">
+                <div className="col-span-3">
+                  <FormField
+                    control={form.control}
+                    name="phoneCode"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t('phoneCode')} *</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="+994"
+                            {...field}
+                            onChange={e => {
+                              // Sadəcə + və rəqəmlərə icazə ver
+                              const value = e.target.value;
+                              if (value === '' || value === '+') {
+                                field.onChange('+');
+                              } else if (
+                                /^\+\d*$/.test(value) &&
+                                value.length <= 5
+                              ) {
+                                field.onChange(value);
+                              }
+                            }}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
 
+                <div className="col-span-9">
+                  <FormField
+                    control={form.control}
+                    name="phoneNumber"
+                    render={({ field }) => (
+                      <FormItem className="md:col-span-2">
+                        <FormLabel>{t('phoneNumber')} *</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="123456789"
+                            {...field}
+                            onChange={e => {
+                              // Sadəcə rəqəmlərə icazə ver
+                              const value = e.target.value.replace(/\D/g, '');
+                              field.onChange(value);
+                            }}
+                            maxLength={14}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+              </div>
               <div className="md:col-span-2 flex justify-end">
                 <Button disabled={isLoading} type="submit" className="mt-4">
                   {tCommon('actions.save')}

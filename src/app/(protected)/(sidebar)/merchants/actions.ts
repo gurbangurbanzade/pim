@@ -1,12 +1,13 @@
 'use server';
 
 import { TCatalog } from '@/types/catalog.type';
+import { TMerchant } from '@/types/merchant.type';
 import { TUser } from '@/types/user.type';
 import { catalogsApi, merchantsApi, usersApi } from '@/services/api';
 
-export async function userCreateAction(data: TUser) {
+export async function merchantCreateAction(data: TMerchant) {
   try {
-    const resp = await usersApi.create(data);
+    const resp = await merchantsApi.create(data);
     if (resp.code === 200) {
       return {
         status: resp.status,
