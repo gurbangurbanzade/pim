@@ -24,7 +24,6 @@ type Props = {
 };
 
 const ViewContainer = ({ media }: Props) => {
-  console.log(media, ' media');
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();

@@ -27,15 +27,16 @@ type TProps = {
   };
 };
 const DashboardContainer = ({ dashboardData }: TProps) => {
+  console.log(dashboardData, 'dashboardData');
   const [dateFilter, setDateFilter] = useState<string>('last-month');
   const t = useTranslations('dashboard-page');
 
   const columns: TColumn[] = [
+    { key: 'sku', header: t('sku') },
     { key: 'id', header: t('id') },
     { key: 'mainId', header: t('mainId') },
     { key: 'brandId', header: t('brandId') },
-    { key: 'familyId', header: t('familyId') },
-    { key: 'sku', header: t('sku') }
+    { key: 'familyId', header: t('familyId') }
   ];
 
   return (

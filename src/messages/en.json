@@ -29,6 +29,13 @@
       "active": "Active",
       "draft": "Draft",
       "archived": "Archived"
+    },
+    "media": {
+      "browseFiles": "Browse Files",
+      "maxFilesAllowed": "You can upload files up to 7MB in size with .jpeg, .jpg, .png, .webp, or .mp4 formats.",
+      "add": "Add",
+      "previewImage": "Preview Image",
+      "areYouSure": "Are you sure you want to delete this image? "
     }
   },
   "login-page": {
@@ -83,6 +90,7 @@
     "searchProducts": "Search Products",
     "searching": "Searching...",
     "add": "Add",
+    "media": "Media",
     "statusOptions": {
       "active": "Active",
       "draft": "Draft",
@@ -227,7 +235,8 @@
       "returnToList": "Return to {field} List",
       "translate": "Translate",
       "confirm": "Confirm",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "del": "Delete"
     },
     "placeholders": {
       "enter": "{field}",

@@ -29,6 +29,13 @@
       "active": "Aktif",
       "draft": "Taslak",
       "archived": "Arşivlenmiş"
+    },
+    "media": {
+      "browseFiles": "Görsel & Dosya Ekle",
+      "maxFilesAllowed": "Maksimum 7MB boyutunda .jpeg, .jpg, .png, .webp ya da .mp4 türlerinde dosya yükleyebilirsiniz.",
+      "add": "Ekle",
+      "previewImage": "Görsel Önizleme",
+      "areYouSure": "Görsel silinecek? Emin misiniz?"
     }
   },
   "login-page": {
@@ -83,6 +90,7 @@
     "searchProducts": "Ürünleri ara",
     "searching": "Ürünler aranıyor...",
     "add": "Ekle",
+    "media": "Medya",
     "statusOptions": {
       "active": "Aktif",
       "draft": "Taslak",
@@ -235,7 +243,8 @@
       "returnToList": "{field} Listesine Geri Dön",
       "translate": "Tercüme Et",
       "confirm": "Onayla",
-      "cancel": "İptal"
+      "cancel": "İptal",
+      "del": "Sil"
     },
     "placeholders": {
       "enter": "{field}",

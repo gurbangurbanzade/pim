@@ -37,6 +37,7 @@ import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import CkEditor from '@/components/customs/rich-text-editor';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageFlag from '@/components/shared/language-flag';
+import MediaUploader from '@/components/shared/media-uploader';
 import {
   getBrandsWithNameAction,
   getPriceListsWithNameAction,
@@ -83,6 +84,22 @@ const FormContainer = ({
       value: pf.id || '',
       label: pf.name?.find(n => n.locale === locale)?.value || ''
     })) || [];
+  const [mediaFiles, setMediaFiles] = useState<
+    { id?: number; url: string; name?: string }[]
+  >(
+    // product?.media?.map(m => ({
+    //   id: m.id,
+    //   url: m.url,
+    //   name: m.name
+    // })) ||
+    []
+  );
+
+  const handleMediaChange = (
+    files: { id?: number; url: string; name?: string }[]
+  ) => {
+    setMediaFiles(files);
+  };
 
   const nameShape: ZodRawShape = {};
   const descriptionShape: ZodRawShape = {};
@@ -372,7 +389,7 @@ const FormContainer = ({
               label:
                 type === FormType.CREATE
                   ? tCommon('actions.create', { field: t('title') })
-                  : product?.name.find(n => n.locale === locale)?.value || '',
+                  : product?.name?.find(n => n?.locale === locale)?.value || '',
               href: '#'
             }
           ]}
@@ -561,7 +578,7 @@ const FormContainer = ({
                       <CkEditor
                         value={field.value ?? ''}
                         onChange={field.onChange}
-                        className="h-[400px] "
+                        className=""
                         error={fieldState.invalid}
                         errorMessage={fieldState.error?.message}
                       />
@@ -570,6 +587,15 @@ const FormContainer = ({
                   </FormItem>
                 )}
               />
+              {/* media add start */}
+              <MediaUploader
+                className="md:col-span-4"
+                mediaFiles={mediaFiles}
+                onChange={handleMediaChange}
+                maxFiles={50}
+                label={t('media')}
+              />
+              {/* media add ende */}
 
               <div className="md:col-span-2 flex justify-end gap-4">
                 {isUpdate && (
