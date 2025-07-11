@@ -104,7 +104,20 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
     },
     {
       accessorKey: 'sku',
-      header: t('sku')
+      header: t('sku'),
+      cell: ({ row }) => {
+        const sku = row.original.sku;
+        if (!sku) return '-';
+        return (
+          <div
+            onClick={() =>
+              setSelectedProductIdForPreview(Number(row.original.id))
+            }
+            className="text-sm underline text-blue-600 cursor-pointer">
+            {sku}
+          </div>
+        );
+      }
     },
     {
       accessorKey: 'name',

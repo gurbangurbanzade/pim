@@ -48,6 +48,7 @@ import {
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageFlag from '@/components/shared/language-flag';
+import LanguageSelect from '@/components/shared/language-select';
 import {
   attributeCreateAction,
   attributeDeleteAction,
@@ -412,26 +413,18 @@ const FormContainer = ({
       </div>
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <div className="flex flex-wrap gap-2">
-              {isUpdate &&
-                settingsLocales.map(lang => (
-                  <Button
-                    key={lang.code}
-                    variant={
-                      lang.code === activeLocale ? 'primary' : 'secondary'
-                    }
-                    onClick={() => setActiveLocale(lang.code)}>
-                    <LanguageFlag lang={lang} />
-                  </Button>
-                ))}
-            </div>
+          <div className="flex items-center justify-end gap-3">
+            {isUpdate && (
+              <div className="w-[272px]">
+                <LanguageSelect
+                  value={activeLocale || ''}
+                  onValueChange={setActiveLocale}
+                />
+              </div>
+            )}
             <div className="flex items-center gap-3">
               {isUpdate && (
-                <Button
-                  type="button"
-                  variant={'outline'}
-                  className="border-coolSlate text-coolSlate">
+                <Button type="button" variant={'default'}>
                   {tCommon('actions.translate')}
                 </Button>
               )}

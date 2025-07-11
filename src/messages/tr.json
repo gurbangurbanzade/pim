@@ -322,6 +322,7 @@
     "settings": "Ayarlar",
     "languageSettings": "Dil Ayarları",
     "tools": "Araçlar",
-    "permissions": "İzinler"
+    "permissions": "İzinler",
+    "manage-with-machinarium": "Machinarium ile Yönet"
   }
 }
