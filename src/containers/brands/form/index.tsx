@@ -137,46 +137,55 @@ const BrandFormContainer = ({ type, brand }: Props) => {
 
   return (
     <>
-      <Breadcrumb
-        title={
-          type === FormType.CREATE
-            ? tCommon('actions.create', { field: t('title') })
-            : tCommon('actions.update', { field: t('title') })
-        }
-        items={[
-          { label: tMenu('catalogAndBrandManagement'), href: '/brands' },
-          { label: t('list'), href: '/brands' },
-          {
-            label:
-              type === FormType.CREATE
-                ? tCommon('actions.create', { field: t('title') })
-                : brand?.name || '',
-            href: '#'
+      <div className="flex items-start justify-between">
+        <Breadcrumb
+          title={
+            type === FormType.CREATE
+              ? tCommon('actions.create', { field: t('title') })
+              : tCommon('actions.update', { field: t('title') })
           }
-        ]}
-      />
-
-      <Card className="pt-4">
-        <CardHeader>
-          <div className="flex items-center justify-end gap-3">
-            <Button variant="outline" onClick={() => router.push('/brands')}>
-              {tCommon('actions.back')}
+          items={[
+            { label: tMenu('catalogAndBrandManagement'), href: '/brands' },
+            { label: t('list'), href: '/brands' },
+            {
+              label:
+                type === FormType.CREATE
+                  ? tCommon('actions.create', { field: t('title') })
+                  : brand?.name || '',
+              href: '#'
+            }
+          ]}
+        />
+        <div className="flex items-center justify-end gap-3">
+          {type === FormType.UPDATE && brand?.id !== 1 && (
+            <Button
+              variant="destructive"
+              onClick={() => setIsDeleteConfirmOpen(true)}>
+              {tCommon('actions.delete', {
+                field: t('title')
+              })}
             </Button>
-            {type === FormType.UPDATE && brand?.id !== 1 ? (
-              <Button
-                variant="destructive"
-                onClick={() => setIsDeleteConfirmOpen(true)}>
-                {tCommon('actions.delete', {
-                  field: t('title')
-                })}
-              </Button>
-            ) : null}
-          </div>
-        </CardHeader>
+          )}
+          <Button
+            disabled={isLoading}
+            type="submit"
+            variant="primary"
+            form="brands-form">
+            {tCommon('actions.save')}
+          </Button>
+          <Button variant="outline" onClick={() => router.push('/brands')}>
+            {tCommon('actions.back')}
+          </Button>
+        </div>
+      </div>
+
+      <Card>
+        <CardHeader></CardHeader>
 
         <CardContent>
           <Form {...form}>
             <form
+              id="brands-form"
               onSubmit={form.handleSubmit(onSubmit)}
               className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <FormField
@@ -230,12 +239,6 @@ const BrandFormContainer = ({ type, brand }: Props) => {
                   </FormItem>
                 )}
               />
-
-              <div className="md:col-span-2 flex justify-end">
-                <Button disabled={isLoading} type="submit" className="mt-4">
-                  {tCommon('actions.save')}
-                </Button>
-              </div>
             </form>
           </Form>
         </CardContent>

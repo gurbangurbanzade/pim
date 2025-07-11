@@ -92,47 +92,49 @@ const ViewContainer = ({ attribute }: Props) => {
 
   return (
     <>
-      <Breadcrumb
-        title={tCommon('actions.viewField', { field: t('title') })}
-        items={[
-          { label: tMenu('productManagement'), href: '/attributes' },
-          { label: t('list'), href: '/attributes' },
-          {
-            label:
-              attribute?.name.find(n => n.locale === activeLocale)?.value || '',
-            href: '#'
-          }
-        ]}
-      />
-
-      <Card className="pt-4">
+      <div className="flex items-start justify-between">
+        <Breadcrumb
+          title={tCommon('actions.viewField', { field: t('title') })}
+          items={[
+            { label: tMenu('productManagement'), href: '/attributes' },
+            { label: t('list'), href: '/attributes' },
+            {
+              label:
+                attribute?.name.find(n => n.locale === activeLocale)?.value ||
+                '',
+              href: '#'
+            }
+          ]}
+        />
+        <div className="flex gap-2 flex-wrap">
+          <Link href={`/attributes/${attribute?.id}/edit`}>
+            <Button variant="warning">
+              {tCommon('actions.update', {
+                field: t('title')
+              })}
+            </Button>
+          </Link>
+          <Button
+            variant="destructive"
+            disabled={isLoading}
+            onClick={() => setIsDeleteConfirmOpen(true)}>
+            {tCommon('actions.delete', {
+              field: t('title')
+            })}
+          </Button>
+          <Button variant="outline" onClick={router.back}>
+            {tCommon('actions.back')}
+          </Button>
+        </div>
+      </div>
+      <Card>
         <CardHeader>
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center justify-end gap-3">
             <div className="w-[272px]">
               <LanguageSelect
                 value={activeLocale || ''}
                 onValueChange={val => setActiveLocale(val)}
               />
-            </div>
-            <div className="flex gap-2 flex-wrap">
-              <Link href={`/attributes/${attribute?.id}/edit`}>
-                <Button variant="warning">
-                  {tCommon('actions.update', {
-                    field: t('title')
-                  })}
-                </Button>
-              </Link>
-              <Button
-                variant="destructive"
-                disabled={isLoading}
-                onClick={() => setIsDeleteConfirmOpen(true)}>
-                {tCommon('actions.delete', {
-                  field: t('title')
-                })}
-              </Button>
-              <Button variant="outline" onClick={router.back}>
-                {tCommon('actions.back')}
-              </Button>
             </div>
           </div>
         </CardHeader>

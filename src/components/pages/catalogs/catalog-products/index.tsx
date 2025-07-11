@@ -198,7 +198,9 @@ const CatalogProducts = ({ catalog }: Props) => {
                   key={row.id}
                   data-state={row.getIsSelected() && 'selected'}>
                   {row.getVisibleCells().map(cell => (
-                    <TableCell key={cell.id}>
+                    <TableCell
+                      key={cell.id}
+                      className="last:flex last:justify-end last:pr-5">
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext()
