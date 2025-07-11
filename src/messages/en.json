@@ -2,11 +2,18 @@
   "dashboard-page": {
     "title": "Dashboard Page",
     "description": "This is the dashboard page.",
+    "lastTenProducts": "Last 10 Products",
     "id": "ID",
-    "mainId": "Main ID",
-    "brandId": "Brand ID",
-    "familyId": "Family ID",
-    "sku": "SKU"
+    "sku": "SKU",
+    "view": "View",
+    "productName": "Product Name",
+    "brand": "Brand",
+    "status": "Status",
+    "statusOptions": {
+      "active": "Active",
+      "draft": "Draft",
+      "archived": "Archived"
+    }
   },
   "ui": {
     "pagination": {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
@@ -14,8 +15,10 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
+import ImgIcon from '@/components/icons/image-icon';
 import FirstCardLine from '@/components/pages/dashboard/first-card-line';
 import SimpleTable, { TColumn } from '@/components/shared/simple-table';
+import StatusBadge from '@/components/shared/status-badge';
 
 type TProps = {
   dashboardData: {
@@ -32,11 +35,32 @@ const DashboardContainer = ({ dashboardData }: TProps) => {
   const t = useTranslations('dashboard-page');
 
   const columns: TColumn[] = [
+    {
+      key: 'view',
+      header: t('view'),
+      render: row => (
+        <div className="flex items-center justify-start">
+          <ImgIcon />
+        </div>
+      )
+    },
     { key: 'sku', header: t('sku') },
-    { key: 'id', header: t('id') },
-    { key: 'mainId', header: t('mainId') },
-    { key: 'brandId', header: t('brandId') },
-    { key: 'familyId', header: t('familyId') }
+    { key: 'productName', header: t('productName') },
+    {
+      key: 'name',
+      header: t('brand'),
+      render: row => row?.brand?.name || '-'
+    },
+    {
+      key: 'status',
+      header: t('status'),
+      render: row => {
+        const status = row?.status;
+        return (
+          <StatusBadge status={status} label={t(`statusOptions.${status}`)} />
+        );
+      }
+    }
   ];
 
   return (
@@ -75,6 +99,7 @@ const DashboardContainer = ({ dashboardData }: TProps) => {
           <SimpleTable
             data={dashboardData?.lastTenProducts || []}
             columns={columns}
+            title={t('lastTenProducts')}
             // rowClickHandler={row => router.push(`/products/${row.id}/view`)}
             tableClassName="my-4"
             rowClassName={row =>

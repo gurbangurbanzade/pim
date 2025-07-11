@@ -2,11 +2,17 @@
   "dashboard-page": {
     "title": "Dashboard DE",
     "description": "de Des.",
-    "id": "ID",
-    "mainId": "Main ID",
-    "brandId": "Brand ID",
-    "familyId": "Family ID",
-    "sku": "SKU"
+    "lastTenProducts": "Last 10 Products",
+    "sku": "SKU",
+    "view": "View",
+    "productName": "Product Name",
+    "brand": "Brand",
+    "status": "Status",
+    "statusOptions": {
+      "active": "Aktiv",
+      "draft": "Entwurf",
+      "archived": "Archiviert"
+    }
   },
   "ui": {
     "pagination": {
