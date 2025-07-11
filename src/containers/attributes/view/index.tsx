@@ -107,7 +107,7 @@ const ViewContainer = ({ attribute }: Props) => {
 
       <Card className="pt-4">
         <CardHeader>
-          <div className="flex items-cente justify-between gap-3">
+          <div className="flex items-center justify-between gap-3">
             <div className="w-[272px]">
               <LanguageSelect
                 value={activeLocale || ''}
