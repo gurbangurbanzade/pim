@@ -29,7 +29,7 @@ const SelectTrigger = React.forwardRef<
     )}
     {...props}>
     <div className="flex items-center gap-x-2.5">
-      {icon && <span className="flex-">{icon}</span>}
+      {icon && <span className="flex-shrink-0">{icon}</span>}
       {children}
     </div>
     <SelectPrimitive.Icon asChild>
