@@ -14,6 +14,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageFlag from '@/components/shared/language-flag';
+import LanguageSelect from '@/components/shared/language-select';
 import { ViewList } from '@/components/shared/view-list';
 import { attributeDeleteAction } from '@/app/(protected)/(sidebar)/attributes/actions';
 
@@ -107,15 +108,11 @@ const ViewContainer = ({ attribute }: Props) => {
       <Card className="pt-4">
         <CardHeader>
           <div className="flex items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-2 justify-end mb-1">
-              {settingsLocales.map(lang => (
-                <Button
-                  key={lang.code}
-                  variant={lang.code === activeLocale ? 'primary' : 'secondary'}
-                  onClick={() => setActiveLocale(lang.code)}>
-                  <LanguageFlag lang={lang} />
-                </Button>
-              ))}
+            <div className="w-[272px]">
+              <LanguageSelect
+                value={activeLocale || ''}
+                onValueChange={val => setActiveLocale(val)}
+              />
             </div>
             <div className="flex gap-2 flex-wrap">
               <Link href={`/attributes/${attribute?.id}/edit`}>

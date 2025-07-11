@@ -8,23 +8,34 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { cn } from '@/lib/utils';
+import CatalogAndBrandManagementIcon from '@/components/icons/catalog-and-brand-management-icon';
+import DashboardIcon from '@/components/icons/dashboard-icon';
+import MediasIcon from '@/components/icons/medias-icon';
+import PriceListsIcon from '@/components/icons/price-lists-icon';
+import ProductManagementIcon from '@/components/icons/product-management-icon';
+import SettingsIcon from '@/components/icons/settings-icon';
+import ToolsIcon from '@/components/icons/tools-icon';
+import UserManagementIcon from '@/components/icons/user-management-icon';
 
-import logo from '/public/machinarium-logo-white.png';
+import logo from '/public/images/icons/logo.png';
 
 interface IMenuItems {
   name: string;
   path: string;
+  icon?: React.ReactNode;
   children?: IMenuItems[];
 }
 
 const menuItems: IMenuItems[] = [
   {
     name: 'dashboard',
-    path: '/'
+    path: '/',
+    icon: <DashboardIcon />
   },
   {
     name: 'productManagement',
     path: '#',
+    icon: <ProductManagementIcon />,
     children: [
       {
         name: 'products',
@@ -46,11 +57,13 @@ const menuItems: IMenuItems[] = [
   },
   {
     name: 'priceLists',
-    path: '/price-lists'
+    path: '/price-lists',
+    icon: <PriceListsIcon />
   },
   {
     name: 'catalogAndBrandManagement',
     path: '#',
+    icon: <CatalogAndBrandManagementIcon />,
     children: [
       {
         name: 'catalogs',
@@ -64,11 +77,13 @@ const menuItems: IMenuItems[] = [
   },
   {
     name: 'medias',
-    path: '/medias'
+    path: '/medias',
+    icon: <MediasIcon />
   },
   {
     name: 'userManagement',
     path: '#',
+    icon: <UserManagementIcon />,
     children: [
       {
         name: 'users',
@@ -81,22 +96,24 @@ const menuItems: IMenuItems[] = [
     ]
   },
   {
-    name: 'settings',
-    path: '#',
-    children: [
-      {
-        name: 'languageSettings',
-        path: '/language-settings'
-      }
-    ]
-  },
-  {
     name: 'tools',
     path: '#',
+    icon: <ToolsIcon />,
     children: [
       {
         name: 'permissions',
         path: '/permissions'
+      }
+    ]
+  },
+  {
+    name: 'settings',
+    path: '#',
+    icon: <SettingsIcon />,
+    children: [
+      {
+        name: 'languageSettings',
+        path: '/language-settings'
       }
     ]
   }
@@ -129,13 +146,17 @@ export default function Sidebar() {
   return (
     <div className="fixed min-w-[240px] bg-[#2b3a4a] text-[#8699ad] min-h-full">
       <Link href="/" className="p-4 pt-6 block">
-        <div className="w-full h-[25px] relative overflow-hidden">
+        <div className="w-full flex items-center gap-x-4">
           <Image
             src={logo}
             alt="Machinarium Icon"
-            className="w-full object-contain h-[25px]"
-            fill
+            className="overflow-visible"
+            width={46}
+            height={42}
           />
+          <p className="text-xs text-[#C2DA64]">
+            {t('manage-with-machinarium')}
+          </p>
         </div>
       </Link>
 
@@ -161,13 +182,15 @@ export default function Sidebar() {
                   }
                 }}
                 className={cn(
-                  'w-full text-[14px] flex items-center justify-between px-4 py-3 transition-all duration-300',
-                  'hover:text-white',
-                  isParentActive ? 'bg-[#263442] text-white' : ''
+                  'w-full text-xs flex items-center justify-between px-4 py-3 transition-all duration-300 text-[#8799AD] stroke-[#8799AD] hover:text-white hover:stroke-white',
+                  isParentActive && 'text-white stroke-white'
                 )}>
-                <span className="block max-w-[180px] text-left">
-                  {t(item.name)}
-                </span>
+                <div className="flex items-center gap-x-4">
+                  {item.icon || ''}
+                  <span className="block max-w-[160px] text-left">
+                    {t(item.name)}
+                  </span>
+                </div>
                 {item.children &&
                   (openMenu === item.name ? (
                     <ChevronDown size={16} />
@@ -188,7 +211,7 @@ export default function Sidebar() {
                         <Link
                           href={subItem.path}
                           className={cn(
-                            'w-full text-start block ps-3 py-2 rounded-lg text-sm transition-all duration-300',
+                            'w-full text-start block ps-12 py-2 rounded-lg text-xs transition-all duration-300',
                             'hover:text-white',
                             isActive ? 'text-white' : ''
                           )}>

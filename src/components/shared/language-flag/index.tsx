@@ -1,4 +1,3 @@
-// components/LanguageFlag.tsx
 import React from 'react';
 
 const flagMap: Record<string, string> = {
@@ -54,17 +53,17 @@ type Props = {
 const LanguageFlag: React.FC<Props> = ({ lang, className = '' }) => {
   const countryCode = flagMap[lang.flag || lang.code];
 
-  if (countryCode) {
-    return (
-      <img
-        src={`https://flagcdn.com/w40/${countryCode}.png`}
-        alt={lang.name}
-        className={`w-[30px] h-[30px] object-contain ${className}`}
-      />
-    );
-  }
-
-  return <span>{lang.name || lang.code.toUpperCase()}</span>;
+  return (
+    <img
+      src={
+        countryCode
+          ? `https://flagcdn.com/w40/${countryCode}.png`
+          : '/images/icons/image-placeholder.svg'
+      }
+      alt={lang.name}
+      className={`w-[30px] h-[30px] object-contain ${className}`}
+    />
+  );
 };
 
 export default LanguageFlag;

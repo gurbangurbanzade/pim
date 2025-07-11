@@ -312,6 +312,7 @@
     "settings": "Settings",
     "languageSettings": "Language Settings",
     "tools": "Tools",
-    "permissions": "Permissions"
+    "permissions": "Permissions",
+    "manage-with-machinarium": "Manage with Machinarium"
   }
 }
