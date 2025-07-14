@@ -10,6 +10,7 @@ import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import CatalogAndBrandManagementIcon from '@/components/icons/catalog-and-brand-management-icon';
 import DashboardIcon from '@/components/icons/dashboard-icon';
+import DotIcon from '@/components/icons/dot-icon';
 import MediasIcon from '@/components/icons/medias-icon';
 import PriceListsIcon from '@/components/icons/price-lists-icon';
 import ProductManagementIcon from '@/components/icons/product-management-icon';
@@ -211,10 +212,11 @@ export default function Sidebar() {
                         <Link
                           href={subItem.path}
                           className={cn(
-                            'w-full text-start block ps-12 py-2 rounded-lg text-xs transition-all duration-300',
+                            'w-full text-start ps-8 py-2 rounded-lg text-xs transition-all duration-300 flex items-center gap-x-[7.75px]',
                             'hover:text-white',
                             isActive ? 'text-white' : ''
                           )}>
+                          <DotIcon />
                           {t(subItem.name)}
                         </Link>
                       </li>
