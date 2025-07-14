@@ -7,29 +7,31 @@ import { formatDateWithTime } from '@/helper/date';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
+import { TMerchant } from '@/types/merchant.type';
 import { TUser } from '@/types/user.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import { ViewList } from '@/components/shared/view-list';
+import { merchantDeleteAction } from '@/app/(protected)/(sidebar)/merchants/actions';
 import { userDeleteAction } from '@/app/(protected)/(sidebar)/users/actions';
 
 type Props = {
-  user: TUser;
+  merchant: TMerchant;
 };
 
-const ViewContainer = ({ user }: Props) => {
+const ViewContainer = ({ merchant }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
-  const t = useTranslations('users');
+  const t = useTranslations('merchants');
   const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
 
   async function onDeleteConfirm() {
     startTransition(async () => {
-      const resultPromise = userDeleteAction(Number(user?.id) ?? 0);
+      const resultPromise = merchantDeleteAction(Number(merchant?.id) ?? 0);
 
       toast.promise(resultPromise, {
         pending: tCommon('messages.deleting', { field: t('title') })
@@ -49,7 +51,7 @@ const ViewContainer = ({ user }: Props) => {
             field: t('title')
           })
         );
-        router.push('/users');
+        router.push('/merchants');
       }
     });
   }
@@ -57,39 +59,39 @@ const ViewContainer = ({ user }: Props) => {
   const data = [
     {
       label: 'ID',
-      value: user?.id
+      value: merchant?.id
     },
     {
-      label: t('username'),
-      value: user?.username
+      label: t('firstName'),
+      value: merchant?.authorizedPerson?.firstName
     },
     {
-      label: t('first_name'),
-      value: user?.firstName
-    },
-    {
-      label: t('last_name'),
-      value: user?.lastName
+      label: t('lastName'),
+      value: merchant?.authorizedPerson?.lastName
     },
     {
       label: t('email'),
-      value: user?.email
+      value: merchant?.email
     },
     {
-      label: 'AuthId',
-      value: user?.authId
+      label: t('merchantType'),
+      value: merchant?.merchantType
     },
     {
-      label: t('role'),
-      value: user?.role?.name
+      label: t('phoneNumber'),
+      value: merchant?.phoneNumber
     },
     {
-      label: tCommon('columns.createdAt'),
-      value: user?.createdAt && formatDateWithTime(user?.createdAt)
+      label: t('taxNumber'),
+      value: merchant?.taxNumber
+    },
+    {
+      label: t('address'),
+      value: merchant?.address
     },
     {
       label: t('status'),
-      value: user?.status
+      value: merchant?.status
     }
   ];
 
@@ -101,7 +103,7 @@ const ViewContainer = ({ user }: Props) => {
           { label: tMenu('userManagement'), href: '/users' },
           { label: t('list'), href: '/users' },
           {
-            label: `${user?.firstName} ${user?.lastName}`,
+            label: `${merchant?.authorizedPerson?.firstName} ${merchant?.authorizedPerson?.lastName}`,
             href: '#'
           }
         ]}
@@ -110,7 +112,7 @@ const ViewContainer = ({ user }: Props) => {
       <Card className="pt-4">
         <CardHeader>
           <div className="flex items-center justify-end gap-3">
-            <Link href={`/users/${user?.id}/edit`}>
+            <Link href={`/merchants/${merchant?.id}/edit`}>
               <Button variant="warning">
                 {tCommon('actions.update', {
                   field: t('title')

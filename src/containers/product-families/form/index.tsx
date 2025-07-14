@@ -441,7 +441,6 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                               ?.value || '-';
 
                           const status = matched?.status;
-                          console.log('matched', matched);
 
                           return (
                             <TableRow

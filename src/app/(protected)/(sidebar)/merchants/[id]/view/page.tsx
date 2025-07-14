@@ -29,9 +29,7 @@ type Props = {
 const ViewPage = async ({ params }: Props) => {
   const { id } = await params;
   const merchant = await merchantsApi.detail(id);
-  return <div>view</div>;
-
-  // return <ViewContainer merchant={merchant.data} />;
+  return <ViewContainer merchant={merchant.data} />;
 };
 
 export default ViewPage;
