@@ -175,6 +175,9 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
           ]}
         />
         <div className="flex items-center justify-end gap-3">
+          <Button variant="outline" onClick={router.back}>
+            {tCommon('actions.back')}
+          </Button>
           {type === FormType.UPDATE && priceList?.id !== 1 ? (
             <Button
               variant="destructive"
@@ -190,9 +193,6 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
             form="price-list-form"
             variant="primary">
             {tCommon('actions.save')}
-          </Button>
-          <Button variant="outline" onClick={router.back}>
-            {tCommon('actions.back')}
           </Button>
         </div>
       </div>

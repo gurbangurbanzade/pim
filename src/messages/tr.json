@@ -1,5 +1,5 @@
 {
-  "dashboard-page": {
+  "dashboard": {
     "title": "Dashboard sayfasi",
     "description": "Bu, dashboard sayfasidir.",
     "lastTenProducts": "Son Eklenen 10 Ürün",
@@ -8,6 +8,13 @@
     "productName": "Ürün adı",
     "brand": "Marka",
     "status": "Statü",
+    "today": "Bugün",
+    "last-7days": "Son 7 Gün",
+    "last-30days": "Son 30 Gün",
+    "total-product-count": "Toplam Ürün Sayısı",
+    "new-product-count": "Yeni Eklenen Ürün Sayısı",
+    "total-brand-count": "Toplam Marka Sayısı",
+    "product-count-without-image": "Resimsiz Ürün Sayısı",
     "statusOptions": {
       "active": "Aktif",
       "draft": "Taslak",

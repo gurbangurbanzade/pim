@@ -118,9 +118,9 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
         return (
           <div
             ref={ref}
-            className={cn('relative grid gap-x-1.5 gap-y-4', className)}>
+            className={cn('relative grid gap-x-1.5 gap-y-3', className)}>
             {label && (
-              <label className="text-[12px] font-[700] leading-none">
+              <label className="text-[12px] font-[700] leading-none pt-2">
                 {label}
               </label>
             )}

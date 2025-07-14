@@ -182,6 +182,9 @@ const FormContainer = ({ type, user, roles }: Props) => {
           ]}
         />
         <div className="flex items-center justify-end gap-3">
+          <Button variant="outline" onClick={router.back}>
+            {tCommon('actions.back')}
+          </Button>
           {type === FormType.UPDATE && (
             <Button
               variant="destructive"
@@ -197,9 +200,6 @@ const FormContainer = ({ type, user, roles }: Props) => {
             variant="primary"
             form="user-form">
             {tCommon('actions.save')}
-          </Button>
-          <Button variant="outline" onClick={router.back}>
-            {tCommon('actions.back')}
           </Button>
         </div>
       </div>

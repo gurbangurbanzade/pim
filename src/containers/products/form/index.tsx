@@ -396,9 +396,11 @@ const FormContainer = ({
           ]}
         />
         <div className="flex items-center gap-[10px]">
+          <Button variant="outline" onClick={router.back}>
+            {tCommon('actions.back')}
+          </Button>
           {type === FormType.UPDATE && (
             <Button
-              className="w-[75px]"
               variant="destructive"
               onClick={() => setIsDeleteConfirmOpen(true)}>
               {tCommon('actions.delete', { field: t('title') })}
@@ -411,9 +413,6 @@ const FormContainer = ({
             variant="purple"
             type="submit">
             {tCommon('actions.save')}
-          </Button>
-          <Button variant="outline" onClick={router.back}>
-            {tCommon('actions.back')}
           </Button>
         </div>
       </div>
@@ -526,7 +525,7 @@ const FormContainer = ({
                 render={({ field }) => (
                   <FormItem>
                     <AutocompleteSelect
-                      label={`${t('brand')}:`}
+                      label={`${t('brand')}`}
                       name={field.name}
                       defaultOptions={defaultBrandOptions}
                       defaultValue={product?.brand?.name}

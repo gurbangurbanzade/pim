@@ -218,6 +218,9 @@ const FormContainer = ({ type, media }: Props) => {
           ]}
         />
         <div className="flex items-center gap-3">
+          <Button variant="outline" onClick={() => router.push('/medias')}>
+            {tCommon('actions.back')}
+          </Button>
           {type === FormType.UPDATE && (
             <Button
               variant="destructive"
@@ -231,9 +234,6 @@ const FormContainer = ({ type, media }: Props) => {
             form="media-form"
             variant="primary">
             {tCommon('actions.save')}
-          </Button>
-          <Button variant="outline" onClick={() => router.push('/medias')}>
-            {tCommon('actions.back')}
           </Button>
         </div>
       </div>

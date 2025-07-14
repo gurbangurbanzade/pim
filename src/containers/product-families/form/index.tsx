@@ -28,6 +28,13 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from '@/components/ui/select';
+import {
   Table,
   TableBody,
   TableCell,
@@ -323,10 +330,6 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                   <FormItem>
                     <FormLabel>
                       {t('name')}
-                      {isUpdate &&
-                        settingsLocales &&
-                        activeLocale &&
-                        ` (${settingsLocales.find(l => l.code === activeLocale)?.name})`}
                       {settingsLocales.find(l => l.code === activeLocale)
                         ?.isDefault && ' *'}
                     </FormLabel>
@@ -350,17 +353,26 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('status')} *</FormLabel>
-                    <FormControl>
-                      <select
-                        {...field}
-                        className="w-full border rounded px-3 py-2">
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue
+                            placeholder={tCommon('placeholders.select', {
+                              field: t('status')
+                            })}
+                          />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
                         {STATUS_OPTIONS.map(option => (
-                          <option key={option.value} value={option.value}>
+                          <SelectItem key={option.value} value={option.value}>
                             {option.label}
-                          </option>
+                          </SelectItem>
                         ))}
-                      </select>
-                    </FormControl>
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -407,10 +419,6 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                         <TableRow className="hover:bg-transparent">
                           <TableHead className="w-[240px]">
                             {tAGroup('title')} {tAGroup('name')}
-                            {isUpdate &&
-                              settingsLocales &&
-                              activeLocale &&
-                              ` (${settingsLocales.find(l => l.code === activeLocale)?.name})`}
                           </TableHead>
                           <TableHead className="w-[240px]">
                             {tAGroup('status')}

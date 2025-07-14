@@ -190,7 +190,8 @@ const FormContainer = ({ type, merchant }: Props) => {
     startTransition(async () => {
       const payload: TMerchant = {
         ...data,
-        merchantType: data.merchantType === 'producer' ? 'customer' : data.merchantType,
+        merchantType:
+          data.merchantType === 'producer' ? 'customer' : data.merchantType,
         phoneCode: data.phoneCode,
         phoneNumber: data.phoneNumber,
         authorizedPerson: {
@@ -280,6 +281,9 @@ const FormContainer = ({ type, merchant }: Props) => {
         />
 
         <div className="flex items-center justify-end gap-3">
+          <Button variant="outline" onClick={router.back}>
+            {tCommon('actions.back')}
+          </Button>{' '}
           {type === FormType.UPDATE && (
             <Button
               variant="destructive"
@@ -295,9 +299,6 @@ const FormContainer = ({ type, merchant }: Props) => {
             form="merchant-form"
             variant="primary">
             {tCommon('actions.save')}
-          </Button>
-          <Button variant="outline" onClick={router.back}>
-            {tCommon('actions.back')}
           </Button>
         </div>
       </div>

@@ -33,7 +33,7 @@ type TProps = {
 const DashboardContainer = ({ dashboardData }: TProps) => {
   const { locale } = useLanguage();
   const [dateFilter, setDateFilter] = useState<string>('last-month');
-  const t = useTranslations('dashboard-page');
+  const t = useTranslations('dashboard');
 
   const columns: TColumn[] = [
     {
@@ -82,9 +82,9 @@ const DashboardContainer = ({ dashboardData }: TProps) => {
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  <SelectItem value="today">Bugün</SelectItem>
-                  <SelectItem value="last-week">Son 7 Gün</SelectItem>
-                  <SelectItem value="last-month">Son 30 Gün</SelectItem>
+                  <SelectItem value="today">{t('today')}</SelectItem>
+                  <SelectItem value="last-week">{t('last-7days')}</SelectItem>
+                  <SelectItem value="last-month">{t('last-30days')}</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
