@@ -29,7 +29,6 @@ const ListPage = async ({ searchParams }: Props) => {
     limit
   };
   const merchants = await merchantsApi.list(filter);
-  console.log(merchants, 'merchants');
   return <ListContainer merchants={merchants?.data} />;
 };
 

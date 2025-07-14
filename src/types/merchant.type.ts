@@ -3,7 +3,7 @@ export type TMerchant = {
   authorizedPerson: { firstName: string; lastName: string };
   email: string;
   id?: number;
-  merchantType: string;
+  merchantType: 'supplier' | 'customer' | 'both';
   phoneNumber: string;
   products: null;
   taxNumber: string;

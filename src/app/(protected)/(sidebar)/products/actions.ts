@@ -95,10 +95,8 @@ export async function getProductDetailAction(id: number) {
     // add cronometer for performance testing
 
     const start = performance.now();
-    console.log(`Fetching product detail for ID: ${id}`);
     const resp = await productsApi.detail(id);
     const end = performance.now();
-    console.log(`Product detail fetched in ${end - start} ms`);
 
     if (resp.code === 200) {
       return {

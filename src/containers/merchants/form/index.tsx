@@ -12,8 +12,6 @@ import { z } from 'zod';
 import { getOptions } from '@/constants/options';
 import { FormType } from '@/types/enums/common';
 import { TMerchant } from '@/types/merchant.type';
-import { TRole } from '@/types/role.type';
-import { TUser } from '@/types/user.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -55,7 +53,6 @@ const FormContainer = ({ type, merchant }: Props) => {
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
   const STATUS_OPTIONS = getOptions(t, ['active', 'inactive']);
-  console.log(STATUS_OPTIONS, 'STATUS_OPTIONS');
   const MERCHANT_OPTIONS = [
     { value: 'supplier', name: t('supplier') },
     { value: 'producer', name: t('producer') }
@@ -191,10 +188,9 @@ const FormContainer = ({ type, merchant }: Props) => {
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
-      console.log(data, 'data');
-      // burada duzelis edilecek
       const payload: TMerchant = {
         ...data,
+        merchantType: data.merchantType === 'producer' ? 'customer' : data.merchantType,
         phoneCode: data.phoneCode,
         phoneNumber: data.phoneNumber,
         authorizedPerson: {

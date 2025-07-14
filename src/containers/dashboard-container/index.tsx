@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
 import { TProduct } from '@/types/product.type';
+import { useLanguage } from '@/hooks/use-language';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
   Select,
@@ -30,7 +31,7 @@ type TProps = {
   };
 };
 const DashboardContainer = ({ dashboardData }: TProps) => {
-  console.log(dashboardData, 'dashboardData');
+  const { locale } = useLanguage();
   const [dateFilter, setDateFilter] = useState<string>('last-month');
   const t = useTranslations('dashboard-page');
 
@@ -45,7 +46,12 @@ const DashboardContainer = ({ dashboardData }: TProps) => {
       )
     },
     { key: 'sku', header: t('sku') },
-    { key: 'productName', header: t('productName') },
+    {
+      key: 'productName',
+      header: t('productName'),
+      render: row =>
+        row?.name?.find(name => name.locale === locale)?.value || '-'
+    },
     {
       key: 'name',
       header: t('brand'),
