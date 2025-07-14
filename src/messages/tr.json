@@ -2,11 +2,17 @@
   "dashboard-page": {
     "title": "Dashboard sayfasi",
     "description": "Bu, dashboard sayfasidir.",
-    "id": "ID",
-    "mainId": "Ana ID",
-    "brandId": "Marka ID",
-    "familyId": "Aile ID",
-    "sku": "SKU"
+    "lastTenProducts": "Son Eklenen 10 Ürün",
+    "sku": "SKU",
+    "view": "Görsel",
+    "productName": "Ürün adı",
+    "brand": "Marka",
+    "status": "Statü",
+    "statusOptions": {
+      "active": "Aktif",
+      "draft": "Taslak",
+      "archived": "Arşivlenmiş"
+    }
   },
   "ui": {
     "pagination": {
@@ -323,6 +329,35 @@
     "languageSettings": "Dil Ayarları",
     "tools": "Araçlar",
     "permissions": "İzinler",
-    "manage-with-machinarium": "Machinarium ile Yönet"
+    "manage-with-machinarium": "Machinarium ile Yönet",
+    "merchants": "Satıcılar"
+  },
+  "merchants": {
+    "title": "Satıcı",
+    "list": "Satıcılar",
+    "nameSurname": "Adı Soyadı",
+    "taxNumber": "Vergi Numarası",
+    "email": "E-posta",
+    "phoneNumber": "Telefon",
+    "phoneCode": "Telefon Kodu",
+    "merchantType": "Satıcı Tipi",
+    "address": "Adres",
+    "firstName": "Satıcı Adı",
+    "lastName": "Satıcı Soyadı",
+    "name": "Adı",
+    "supplier": "Satıcı",
+    "producer": "Tedarikçi",
+    "type": "Tip",
+    "phoneErrorMessage": "Telefon numarası en az 15 karakter olmalıdır.",
+    "phoneValidationMessage": " 'Geçerli bir telefon numarası giriniz. Sadece rakam ve +, (), - karakterleri kullanılabilir.'",
+    "phoneTotalLengthError": "Telefon numarası en fazla 20 karakter olmalıdır.",
+    "phoneNumberOnlyDigits": "Telefon numarası sadece rakamlardan oluşmalıdır.",
+    "phoneCodeValidationMessage": "Telefon kodu sadece +, (), - karakterleri ve rakamlardan oluşmalıdır.",
+    "phoneCodeStartWithPlus": "Telefon kodu + ile başlamalıdır.",
+    "status": "Statü",
+    "statusOptions": {
+      "active": "Aktif",
+      "inactive": "Pasif"
+    }
   }
 }
