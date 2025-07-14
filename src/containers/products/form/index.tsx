@@ -37,6 +37,7 @@ import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import CkEditor from '@/components/customs/rich-text-editor';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageFlag from '@/components/shared/language-flag';
+import LanguageSelect from '@/components/shared/language-select';
 import MediaUploader from '@/components/shared/media-uploader';
 import {
   getBrandsWithNameAction,
@@ -417,26 +418,25 @@ const FormContainer = ({
         </div>
       </div>
       <Card className="">
-        {isUpdate && (
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <div className="flex flex-wrap gap-2">
-                {settingsLocales.map(lang => (
-                  <Button
-                    key={lang.code}
-                    variant={
-                      lang.code === activeLocale ? 'primary' : 'secondary'
-                    }
-                    onClick={() => setActiveLocale(lang.code)}>
-                    <LanguageFlag lang={lang} />
-                  </Button>
-                ))}
+        <CardHeader>
+          <div className="flex items-center justify-end gap-3">
+            {isUpdate && (
+              <div className="w-[272px]">
+                <LanguageSelect
+                  value={activeLocale || ''}
+                  onValueChange={setActiveLocale}
+                />
               </div>
-            </div>
-          </CardHeader>
-        )}
+            )}
+            {isUpdate && (
+              <Button type="button" variant={'default'}>
+                {tCommon('actions.translate')}
+              </Button>
+            )}
+          </div>
+        </CardHeader>
 
-        <CardContent className="py-5">
+        <CardContent>
           <Form {...form}>
             <form
               id="product-form"
@@ -596,14 +596,6 @@ const FormContainer = ({
                 label={t('media')}
               />
               {/* media add ende */}
-
-              <div className="md:col-span-2 flex justify-end gap-4">
-                {isUpdate && (
-                  <Button disabled type="button" variant={'secondary'}>
-                    {tCommon('actions.translate')}
-                  </Button>
-                )}
-              </div>
             </form>
           </Form>
         </CardContent>
