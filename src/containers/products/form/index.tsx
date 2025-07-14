@@ -526,12 +526,12 @@ const FormContainer = ({
                 render={({ field }) => (
                   <FormItem>
                     <AutocompleteSelect
-                      label={`${t('brand')}`}
+                      label={`${t('brand')}:`}
                       name={field.name}
                       defaultOptions={defaultBrandOptions}
                       defaultValue={product?.brand?.name}
                       placeholder={tCommon('placeholders.search', {
-                        field: t('brand')
+                        field: `${t('brand')}`
                       })}
                       fetchOptions={fetchBrandOptions}
                     />
@@ -567,13 +567,7 @@ const FormContainer = ({
                 name={`description.${activeLocale}` as const}
                 render={({ field, fieldState }) => (
                   <FormItem className="md:col-span-4">
-                    <FormLabel>
-                      {t('description')} (
-                      {settingsLocales.find(l => l.code === activeLocale)?.name}
-                      )
-                      {settingsLocales.find(l => l.code === activeLocale)
-                        ?.isDefault && ' *'}
-                    </FormLabel>
+                    <FormLabel>{t('description')} *</FormLabel>
                     <FormControl>
                       <CkEditor
                         value={field.value ?? ''}
@@ -587,7 +581,6 @@ const FormContainer = ({
                   </FormItem>
                 )}
               />
-              {/* media add start */}
               <MediaUploader
                 className="md:col-span-4"
                 mediaFiles={mediaFiles}

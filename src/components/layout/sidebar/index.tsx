@@ -117,6 +117,11 @@ const menuItems: IMenuItems[] = [
         path: '/language-settings'
       }
     ]
+  },
+  {
+    name: 'merchants',
+    path: '/merchants',
+    icon: <UserManagementIcon />
   }
 ];
 

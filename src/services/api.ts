@@ -37,3 +37,5 @@ export const brandsApi = createApi('/brands');
 export const pricesApi = createApi('/prices');
 
 export const dashboardApi = createApi('/dashboard');
+
+export const merchantsApi = createApi('/merchants');
