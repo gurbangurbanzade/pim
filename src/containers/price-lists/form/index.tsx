@@ -156,45 +156,54 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
 
   return (
     <>
-      <Breadcrumb
-        title={
-          type === FormType.CREATE
-            ? tCommon('actions.create', { field: t('title') })
-            : tCommon('actions.update', { field: t('title') })
-        }
-        items={[
-          { label: t('list'), href: '/price-lists' },
-          {
-            label:
-              type === FormType.CREATE
-                ? tCommon('actions.create', { field: t('title') })
-                : priceList?.name || '',
-            href: '#'
+      <div className="flex items-start justify-between">
+        <Breadcrumb
+          title={
+            type === FormType.CREATE
+              ? tCommon('actions.create', { field: t('title') })
+              : tCommon('actions.update', { field: t('title') })
           }
-        ]}
-      />
-
-      <Card className="pt-4">
-        <CardHeader>
-          <div className="flex items-center justify-end gap-3">
-            {type === FormType.UPDATE && priceList?.id !== 1 ? (
-              <Button
-                variant="destructive"
-                onClick={() => setIsDeleteConfirmOpen(true)}>
-                {tCommon('actions.delete', {
-                  field: t('title')
-                })}
-              </Button>
-            ) : null}
-            <Button variant="outline" onClick={router.back}>
-              {tCommon('actions.back')}
+          items={[
+            { label: t('list'), href: '/price-lists' },
+            {
+              label:
+                type === FormType.CREATE
+                  ? tCommon('actions.create', { field: t('title') })
+                  : priceList?.name || '',
+              href: '#'
+            }
+          ]}
+        />
+        <div className="flex items-center justify-end gap-3">
+          {type === FormType.UPDATE && priceList?.id !== 1 ? (
+            <Button
+              variant="destructive"
+              onClick={() => setIsDeleteConfirmOpen(true)}>
+              {tCommon('actions.delete', {
+                field: t('title')
+              })}
             </Button>
-          </div>
-        </CardHeader>
+          ) : null}
+          <Button
+            disabled={isLoading}
+            type="submit"
+            form="price-list-form"
+            variant="primary">
+            {tCommon('actions.save')}
+          </Button>
+          <Button variant="outline" onClick={router.back}>
+            {tCommon('actions.back')}
+          </Button>
+        </div>
+      </div>
+
+      <Card>
+        <CardHeader></CardHeader>
 
         <CardContent>
           <Form {...form}>
             <form
+              id="price-list-form"
               onSubmit={form.handleSubmit(onSubmit)}
               className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <FormField
@@ -267,12 +276,6 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
                   </FormItem>
                 )}
               />
-
-              <div className="md:col-span-2 flex justify-end">
-                <Button disabled={isLoading} type="submit" className="mt-4">
-                  {tCommon('actions.save')}
-                </Button>
-              </div>
             </form>
           </Form>
         </CardContent>

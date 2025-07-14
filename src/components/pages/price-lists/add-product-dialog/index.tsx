@@ -147,7 +147,7 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
 
   useEffect(() => {
     const delayDebounce = setTimeout(() => {
-      if (query.length >= 3) {
+      if (query.length >= 2) {
         fetchOptions(query);
       } else {
         setOptions([]);

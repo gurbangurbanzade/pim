@@ -66,7 +66,7 @@ const FilterContainer = () => {
   };
 
   useEffect(() => {
-    if (debouncedName && debouncedName.length >= 3) {
+    if (debouncedName && debouncedName.length >= 2) {
       updateQuery('name', debouncedName);
     } else if (!debouncedName) {
       updateQuery('name', '');

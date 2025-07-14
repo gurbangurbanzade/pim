@@ -63,7 +63,7 @@ const UsersFilter = ({ roles }: TProps) => {
   };
 
   useEffect(() => {
-    if (debouncedUsername && debouncedUsername.length >= 3) {
+    if (debouncedUsername && debouncedUsername.length >= 2) {
       updateQuery('username', debouncedUsername);
     } else if (!debouncedUsername) {
       updateQuery('username', '');
@@ -71,7 +71,7 @@ const UsersFilter = ({ roles }: TProps) => {
   }, [debouncedUsername]);
 
   useEffect(() => {
-    if (debouncedFirstName && debouncedFirstName.length >= 3) {
+    if (debouncedFirstName && debouncedFirstName.length >= 2) {
       updateQuery('firstName', debouncedFirstName);
     } else if (!debouncedFirstName) {
       updateQuery('firstName', '');
@@ -79,7 +79,7 @@ const UsersFilter = ({ roles }: TProps) => {
   }, [debouncedFirstName]);
 
   useEffect(() => {
-    if (debouncedLastName && debouncedLastName.length >= 3) {
+    if (debouncedLastName && debouncedLastName.length >= 2) {
       updateQuery('lastName', debouncedLastName);
     } else if (!debouncedLastName) {
       updateQuery('lastName', '');
@@ -87,7 +87,7 @@ const UsersFilter = ({ roles }: TProps) => {
   }, [debouncedLastName]);
 
   useEffect(() => {
-    if (debouncedEmail && debouncedEmail.length >= 3) {
+    if (debouncedEmail && debouncedEmail.length >= 2) {
       updateQuery('email', debouncedEmail);
     } else if (!debouncedEmail) {
       updateQuery('email', '');

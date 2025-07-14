@@ -101,47 +101,50 @@ const ViewContainer = ({ productFamily }: Props) => {
 
   return (
     <>
-      <Breadcrumb
-        title={tCommon('actions.viewField', { field: t('title') })}
-        items={[
-          { label: tMenu('productManagement'), href: '/product-families' },
-          { label: t('list'), href: '/product-families' },
-          {
-            label:
-              productFamily?.name.find(l => l.locale === activeLocale)?.value ||
-              tCommon('actions.viewField', { field: t('title') }),
-            href: '#'
-          }
-        ]}
-      />
+      <div className="flex items-start justify-between">
+        <Breadcrumb
+          title={tCommon('actions.viewField', { field: t('title') })}
+          items={[
+            { label: tMenu('productManagement'), href: '/product-families' },
+            { label: t('list'), href: '/product-families' },
+            {
+              label:
+                productFamily?.name.find(l => l.locale === activeLocale)
+                  ?.value ||
+                tCommon('actions.viewField', { field: t('title') }),
+              href: '#'
+            }
+          ]}
+        />
+        <div className="flex items-center gap-3">
+          <Link href={`/product-families/${productFamily?.id}/edit`}>
+            <Button variant="warning">
+              {tCommon('actions.update', {
+                field: t('title')
+              })}
+            </Button>
+          </Link>
+          <Button
+            variant="destructive"
+            onClick={() => setIsDeleteConfirmOpen(true)}>
+            {tCommon('actions.delete', {
+              field: t('title')
+            })}
+          </Button>
+          <Link href={`/product-families`}>
+            <Button variant="outline">{tCommon('actions.back')}</Button>
+          </Link>
+        </div>
+      </div>
 
-      <Card className="pt-4">
+      <Card>
         <CardHeader>
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center justify-end gap-3">
             <div className="w-[272px]">
               <LanguageSelect
                 value={activeLocale || ''}
                 onValueChange={val => setActiveLocale(val)}
               />
-            </div>
-            <div className="flex items-center gap-3">
-              <Link href={`/product-families/${productFamily?.id}/edit`}>
-                <Button variant="warning">
-                  {tCommon('actions.update', {
-                    field: t('title')
-                  })}
-                </Button>
-              </Link>
-              <Button
-                variant="destructive"
-                onClick={() => setIsDeleteConfirmOpen(true)}>
-                {tCommon('actions.delete', {
-                  field: t('title')
-                })}
-              </Button>
-              <Link href={`/product-families`}>
-                <Button variant="outline">{tCommon('actions.back')}</Button>
-              </Link>
             </div>
           </div>
         </CardHeader>
