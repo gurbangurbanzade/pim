@@ -526,12 +526,12 @@ const FormContainer = ({
                 render={({ field }) => (
                   <FormItem>
                     <AutocompleteSelect
-                      label={`${t('brand')}`}
+                      label={`${t('brand')}:`}
                       name={field.name}
                       defaultOptions={defaultBrandOptions}
                       defaultValue={product?.brand?.name}
                       placeholder={tCommon('placeholders.search', {
-                        field: t('brand')
+                        field: `${t('brand')}`
                       })}
                       fetchOptions={fetchBrandOptions}
                     />
