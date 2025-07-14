@@ -31,6 +31,7 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import StatusBadge from '@/components/shared/status-badge';
+import { merchantDeleteAction } from '@/app/(protected)/(sidebar)/merchants/actions';
 import { userDeleteAction } from '@/app/(protected)/(sidebar)/users/actions';
 
 type TProps = {

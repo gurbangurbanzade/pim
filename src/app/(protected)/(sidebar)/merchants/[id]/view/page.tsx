@@ -2,10 +2,10 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
-import { catalogsApi, rolesApi, usersApi } from '@/services/api';
+import { catalogsApi, merchantsApi, rolesApi, usersApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const ViewContainer = dynamic(() => import('@/containers/users/view'), {
+const ViewContainer = dynamic(() => import('@/containers/merchants/view'), {
   loading: () => <Spinner />
 });
 
@@ -28,9 +28,10 @@ type Props = {
 
 const ViewPage = async ({ params }: Props) => {
   const { id } = await params;
-  const user = await usersApi.detail(id);
+  const merchant = await merchantsApi.detail(id);
+  return <div>view</div>;
 
-  return <ViewContainer user={user.data} />;
+  // return <ViewContainer merchant={merchant.data} />;
 };
 
 export default ViewPage;

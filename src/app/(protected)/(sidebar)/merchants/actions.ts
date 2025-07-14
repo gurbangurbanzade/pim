@@ -30,9 +30,9 @@ export async function merchantCreateAction(data: TMerchant) {
   }
 }
 
-export async function userUpdateAction(id: number, data: TUser) {
+export async function merchantUpdateAction(id: number, data: TMerchant) {
   try {
-    const resp = await usersApi.update(id, data);
+    const resp = await merchantsApi.update(id, data);
     if (resp.code === 200) {
       return {
         status: resp.status,

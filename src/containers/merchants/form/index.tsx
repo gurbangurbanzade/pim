@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useTransition } from 'react';
+import { ST } from 'next/dist/shared/lib/utils';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
@@ -36,20 +37,16 @@ import { Textarea } from '@/components/ui/textarea';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
   merchantCreateAction,
-  merchantDeleteAction
+  merchantDeleteAction,
+  merchantUpdateAction
 } from '@/app/(protected)/(sidebar)/merchants/actions';
-import {
-  userCreateAction,
-  userDeleteAction,
-  userUpdateAction
-} from '@/app/(protected)/(sidebar)/users/actions';
 
 type Props = {
   type: FormType;
-  user?: TUser | null;
+  merchant?: TMerchant | null;
 };
 
-const FormContainer = ({ type, user }: Props) => {
+const FormContainer = ({ type, merchant }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
@@ -57,7 +54,8 @@ const FormContainer = ({ type, user }: Props) => {
   const tMenu = useTranslations('menu');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
-
+  const STATUS_OPTIONS = getOptions(t, ['active', 'inactive']);
+  console.log(STATUS_OPTIONS, 'STATUS_OPTIONS');
   const MERCHANT_OPTIONS = [
     { value: 'supplier', name: t('supplier') },
     { value: 'producer', name: t('producer') }
@@ -155,7 +153,12 @@ const FormContainer = ({ type, user }: Props) => {
         })
         .regex(/^\d+$/, {
           message: t('phoneNumberOnlyDigits')
+        }),
+      status: z.enum(['active', 'inactive'], {
+        errorMap: () => ({
+          message: tValidation('required', { field: t('status') })
         })
+      })
     })
     .refine(
       data => {
@@ -173,16 +176,15 @@ const FormContainer = ({ type, user }: Props) => {
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      name: user?.name || '',
-      merchantType: user?.type || 'supplier',
-      taxNumber: user?.taxNumber || '',
-      email: user?.email || '',
-      firstName: user?.firstName || '',
-      lastName: user?.lastName || '',
-      phoneCode: user?.phoneCode || '+',
-      phoneNumber: user?.phoneNumber || ''
-      // password: '',
-      // status: user?.status || 'active'
+      // name: merchant?.name || '',
+      // merchantType: merchant?.merchantType || 'supplier',
+      taxNumber: merchant?.taxNumber || '',
+      email: merchant?.email || '',
+      firstName: merchant?.authorizedPerson?.firstName || '',
+      lastName: merchant?.authorizedPerson?.lastName || '',
+      phoneCode: merchant?.phoneCode || '+',
+      phoneNumber: merchant?.phoneNumber || '',
+      status: merchant?.status || 'active'
       // roleId: user?.roleId ? String(user.roleId) : ''
     }
   });
@@ -190,6 +192,7 @@ const FormContainer = ({ type, user }: Props) => {
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
       console.log(data, 'data');
+      // burada duzelis edilecek
       const payload: TMerchant = {
         ...data,
         phoneCode: data.phoneCode,
@@ -197,12 +200,13 @@ const FormContainer = ({ type, user }: Props) => {
         authorizedPerson: {
           firstName: data.firstName,
           lastName: data.lastName
-        }
+        },
+        products: null
       };
 
       const isUpdate = type === FormType.UPDATE;
       const resultPromise = isUpdate
-        ? userUpdateAction(Number(user?.id) || 0, payload)
+        ? merchantUpdateAction(Number(merchant?.id) || 0, payload)
         : merchantCreateAction(payload);
 
       toast.promise(resultPromise, {
@@ -225,14 +229,14 @@ const FormContainer = ({ type, user }: Props) => {
             ? tCommon('messages.updateSuccess', { field: t('title') })
             : tCommon('messages.createSuccess', { field: t('title') })
         );
-        if (!isUpdate) router.push('/users');
+        if (!isUpdate) router.push('/merchants');
       }
     });
   };
 
   async function onDeleteConfirm() {
     startTransition(async () => {
-      const resultPromise = merchantDeleteAction(Number(user?.id) ?? 0);
+      const resultPromise = merchantDeleteAction(Number(merchant?.id) ?? 0);
 
       toast.promise(resultPromise, {
         pending: tCommon('messages.deleting', { field: t('title') })
@@ -252,7 +256,7 @@ const FormContainer = ({ type, user }: Props) => {
             field: t('title')
           })
         );
-        router.push('/users');
+        router.push('/merchants');
       }
     });
   }
@@ -272,7 +276,7 @@ const FormContainer = ({ type, user }: Props) => {
             label:
               type === FormType.CREATE
                 ? tCommon('actions.create', { field: t('title') })
-                : `${user?.firstName || ''} ${user?.lastName || ''}`,
+                : `${merchant?.authorizedPerson?.firstName || ''} ${merchant?.authorizedPerson?.lastName || ''}`,
             href: '#'
           }
         ]}
@@ -323,7 +327,6 @@ const FormContainer = ({ type, user }: Props) => {
               <FormField
                 control={form.control}
                 disabled={isLoading}
-                s
                 name="merchantType"
                 render={({ field }) => (
                   <FormItem>
@@ -533,6 +536,37 @@ const FormContainer = ({ type, user }: Props) => {
                   />
                 </div>
               </div>
+              {/* <FormField
+                control={form.control}
+                disabled={isLoading}
+                name="status"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('status')} *</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue
+                            placeholder={tCommon('placeholders.select', {
+                              field: t('status')
+                            })}
+                          />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {STATUS_OPTIONS.map(option => (
+                          <SelectItem key={option.value} value={option.value}>
+                            {option.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              /> */}
               <div className="md:col-span-2 flex justify-end">
                 <Button disabled={isLoading} type="submit" className="mt-4">
                   {tCommon('actions.save')}
