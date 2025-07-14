@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import LanguageSelect from '@/components/shared/language-select';
 import { ViewList } from '@/components/shared/view-list';
 import { productFamilyDeleteAction } from '@/app/(protected)/(sidebar)/product-families/actions';
 
@@ -116,24 +117,32 @@ const ViewContainer = ({ productFamily }: Props) => {
 
       <Card className="pt-4">
         <CardHeader>
-          <div className="flex items-center justify-end gap-3">
-            <Link href={`/product-families/${productFamily?.id}/edit`}>
-              <Button variant="warning">
-                {tCommon('actions.update', {
+          <div className="flex items-center justify-between gap-3">
+            <div className="w-[272px]">
+              <LanguageSelect
+                value={activeLocale || ''}
+                onValueChange={val => setActiveLocale(val)}
+              />
+            </div>
+            <div className="flex items-center gap-3">
+              <Link href={`/product-families/${productFamily?.id}/edit`}>
+                <Button variant="warning">
+                  {tCommon('actions.update', {
+                    field: t('title')
+                  })}
+                </Button>
+              </Link>
+              <Button
+                variant="destructive"
+                onClick={() => setIsDeleteConfirmOpen(true)}>
+                {tCommon('actions.delete', {
                   field: t('title')
                 })}
               </Button>
-            </Link>
-            <Button
-              variant="destructive"
-              onClick={() => setIsDeleteConfirmOpen(true)}>
-              {tCommon('actions.delete', {
-                field: t('title')
-              })}
-            </Button>
-            <Link href={`/product-families`}>
-              <Button variant="outline">{tCommon('actions.back')}</Button>
-            </Link>
+              <Link href={`/product-families`}>
+                <Button variant="outline">{tCommon('actions.back')}</Button>
+              </Link>
+            </div>
           </div>
         </CardHeader>
 

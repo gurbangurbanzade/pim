@@ -320,6 +320,7 @@
     "languageSettings": "Language Settings",
     "tools": "Tools",
     "permissions": "Permissions",
+    "manage-with-machinarium": "Manage with Machinarium",
     "merchants": "Merchants"
   }
 }

@@ -56,10 +56,6 @@ const Rightbar = () => {
             isOpen ? 'translate-x-0' : 'translate-x-full'
           )}>
           <Card className="h-full flex flex-col p-0 pt-5 rounded-none">
-            <h2 className="text-x font-bold mb-4 ps-[24px]  ">
-              Lütfen ürün seçiniz
-            </h2>
-
             <nav className="flex flex-col gap-[42px] overflow-y-auto border-t-[1px] border-[#c7c8cb] p-4 px-[24px]  ">
               {user?.projects &&
                 user.projects.map((item: any, index) => (
