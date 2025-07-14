@@ -157,6 +157,9 @@ const BrandFormContainer = ({ type, brand }: Props) => {
           ]}
         />
         <div className="flex items-center justify-end gap-3">
+          <Button variant="outline" onClick={() => router.push('/brands')}>
+            {tCommon('actions.back')}
+          </Button>
           {type === FormType.UPDATE && brand?.id !== 1 && (
             <Button
               variant="destructive"
@@ -172,9 +175,6 @@ const BrandFormContainer = ({ type, brand }: Props) => {
             variant="primary"
             form="brands-form">
             {tCommon('actions.save')}
-          </Button>
-          <Button variant="outline" onClick={() => router.push('/brands')}>
-            {tCommon('actions.back')}
           </Button>
         </div>
       </div>

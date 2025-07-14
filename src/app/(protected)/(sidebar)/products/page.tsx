@@ -37,7 +37,8 @@ const ListPage = async ({ searchParams }: Props) => {
       page,
       q,
       status,
-      familyId
+      familyId,
+      include: 'true'
     }),
     productFamiliesApi.list({
       limit: 100

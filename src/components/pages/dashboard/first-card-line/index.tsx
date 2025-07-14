@@ -9,6 +9,7 @@ import {
   Package,
   Tv
 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { Badge } from '@/components/ui/badge';
 import {
@@ -33,27 +34,28 @@ const FirstCardLine = ({
   totalBrandCount,
   productsWithoutMediaCount
 }: IProps) => {
+  const t = useTranslations('dashboard');
   const cardData = [
     {
-      title: `Toplam Ürün Sayısı`,
+      title: t('total-product-count'),
       // href: '/order-management/orders',
       value: totalProductCount,
       icon: <ListOrdered className="w-4 h-4 " />
     },
     {
-      title: `Yeni eklenen ürün (Son 7gün)`,
+      title: `${t('new-product-count')} (${t('last-7days')})`,
       // href: '/order-management/orders',
       value: lastSevenDaysProductCount,
       icon: <Briefcase className="w-4 h-4" />
     },
     {
-      title: 'Toplam marka sayısı.',
+      title: t('total-brand-count'),
       // href: '/order-management/packages',
       value: totalBrandCount,
       icon: <Package className="w-4 h-4" />
     },
     {
-      title: 'Resimsiz ürün sayısı',
+      title: t('product-count-without-image'),
       // href: '/product-management',
       value: productsWithoutMediaCount,
       icon: <Calculator className="w-4 h-4" />

@@ -348,10 +348,6 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                   <FormItem>
                     <FormLabel>
                       {t('name')}
-                      {isUpdate &&
-                        settingsLocales &&
-                        activeLocale &&
-                        ` (${settingsLocales.find(l => l.code === activeLocale)?.name})`}
                       {settingsLocales.find(l => l.code === activeLocale)
                         ?.isDefault && ' *'}
                     </FormLabel>

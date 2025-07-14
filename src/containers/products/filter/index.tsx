@@ -2,7 +2,6 @@
 
 import React, { useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { FilterXIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 
@@ -12,7 +11,15 @@ import { useDebounce } from '@/hooks/use-debounce';
 import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from '@/components/ui/select';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
+import FilterClearIcon from '@/components/icons/filter-clear-icon';
 import SearchIcon from '@/components/icons/search-icon';
 import { getProductFamiliesWithNameAction } from '@/app/(protected)/(sidebar)/products/actions';
 
@@ -96,63 +103,49 @@ const FilterContainer = ({ productFamilies }: Props) => {
 
   return (
     <FormProvider {...form}>
-      <div className="grid grid-cols-[1fr,auto] gap-x-4 items-end">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3">
-          {/* Genel Arama */}
-          <Input
-            leftIcon={<SearchIcon />}
-            placeholder={tCommon('placeholders.searchInTable')}
-            {...form.register('q')}
-          />
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4">
+        <Input
+          leftIcon={<SearchIcon />}
+          placeholder={tCommon('placeholders.searchInTable')}
+          {...form.register('q')}
+        />
 
-          {/* Status */}
-          {/* <Select
-            value={status}
-            onValueChange={val => form.setValue('status', val)}>
-            <SelectTrigger>
-              <SelectValue
-                placeholder={tCommon('placeholders.select', {
-                  field: t('status')
-                })}
-              />
-            </SelectTrigger>
-            <SelectContent>
-              {STATUS_OPTIONS.map(option => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select> */}
-          <AutocompleteSelect
-            name="status"
-            defaultValue={status}
-            defaultOptions={STATUS_OPTIONS}
-            placeholder={tCommon('placeholders.search', {
-              field: t('status')
-            })}
-            fetchOptions={fetchProductFamilyOptions}
-          />
+        <Select
+          value={status}
+          onValueChange={val => form.setValue('status', val)}>
+          <SelectTrigger>
+            <SelectValue
+              placeholder={tCommon('placeholders.select', {
+                field: t('status')
+              })}
+            />
+          </SelectTrigger>
+          <SelectContent>
+            {STATUS_OPTIONS.map(option => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
-          {/* Product Family */}
-          <AutocompleteSelect
-            name="familyId"
-            defaultValue={familyId}
-            defaultOptions={defaultProductFamilyOptions}
-            placeholder={tCommon('placeholders.search', {
-              field: t('productFamily')
-            })}
-            fetchOptions={fetchProductFamilyOptions}
-          />
-        </div>
-
-        {/* Reset Button */}
+        {/* Product Family */}
+        <AutocompleteSelect
+          name="familyId"
+          defaultValue={familyId}
+          defaultOptions={defaultProductFamilyOptions}
+          placeholder={tCommon('placeholders.search', {
+            field: t('productFamily')
+          })}
+          fetchOptions={fetchProductFamilyOptions}
+        />
         <Button
           type="button"
           disabled={searchParams.size < 1}
-          variant="outline"
+          variant="ghost"
+          className="w-fit hover:bg-transparent p-0"
           onClick={handleReset}>
-          <FilterXIcon className="!w-5 !h-5" />
+          <FilterClearIcon className="scale-[1.20]" />
         </Button>
       </div>
     </FormProvider>

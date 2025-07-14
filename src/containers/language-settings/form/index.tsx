@@ -175,16 +175,16 @@ const FormContainer = ({ type, languageSettings }: Props) => {
         />
         <div className="flex items-center justify-end gap-3">
           <Button
+            variant="outline"
+            onClick={() => router.push('/language-settings')}>
+            {tCommon('actions.back')}
+          </Button>
+          <Button
             disabled={isLoading}
             type="submit"
             form="language-settings-form"
             variant="primary">
             {tCommon('actions.save')}
-          </Button>
-          <Button
-            variant="outline"
-            onClick={() => router.push('/language-settings')}>
-            {tCommon('actions.back')}
           </Button>
         </div>
       </div>
