@@ -113,7 +113,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
             onClick={() =>
               setSelectedProductIdForPreview(Number(row.original.id))
             }
-            className="text-xs  text-[#1AA19C] cursor-pointer">
+            className="text-xs text-[#1AA19C] cursor-pointer">
             {sku}
           </div>
         );
