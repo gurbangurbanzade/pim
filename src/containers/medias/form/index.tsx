@@ -36,6 +36,7 @@ import {
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageFlag from '@/components/shared/language-flag';
+import LanguageSelect from '@/components/shared/language-select';
 import {
   attributeCreateAction,
   attributeDeleteAction,
@@ -198,47 +199,52 @@ const FormContainer = ({ type, media }: Props) => {
 
   return (
     <>
-      <Breadcrumb
-        title={
-          type === FormType.CREATE
-            ? tCommon('actions.create', { field: t('title') })
-            : tCommon('actions.update', { field: t('title') })
-        }
-        items={[
-          { label: t('list'), href: '/medias' },
-          {
-            label:
-              type === FormType.CREATE
-                ? tCommon('actions.create', { field: t('title') })
-                : tCommon('actions.update', { field: t('title') }),
-            href: '#'
+      <div className="flex items-start justify-between">
+        <Breadcrumb
+          title={
+            type === FormType.CREATE
+              ? tCommon('actions.create', { field: t('title') })
+              : tCommon('actions.update', { field: t('title') })
           }
-        ]}
-      />
+          items={[
+            { label: t('list'), href: '/medias' },
+            {
+              label:
+                type === FormType.CREATE
+                  ? tCommon('actions.create', { field: t('title') })
+                  : tCommon('actions.update', { field: t('title') }),
+              href: '#'
+            }
+          ]}
+        />
+        <div className="flex items-center gap-3">
+          {type === FormType.UPDATE && (
+            <Button
+              variant="destructive"
+              onClick={() => setIsDeleteConfirmOpen(true)}>
+              {tCommon('actions.delete', { field: t('title') })}
+            </Button>
+          )}
+          <Button
+            disabled={isLoading}
+            type="submit"
+            form="media-form"
+            variant="primary">
+            {tCommon('actions.save')}
+          </Button>
+          <Button variant="outline" onClick={() => router.push('/medias')}>
+            {tCommon('actions.back')}
+          </Button>
+        </div>
+      </div>
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <div className="flex flex-wrap gap-2">
-              {settingsLocales.map(lang => (
-                <Button
-                  key={lang.code}
-                  variant={lang.code === activeLocale ? 'primary' : 'secondary'}
-                  onClick={() => setActiveLocale(lang.code)}>
-                  <LanguageFlag lang={lang} />
-                </Button>
-              ))}
-            </div>
-            <div className="flex items-center gap-3">
-              <Button variant="outline" onClick={() => router.push('/medias')}>
-                {tCommon('actions.back')}
-              </Button>
-              {type === FormType.UPDATE && (
-                <Button
-                  variant="destructive"
-                  onClick={() => setIsDeleteConfirmOpen(true)}>
-                  {tCommon('actions.delete', { field: t('title') })}
-                </Button>
-              )}
+          <div className="flex items-center justify-end gap-3">
+            <div className="w-[272px]">
+              <LanguageSelect
+                value={activeLocale || ''}
+                onValueChange={val => setActiveLocale(val)}
+              />
             </div>
           </div>
         </CardHeader>
@@ -246,6 +252,7 @@ const FormContainer = ({ type, media }: Props) => {
         <CardContent>
           <Form {...form}>
             <form
+              id="media-form"
               onSubmit={form.handleSubmit(onSubmit)}
               className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <FormField
@@ -324,12 +331,6 @@ const FormContainer = ({ type, media }: Props) => {
                   </FormItem>
                 )}
               />
-
-              <div className="md:col-span-2 flex justify-end">
-                <Button disabled={isLoading} type="submit" className="mt-4">
-                  {tCommon('actions.save')}
-                </Button>
-              </div>
             </form>
           </Form>
         </CardContent>

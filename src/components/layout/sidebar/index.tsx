@@ -150,7 +150,7 @@ export default function Sidebar() {
   };
 
   return (
-    <div className="fixed min-w-[240px] bg-[#2b3a4a] text-[#8699ad] min-h-full">
+    <div className="fixed min-w-[240px] bg-[#2b3a4a] text-[#8699ad] min-h-full  max-h-screen overflow-y-auto">
       <Link href="/" className="p-4 pt-6 block">
         <div className="w-full flex items-center gap-x-4">
           <Image
@@ -217,9 +217,10 @@ export default function Sidebar() {
                         <Link
                           href={subItem.path}
                           className={cn(
-                            'w-full text-start ps-8 py-2 rounded-lg text-xs transition-all duration-300 flex items-center gap-x-[7.75px]',
-                            'hover:text-white',
-                            isActive ? 'text-white' : ''
+                            'w-full text-start ps-8 py-2 rounded-lg text-xs transition-all duration-300 flex items-center gap-x-[7.75px] hover:text-white hover:fill-white',
+                            isActive
+                              ? 'text-white fill-white '
+                              : 'fill-[#8799AD]'
                           )}>
                           <DotIcon />
                           {t(subItem.name)}

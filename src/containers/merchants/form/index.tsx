@@ -263,46 +263,55 @@ const FormContainer = ({ type, merchant }: Props) => {
 
   return (
     <>
-      <Breadcrumb
-        title={
-          type === FormType.CREATE
-            ? tCommon('actions.create', { field: t('title') })
-            : tCommon('actions.update', { field: t('title') })
-        }
-        items={[
-          { label: tMenu('userManagement'), href: '/merchants' },
-          { label: t('list'), href: '/merchants' },
-          {
-            label:
-              type === FormType.CREATE
-                ? tCommon('actions.create', { field: t('title') })
-                : `${merchant?.authorizedPerson?.firstName || ''} ${merchant?.authorizedPerson?.lastName || ''}`,
-            href: '#'
+      <div className="flex items-start justify-between">
+        <Breadcrumb
+          title={
+            type === FormType.CREATE
+              ? tCommon('actions.create', { field: t('title') })
+              : tCommon('actions.update', { field: t('title') })
           }
-        ]}
-      />
+          items={[
+            { label: tMenu('userManagement'), href: '/merchants' },
+            { label: t('list'), href: '/merchants' },
+            {
+              label:
+                type === FormType.CREATE
+                  ? tCommon('actions.create', { field: t('title') })
+                  : `${merchant?.authorizedPerson?.firstName || ''} ${merchant?.authorizedPerson?.lastName || ''}`,
+              href: '#'
+            }
+          ]}
+        />
 
-      <Card className="pt-4">
-        <CardHeader>
-          <div className="flex items-center justify-end gap-3">
-            {type === FormType.UPDATE && (
-              <Button
-                variant="destructive"
-                onClick={() => setIsDeleteConfirmOpen(true)}>
-                {tCommon('actions.delete', {
-                  field: t('title')
-                })}
-              </Button>
-            )}
-            <Button variant="outline" onClick={router.back}>
-              {tCommon('actions.back')}
+        <div className="flex items-center justify-end gap-3">
+          {type === FormType.UPDATE && (
+            <Button
+              variant="destructive"
+              onClick={() => setIsDeleteConfirmOpen(true)}>
+              {tCommon('actions.delete', {
+                field: t('title')
+              })}
             </Button>
-          </div>
-        </CardHeader>
+          )}
+          <Button
+            disabled={isLoading}
+            type="submit"
+            form="merchant-form"
+            variant="primary">
+            {tCommon('actions.save')}
+          </Button>
+          <Button variant="outline" onClick={router.back}>
+            {tCommon('actions.back')}
+          </Button>
+        </div>
+      </div>
+      <Card>
+        <CardHeader></CardHeader>
 
         <CardContent>
           <Form {...form}>
             <form
+              id="merchant-form"
               onSubmit={form.handleSubmit(onSubmit)}
               className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <FormField
@@ -567,11 +576,6 @@ const FormContainer = ({ type, merchant }: Props) => {
                   </FormItem>
                 )}
               /> */}
-              <div className="md:col-span-2 flex justify-end">
-                <Button disabled={isLoading} type="submit" className="mt-4">
-                  {tCommon('actions.save')}
-                </Button>
-              </div>
             </form>
           </Form>
         </CardContent>
