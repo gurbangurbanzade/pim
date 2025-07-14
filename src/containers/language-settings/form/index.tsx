@@ -154,48 +154,47 @@ const FormContainer = ({ type, languageSettings }: Props) => {
 
   return (
     <>
-      <Breadcrumb
-        title={
-          type === FormType.CREATE
-            ? tCommon('actions.create', { field: t('title') })
-            : tCommon('actions.update', { field: t('title') })
-        }
-        items={[
-          { label: tMenu('settings'), href: '/language-settings' },
-          { label: t('list'), href: '/language-settings' },
-          {
-            label:
-              type === FormType.CREATE
-                ? tCommon('actions.create', { field: t('title') })
-                : languageSettings?.name || '',
-            href: '#'
+      <div className="flex items-start justify-between">
+        <Breadcrumb
+          title={
+            type === FormType.CREATE
+              ? tCommon('actions.create', { field: t('title') })
+              : tCommon('actions.update', { field: t('title') })
           }
-        ]}
-      />
-
-      <Card className="pt-4">
-        <CardHeader>
-          <div className="flex items-center justify-end gap-3">
-            <Button
-              variant="outline"
-              onClick={() => router.push('/language-settings')}>
-              {tCommon('actions.back')}
-            </Button>
-            {/* {type === FormType.UPDATE && (
-              <Button
-                variant="destructive"
-                onClick={() => setIsDeleteConfirmOpen(true)}>
-                {tCommon('actions.delete', {
-                  field: t('title')
-                })}
-              </Button>
-            )} */}
-          </div>
-        </CardHeader>
+          items={[
+            { label: tMenu('settings'), href: '/language-settings' },
+            { label: t('list'), href: '/language-settings' },
+            {
+              label:
+                type === FormType.CREATE
+                  ? tCommon('actions.create', { field: t('title') })
+                  : languageSettings?.name || '',
+              href: '#'
+            }
+          ]}
+        />
+        <div className="flex items-center justify-end gap-3">
+          <Button
+            disabled={isLoading}
+            type="submit"
+            form="language-settings-form"
+            variant="primary">
+            {tCommon('actions.save')}
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => router.push('/language-settings')}>
+            {tCommon('actions.back')}
+          </Button>
+        </div>
+      </div>
+      <Card>
+        <CardHeader></CardHeader>
 
         <CardContent>
           <Form {...form}>
             <form
+              id="language-settings-form"
               onSubmit={form.handleSubmit(onSubmit)}
               className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <FormField
@@ -299,12 +298,6 @@ const FormContainer = ({ type, languageSettings }: Props) => {
                   </FormItem>
                 )}
               />
-
-              <div className="md:col-span-2 flex justify-end">
-                <Button disabled={isLoading} type="submit" className="mt-4">
-                  {tCommon('actions.save')}
-                </Button>
-              </div>
             </form>
           </Form>
         </CardContent>

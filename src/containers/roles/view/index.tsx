@@ -82,40 +82,40 @@ const ViewContainer = ({ role, permissions, rolePermissions }: Props) => {
 
   return (
     <>
-      <Breadcrumb
-        title={tCommon('actions.viewField', { field: t('title') })}
-        items={[
-          { label: tMenu('productManagement'), href: '/roles' },
-          { label: t('list'), href: '/roles' },
-          {
-            label: role.name || '',
-            href: '#'
-          }
-        ]}
-      />
-
-      <Card className="pt-4">
-        <CardHeader>
-          <div className="flex items-center justify-end gap-3">
-            <Link href={`/roles/${role?.id}/edit`}>
-              <Button variant="warning">
-                {tCommon('actions.update', {
-                  field: t('title')
-                })}
-              </Button>
-            </Link>
-            <Button
-              variant="destructive"
-              onClick={() => setIsDeleteConfirmOpen(true)}>
-              {tCommon('actions.delete', {
+      <div className="flex items-start justify-between">
+        <Breadcrumb
+          title={tCommon('actions.viewField', { field: t('title') })}
+          items={[
+            { label: tMenu('productManagement'), href: '/roles' },
+            { label: t('list'), href: '/roles' },
+            {
+              label: role.name || '',
+              href: '#'
+            }
+          ]}
+        />
+        <div className="flex items-center justify-end gap-3">
+          <Link href={`/roles/${role?.id}/edit`}>
+            <Button variant="warning">
+              {tCommon('actions.update', {
                 field: t('title')
               })}
             </Button>
-            <Button onClick={router.back} variant="outline">
-              {tCommon('actions.back')}
-            </Button>
-          </div>
-        </CardHeader>
+          </Link>
+          <Button
+            variant="destructive"
+            onClick={() => setIsDeleteConfirmOpen(true)}>
+            {tCommon('actions.delete', {
+              field: t('title')
+            })}
+          </Button>
+          <Button onClick={router.back} variant="outline">
+            {tCommon('actions.back')}
+          </Button>
+        </div>
+      </div>
+      <Card>
+        <CardHeader></CardHeader>
 
         <CardContent>
           <ViewList data={data} />

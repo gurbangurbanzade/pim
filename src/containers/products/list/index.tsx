@@ -113,10 +113,20 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
             onClick={() =>
               setSelectedProductIdForPreview(Number(row.original.id))
             }
-            className="text-sm underline text-blue-600 cursor-pointer">
+            className="text-xs text-[#1AA19C] cursor-pointer">
             {sku}
           </div>
         );
+      }
+    },
+    {
+      accessorKey: 'brand',
+      header: t('brand'),
+      cell: ({ row }) => {
+        const brand = row.original.brand;
+        if (!brand) return '-';
+
+        return <div>{brand.name || '-'}</div>;
       }
     },
     {

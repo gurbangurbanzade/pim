@@ -10,6 +10,7 @@ import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import CatalogAndBrandManagementIcon from '@/components/icons/catalog-and-brand-management-icon';
 import DashboardIcon from '@/components/icons/dashboard-icon';
+import DotIcon from '@/components/icons/dot-icon';
 import MediasIcon from '@/components/icons/medias-icon';
 import PriceListsIcon from '@/components/icons/price-lists-icon';
 import ProductManagementIcon from '@/components/icons/product-management-icon';
@@ -22,8 +23,8 @@ import logo from '/public/images/icons/logo.png';
 interface IMenuItems {
   name: string;
   path: string;
-  icon?: React.ReactNode;
-  children?: IMenuItems[];
+  icon: React.ReactNode;
+  children?: Omit<IMenuItems, 'icon'>[];
 }
 
 const menuItems: IMenuItems[] = [
@@ -187,11 +188,11 @@ export default function Sidebar() {
                   }
                 }}
                 className={cn(
-                  'w-full text-xs flex items-center justify-between px-4 py-3 transition-all duration-300 text-[#8799AD] stroke-[#8799AD] hover:text-white hover:stroke-white',
+                  'w-full text-xs flex items-center justify-between px-4 py-3 transition-all duration-300 text-[#8799AD] stroke-[#8799AD] hover:text-white hover:stroke-white font-medium',
                   isParentActive && 'text-white stroke-white'
                 )}>
-                <div className="flex items-center gap-x-4">
-                  {item.icon || ''}
+                <div className="flex items-center gap-x-3.5">
+                  <div className="w-5">{item.icon}</div>
                   <span className="block max-w-[160px] text-left">
                     {t(item.name)}
                   </span>
@@ -216,10 +217,11 @@ export default function Sidebar() {
                         <Link
                           href={subItem.path}
                           className={cn(
-                            'w-full text-start block ps-12 py-2 rounded-lg text-xs transition-all duration-300',
+                            'w-full text-start ps-8 py-2 rounded-lg text-xs transition-all duration-300 flex items-center gap-x-[7.75px]',
                             'hover:text-white',
                             isActive ? 'text-white' : ''
                           )}>
+                          <DotIcon />
                           {t(subItem.name)}
                         </Link>
                       </li>

@@ -88,40 +88,35 @@ const ViewContainer = ({ languageSettings }: Props) => {
 
   return (
     <>
-      <Breadcrumb
-        title={tCommon('actions.viewField', { field: t('title') })}
-        items={[
-          { label: tMenu('settings'), href: '/language-settings' },
-          { label: t('list'), href: '/language-settings' },
-          {
-            label: languageSettings?.name || '',
-            href: '#'
-          }
-        ]}
-      />
-
-      <Card className="pt-4">
-        <CardHeader>
-          <div className="flex items-center justify-end gap-3">
-            <Link href={`/language-settings/${languageSettings?.code}/edit`}>
-              <Button variant="warning">
-                {tCommon('actions.update', {
-                  field: t('title')
-                })}
-              </Button>
-            </Link>
-            {/* <Button
-              variant="destructive"
-              onClick={() => setIsDeleteConfirmOpen(true)}>
-              {tCommon('actions.delete', {
+      <div className="flex items-start justify-between">
+        <Breadcrumb
+          title={tCommon('actions.viewField', { field: t('title') })}
+          items={[
+            { label: tMenu('settings'), href: '/language-settings' },
+            { label: t('list'), href: '/language-settings' },
+            {
+              label: languageSettings?.name || '',
+              href: '#'
+            }
+          ]}
+        />
+        <div className="flex items-center justify-end gap-3">
+          <Link href={`/language-settings/${languageSettings?.code}/edit`}>
+            <Button variant="warning">
+              {tCommon('actions.update', {
                 field: t('title')
               })}
-            </Button> */}
-            <Link href={`/language-settings`}>
-              <Button variant="outline">{tCommon('actions.back')}</Button>
-            </Link>
-          </div>
-        </CardHeader>
+            </Button>
+          </Link>
+
+          <Link href={`/language-settings`}>
+            <Button variant="outline">{tCommon('actions.back')}</Button>
+          </Link>
+        </div>
+      </div>
+
+      <Card>
+        <CardHeader></CardHeader>
 
         <CardContent>
           <ViewList data={data} />

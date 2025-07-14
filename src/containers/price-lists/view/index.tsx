@@ -100,39 +100,39 @@ const ViewContainer = ({ priceList, products, priceListProducts }: Props) => {
 
   return (
     <>
-      <Breadcrumb
-        title={tCommon('actions.viewField', { field: t('title') })}
-        items={[
-          { label: t('list'), href: '/price-lists' },
-          {
-            label: priceList.name || '',
-            href: '#'
-          }
-        ]}
-      />
-
-      <Card className="pt-4">
-        <CardHeader>
-          <div className="flex items-center justify-end gap-3">
-            <Link href={`/price-lists/${priceList?.id}/edit`}>
-              <Button variant="warning">
-                {tCommon('actions.update', {
-                  field: t('title')
-                })}
-              </Button>
-            </Link>
-            <Button
-              variant="destructive"
-              onClick={() => setIsDeleteConfirmOpen(true)}>
-              {tCommon('actions.delete', {
+      <div className="flex items-start justify-between">
+        <Breadcrumb
+          title={tCommon('actions.viewField', { field: t('title') })}
+          items={[
+            { label: t('list'), href: '/price-lists' },
+            {
+              label: priceList.name || '',
+              href: '#'
+            }
+          ]}
+        />
+        <div className="flex items-center justify-end gap-3">
+          <Link href={`/price-lists/${priceList?.id}/edit`}>
+            <Button variant="warning">
+              {tCommon('actions.update', {
                 field: t('title')
               })}
             </Button>
-            <Button onClick={router.back} variant="outline">
-              {tCommon('actions.back')}
-            </Button>
-          </div>
-        </CardHeader>
+          </Link>
+          <Button
+            variant="destructive"
+            onClick={() => setIsDeleteConfirmOpen(true)}>
+            {tCommon('actions.delete', {
+              field: t('title')
+            })}
+          </Button>
+          <Button onClick={router.back} variant="outline">
+            {tCommon('actions.back')}
+          </Button>
+        </div>
+      </div>
+      <Card>
+        <CardHeader></CardHeader>
 
         <CardContent>
           <ViewList data={data} />

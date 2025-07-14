@@ -55,7 +55,7 @@ const FilterContainer = ({ productFamilies }: Props) => {
   };
 
   useEffect(() => {
-    if (debouncedQ && debouncedQ.length >= 3) {
+    if (debouncedQ && debouncedQ.length >= 2) {
       updateURL('q', debouncedQ);
     } else if (!debouncedQ) {
       updateURL('q', '');
