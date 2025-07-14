@@ -31,7 +31,6 @@ const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
 
   const merchant = await merchantsApi.detail(id);
-  console.log(merchant?.data, 'merchant');
   return <div>edit</div>;
   // return <FormContainer type={FormType.UPDATE} merchant={merchant.data} />;
 };
