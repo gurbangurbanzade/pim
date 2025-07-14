@@ -41,19 +41,19 @@ const FirstCardLine = ({
       icon: <ListOrdered className="w-4 h-4 " />
     },
     {
-      title: `Yeni eklenen ürün (Son 7gün)`,
+      title: `Yeni Eklenen Ürün (Son 7gün)`,
       // href: '/order-management/orders',
       value: lastSevenDaysProductCount,
       icon: <Briefcase className="w-4 h-4" />
     },
     {
-      title: 'Toplam marka sayısı.',
+      title: 'Toplam Marka Sayısı',
       // href: '/order-management/packages',
       value: totalBrandCount,
       icon: <Package className="w-4 h-4" />
     },
     {
-      title: 'Resimsiz ürün sayısı',
+      title: 'Resimsiz Ürün Sayısı',
       // href: '/product-management',
       value: productsWithoutMediaCount,
       icon: <Calculator className="w-4 h-4" />

@@ -10,8 +10,8 @@ import Spinner from '@/components/shared/spinner';
 
 import {
   getBrandsWithNameAction,
-  getPriceListsWithNameAction,
-  getProductFamiliesWithNameAction
+  getProductFamiliesWithNameAction,
+  getProductPriceListAction
 } from '../../actions';
 
 const FormContainer = dynamic(() => import('@/containers/products/form'), {
@@ -38,14 +38,16 @@ type Props = {
 const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
   const product = await productsApi.detail(id);
-  const [currencies, brands, productFamilies] = await Promise.all([
-    currenciesApi.list(),
-    getBrandsWithNameAction((product.data as TProduct).brand?.name || ''),
-    getProductFamiliesWithNameAction(
-      (product.data as TProduct).family?.name?.[0]?.value || ''
-    )
-  ]);
-
+  const [currencies, brands, productFamilies, productPriceList] =
+    await Promise.all([
+      currenciesApi.list(),
+      getBrandsWithNameAction((product.data as TProduct).brand?.name || ''),
+      getProductFamiliesWithNameAction(
+        (product.data as TProduct).family?.name?.[0]?.value || ''
+      ),
+      getProductPriceListAction(id)
+    ]);
+  console.log(productPriceList?.data?.items, 'productPriceList in update page');
   return (
     <FormContainer
       type={FormType.UPDATE}
@@ -53,6 +55,7 @@ const UpdatePage = async ({ params }: Props) => {
       currencies={currencies.data}
       productFamilies={productFamilies?.data?.items || []}
       brands={brands?.data.items || []}
+      productPriceList={productPriceList?.data?.items || []}
     />
   );
 };

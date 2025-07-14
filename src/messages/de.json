@@ -24,7 +24,8 @@
       "noResultsCatalogProducts": "Keine Produkte im Katalog verknüpft.",
       "noResultsPriceListProducts": "Keine Produkte in der Preisliste verknüpft.",
       "summary": "Ergebnisse {start} bis {end} von (insgesamt {total} werden angezeigt)",
-      "total": "insgesamt"
+      "total": "insgesamt",
+      "noResultsProductPriceList": "Keine Produkte in der Preisliste verknüpft."
     },
     "select": {
       "placeholder": "Auswählen",
@@ -100,6 +101,12 @@
     "edit-info": "Produktinformationen bearbeiten",
     "edit-attributes": "Produktattribute bearbeiten",
     "media": "Medien",
+    "addPriceList": "Preisliste hinzufügen",
+    "channel": "Kanal",
+    "salePrice": "Verkaufspreis",
+    "discountPrice": "Rabattpreis",
+    "buyingPrice": "Einkaufspreis",
+    "currency": "Währung",
     "statusOptions": {
       "active": "Aktiv",
       "draft": "Entwurf",
@@ -322,5 +329,33 @@
     "permissions": "Berechtigungen",
     "manage-with-machinarium": "Mit Machinarium verwalten",
     "merchants": "Händler"
+  },
+  "merchants": {
+    "title": "Händler",
+    "list": "Händler",
+    "nameSurname": "Name Nachname",
+    "taxNumber": "Steuernummer",
+    "email": "E-Mail",
+    "phoneNumber": "Telefon",
+    "phoneCode": "Ländervorwahl",
+    "merchantType": "Händlertyp",
+    "address": "Adresse",
+    "firstName": "Händlername",
+    "lastName": "Händlernachname",
+    "name": "Name",
+    "supplier": "Lieferant",
+    "producer": "Hersteller",
+    "type": "Typ",
+    "phoneErrorMessage": "Telefonnummer muss mindestens 15 Zeichen lang sein.",
+    "phoneValidationMessage": "Bitte geben Sie eine gültige Telefonnummer ein. Nur Ziffern und +, (), - Zeichen sind erlaubt.",
+    "phoneTotalLengthError": "Telefonnummer darf 20 Zeichen nicht überschreiten.",
+    "phoneNumberOnlyDigits": "Telefonnummer darf nur Ziffern enthalten.",
+    "phoneCodeValidationMessage": "Ländervorwahl darf nur +, (), - Zeichen und Ziffern enthalten.",
+    "phoneCodeStartWithPlus": "Ländervorwahl muss mit + beginnen.",
+    "status": "Status",
+    "statusOptions": {
+      "active": "Aktiv",
+      "inactive": "Inaktiv"
+    }
   }
 }

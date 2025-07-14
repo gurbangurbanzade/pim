@@ -24,7 +24,8 @@
       "noResultsCatalogProducts": "Kataloğa bağlı ürün bulunmamaktadır.",
       "noResultsPriceListProducts": "Fiyat listesine bağlı ürün bulunmamaktadır.",
       "summary": "{start} ile {end} arası gösteriliyor (toplam {total} sonuç)",
-      "total": "toplam"
+      "total": "toplam",
+      "noResultsProductPriceList": "Ürüne ait fiyat listesi bulunmamaktadır."
     },
     "select": {
       "placeholder": "Seçiniz",
@@ -99,6 +100,12 @@
     "edit-info": "Ürün Bilgilerini Düzenle",
     "edit-attributes": "Ürün Niteliklerini Düzenle",
     "media": "Medya",
+    "addPriceList": "Fiyat Listesi Ekle",
+    "channel": "Kanal",
+    "salePrice": "Satış Fiyatı",
+    "discountPrice": "İndirimli Fiyat",
+    "buyingPrice": "Alış Fiyatı",
+    "currency": "Para Birimi",
     "statusOptions": {
       "active": "Aktif",
       "draft": "Taslak",

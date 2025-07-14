@@ -259,3 +259,28 @@ export async function getProductsWithNameAction(name: string) {
     };
   }
 }
+
+export async function getProductPriceListAction(productId: string) {
+  try {
+    const resp = await productsApi.custom.get(`/${productId}/price-lists`);
+    if (resp.code === 200) {
+      return {
+        status: resp.status,
+        success: true,
+        message: resp?.data?.message,
+        data: resp?.data
+      };
+    }
+  } catch (error: any) {
+    return {
+      status: error?.code || 500,
+      success: false,
+      message:
+        error?.data?.message ||
+        Object.values(error?.data ?? {})
+          .flat()
+          .join(' '),
+      error: error
+    };
+  }
+}

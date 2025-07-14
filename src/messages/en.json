@@ -24,7 +24,8 @@
       "noResults": "No results found",
       "noResultsCatalogProducts": "No products linked to the catalog.",
       "noResultsPriceListProducts": "No products linked to the price list.",
-      "summary": "Showing {start} to {end} (total {total} result)"
+      "summary": "Showing {start} to {end} (total {total} result)",
+      "noResultsProductPriceList": "No products linked to the price list."
     },
     "select": {
       "placeholder": "Select",
@@ -100,6 +101,12 @@
     "edit-info": "Edit Product Information",
     "edit-attributes": "Edit Product Attributes",
     "media": "Media",
+    "addPriceList": "Add Price List",
+    "channel": "Channel",
+    "salePrice": "Sale Price",
+    "discountPrice": "Discount Price",
+    "buyingPrice": "Buying Price",
+    "currency": "Currency",
     "statusOptions": {
       "active": "Active",
       "draft": "Draft",
@@ -322,5 +329,33 @@
     "permissions": "Permissions",
     "manage-with-machinarium": "Manage with Machinarium",
     "merchants": "Merchants"
+  },
+  "merchants": {
+    "title": "Merchant",
+    "list": "Merchants",
+    "nameSurname": "Name Surname",
+    "taxNumber": "Tax Number",
+    "email": "Email",
+    "phoneNumber": "Phone",
+    "phoneCode": "Phone Code",
+    "merchantType": "Merchant Type",
+    "address": "Address",
+    "firstName": "Merchant Name",
+    "lastName": "Merchant Surname",
+    "name": "Name",
+    "supplier": "Supplier",
+    "producer": "Producer",
+    "type": "Type",
+    "phoneErrorMessage": "Phone number must be at least 15 characters.",
+    "phoneValidationMessage": "Please enter a valid phone number. Only numbers and +, (), - characters are allowed.",
+    "phoneTotalLengthError": "Phone number cannot exceed 20 characters.",
+    "phoneNumberOnlyDigits": "Phone number must contain only digits.",
+    "phoneCodeValidationMessage": "Phone code can only contain +, (), - characters and numbers.",
+    "phoneCodeStartWithPlus": "Phone code must start with +.",
+    "status": "Status",
+    "statusOptions": {
+      "active": "Active",
+      "inactive": "Inactive"
+    }
   }
 }

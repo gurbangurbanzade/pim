@@ -35,10 +35,13 @@ import {
 } from '@/components/ui/select';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import CkEditor from '@/components/customs/rich-text-editor';
+import AddPriceListDialog from '@/components/pages/products/add-price-list-dialog';
+import ProductPriceList from '@/components/pages/products/product-price-list';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageFlag from '@/components/shared/language-flag';
 import LanguageSelect from '@/components/shared/language-select';
 import MediaUploader from '@/components/shared/media-uploader';
+import { ViewList } from '@/components/shared/view-list';
 import {
   getBrandsWithNameAction,
   getPriceListsWithNameAction,
@@ -54,6 +57,7 @@ type Props = {
   currencies: TCurrency[];
   brands: { id: number; name: string }[];
   productFamilies: TProductFamily[];
+  productPriceList: TPriceList[];
 };
 
 const FormContainer = ({
@@ -61,18 +65,22 @@ const FormContainer = ({
   product,
   currencies,
   brands,
-  productFamilies
+  productFamilies,
+  productPriceList
 }: Props) => {
+  console.log(product, 'product in form container');
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [activeLocale, setActiveLocale] = useState<string | null>(null);
   const [isLoading, startTransition] = useTransition();
   const { settingsLocales } = useLanguageSettings();
   const { locale } = useLanguage();
+  const [dialogOpen, setDialogOpen] = useState(false);
   const router = useRouter();
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
   const t = useTranslations('products');
   const tMenu = useTranslations('menu');
+  const [selectedPriceLists, setSelectedPriceLists] = useState<any[]>([]);
   const isUpdate = type === FormType.UPDATE;
   const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);
   const defaultBrandOptions =
@@ -345,24 +353,6 @@ const FormContainer = ({
       label: item.name?.find((n: any) => n.locale === locale)?.value || ''
     }));
   }
-  async function fetchPriceListOptions(query: string) {
-    const result = await getPriceListsWithNameAction(query);
-
-    if (!result?.success || !result?.data?.items) {
-      toast.error(
-        result?.message ||
-          tCommon('messages.fetchError', {
-            field: t('group')
-          })
-      );
-      return [];
-    }
-
-    return result.data.items.map((item: any) => ({
-      value: item.id,
-      label: item.name
-    }));
-  }
 
   useEffect(() => {
     if (!!settingsLocales?.length) {
@@ -373,7 +363,21 @@ const FormContainer = ({
       );
     }
   }, [settingsLocales]);
+  const columns = [
+    {
+      accessorKey: 'id',
+      header: 'ID'
+    },
+    {
+      accessorKey: 'sku',
+      header: 'SKU'
+    },
 
+    {
+      accessorKey: 'status',
+      header: t('status')
+    }
+  ];
   return (
     <>
       <div className="flex justify-between">
@@ -591,6 +595,29 @@ const FormContainer = ({
               {/* media add ende */}
             </form>
           </Form>
+
+          {type === FormType.UPDATE && (
+            <div>
+              <div className="mt-5 flex items-center justify-end mb-4">
+                <Button
+                  variant={'success'}
+                  onClick={() => {
+                    setDialogOpen(true);
+                  }}>
+                  {t('addPriceList')}
+                </Button>
+              </div>
+              <ProductPriceList priceLists={productPriceList} products={[]} />
+              {/* <AddPriceListDialog
+                open={dialogOpen}
+                onOpenChange={setDialogOpen}
+                // priceList={priceList}
+                selectedProducts={selectedProducts}
+                setSelectedProducts={setSelectedProducts}
+                extraColumns={columns}
+              /> */}
+            </div>
+          )}
         </CardContent>
       </Card>
 

@@ -47,16 +47,17 @@ const DashboardContainer = ({ dashboardData }: TProps) => {
     },
     { key: 'sku', header: t('sku') },
     {
+      key: 'name',
+      header: t('brand'),
+      render: row => row?.brand?.name || '-'
+    },
+    {
       key: 'productName',
       header: t('productName'),
       render: row =>
         row?.name?.find(name => name.locale === locale)?.value || '-'
     },
-    {
-      key: 'name',
-      header: t('brand'),
-      render: row => row?.brand?.name || '-'
-    },
+
     {
       key: 'status',
       header: t('status'),
