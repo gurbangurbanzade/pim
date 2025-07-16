@@ -39,6 +39,7 @@ export async function get(url: string, config: RequestInit = {}) {
       method: 'GET',
       headers: {
         'Accept-Language': language,
+        language: language,
         'X-Location': location,
         ...config.headers,
         ...(token ? { token: `${token}` } : {})
@@ -61,6 +62,7 @@ export async function post(url: string, data: any, config: RequestInit = {}) {
     headers: {
       'Content-Type': 'application/json',
       'Accept-Language': language,
+      language: language,
       'X-Location': location,
       ...(token ? { token: `${token}` } : {}),
       ...config.headers
@@ -83,6 +85,7 @@ export async function postFormData(
     method: 'POST',
     headers: {
       'Accept-Language': language,
+      language: language,
       'X-Location': location,
       ...(token ? { token: `${token}` } : {}),
       ...config.headers
@@ -102,6 +105,7 @@ export async function put(url: string, data: any, config: RequestInit = {}) {
     headers: {
       'Content-Type': 'application/json',
       'Accept-Language': language,
+      language: language,
       'X-Location': location,
       ...(token ? { token: `${token}` } : {}),
       ...config.headers
@@ -125,6 +129,7 @@ export async function putFormData(
     ...config,
     headers: {
       'Accept-Language': language,
+      language: language,
       'X-Location': location,
       token: `${token}`,
       ...config.headers
@@ -141,6 +146,7 @@ export async function patch(url: string, data: any, config: RequestInit = {}) {
     headers: {
       'Content-Type': 'application/json',
       'Accept-Language': language,
+      language: language,
       'X-Location': location,
       ...(token ? { token: `${token}` } : {}),
       ...config.headers
@@ -158,6 +164,7 @@ export async function del(url: string, config: RequestInit = {}) {
     method: 'DELETE',
     headers: {
       'Accept-Language': language,
+      language: language,
       'X-Location': location,
       ...(token ? { token: `${token}` } : {}),
       ...config.headers
