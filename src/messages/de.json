@@ -368,7 +368,6 @@
     "supplier": "Lieferant",
     "producer": "Hersteller",
     "type": "Typ",
-
     "status": "Status",
     "statusOptions": {
       "active": "Aktiv",

@@ -370,7 +370,6 @@
     "supplier": "Satıcı",
     "producer": "Tedarikçi",
     "type": "Tip",
-
     "status": "Statü",
     "statusOptions": {
       "active": "Aktif",

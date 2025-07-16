@@ -332,7 +332,7 @@ const FormContainer = ({ type, user, roles }: Props) => {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {roles.map(option => (
+                        {roles?.map(option => (
                           <SelectItem key={option.id} value={`${option.id}`}>
                             {option.name}
                           </SelectItem>
