@@ -58,6 +58,7 @@ type Props = {
   brands: { id: number; name: string }[];
   productFamilies: TProductFamily[];
   productPriceList?: TPriceList[];
+  priceList?: TPriceList[];
 };
 
 const FormContainer = ({
@@ -66,9 +67,11 @@ const FormContainer = ({
   currencies,
   brands,
   productFamilies,
-  productPriceList
+  productPriceList,
+  priceList
 }: Props) => {
   console.log(product, 'product in form container');
+  console.log(productPriceList, 'productPriceList in form container');
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [activeLocale, setActiveLocale] = useState<string | null>(null);
   const [isLoading, startTransition] = useTransition();
@@ -80,7 +83,7 @@ const FormContainer = ({
   const tCommon = useTranslations('common');
   const t = useTranslations('products');
   const tMenu = useTranslations('menu');
-  const [selectedPriceLists, setSelectedPriceLists] = useState<any[]>([]);
+  const [selectedPriceList, setSelectedPriceList] = useState<any[]>([]);
   const isUpdate = type === FormType.UPDATE;
   const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);
   const defaultBrandOptions =
@@ -607,15 +610,15 @@ const FormContainer = ({
                 </Button>
               </div>
               <ProductPriceList
+                productId={product?.id || 0}
                 priceLists={productPriceList ?? []}
-                products={[]}
+                priceList={priceList || []}
               />
               <AddPriceListDialog
+                productId={product?.id || 0}
                 open={dialogOpen}
                 onOpenChange={setDialogOpen}
-                // priceList={priceList}
-                selectedPriceLists={selectedPriceLists}
-                selectedPriceLists={selectedPriceLists}
+                priceList={priceList || []}
                 extraColumns={columns}
               />
             </div>

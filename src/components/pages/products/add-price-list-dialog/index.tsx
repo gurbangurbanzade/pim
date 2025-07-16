@@ -12,7 +12,8 @@ import { toast } from 'react-toastify';
 
 import { TCatalog } from '@/types/catalog.type';
 import { FormType } from '@/types/enums/common';
-import { TPrice } from '@/types/price.type';
+import { TPrice, TProductPrice } from '@/types/price.type';
+import { TPriceList } from '@/types/product.type';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -79,19 +80,21 @@ type PriceField = {
 type ProductSelectDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  selectedProducts: Product[];
-  setSelectedProducts: (products: Product[]) => void;
+
   extraColumns?: ColumnDef<any>[];
-  priceList: TPrice;
+  priceList: TPriceList[];
+  productId: number;
+  selectedPriceList?: TPrice | null;
 };
 
 const AddPriceListDialog: React.FC<ProductSelectDialogProps> = ({
   open,
   onOpenChange,
-  selectedProducts,
-  setSelectedProducts,
+
   extraColumns = [],
-  priceList
+  priceList,
+  productId,
+  selectedPriceList
 }) => {
   const router = useRouter();
   const [, startTransition] = useTransition();
@@ -103,43 +106,6 @@ const AddPriceListDialog: React.FC<ProductSelectDialogProps> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [selected, setSelected] = useState<any>({});
   const [priceFields, setPriceFields] = useState<PriceField[]>([]);
-
-  const handleSave = async () => {
-    startTransition(async () => {
-      const payload = {
-        prices: priceFields.map(field => ({
-          ...field,
-          taxRate: 0
-        }))
-      };
-
-      if (selected.id) {
-        const result = await addProductToPriceListAction(
-          priceList?.id || 0,
-          selected.id,
-          payload
-        );
-
-        if (!result?.success) {
-          toast.error(
-            result?.message ||
-              tCommon('messages.updateError', { field: t('title') })
-          );
-          onOpenChange(false);
-          setSelected({});
-          setPriceFields([]);
-        } else {
-          toast.success(
-            tCommon('messages.updateSuccess', { field: t('title') })
-          );
-          onOpenChange(false);
-          router.push(`/price-lists/${priceList?.id}/view`);
-          setSelected([]);
-          setPriceFields([]);
-        }
-      }
-    });
-  };
 
   const fetchOptions = async (search: string) => {
     setIsLoading(true);
@@ -199,7 +165,13 @@ const AddPriceListDialog: React.FC<ProductSelectDialogProps> = ({
         </DialogHeader>
         <div className="border-b-[1px] border-[#E5E5E5] mx-5 mb-5"></div>
         <div className="p-5">
-          <AddPriceListForm type={FormType.CREATE} />
+          <AddPriceListForm
+            productId={productId}
+            type={FormType.CREATE}
+            priceList={priceList}
+            selectedPriceList={selectedPriceList}
+            onOpenChange={onOpenChange}
+          />
         </div>
         {/* <DialogFooter>
           <Button onClick={handleSave}>{t('addProduct')}</Button>

@@ -38,16 +38,23 @@ import {
 } from '@/app/(protected)/(sidebar)/price-lists/actions';
 import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
 
+import AddPriceListDialog from '../add-price-list-dialog';
+
 type Props = {
   priceLists: TPriceList[];
-  products?: TProduct[];
+  productId: number;
+  priceList: TPriceList[];
 };
-const ProductPriceList = ({ priceLists }: Props) => {
+const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
   const { settingsLocales } = useLanguageSettings();
+  const [dialogOpen, setDialogOpen] = useState(false);
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
   );
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
+    null
+  );
+  const [selectedPriceList, setSelectedPriceList] = useState<TPrice | null>(
     null
   );
   const [isLoading, startTransition] = useTransition();
@@ -83,7 +90,7 @@ const ProductPriceList = ({ priceLists }: Props) => {
       header: t('discountPrice'),
       cell: ({ row }) =>
         row.original?.prices?.find(price => price?.priceType === 'sale')
-          .price || '-'
+          ?.price || '-'
     },
     {
       accessorKey: 'buyingPrice',
@@ -103,15 +110,16 @@ const ProductPriceList = ({ priceLists }: Props) => {
       id: 'actions',
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
-          <Link
-            href={`/products/${row.original.id}/edit`}
+          <Button
             onClick={e => {
               e.stopPropagation();
-            }}>
-            <Button variant="warning" size="sm">
-              <PencilIcon />
-            </Button>
-          </Link>
+              setSelectedPriceList(row.original);
+              setDialogOpen(true);
+            }}
+            variant="warning"
+            size="sm">
+            <PencilIcon />
+          </Button>
 
           <Button
             variant="destructive"
@@ -212,6 +220,15 @@ const ProductPriceList = ({ priceLists }: Props) => {
           </TableBody>
         </Table>
       </div>
+      <AddPriceListDialog
+        productId={productId || 0}
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        priceList={priceList}
+        extraColumns={columns}
+        selectedPriceList={selectedPriceList}
+      />
+
       <ConfirmDialog
         onConfirm={onDeleteConfirm}
         onOpenChange={() => setSelectedIdForDelete(null)}
