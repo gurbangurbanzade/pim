@@ -121,6 +121,7 @@ const AddPriceListForm = ({ type }: Props) => {
               <FormLabel>{t('salePrice')} *</FormLabel>
               <FormControl>
                 <Input
+                  type="number"
                   placeholder={tCommon('placeholders.enter', {
                     field: t('salePrice')
                   })}
@@ -140,6 +141,7 @@ const AddPriceListForm = ({ type }: Props) => {
               <FormLabel>{t('discountPrice')} *</FormLabel>
               <FormControl>
                 <Input
+                  type="number"
                   placeholder={tCommon('placeholders.enter', {
                     field: t('discountPrice')
                   })}
@@ -159,6 +161,7 @@ const AddPriceListForm = ({ type }: Props) => {
               <FormLabel>{t('buyingPrice')} *</FormLabel>
               <FormControl>
                 <Input
+                  type="number"
                   placeholder={tCommon('placeholders.enter', {
                     field: t('buyingPrice')
                   })}
@@ -169,24 +172,25 @@ const AddPriceListForm = ({ type }: Props) => {
             </FormItem>
           )}
         />
-        <div className="col-span-1 md:col-span-2 "></div>
+        <div className="col-span-1 md:col-span-2 ">
+          <div className="   flex items-center justify-center gap-4">
+            <Button
+              // type="submit"
+              variant="outline"
+              className="min-w-[75px]"
+              disabled={isLoading}>
+              {tCommon('actions.doCancel')}
+            </Button>
+            <Button
+              type="submit"
+              variant="purple"
+              className="min-w-[75px]"
+              disabled={isLoading}>
+              {tCommon('actions.save')}
+            </Button>
+          </div>
+        </div>
       </form>
-      <div className="   flex items-center justify-center gap-4">
-        <Button
-          type="submit"
-          variant="outline"
-          className="min-w-[75px]"
-          disabled={isLoading}>
-          {tCommon('actions.doCancel')}
-        </Button>
-        <Button
-          type="submit"
-          variant="purple"
-          className="min-w-[75px]"
-          disabled={isLoading}>
-          {tCommon('actions.save')}
-        </Button>
-      </div>
     </Form>
   );
 };
