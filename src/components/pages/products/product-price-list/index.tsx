@@ -16,6 +16,7 @@ import {
 } from '@tanstack/react-table';
 import { PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'react-toastify';
 
 import { TPrice } from '@/types/price.type';
 import { TPriceList, TProduct } from '@/types/product.type';
@@ -30,6 +31,7 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table';
+import { productPriceListDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
 
 import AddPriceListDialog from '../add-price-list-dialog';
 
@@ -40,7 +42,7 @@ type Props = {
 };
 const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
   const [dialogOpen, setDialogOpen] = useState(false);
-
+  const router = useRouter();
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
@@ -125,28 +127,28 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
   });
 
   async function onDeleteConfirm() {
-    // startTransition(async () => {
-    //   const resultPromise = deleteProductToPriceListAction(
-    //     priceList?.id || 0,
-    //     selectedIdForDelete || 0
-    //   );
-    //   toast.promise(resultPromise, {
-    //     pending: tCommon('messages.deleting', { field: t('title') })
-    //   });
-    //   const result = await resultPromise;
-    //   if (!result?.success) {
-    //     toast.error(
-    //       result?.message ||
-    //         tCommon('messages.deleteError', {
-    //           field: t('title')
-    //         })
-    //     );
-    //   } else {
-    //     toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
-    //     setSelectedIdForDelete(null);
-    //     router.push(`/price-lists/${priceList?.id}/view`);
-    //   }
-    // });
+    startTransition(async () => {
+      const resultPromise = productPriceListDeleteAction(
+        productId || 0,
+        selectedIdForDelete || 0
+      );
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.deleting', { field: t('title') })
+      });
+      const result = await resultPromise;
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.deleteError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
+        setSelectedIdForDelete(null);
+        router.push(`/products/${productId}/edit`);
+      }
+    });
   }
 
   return (
