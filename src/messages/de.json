@@ -225,7 +225,13 @@
     "required": "{field} ist erforderlich",
     "min": "{field} muss mindestens {value} sein",
     "max": "{field} darf höchstens {value} sein",
-    "minOneRequired": "Mindestens ein {field} ist erforderlich"
+    "minOneRequired": "Mindestens ein {field} ist erforderlich",
+    "phoneErrorMessage": "Telefonnummer muss mindestens 15 Zeichen lang sein.",
+    "phoneValidationMessage": "Bitte geben Sie eine gültige Telefonnummer ein. Nur Ziffern und +, (), - Zeichen sind erlaubt.",
+    "phoneTotalLengthError": "Telefonnummer darf 20 Zeichen nicht überschreiten.",
+    "phoneNumberOnlyDigits": "Telefonnummer darf nur Ziffern enthalten.",
+    "phoneCodeValidationMessage": "Ländervorwahl darf nur +, (), - Zeichen und Ziffern enthalten.",
+    "phoneCodeStartWithPlus": "Ländervorwahl muss mit + beginnen."
   },
   "common": {
     "filter": "Filtern",
@@ -362,12 +368,7 @@
     "supplier": "Lieferant",
     "producer": "Hersteller",
     "type": "Typ",
-    "phoneErrorMessage": "Telefonnummer muss mindestens 15 Zeichen lang sein.",
-    "phoneValidationMessage": "Bitte geben Sie eine gültige Telefonnummer ein. Nur Ziffern und +, (), - Zeichen sind erlaubt.",
-    "phoneTotalLengthError": "Telefonnummer darf 20 Zeichen nicht überschreiten.",
-    "phoneNumberOnlyDigits": "Telefonnummer darf nur Ziffern enthalten.",
-    "phoneCodeValidationMessage": "Ländervorwahl darf nur +, (), - Zeichen und Ziffern enthalten.",
-    "phoneCodeStartWithPlus": "Ländervorwahl muss mit + beginnen.",
+
     "status": "Status",
     "statusOptions": {
       "active": "Aktiv",

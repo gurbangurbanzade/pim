@@ -226,7 +226,13 @@
     "required": "{field} is required",
     "min": "{field} must be at least {value}",
     "max": "{field} must be at most {value}",
-    "minOneRequired": "At least one {field} is required"
+    "minOneRequired": "At least one {field} is required",
+    "phoneErrorMessage": "Phone number must be at least 15 characters.",
+    "phoneValidationMessage": "Please enter a valid phone number. Only numbers and +, (), - characters are allowed.",
+    "phoneTotalLengthError": "Phone number cannot exceed 20 characters.",
+    "phoneNumberOnlyDigits": "Phone number must contain only digits.",
+    "phoneCodeValidationMessage": "Phone code can only contain +, (), - characters and numbers.",
+    "phoneCodeStartWithPlus": "Phone code must start with +."
   },
   "common": {
     "filter": "Filter",
@@ -362,12 +368,7 @@
     "supplier": "Supplier",
     "producer": "Producer",
     "type": "Type",
-    "phoneErrorMessage": "Phone number must be at least 15 characters.",
-    "phoneValidationMessage": "Please enter a valid phone number. Only numbers and +, (), - characters are allowed.",
-    "phoneTotalLengthError": "Phone number cannot exceed 20 characters.",
-    "phoneNumberOnlyDigits": "Phone number must contain only digits.",
-    "phoneCodeValidationMessage": "Phone code can only contain +, (), - characters and numbers.",
-    "phoneCodeStartWithPlus": "Phone code must start with +.",
+
     "status": "Status",
     "statusOptions": {
       "active": "Active",

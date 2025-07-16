@@ -225,7 +225,13 @@
     "required": "{field} alanı zorunludur",
     "min": "{field} alanı en az {value} olmalıdır",
     "max": "{field} alanı en fazla {value} olmalıdır",
-    "minOneRequired": "{field} alanı en az bir tane zorunludur"
+    "minOneRequired": "{field} alanı en az bir tane zorunludur",
+    "phoneErrorMessage": "Telefon numarası en az 15 karakter olmalıdır.",
+    "phoneValidationMessage": " 'Geçerli bir telefon numarası giriniz. Sadece rakam ve +, (), - karakterleri kullanılabilir.'",
+    "phoneTotalLengthError": "Telefon numarası en fazla 20 karakter olmalıdır.",
+    "phoneNumberOnlyDigits": "Telefon numarası sadece rakamlardan oluşmalıdır.",
+    "phoneCodeValidationMessage": "Telefon kodu sadece +, (), - karakterleri ve rakamlardan oluşmalıdır.",
+    "phoneCodeStartWithPlus": "Telefon kodu + ile başlamalıdır."
   },
   "common": {
     "filter": "Filtre",
@@ -364,12 +370,7 @@
     "supplier": "Satıcı",
     "producer": "Tedarikçi",
     "type": "Tip",
-    "phoneErrorMessage": "Telefon numarası en az 15 karakter olmalıdır.",
-    "phoneValidationMessage": " 'Geçerli bir telefon numarası giriniz. Sadece rakam ve +, (), - karakterleri kullanılabilir.'",
-    "phoneTotalLengthError": "Telefon numarası en fazla 20 karakter olmalıdır.",
-    "phoneNumberOnlyDigits": "Telefon numarası sadece rakamlardan oluşmalıdır.",
-    "phoneCodeValidationMessage": "Telefon kodu sadece +, (), - karakterleri ve rakamlardan oluşmalıdır.",
-    "phoneCodeStartWithPlus": "Telefon kodu + ile başlamalıdır.",
+
     "status": "Statü",
     "statusOptions": {
       "active": "Aktif",
