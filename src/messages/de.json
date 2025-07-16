@@ -1,5 +1,5 @@
 {
-  "dashboard-page": {
+  "dashboard": {
     "title": "Dashboard DE",
     "description": "de Des.",
     "lastTenProducts": "Last 10 Products",
@@ -8,6 +8,13 @@
     "productName": "Product Name",
     "brand": "Brand",
     "status": "Status",
+    "today": "Heute",
+    "last-7days": "Letzte 7 Tage",
+    "last-30days": "Letzte 30 Tage",
+    "total-product-count": "Gesamtanzahl der Produkte",
+    "new-product-count": "Neue Produktanzahl",
+    "total-brand-count": "Gesamtanzahl der Marken",
+    "product-count-without-image": "Produktanzahl ohne Bild",
     "statusOptions": {
       "active": "Aktiv",
       "draft": "Entwurf",
@@ -30,8 +37,7 @@
     "select": {
       "placeholder": "Auswählen",
       "noOptions": "Keine Ergebnisse gefunden",
-      "loading": "Lädt",
-      "searchInTable": "In Tabelle suchen"
+      "loading": "Lädt"
     },
     "statusOptions": {
       "active": "Aktiv",
@@ -166,6 +172,14 @@
       "archived": "Archiviert"
     }
   },
+  "medias": {
+    "title": "Mediendatei",
+    "list": "Mediendateien",
+    "entityType": "Entitätstyp",
+    "entityId": "Entitäts-ID",
+    "mimeType": "Mime-Typ",
+    "file(s)": "Datei(en)"
+  },
   "brands": {
     "title": "Marke",
     "list": "Marken",
@@ -260,7 +274,8 @@
     "placeholders": {
       "enter": "{field}",
       "select": "{field}",
-      "search": "{field}"
+      "search": "{field}",
+      "searchInTable": "In Tabelle suchen"
     }
   },
   "roles": {

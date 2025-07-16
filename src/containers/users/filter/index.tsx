@@ -17,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
+import FilterClearIcon from '@/components/icons/filter-clear-icon';
 
 type TProps = {
   roles: TRole[];
@@ -111,66 +112,63 @@ const UsersFilter = ({ roles }: TProps) => {
 
   return (
     <FormProvider {...form}>
-      <div className="grid grid-cols-[1fr,auto] gap-x-6 items-end">
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-          {/* Username */}
-          <Input
-            placeholder={tCommon('placeholders.enter', {
-              field: t('username')
-            })}
-            {...register('username')}
-          />
+      <div className="grid sm:grid-cols-[repeat(2,1fr),30px] md:grid-cols-[repeat(3,1fr),30px] lg:grid-cols-[repeat(4,1fr),30px] xl:grid-cols-[repeat(5,1fr),30px] gap-4">
+        {/* Username */}
+        <Input
+          placeholder={tCommon('placeholders.enter', {
+            field: t('username')
+          })}
+          {...register('username')}
+        />
 
-          {/* First Name */}
-          <Input
-            placeholder={tCommon('placeholders.enter', {
-              field: t('first_name')
-            })}
-            {...register('firstName')}
-          />
+        {/* First Name */}
+        <Input
+          placeholder={tCommon('placeholders.enter', {
+            field: t('first_name')
+          })}
+          {...register('firstName')}
+        />
 
-          {/* Last Name */}
-          <Input
-            placeholder={tCommon('placeholders.enter', {
-              field: t('last_name')
-            })}
-            {...register('lastName')}
-          />
+        {/* Last Name */}
+        <Input
+          placeholder={tCommon('placeholders.enter', {
+            field: t('last_name')
+          })}
+          {...register('lastName')}
+        />
 
-          {/* Email */}
-          <Input
-            placeholder={tCommon('placeholders.enter', {
-              field: t('email')
-            })}
-            {...register('email')}
-          />
+        {/* Email */}
+        <Input
+          placeholder={tCommon('placeholders.enter', {
+            field: t('email')
+          })}
+          {...register('email')}
+        />
 
-          {/* Role */}
-          <Select value={roleId} onValueChange={val => setValue('roleId', val)}>
-            <SelectTrigger>
-              <SelectValue
-                placeholder={tCommon('placeholders.select', {
-                  field: t('role')
-                })}
-              />
-            </SelectTrigger>
-            <SelectContent>
-              {roles.map(role => (
-                <SelectItem key={role.id} value={`${role.id}`}>
-                  {role.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        {/* Reset Button */}
+        {/* Role */}
+        <Select value={roleId} onValueChange={val => setValue('roleId', val)}>
+          <SelectTrigger>
+            <SelectValue
+              placeholder={tCommon('placeholders.select', {
+                field: t('role')
+              })}
+            />
+          </SelectTrigger>
+          <SelectContent>
+            {roles.map(role => (
+              <SelectItem key={role.id} value={`${role.id}`}>
+                {role.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <Button
           type="button"
           disabled={searchParams.size < 1}
-          variant="outline"
+          variant="ghost"
+          className="w-fit hover:bg-transparent p-0"
           onClick={handleReset}>
-          <FilterXIcon className="!w-5 !h-5" />
+          <FilterClearIcon className="scale-[1.20]" />
         </Button>
       </div>
     </FormProvider>

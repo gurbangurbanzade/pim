@@ -111,15 +111,15 @@ const PermissionFormContainer = ({ type }: Props) => {
           ]}
         />
         <div className="flex items-center justify-end gap-3">
+          <Button variant="outline" onClick={() => router.push('/permissions')}>
+            {tCommon('actions.back')}
+          </Button>
           <Button
             disabled={isLoading}
             type="submit"
             form="permission-form"
             variant="primary">
             {tCommon('actions.save')}
-          </Button>
-          <Button variant="outline" onClick={() => router.push('/permissions')}>
-            {tCommon('actions.back')}
           </Button>
         </div>
       </div>

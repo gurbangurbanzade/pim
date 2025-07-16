@@ -17,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
+import FilterClearIcon from '@/components/icons/filter-clear-icon';
 import SearchIcon from '@/components/icons/search-icon';
 
 const FilterContainer = () => {
@@ -71,41 +72,38 @@ const FilterContainer = () => {
 
   return (
     <FormProvider {...form}>
-      <div className="grid grid-cols-[1fr,auto] gap-x-6 items-end">
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-          {/* Name */}
-          <Input
-            leftIcon={<SearchIcon />}
-            placeholder={tCommon('placeholders.searchInTable')}
-            {...register('name')}
-          />
+      <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+        {/* Name */}
+        <Input
+          leftIcon={<SearchIcon />}
+          placeholder={tCommon('placeholders.searchInTable')}
+          {...register('name')}
+        />
 
-          {/* Status */}
-          <Select value={status} onValueChange={val => setValue('status', val)}>
-            <SelectTrigger>
-              <SelectValue
-                placeholder={tCommon('placeholders.select', {
-                  field: t('status')
-                })}
-              />
-            </SelectTrigger>
-            <SelectContent>
-              {STATUS_OPTIONS.map(option => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        {/* Reset */}
+        {/* Status */}
+        <Select value={status} onValueChange={val => setValue('status', val)}>
+          <SelectTrigger>
+            <SelectValue
+              placeholder={tCommon('placeholders.select', {
+                field: t('status')
+              })}
+            />
+          </SelectTrigger>
+          <SelectContent>
+            {STATUS_OPTIONS.map(option => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <Button
           type="button"
           disabled={searchParams.size < 1}
-          variant="outline"
+          variant="ghost"
+          className="w-fit hover:bg-transparent p-0"
           onClick={handleReset}>
-          <FilterXIcon className="!w-5 !h-5" />
+          <FilterClearIcon className="scale-[1.20]" />
         </Button>
       </div>
     </FormProvider>

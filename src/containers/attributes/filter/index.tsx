@@ -2,7 +2,6 @@
 
 import React, { useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { FilterXIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { toast } from 'react-toastify';
@@ -20,6 +19,7 @@ import {
   SelectValue
 } from '@/components/ui/select';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
+import FilterClearIcon from '@/components/icons/filter-clear-icon';
 import SearchIcon from '@/components/icons/search-icon';
 import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
 
@@ -114,75 +114,75 @@ const FilterContainer = () => {
 
   return (
     <FormProvider {...form}>
-      <div className="grid grid-cols-[1fr,auto] gap-x-4 items-end">
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-          {/* Name */}
-          <Input
-            leftIcon={<SearchIcon />}
-            placeholder={tCommon('placeholders.enter', {
-              field: t('name')
-            })}
-            {...register('name')}
-          />
+      <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+        {/* Name */}
+        <Input
+          leftIcon={<SearchIcon />}
+          placeholder={tCommon('placeholders.enter', {
+            field: t('name')
+          })}
+          {...register('name')}
+        />
 
-          {/* Status */}
-          <Select value={status} onValueChange={val => setValue('status', val)}>
-            <SelectTrigger>
-              <SelectValue
-                placeholder={tCommon('placeholders.select', {
-                  field: t('status')
-                })}
-              />
-            </SelectTrigger>
-            <SelectContent>
-              {STATUS_OPTIONS.map(option => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+        {/* Status */}
+        <Select value={status} onValueChange={val => setValue('status', val)}>
+          <SelectTrigger>
+            <SelectValue
+              placeholder={tCommon('placeholders.select', {
+                field: t('status')
+              })}
+            />
+          </SelectTrigger>
+          <SelectContent>
+            {STATUS_OPTIONS.map(option => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
-          {/* Attribute Type */}
-          <Select
-            value={attributeType}
-            onValueChange={val => setValue('attributeType', val)}>
-            <SelectTrigger>
-              <SelectValue
-                placeholder={tCommon('placeholders.select', {
-                  field: t('type')
-                })}
-              />
-            </SelectTrigger>
-            <SelectContent>
-              {ATTRIBUTE_TYPE_OPTIONS.map(option => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+        {/* Attribute Type */}
+        <Select
+          value={attributeType}
+          onValueChange={val => setValue('attributeType', val)}>
+          <SelectTrigger>
+            <SelectValue
+              placeholder={tCommon('placeholders.select', {
+                field: t('type')
+              })}
+            />
+          </SelectTrigger>
+          <SelectContent>
+            {ATTRIBUTE_TYPE_OPTIONS.map(option => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
-          {/* Attribute Group */}
-          <AutocompleteSelect
-            name="attributeGroupId"
-            defaultValue={attributeGroupId}
-            fetchOptions={fetchAttributeGroupOptions}
-            placeholder={tCommon('placeholders.search', {
-              field: t('group')
-            })}
-          />
-        </div>
+        {/* Attribute Group */}
+        <AutocompleteSelect
+          name="attributeGroupId"
+          defaultValue={attributeGroupId}
+          fetchOptions={fetchAttributeGroupOptions}
+          placeholder={tCommon('placeholders.search', {
+            field: t('group')
+          })}
+        />
 
-        {/* Reset Button */}
         <Button
           type="button"
           disabled={searchParams.size < 1}
-          variant="outline"
+          variant="ghost"
+          className="w-fit hover:bg-transparent p-0"
           onClick={handleReset}>
-          <FilterXIcon className="!w-5 !h-5" />
+          <FilterClearIcon className="scale-[1.20]" />
         </Button>
       </div>
+
+      {/* Reset Button */}
     </FormProvider>
   );
 };
