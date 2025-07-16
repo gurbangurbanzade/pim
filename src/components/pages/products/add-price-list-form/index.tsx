@@ -53,8 +53,6 @@ const AddPriceListForm = ({
   selectedPriceList,
   onOpenChange
 }: Props) => {
-  console.log(productId, 'productId in add price list form');
-  console.log(selectedPriceList, 'selectedPriceList ');
 
   const [isLoading, startTransition] = useTransition();
   const router = useRouter();
@@ -106,8 +104,6 @@ const AddPriceListForm = ({
   });
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
-    console.log('data', data);
-    console.log(data.channel, 'channel');
     startTransition(async () => {
       const payload: any = {
         prices: [

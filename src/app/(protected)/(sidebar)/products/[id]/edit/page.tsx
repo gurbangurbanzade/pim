@@ -53,9 +53,7 @@ const UpdatePage = async ({ params }: Props) => {
       getProductPriceListAction(id),
       priceListsApi.list()
     ]);
-  console.log(productPriceList?.data?.items, 'productPriceList in update page');
 
-  console.log(priceList?.data?.items, 'priceList in update page');
   return (
     <FormContainer
       type={FormType.UPDATE}

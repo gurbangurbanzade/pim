@@ -70,8 +70,6 @@ const FormContainer = ({
   productPriceList,
   priceList
 }: Props) => {
-  console.log(product, 'product in form container');
-  console.log(productPriceList, 'productPriceList in form container');
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [activeLocale, setActiveLocale] = useState<string | null>(null);
   const [isLoading, startTransition] = useTransition();

@@ -14,11 +14,9 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
-import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
+import { PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { toast } from 'react-toastify';
 
-import { TCatalogProduct } from '@/types/catalog.type';
 import { TPrice } from '@/types/price.type';
 import { TPriceList, TProduct } from '@/types/product.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
@@ -32,11 +30,6 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table';
-import {
-  addProductToPriceListAction,
-  deleteProductToPriceListAction
-} from '@/app/(protected)/(sidebar)/price-lists/actions';
-import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
 
 import AddPriceListDialog from '../add-price-list-dialog';
 
@@ -46,11 +39,8 @@ type Props = {
   priceList: TPriceList[];
 };
 const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
-  const { settingsLocales } = useLanguageSettings();
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || 'tr'
-  );
+
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
@@ -61,17 +51,6 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('products');
   const tCommon = useTranslations('common');
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const page = parseInt(searchParams.get('page') || '1', 10);
-
-  useEffect(() => {
-    if (!!settingsLocales?.length) {
-      setActiveLocale(
-        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
-      );
-    }
-  }, [settingsLocales]);
 
   const columns: ColumnDef<any>[] = [
     {
