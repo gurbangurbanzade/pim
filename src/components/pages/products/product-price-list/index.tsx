@@ -39,7 +39,7 @@ import {
 import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
 
 type Props = {
-  priceLists: TPrice[];
+  priceLists: TPriceList[];
   products?: TProduct[];
 };
 const ProductPriceList = ({ priceLists }: Props) => {
@@ -138,28 +138,28 @@ const ProductPriceList = ({ priceLists }: Props) => {
   });
 
   async function onDeleteConfirm() {
-    startTransition(async () => {
-      const resultPromise = deleteProductToPriceListAction(
-        priceList?.id || 0,
-        selectedIdForDelete || 0
-      );
-      toast.promise(resultPromise, {
-        pending: tCommon('messages.deleting', { field: t('title') })
-      });
-      const result = await resultPromise;
-      if (!result?.success) {
-        toast.error(
-          result?.message ||
-            tCommon('messages.deleteError', {
-              field: t('title')
-            })
-        );
-      } else {
-        toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
-        setSelectedIdForDelete(null);
-        router.push(`/price-lists/${priceList?.id}/view`);
-      }
-    });
+    // startTransition(async () => {
+    //   const resultPromise = deleteProductToPriceListAction(
+    //     priceList?.id || 0,
+    //     selectedIdForDelete || 0
+    //   );
+    //   toast.promise(resultPromise, {
+    //     pending: tCommon('messages.deleting', { field: t('title') })
+    //   });
+    //   const result = await resultPromise;
+    //   if (!result?.success) {
+    //     toast.error(
+    //       result?.message ||
+    //         tCommon('messages.deleteError', {
+    //           field: t('title')
+    //         })
+    //     );
+    //   } else {
+    //     toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
+    //     setSelectedIdForDelete(null);
+    //     router.push(`/price-lists/${priceList?.id}/view`);
+    //   }
+    // });
   }
 
   return (

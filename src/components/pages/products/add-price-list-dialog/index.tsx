@@ -6,11 +6,12 @@ import { useRouter } from 'next/navigation';
 import { Checkbox } from '@radix-ui/react-checkbox';
 import { ColumnDef } from '@tanstack/react-table';
 import { set } from 'date-fns';
-import { Trash2Icon } from 'lucide-react';
+import { Trash2Icon, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { TCatalog } from '@/types/catalog.type';
+import { FormType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
 import { Button } from '@/components/ui/button';
 import {
@@ -51,6 +52,8 @@ import {
   getProductsWithNameAction,
   productUpdateAction
 } from '@/app/(protected)/(sidebar)/products/actions';
+
+import AddPriceListForm from '../add-price-list-form';
 
 const priceTypeOptions = [
   { label: 'Cost', value: 'cost' },
@@ -184,67 +187,23 @@ const AddPriceListDialog: React.FC<ProductSelectDialogProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>{t('selectedProducts')}</DialogTitle>
+      <DialogContent className="max-w-[597px] rounded-[3px] h-[389px] flex flex-col gap-[0px] justify-start p-0 overflow-hidden">
+        <DialogHeader className="relative space-y-0 p-5 h-auto pb-[10px] ">
+          <DialogTitle></DialogTitle>
+          <p className="font-[700] text-[12px] flex items-center justify-between">
+            {t('addPriceListTitle')}
+            <button onClick={() => onOpenChange} className="p-2">
+              <X className="h-4 w-4" />
+            </button>
+          </p>
         </DialogHeader>
-
-        <SingleSelectSearch
-          fetcher={fetchProducts}
-          selected={selected}
-          onChange={setSelected}
-          valueKey="id"
-          labelKey={item => {
-            const label = item.name?.find(n => n?.locale === 'tr');
-            return label?.value || '';
-          }}
-          placeholder={t('searchProducts')}
-        />
-        {selected?.id && (
-          <div className="mt-5 border rounded-md p-4 space-y-4">
-            <h4 className="text-lg font-medium">{t('prices')}</h4>
-
-            {priceFields.map((field, index) => (
-              <div
-                key={index}
-                className="relative flex items-center gap-4 max-w-md">
-                <select {...field} className="w-full border rounded px-3 py-2">
-                  {priceTypeOptions.map(option => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-
-                <Input
-                  type="number"
-                  value={field.price || ''}
-                  onChange={e =>
-                    handleFieldChange(index, 'price', Number(e.target.value))
-                  }
-                  placeholder={t('enterPrice')}
-                />
-
-                <Button
-                  type="button"
-                  size="icon"
-                  variant="ghost"
-                  onClick={() => handleRemoveField(index)}
-                  className="absolute  -right-12">
-                  <Trash2Icon className="w-4 h-4 text-red-500" />
-                </Button>
-              </div>
-            ))}
-
-            <Button type="button" onClick={handleAddField}>
-              + {tCommon('actions.add')}
-            </Button>
-          </div>
-        )}
-
-        <DialogFooter>
+        <div className="border-b-[1px] border-[#E5E5E5] mx-5 mb-5"></div>
+        <div className="p-5">
+          <AddPriceListForm type={FormType.CREATE} />
+        </div>
+        {/* <DialogFooter>
           <Button onClick={handleSave}>{t('addProduct')}</Button>
-        </DialogFooter>
+        </DialogFooter> */}
       </DialogContent>
     </Dialog>
   );

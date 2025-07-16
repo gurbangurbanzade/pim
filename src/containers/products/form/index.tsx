@@ -57,7 +57,7 @@ type Props = {
   currencies: TCurrency[];
   brands: { id: number; name: string }[];
   productFamilies: TProductFamily[];
-  productPriceList: TPriceList[];
+  productPriceList?: TPriceList[];
 };
 
 const FormContainer = ({
@@ -607,15 +607,18 @@ const FormContainer = ({
                   {t('addPriceList')}
                 </Button>
               </div>
-              <ProductPriceList priceLists={productPriceList} products={[]} />
-              {/* <AddPriceListDialog
+              <ProductPriceList
+                priceLists={productPriceList ?? []}
+                products={[]}
+              />
+              <AddPriceListDialog
                 open={dialogOpen}
                 onOpenChange={setDialogOpen}
                 // priceList={priceList}
-                selectedProducts={selectedProducts}
-                setSelectedProducts={setSelectedProducts}
+                selectedPriceLists={selectedPriceLists}
+                selectedPriceLists={selectedPriceLists}
                 extraColumns={columns}
-              /> */}
+              />
             </div>
           )}
         </CardContent>

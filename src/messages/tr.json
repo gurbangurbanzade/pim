@@ -106,6 +106,7 @@
     "discountPrice": "İndirimli Fiyat",
     "buyingPrice": "Alış Fiyatı",
     "currency": "Para Birimi",
+    "addPriceListTitle": "Fiyat Listesi Ekleme",
     "statusOptions": {
       "active": "Aktif",
       "draft": "Taslak",
@@ -261,7 +262,8 @@
       "translate": "Tercüme Et",
       "confirm": "Onayla",
       "cancel": "İptal",
-      "del": "Sil"
+      "del": "Sil",
+      "doCancel": "İptal Et"
     },
     "placeholders": {
       "enter": "{field}",

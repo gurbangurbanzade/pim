@@ -107,6 +107,7 @@
     "discountPrice": "Rabattpreis",
     "buyingPrice": "Einkaufspreis",
     "currency": "Währung",
+    "addPriceListTitle": "Preisliste hinzufügen",
     "statusOptions": {
       "active": "Aktiv",
       "draft": "Entwurf",

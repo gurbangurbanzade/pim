@@ -107,6 +107,7 @@
     "discountPrice": "Discount Price",
     "buyingPrice": "Buying Price",
     "currency": "Currency",
+    "addPriceListTitle": "Add Price List",
     "statusOptions": {
       "active": "Active",
       "draft": "Draft",
