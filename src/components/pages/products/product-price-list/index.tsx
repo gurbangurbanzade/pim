@@ -153,7 +153,7 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
 
   return (
     <>
-      <div className="rounded-md border mt-5">
+      <div className="rounded-md border mt-[6px]">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -180,7 +180,7 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
                   {row.getVisibleCells().map(cell => (
                     <TableCell
                       key={cell.id}
-                      className="last:flex last:justify-end last:pr-5">
+                      className="last:flex last:justify-end last:pr-[16px]">
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext()
@@ -215,10 +215,10 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
         onOpenChange={() => setSelectedIdForDelete(null)}
         open={!!selectedIdForDelete}
         title={tCommon('messages.confirmDeleteTitle', {
-          field: t('title')
+          field: t('priceList')
         })}
         description={tCommon('messages.confirmDeleteDescription', {
-          field: t('title')
+          field: t('priceList')
         })}
       />
     </>

@@ -11,7 +11,8 @@ const buttonVariants = cva(
       variant: {
         default:
           'bg-primary text-primary-foreground shadow hover:bg-primary/90',
-        success: 'bg-success text-primary-foreground shadow hover:bg-[#28A745]',
+        success:
+          'bg-[#80c142] text-primary-foreground shadow hover:bg-[#28A745]',
         warning:
           'bg-warning text-primary-foreground shadow hover:bg-warning/90',
         destructive:
