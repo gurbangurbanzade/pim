@@ -19,6 +19,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { TCatalogProduct } from '@/types/catalog.type';
+import { PageType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
 import { TPriceList, TProduct } from '@/types/product.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
@@ -37,12 +38,18 @@ import {
   deleteProductToPriceListAction
 } from '@/app/(protected)/(sidebar)/price-lists/actions';
 import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
+import { TPagination } from '@/types/common.type';
 
 type Props = {
+  pageType?: PageType;
   priceList: TPrice;
-  products?: TProduct[];
+  products?: {
+    items: TProduct[];
+    pagination: TPagination;
+  };
 };
-const PriceListProducts = ({ priceList, products }: Props) => {
+const PriceListProducts = ({ priceList, products, pageType }: Props) => {
+  console.log(products, 'products');
   const { settingsLocales } = useLanguageSettings();
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
@@ -102,42 +109,25 @@ const PriceListProducts = ({ priceList, products }: Props) => {
       id: 'actions',
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
-          <Link
-            href={`/products/${row.original.id}/view`}
-            onClick={e => {
-              e.stopPropagation();
-            }}>
-            <Button variant="view" size="sm">
-              <EyeIcon />
+          {pageType === PageType.UPDATE && (
+            <Button
+              variant="destructive"
+              size="sm"
+              disabled={isLoading}
+              onClick={e => {
+                e.stopPropagation();
+                setSelectedIdForDelete(Number(row.original.id));
+              }}>
+              <TrashIcon />
             </Button>
-          </Link>
-          <Link
-            href={`/products/${row.original.id}/edit`}
-            onClick={e => {
-              e.stopPropagation();
-            }}>
-            <Button variant="warning" size="sm">
-              <PencilIcon />
-            </Button>
-          </Link>
-
-          <Button
-            variant="destructive"
-            size="sm"
-            disabled={isLoading}
-            onClick={e => {
-              e.stopPropagation();
-              setSelectedIdForDelete(Number(row.original.id));
-            }}>
-            <TrashIcon />
-          </Button>
+          )}
         </div>
       )
     }
   ];
 
   const table = useReactTable<any>({
-    data: products || [],
+    data: products?.items || [],
     columns,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
@@ -165,7 +155,7 @@ const PriceListProducts = ({ priceList, products }: Props) => {
       } else {
         toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
         setSelectedIdForDelete(null);
-        router.push(`/price-lists/${priceList?.id}/view`);
+        router.push(`/price-lists/${priceList?.id}/edit`);
       }
     });
   }

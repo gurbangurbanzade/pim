@@ -96,6 +96,7 @@
     "updatedAt": "Updated At",
     "productFamily": "Product Family",
     "priceList": "Price List",
+    "priceLists": "Price Lists",
     "features": "Features",
     "imageAndFile": "Image & File",
     "addProduct": "Add Product",
@@ -275,7 +276,9 @@
       "translate": "Translate",
       "confirm": "Confirm",
       "cancel": "Cancel",
-      "del": "Delete"
+      "del": "Delete",
+      "true": "True",
+      "false": "False"
     },
     "placeholders": {
       "enter": "{field}",
@@ -368,6 +371,9 @@
     "supplier": "Supplier",
     "producer": "Producer",
     "type": "Type",
+    "id": "ID",
+    "productId": "Product ID",
+    "include": "Include",
     "status": "Status",
     "statusOptions": {
       "active": "Active",

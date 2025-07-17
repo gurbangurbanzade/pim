@@ -598,8 +598,10 @@ const FormContainer = ({
 
           {type === FormType.UPDATE && (
             <div>
-              <div className="mt-5 flex items-center justify-end mb-4">
+              <div className="mt-7 flex items-end justify-between">
+                <p className="font-[700] text-[12px]"> {t('priceLists')}</p>
                 <Button
+                  className="mb-[9px]"
                   variant={'success'}
                   onClick={() => {
                     setDialogOpen(true);

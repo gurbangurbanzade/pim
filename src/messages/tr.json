@@ -96,6 +96,7 @@
     "updatedAt": "Güncellenme Tarihi",
     "productFamily": "Ürün Ailesi",
     "priceList": "Fiyat Listesi",
+    "priceLists": "Fiyat Listeleri",
     "features": "Özellikler",
     "imageAndFile": "Görsel & Dosya",
     "addProduct": "Ürün Ekle",
@@ -276,7 +277,9 @@
       "confirm": "Onayla",
       "cancel": "İptal",
       "del": "Sil",
-      "doCancel": "İptal Et"
+      "doCancel": "İptal Et",
+      "true": "Doğru",
+      "false": "Yanlış"
     },
     "placeholders": {
       "enter": "{field}",
@@ -370,6 +373,9 @@
     "supplier": "Satıcı",
     "producer": "Tedarikçi",
     "type": "Tip",
+    "id": "ID",
+    "productId": "Ürün ID",
+    "include": "Dahil Et",
     "status": "Statü",
     "statusOptions": {
       "active": "Aktif",

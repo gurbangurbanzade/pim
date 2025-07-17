@@ -41,6 +41,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
+import XIcon from '@/components/icons/x-icon';
 import { MultiSelectSearch } from '@/components/shared/multi-select-seacrh';
 import SingleSelectSearch from '@/components/shared/single-select-seacrh';
 import StatusBadge from '@/components/shared/status-badge';
@@ -126,44 +127,19 @@ const AddPriceListDialog: React.FC<ProductSelectDialogProps> = ({
     return () => clearTimeout(delayDebounce);
   }, [query]);
 
-  const fetchProducts = async (q: string) => {
-    const res = await getProductsWithNameAction(q);
-    return res?.data?.items || [];
-  };
-
-  const handleAddField = () => {
-    setPriceFields(prev => [...prev, { price: 0, priceType: 'cost' }]);
-  };
-
-  const handleFieldChange = (
-    index: number,
-    key: keyof PriceField,
-    value: any
-  ) => {
-    setPriceFields(prev => {
-      const updated = [...prev];
-      updated[index] = { ...updated[index], [key]: value };
-      return updated;
-    });
-  };
-
-  const handleRemoveField = (index: number) => {
-    setPriceFields(prev => prev.filter((_, i) => i !== index));
-  };
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[597px] rounded-[3px] h-[389px] flex flex-col gap-[0px] justify-start p-0 overflow-hidden">
+      <DialogContent className="max-w-[597px] rounded-[3px]  flex flex-col gap-[0px] justify-start p-0 overflow-hidden">
         <DialogHeader className="relative space-y-0 p-5 h-auto pb-[10px] ">
           <DialogTitle></DialogTitle>
           <p className="font-[700] text-[12px] flex items-center justify-between">
             {t('addPriceListTitle')}
-            <button onClick={() => onOpenChange} className="p-2">
-              <X className="h-4 w-4" />
+            <button onClick={() => onOpenChange(false)} className="">
+              <XIcon />
             </button>
           </p>
         </DialogHeader>
-        <div className="border-b-[1px] border-[#E5E5E5] mx-5 mb-5"></div>
+        <div className="border-b-[1px] border-[#E5E5E5] mx-5"></div>
         <div className="p-5">
           <AddPriceListForm
             productId={productId}
@@ -173,9 +149,6 @@ const AddPriceListDialog: React.FC<ProductSelectDialogProps> = ({
             onOpenChange={onOpenChange}
           />
         </div>
-        {/* <DialogFooter>
-          <Button onClick={handleSave}>{t('addProduct')}</Button>
-        </DialogFooter> */}
       </DialogContent>
     </Dialog>
   );
