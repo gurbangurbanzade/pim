@@ -276,7 +276,9 @@
       "translate": "Translate",
       "confirm": "Confirm",
       "cancel": "Cancel",
-      "del": "Delete"
+      "del": "Delete",
+      "true": "True",
+      "false": "False"
     },
     "placeholders": {
       "enter": "{field}",
@@ -369,6 +371,9 @@
     "supplier": "Supplier",
     "producer": "Producer",
     "type": "Type",
+    "id": "ID",
+    "productId": "Product ID",
+    "include": "Include",
     "status": "Status",
     "statusOptions": {
       "active": "Active",

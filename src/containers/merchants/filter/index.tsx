@@ -5,7 +5,6 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 
-import { TRole } from '@/types/role.type';
 import { useDebounce } from '@/hooks/use-debounce';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,39 +16,52 @@ import {
   SelectValue
 } from '@/components/ui/select';
 import FilterClearIcon from '@/components/icons/filter-clear-icon';
+import SearchIcon from '@/components/icons/search-icon';
 
-type TProps = {
-  roles: TRole[];
-};
-
-const UsersFilter = ({ roles }: TProps) => {
+const FilterContainer = () => {
   const tCommon = useTranslations('common');
-  const t = useTranslations('users');
-  const searchParams = useSearchParams();
+  const t = useTranslations('merchants');
   const router = useRouter();
+  const searchParams = useSearchParams();
 
+  const MERCHANT_OPTIONS = [
+    { value: 'supplier', name: t('supplier') },
+    { value: 'producer', name: t('producer') }
+  ];
+  const INCLUDE_OPTIONS = [
+    { value: 'true', name: tCommon('actions.true') },
+    { value: 'false', name: tCommon('actions.false') }
+  ];
   const form = useForm({
     defaultValues: {
-      username: searchParams.get('username') || '',
-      firstName: searchParams.get('firstName') || '',
-      lastName: searchParams.get('lastName') || '',
+      id: searchParams.get('id') || '',
+      productId: searchParams.get('productId') || '',
+      name: searchParams.get('name') || '',
+      taxNumber: searchParams.get('taxNumber') || '',
       email: searchParams.get('email') || '',
-      roleId: searchParams.get('roleId') || ''
+      phoneNumber: searchParams.get('phoneNumber') || '',
+      merchantType: searchParams.get('merchantType') || '',
+      include: searchParams.get('include') || ''
     }
   });
 
-  const { control, register, setValue, reset } = form;
+  const { control, reset, register, setValue } = form;
 
-  const username = useWatch({ control, name: 'username' });
-  const firstName = useWatch({ control, name: 'firstName' });
-  const lastName = useWatch({ control, name: 'lastName' });
+  const id = useWatch({ control, name: 'id' });
+  const productId = useWatch({ control, name: 'productId' });
+  const name = useWatch({ control, name: 'name' });
+  const taxNumber = useWatch({ control, name: 'taxNumber' });
   const email = useWatch({ control, name: 'email' });
-  const roleId = useWatch({ control, name: 'roleId' });
+  const phoneNumber = useWatch({ control, name: 'phoneNumber' });
+  const merchantType = useWatch({ control, name: 'merchantType' });
+  const include = useWatch({ control, name: 'include' });
 
-  const debouncedUsername = useDebounce(username, 300);
-  const debouncedFirstName = useDebounce(firstName, 300);
-  const debouncedLastName = useDebounce(lastName, 300);
+  const debouncedId = useDebounce(id, 300);
+  const debouncedProductId = useDebounce(productId, 300);
+  const debouncedName = useDebounce(name, 300);
+  const debouncedTaxNumber = useDebounce(taxNumber, 300);
   const debouncedEmail = useDebounce(email, 300);
+  const debouncedPhoneNumber = useDebounce(phoneNumber, 300);
 
   const updateQuery = (key: string, value?: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -59,108 +71,136 @@ const UsersFilter = ({ roles }: TProps) => {
     } else {
       params.delete(key);
     }
-    router.replace(`/users?${params.toString()}`);
+    router.replace(`/merchants?${params.toString()}`);
   };
 
   useEffect(() => {
-    if (debouncedUsername && debouncedUsername.length >= 3) {
-      updateQuery('username', debouncedUsername);
-    } else if (!debouncedUsername) {
-      updateQuery('username', '');
-    }
-  }, [debouncedUsername]);
+    updateQuery('id', debouncedId);
+  }, [debouncedId]);
 
   useEffect(() => {
-    if (debouncedFirstName && debouncedFirstName.length >= 3) {
-      updateQuery('firstName', debouncedFirstName);
-    } else if (!debouncedFirstName) {
-      updateQuery('firstName', '');
-    }
-  }, [debouncedFirstName]);
+    updateQuery('productId', debouncedProductId);
+  }, [debouncedProductId]);
 
   useEffect(() => {
-    if (debouncedLastName && debouncedLastName.length >= 3) {
-      updateQuery('lastName', debouncedLastName);
-    } else if (!debouncedLastName) {
-      updateQuery('lastName', '');
-    }
-  }, [debouncedLastName]);
+    updateQuery('name', debouncedName);
+  }, [debouncedName]);
 
   useEffect(() => {
-    if (debouncedEmail && debouncedEmail.length >= 3) {
-      updateQuery('email', debouncedEmail);
-    } else if (!debouncedEmail) {
-      updateQuery('email', '');
-    }
+    updateQuery('taxNumber', debouncedTaxNumber);
+  }, [debouncedTaxNumber]);
+
+  useEffect(() => {
+    updateQuery('email', debouncedEmail);
   }, [debouncedEmail]);
 
   useEffect(() => {
-    updateQuery('roleId', roleId);
-  }, [roleId]);
+    updateQuery('phoneNumber', debouncedPhoneNumber);
+  }, [debouncedPhoneNumber]);
+
+  useEffect(() => {
+    updateQuery('mechantType', merchantType);
+  }, [merchantType]);
+  useEffect(() => {
+    updateQuery('include', include);
+  }, [include]);
 
   const handleReset = () => {
     reset({
-      username: '',
-      firstName: '',
-      lastName: '',
+      id: '',
+      productId: '',
+      name: '',
+      taxNumber: '',
       email: '',
-      roleId: ''
+      phoneNumber: '',
+      merchantType: '',
+      include: ''
     });
-    router.replace('/users');
+    router.replace('/merchants');
   };
 
   return (
     <FormProvider {...form}>
-      <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-        {/* Username */}
+      <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
+        {/* ID */}
         <Input
-          placeholder={tCommon('placeholders.enter', {
-            field: t('username')
-          })}
-          {...register('username')}
+          leftIcon={<SearchIcon />}
+          placeholder={t('id')}
+          {...register('id')}
         />
 
-        {/* First Name */}
+        {/* Product ID */}
         <Input
-          placeholder={tCommon('placeholders.enter', {
-            field: t('first_name')
-          })}
-          {...register('firstName')}
+          leftIcon={<SearchIcon />}
+          placeholder={t('productId')}
+          {...register('productId')}
         />
 
-        {/* Last Name */}
+        {/* Name */}
         <Input
-          placeholder={tCommon('placeholders.enter', {
-            field: t('last_name')
-          })}
-          {...register('lastName')}
+          leftIcon={<SearchIcon />}
+          placeholder={t('name')}
+          {...register('name')}
         />
-
-        {/* Email */}
-        <Input
-          placeholder={tCommon('placeholders.enter', {
-            field: t('email')
-          })}
-          {...register('email')}
-        />
-
-        {/* Role */}
-        <Select value={roleId} onValueChange={val => setValue('roleId', val)}>
+        {/* Type */}
+        <Select
+          value={merchantType}
+          onValueChange={val => setValue('merchantType', val)}>
           <SelectTrigger>
             <SelectValue
               placeholder={tCommon('placeholders.select', {
-                field: t('role')
+                field: t('merchantType')
               })}
             />
           </SelectTrigger>
           <SelectContent>
-            {roles.map(role => (
-              <SelectItem key={role.id} value={`${role.id}`}>
-                {role.name}
+            {MERCHANT_OPTIONS.map(option => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.name}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
+
+        {/* Tax Number */}
+        <Input
+          leftIcon={<SearchIcon />}
+          placeholder={t('taxNumber')}
+          {...register('taxNumber')}
+        />
+
+        {/* Email */}
+        <Input
+          leftIcon={<SearchIcon />}
+          placeholder={t('email')}
+          {...register('email')}
+        />
+
+        {/* Phone Number */}
+        <Input
+          leftIcon={<SearchIcon />}
+          placeholder={t('phoneNumber')}
+          {...register('phoneNumber')}
+        />
+        {/* Include */}
+        <Select value={include} onValueChange={val => setValue('include', val)}>
+          <SelectTrigger>
+            <SelectValue
+              placeholder={tCommon('placeholders.select', {
+                field: t('include')
+              })}
+            />
+          </SelectTrigger>
+          <SelectContent>
+            {INCLUDE_OPTIONS.map(option => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        {/* Reset Butonu */}
         <Button
           type="button"
           disabled={searchParams.size < 1}
@@ -174,4 +214,4 @@ const UsersFilter = ({ roles }: TProps) => {
   );
 };
 
-export default UsersFilter;
+export default FilterContainer;

@@ -276,7 +276,9 @@
       "translate": "Übersetzen",
       "confirm": "Bestätigen",
       "cancel": "Abbrechen",
-      "del": "Löschen"
+      "del": "Löschen",
+      "true": "True",
+      "false": "False"
     },
     "placeholders": {
       "enter": "{field}",
@@ -369,6 +371,9 @@
     "supplier": "Lieferant",
     "producer": "Hersteller",
     "type": "Typ",
+    "id": "ID",
+    "productId": "Produkt ID",
+    "include": "Dazu",
     "status": "Status",
     "statusOptions": {
       "active": "Aktiv",

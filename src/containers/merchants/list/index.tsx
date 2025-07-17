@@ -34,6 +34,8 @@ import StatusBadge from '@/components/shared/status-badge';
 import { merchantDeleteAction } from '@/app/(protected)/(sidebar)/merchants/actions';
 import { userDeleteAction } from '@/app/(protected)/(sidebar)/users/actions';
 
+import FilterContainer from '../filter';
+
 type TProps = {
   merchants: {
     pagination: TPagination;
@@ -59,7 +61,7 @@ const ListContainer = ({ merchants }: TProps) => {
       accessorKey: 'nameSurname',
       header: t('nameSurname'),
       cell: ({ row }) => (
-        <span>
+        <span className="whitespace-nowrap">
           {row.original?.authorizedPerson?.firstName +
             ' - ' +
             row.original?.authorizedPerson?.lastName}
@@ -76,15 +78,31 @@ const ListContainer = ({ merchants }: TProps) => {
     },
     {
       accessorKey: 'phoneNumber',
-      header: t('phoneNumber')
+      header: t('phoneNumber'),
+      cell: ({ row }) => (
+        <span className="whitespace-nowrap">
+          {row.original?.phoneCode}
+          {row.original?.phoneNumber}
+        </span>
+      )
     },
     {
       accessorKey: 'merchantType',
-      header: t('merchantType')
+      header: t('merchantType'),
+      cell: ({ row }) => (
+        <span className="capitalize">{row.original?.merchantType}</span>
+      )
     },
     {
       accessorKey: 'address',
-      header: t('address')
+      header: t('address'),
+      cell: ({ row }) => (
+        <span>
+          {row.original?.address?.length > 45
+            ? row.original?.address.slice(0, 45) + '...'
+            : row.original?.address}
+        </span>
+      )
     },
     {
       accessorKey: '',
@@ -249,7 +267,9 @@ const ListContainer = ({ merchants }: TProps) => {
       </div>
 
       <Card>
-        <CardHeader>{/* <UsersFilter roles={roles} /> */}</CardHeader>
+        <CardHeader>
+          <FilterContainer />
+        </CardHeader>
         <CardContent>
           <div className="rounded-md border">
             <Table>
