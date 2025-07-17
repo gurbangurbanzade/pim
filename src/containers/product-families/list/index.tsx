@@ -19,6 +19,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { TAttribute } from '@/types/attribute.type';
+import { TPagination } from '@/types/common.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -40,10 +41,7 @@ import FilterContainer from '../filter';
 type Props = {
   data: {
     items: TAttribute[];
-    pagination: {
-      total: number;
-      limit: number;
-    };
+    pagination: TPagination;
   };
 };
 const ListContainer = ({ data }: Props) => {

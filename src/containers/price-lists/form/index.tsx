@@ -9,6 +9,7 @@ import { toast } from 'react-toastify';
 import { z } from 'zod';
 
 import { getOptions } from '@/constants/options';
+import { TPagination } from '@/types/common.type';
 import { FormType, PageType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
 import { TProduct } from '@/types/product.type';
@@ -45,11 +46,7 @@ type Props = {
   priceList?: TPrice;
   priceListProducts?: {
     items: TProduct[];
-    pagination: {
-      total: number;
-      limit: number;
-      current: number;
-    };
+    pagination: TPagination;
   };
 };
 

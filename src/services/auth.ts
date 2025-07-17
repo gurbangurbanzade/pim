@@ -27,7 +27,6 @@ export const login = async (
       success: false
     };
   }
-
   const { data: responseData } = await response.json();
   localStorage.setItem('user', JSON.stringify(responseData.user as User));
   document.cookie = `token=${responseData.token}; path=/`;

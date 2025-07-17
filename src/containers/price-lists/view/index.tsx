@@ -7,6 +7,7 @@ import { formatDateWithTime } from '@/helper/date';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
+import { TPagination } from '@/types/common.type';
 import { PageType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
 import { TProduct } from '@/types/product.type';
@@ -23,19 +24,11 @@ type Props = {
   priceList: TPrice;
   products?: {
     items: TProduct[];
-    pagination: {
-      total: number;
-      limit: number;
-      current: number;
-    };
+    pagination: TPagination;
   };
   priceListProducts?: {
     items: TProduct[];
-    pagination: {
-      total: number;
-      limit: number;
-      current: number;
-    };
+    pagination: TPagination;
   };
 };
 

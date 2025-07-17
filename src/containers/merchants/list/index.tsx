@@ -3,6 +3,7 @@
 import { startTransition, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { truncateText } from '@/utils';
 import {
   ColumnDef,
   flexRender,
@@ -97,11 +98,7 @@ const ListContainer = ({ merchants }: TProps) => {
       accessorKey: 'address',
       header: t('address'),
       cell: ({ row }) => (
-        <span>
-          {row.original?.address?.length > 45
-            ? row.original?.address.slice(0, 45) + '...'
-            : row.original?.address}
-        </span>
+        <span>{truncateText(row.original?.address || '-', 45)}</span>
       )
     },
     {

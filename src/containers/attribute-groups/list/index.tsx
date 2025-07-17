@@ -35,14 +35,12 @@ import StatusBadge from '@/components/shared/status-badge';
 import { attributeGroupDeleteAction } from '@/app/(protected)/(sidebar)/attribute-groups/actions';
 
 import FilterContainer from '../filter';
+import { TPagination } from '@/types/common.type';
 
 type Props = {
   data: {
     items: TAttributeGroup[];
-    pagination: {
-      total: number;
-      limit: number;
-    };
+    pagination: TPagination
   };
 };
 

@@ -38,17 +38,14 @@ import {
   deleteProductToPriceListAction
 } from '@/app/(protected)/(sidebar)/price-lists/actions';
 import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
+import { TPagination } from '@/types/common.type';
 
 type Props = {
   pageType?: PageType;
   priceList: TPrice;
   products?: {
     items: TProduct[];
-    pagination: {
-      total: number;
-      limit: number;
-      current: number;
-    };
+    pagination: TPagination;
   };
 };
 const PriceListProducts = ({ priceList, products, pageType }: Props) => {
