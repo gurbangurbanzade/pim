@@ -4,7 +4,6 @@ import { cn } from '@/lib/utils';
 
 import ClearIcon from '../icons/clear-icon';
 import ErrorIcon from '../icons/error-icon';
-import SearchIcon from '../icons/search-icon';
 
 type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
   leftIcon?: React.ReactNode;
@@ -13,24 +12,83 @@ type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
   clearable?: boolean;
 };
 
+function formatNumber(input: string): string {
+  if (!input) return '';
+
+  const [intPart, decimalPart] = input.split(',');
+
+  const formattedInt = intPart
+    .replace(/\D/g, '')
+    .replace(/^0+(?!$)/, '')
+    .replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+  return decimalPart != null ? `${formattedInt},${decimalPart}` : formattedInt;
+}
+
+function unformatNumber(input: string): string {
+  return input.replace(/\./g, '').replace(',', '.');
+}
+
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   (
-    { wrapperClassName, clearable, className, type, leftIcon, error, ...props },
+    {
+      wrapperClassName,
+      clearable,
+      className,
+      type,
+      leftIcon,
+      error,
+      onChange,
+      ...props
+    },
     ref
   ) => {
-    const value = props.value;
+    const [localValue, setLocalValue] = React.useState('');
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      const raw = e.target.value;
+
+      if (type === 'price') {
+        const allowed = raw.replace(/[^\d,]/g, '');
+
+        const formatted = formatNumber(allowed);
+        setLocalValue(formatted);
+
+        const rawNumber = unformatNumber(formatted);
+        onChange?.({
+          ...e,
+          target: {
+            ...e.target,
+            value: rawNumber
+          }
+        });
+      } else {
+        onChange?.(e);
+      }
+    };
+
+    React.useEffect(() => {
+      if (type === 'price') {
+        const val = props.value?.toString() ?? '';
+        const formatted = formatNumber(val.replace('.', ','));
+        setLocalValue(formatted);
+      }
+    }, [props.value, type]);
+
     return (
       <div className={cn('relative w-full', wrapperClassName)}>
         {leftIcon && (
-          <span className="absolute left-4 top-1/2 -translate-y-1/2 ">
+          <span className="absolute left-4 top-1/2 -translate-y-1/2">
             {leftIcon}
           </span>
         )}
         <input
-          type={type}
+          type="text"
+          inputMode={type === 'price' ? 'decimal' : undefined}
           className={cn(
-            `flex h-9 w-full rounded-[3px] border border-input bg-transparent px-3 ${leftIcon ? 'ps-[38px]' : ''} py-1   shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#6F42C1] disabled:cursor-not-allowed disabled:opacity-50 text-[12px] font-[500]`,
-
+            `flex h-9 w-full rounded-[3px] border border-input bg-transparent px-3 ${
+              leftIcon ? 'ps-[38px]' : ''
+            } py-1 shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-steelMuted placeholder:font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#6F42C1] disabled:cursor-not-allowed disabled:opacity-50 text-[12px] font-[500]`,
             error
               ? 'border-red-500 focus-visible:ring-red-500'
               : 'border-input',
@@ -40,23 +98,24 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           )}
           ref={ref}
           {...props}
+          value={type === 'price' ? localValue : props.value}
+          onChange={handleChange}
         />
-        {clearable && value && (
+        {clearable && props.value && (
           <button
             type="button"
-            className="absolute right-[9px] top-1/2 -translate-y-1/2 "
+            className="absolute right-[9px] top-1/2 -translate-y-1/2"
             onClick={() => {
-              if (props.onChange) {
-                props.onChange({
-                  target: { value: '' }
-                } as React.ChangeEvent<HTMLInputElement>);
-              }
+              onChange?.({
+                target: { value: '' }
+              } as React.ChangeEvent<HTMLInputElement>);
+              setLocalValue('');
             }}>
             <ClearIcon />
           </button>
         )}
         {error && (
-          <span className="absolute right-[11px] top-1/2 -translate-y-1/2 ">
+          <span className="absolute right-[11px] top-1/2 -translate-y-1/2">
             <ErrorIcon />
           </span>
         )}
@@ -64,6 +123,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     );
   }
 );
+
 Input.displayName = 'Input';
 
 export { Input };

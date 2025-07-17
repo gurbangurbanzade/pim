@@ -38,6 +38,7 @@ export async function get(url: string, config: RequestInit = {}) {
     const response = await fetch(`${API_URL}${url}`, {
       method: 'GET',
       headers: {
+        language,
         'Accept-Language': language,
         'X-Location': location,
         ...config.headers,

@@ -7,6 +7,7 @@ import { Edit2Icon, EyeIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
+import { TAttribute } from '@/types/attribute.type';
 import { TProduct } from '@/types/product.type';
 import { getCurrencySymbolByCode } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -19,7 +20,10 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Spinner from '@/components/shared/spinner';
 import StatusBadge from '@/components/shared/status-badge';
-import { getProductDetailAction } from '@/app/(protected)/(sidebar)/products/actions';
+import {
+  getProductAttributesAction,
+  getProductDetailAction
+} from '@/app/(protected)/(sidebar)/products/actions';
 
 type Props = {
   productId?: number;
@@ -30,6 +34,7 @@ type Props = {
 const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [product, setProduct] = useState<TProduct | null>(null);
+  const [attributes, setAttributes] = useState<TAttribute[]>([]);
   const tCommon = useTranslations('common');
   const t = useTranslations('products');
   const currencySymbol = getCurrencySymbolByCode(defaultCurrencyCode);
@@ -40,12 +45,26 @@ const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
       return;
     }
     startTransition(async () => {
-      const result = await getProductDetailAction(productId);
-      if (result?.success) {
-        setProduct(result.data);
+      const resultPromises = [
+        getProductDetailAction(productId),
+        getProductAttributesAction(productId)
+      ];
+      const [detailResult, attributesResult] =
+        await Promise.all(resultPromises);
+
+      if (detailResult?.success) {
+        setProduct(detailResult.data);
       } else {
         toast.error(
-          result?.message || 'Ürün detayları alınırken bir hata oluştu.'
+          detailResult?.message || 'Ürün detayları alınırken bir hata oluştu.'
+        );
+      }
+      if (attributesResult?.success) {
+        setAttributes(attributesResult.data);
+      } else {
+        toast.error(
+          attributesResult?.message ||
+            'Ürün özellikleri alınırken bir hata oluştu.'
         );
       }
     });

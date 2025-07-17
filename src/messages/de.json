@@ -267,7 +267,7 @@
       "enter": "{field}",
       "select": "{field}",
       "search": "{field}",
-      "searchInTable": "In Tabelle suchen"
+      "searchInTable": "In Tabelle Suchen"
     }
   },
   "roles": {

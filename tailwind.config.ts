@@ -55,6 +55,7 @@ export default {
         },
         coolSlate: 'hsl(var(--cool-slate))',
         softGray: 'hsl(var(--soft-gray))',
+        steelMuted: 'hsl(var(--steel-muted))',
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',

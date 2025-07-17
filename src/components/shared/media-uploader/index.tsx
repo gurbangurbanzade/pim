@@ -183,7 +183,7 @@ const MediaUploader = ({
             </button>
             <ImgIcon />
 
-            <p className="text-[12px] font-[700] text-[#8799AD]">
+            <p className="text-[12px] font-[700] text-steelMuted">
               {t('maxFilesAllowed')}
             </p>
           </div>
