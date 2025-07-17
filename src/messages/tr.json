@@ -31,7 +31,8 @@
       "noResultsCatalogProducts": "Kataloğa bağlı ürün bulunmamaktadır.",
       "noResultsPriceListProducts": "Fiyat listesine bağlı ürün bulunmamaktadır.",
       "summary": "{start} ile {end} arası gösteriliyor (toplam {total} sonuç)",
-      "total": "toplam"
+      "total": "toplam",
+      "noResultsProductPriceList": "Ürüne ait fiyat listesi bulunmamaktadır."
     },
     "select": {
       "placeholder": "Seçiniz",
@@ -106,6 +107,13 @@
     "edit-info": "Ürün Bilgilerini Düzenle",
     "edit-attributes": "Ürün Niteliklerini Düzenle",
     "media": "Medya",
+    "addPriceList": "Fiyat Listesi Ekle",
+    "channel": "Kanal",
+    "salePrice": "Satış Fiyatı",
+    "discountPrice": "İndirimli Fiyat",
+    "buyingPrice": "Alış Fiyatı",
+    "currency": "Para Birimi",
+    "addPriceListTitle": "Fiyat Listesi Ekleme",
     "statusOptions": {
       "active": "Aktif",
       "draft": "Taslak",
@@ -217,7 +225,13 @@
     "required": "{field} alanı zorunludur",
     "min": "{field} alanı en az {value} olmalıdır",
     "max": "{field} alanı en fazla {value} olmalıdır",
-    "minOneRequired": "{field} alanı en az bir tane zorunludur"
+    "minOneRequired": "{field} alanı en az bir tane zorunludur",
+    "phoneErrorMessage": "Telefon numarası en az 15 karakter olmalıdır.",
+    "phoneValidationMessage": " 'Geçerli bir telefon numarası giriniz. Sadece rakam ve +, (), - karakterleri kullanılabilir.'",
+    "phoneTotalLengthError": "Telefon numarası en fazla 20 karakter olmalıdır.",
+    "phoneNumberOnlyDigits": "Telefon numarası sadece rakamlardan oluşmalıdır.",
+    "phoneCodeValidationMessage": "Telefon kodu sadece +, (), - karakterleri ve rakamlardan oluşmalıdır.",
+    "phoneCodeStartWithPlus": "Telefon kodu + ile başlamalıdır."
   },
   "common": {
     "filter": "Filtre",
@@ -261,7 +275,8 @@
       "translate": "Tercüme Et",
       "confirm": "Onayla",
       "cancel": "İptal",
-      "del": "Sil"
+      "del": "Sil",
+      "doCancel": "İptal Et"
     },
     "placeholders": {
       "enter": "{field}",
@@ -355,12 +370,6 @@
     "supplier": "Satıcı",
     "producer": "Tedarikçi",
     "type": "Tip",
-    "phoneErrorMessage": "Telefon numarası en az 15 karakter olmalıdır.",
-    "phoneValidationMessage": " 'Geçerli bir telefon numarası giriniz. Sadece rakam ve +, (), - karakterleri kullanılabilir.'",
-    "phoneTotalLengthError": "Telefon numarası en fazla 20 karakter olmalıdır.",
-    "phoneNumberOnlyDigits": "Telefon numarası sadece rakamlardan oluşmalıdır.",
-    "phoneCodeValidationMessage": "Telefon kodu sadece +, (), - karakterleri ve rakamlardan oluşmalıdır.",
-    "phoneCodeStartWithPlus": "Telefon kodu + ile başlamalıdır.",
     "status": "Statü",
     "statusOptions": {
       "active": "Aktif",

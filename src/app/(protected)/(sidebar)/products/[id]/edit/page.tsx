@@ -5,13 +5,18 @@ import { getTranslations } from 'next-intl/server';
 
 import { FormType } from '@/types/enums/common';
 import { TProduct } from '@/types/product.type';
-import { currenciesApi, productsApi } from '@/services/api';
+import {
+  currenciesApi,
+  priceListsApi,
+  pricesApi,
+  productsApi
+} from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 import {
   getBrandsWithNameAction,
-  getPriceListsWithNameAction,
-  getProductFamiliesWithNameAction
+  getProductFamiliesWithNameAction,
+  getProductPriceListAction
 } from '../../actions';
 
 const FormContainer = dynamic(() => import('@/containers/products/form'), {
@@ -38,13 +43,16 @@ type Props = {
 const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
   const product = await productsApi.detail(id);
-  const [currencies, brands, productFamilies] = await Promise.all([
-    currenciesApi.list(),
-    getBrandsWithNameAction((product.data as TProduct).brand?.name || ''),
-    getProductFamiliesWithNameAction(
-      (product.data as TProduct).family?.name?.[0]?.value || ''
-    )
-  ]);
+  const [currencies, brands, productFamilies, productPriceList, priceList] =
+    await Promise.all([
+      currenciesApi.list(),
+      getBrandsWithNameAction((product.data as TProduct).brand?.name || ''),
+      getProductFamiliesWithNameAction(
+        (product.data as TProduct).family?.name?.[0]?.value || ''
+      ),
+      getProductPriceListAction(id),
+      priceListsApi.list()
+    ]);
 
   return (
     <FormContainer
@@ -53,6 +61,8 @@ const UpdatePage = async ({ params }: Props) => {
       currencies={currencies.data}
       productFamilies={productFamilies?.data?.items || []}
       brands={brands?.data.items || []}
+      productPriceList={productPriceList?.data?.items || []}
+      priceList={priceList?.data?.items || []}
     />
   );
 };

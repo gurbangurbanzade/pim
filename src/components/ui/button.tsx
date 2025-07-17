@@ -27,7 +27,7 @@ const buttonVariants = cva(
         orange: 'bg-[#FFC008] text-white'
       },
       size: {
-        default: 'h-9 p-[10px] text-[12px] font-[500]',
+        default: 'h-9 p-[10px] text-[12px] font-[500] ',
         sm: 'h-8 rounded-[3px] px-3 text-xs',
         lg: 'h-10 rounded-md px-8',
         icon: 'h-9 w-9'

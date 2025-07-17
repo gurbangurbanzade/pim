@@ -279,3 +279,117 @@ export async function getProductsWithNameAction(name: string) {
     };
   }
 }
+
+export async function getProductPriceListAction(productId: string) {
+  try {
+    const resp = await productsApi.custom.get(`/${productId}/price-lists`);
+    if (resp.code === 200) {
+      return {
+        status: resp.status,
+        success: true,
+        message: resp?.data?.message,
+        data: resp?.data
+      };
+    }
+  } catch (error: any) {
+    return {
+      status: error?.code || 500,
+      success: false,
+      message:
+        error?.data?.message ||
+        Object.values(error?.data ?? {})
+          .flat()
+          .join(' '),
+      error: error
+    };
+  }
+}
+
+export async function productPriceListCreateAction(
+  productId,
+  priceListId,
+  data: any
+) {
+  try {
+    const resp = await priceListsApi.custom.post(
+      `/${priceListId}/products/${productId}`,
+      data
+    );
+    if (resp.code === 200) {
+      return {
+        status: resp.status,
+        success: true,
+        message: resp?.data?.message,
+        data: resp?.data
+      };
+    }
+  } catch (error: any) {
+    return {
+      status: error?.code || 500,
+      success: false,
+      message:
+        error?.data?.message ||
+        Object.values(error?.data ?? {})
+          .flat()
+          .join(' '),
+      error: error
+    };
+  }
+}
+export async function productPriceListUpdateAction(
+  productId,
+  priceListId,
+  data: any
+) {
+  try {
+    const resp = await priceListsApi.custom.patch(
+      `/${priceListId}/products/${productId}`,
+      data
+    );
+    if (resp.code === 200) {
+      return {
+        status: resp.status,
+        success: true,
+        message: resp?.data?.message,
+        data: resp?.data
+      };
+    }
+  } catch (error: any) {
+    return {
+      status: error?.code || 500,
+      success: false,
+      message:
+        error?.data?.message ||
+        Object.values(error?.data ?? {})
+          .flat()
+          .join(' '),
+      error: error
+    };
+  }
+}
+export async function productPriceListDeleteAction(productId, priceListId) {
+  try {
+    const resp = await priceListsApi.custom.delete(
+      `/${priceListId}/products/${productId}`
+    );
+    if (resp.code === 200) {
+      return {
+        status: resp.status,
+        success: true,
+        message: resp?.data?.message,
+        data: resp?.data
+      };
+    }
+  } catch (error: any) {
+    return {
+      status: error?.code || 500,
+      success: false,
+      message:
+        error?.data?.message ||
+        Object.values(error?.data ?? {})
+          .flat()
+          .join(' '),
+      error: error
+    };
+  }
+}

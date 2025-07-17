@@ -57,12 +57,13 @@ const FormContainer = ({ type, merchant }: Props) => {
     { value: 'supplier', name: t('supplier') },
     { value: 'producer', name: t('producer') }
   ];
+
   const FormSchema = z
     .object({
       name: z
         .string()
         .min(1, {
-          message: tValidation('required', { field: t('firstName') })
+          message: tValidation('required', { field: t('name') })
         })
         .max(50, {
           message: tValidation('max', {
@@ -86,8 +87,21 @@ const FormContainer = ({ type, merchant }: Props) => {
             value: 11
           })
         }),
-      email: z.string().min(1, {
-        message: tValidation('required', { field: t('email') })
+      email: z
+        .string()
+        .min(1, {
+          message: tValidation('required', { field: t('email') })
+        })
+        .max(255, {
+          message: tValidation('max', {
+            field: t('email'),
+            value: 255
+          })
+        }),
+      status: z.enum(['active', 'inactive'], {
+        errorMap: () => ({
+          message: tValidation('required', { field: t('status') })
+        })
       }),
       address: z
         .string()
@@ -105,10 +119,10 @@ const FormContainer = ({ type, merchant }: Props) => {
         .min(1, {
           message: tValidation('required', { field: t('firstName') })
         })
-        .max(50, {
+        .max(30, {
           message: tValidation('max', {
             field: t('firstName'),
-            value: 50
+            value: 30
           })
         }),
 
@@ -117,16 +131,16 @@ const FormContainer = ({ type, merchant }: Props) => {
         .min(1, {
           message: tValidation('required', { field: t('lastName') })
         })
-        .max(50, {
+        .max(30, {
           message: tValidation('max', {
             field: t('lastName'),
-            value: 50
+            value: 30
           })
         }),
       phoneCode: z
         .string()
         .startsWith('+', {
-          message: t('phoneCodeStartWithPlus')
+          message: tValidation('phoneCodeStartWithPlus')
         })
         .min(3, {
           // + və ən azı 2 rəqəm
@@ -137,7 +151,7 @@ const FormContainer = ({ type, merchant }: Props) => {
           message: tValidation('max', { field: t('phoneCode'), value: 4 })
         })
         .regex(/^\+\d{2,4}$/, {
-          message: t('phoneCodeValidationMessage')
+          message: tValidation('phoneCodeValidationMessage')
         }),
 
       phoneNumber: z
@@ -149,23 +163,17 @@ const FormContainer = ({ type, merchant }: Props) => {
           message: tValidation('max', { field: t('phoneNumber'), value: 14 })
         })
         .regex(/^\d+$/, {
-          message: t('phoneNumberOnlyDigits')
-        }),
-      status: z.enum(['active', 'inactive'], {
-        errorMap: () => ({
-          message: tValidation('required', { field: t('status') })
+          message: tValidation('phoneNumberOnlyDigits')
         })
-      })
     })
     .refine(
       data => {
-        // Telefon kodu və nömrəsinin uzunluğu birlikdə 15-i keçməməlidir
         const totalLength =
           (data.phoneCode?.length || 0) + (data.phoneNumber?.length || 0);
         return totalLength <= 15;
       },
       {
-        message: t('phoneTotalLengthError'),
+        message: tValidation('phoneTotalLengthError'),
         path: ['phoneNumber']
       }
     );
@@ -173,16 +181,16 @@ const FormContainer = ({ type, merchant }: Props) => {
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      // name: merchant?.name || '',
-      // merchantType: merchant?.merchantType || 'supplier',
       taxNumber: merchant?.taxNumber || '',
       email: merchant?.email || '',
       firstName: merchant?.authorizedPerson?.firstName || '',
       lastName: merchant?.authorizedPerson?.lastName || '',
       phoneCode: merchant?.phoneCode || '+',
       phoneNumber: merchant?.phoneNumber || '',
-      status: merchant?.status || 'active'
-      // roleId: user?.roleId ? String(user.roleId) : ''
+      status: merchant?.status || 'active',
+      name: merchant?.name || '',
+      address: merchant?.address || '',
+      merchantType: merchant?.merchantType || 'supplier'
     }
   });
 
@@ -190,8 +198,7 @@ const FormContainer = ({ type, merchant }: Props) => {
     startTransition(async () => {
       const payload: TMerchant = {
         ...data,
-        merchantType:
-          data.merchantType === 'producer' ? 'customer' : data.merchantType,
+        merchantType: data.merchantType,
         phoneCode: data.phoneCode,
         phoneNumber: data.phoneNumber,
         authorizedPerson: {
@@ -355,6 +362,37 @@ const FormContainer = ({ type, merchant }: Props) => {
                             key={option.value}
                             value={`${option.value}`}>
                             {option.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                disabled={isLoading}
+                name="status"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('status')} *</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue
+                            placeholder={tCommon('placeholders.select', {
+                              field: t('status')
+                            })}
+                          />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {STATUS_OPTIONS.map(option => (
+                          <SelectItem key={option.value} value={option.value}>
+                            {option.label}
                           </SelectItem>
                         ))}
                       </SelectContent>

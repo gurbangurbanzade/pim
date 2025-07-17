@@ -106,11 +106,11 @@ const MediaUploader = ({
       <div className="border-1 border rounded-[3px] p-[19px]">
         {mediaFiles.length > 0 ? (
           <div className="">
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            <div className="flex flex-wrap items-start justify-start gap-4">
               {mediaFiles.map((file, index) => (
                 <Card
                   key={index}
-                  className="overflow-hidden relative group cursor-pointer"
+                  className="overflow-hidden relative group cursor-pointer w-[130px] h-[130px]  border-[#6F42C1] rounded-[3px]"
                   onClick={() => handlePreview(file.url)}>
                   <div className="aspect-square relative">
                     <Image
@@ -119,13 +119,10 @@ const MediaUploader = ({
                       fill
                       className="object-cover"
                     />
-                    {/* Overlay əlavə edilir */}
                     <div className="absolute inset-0 bg-[#000000B2] transition-all duration-200 flex items-center justify-center">
-                      {/* Göz iconu ortada göstərilir */}
-                      <EyeIcon className="text-white h-8 w-8 opacity-100 transition-opacity duration-200" />
+                      <EyeIcon className="text-white h-4 w-4 opacity-100 transition-opacity duration-200" />
                     </div>
                   </div>
-                  {/* Silmə iconu ağ rəngdə əlavə edilir */}
                   <button
                     type="button"
                     className="absolute top-2 right-2 bg-opacity-50 rounded-full p-1 opacity-100 transition-opacity duration-200 hover:opacity-100 hover:bg-[#6F42C1]"
@@ -133,14 +130,14 @@ const MediaUploader = ({
                       e.stopPropagation();
                       setDeleteImageIndex(index);
                     }}>
-                    <TrashIcon className="h-4 w-4 text-white" />
+                    <TrashIcon size={16} className="h-4 w-4 text-white" />
                   </button>
                 </Card>
               ))}
 
               {mediaFiles.length < maxFiles && (
                 <Card
-                  className="border-[1px] border-[#6F42C1] raunded-[3px] aspect-square flex flex-col gap-[13px] items-center justify-center cursor-pointer bg-[#FBFBFB]"
+                  className="w-[130px] h-[130px] border-[1px] border-[#6F42C1] raunded-[3px] aspect-square flex flex-col gap-[13px] items-center pt-10 cursor-pointer bg-[#FBFBFB]"
                   onClick={handleBrowseClick}>
                   <input
                     type="file"
@@ -150,7 +147,7 @@ const MediaUploader = ({
                     accept={accept}
                     className="hidden"
                   />
-                  <div className="w-6 h-6 flex items-center justify-center border-[1px] rounded-[50%]">
+                  <div className="w-6 h-6 flex items-center justify-center border-[1px] border-[#8799ad] rounded-[50%]">
                     <PlusIcon />
                   </div>
                   <p className="font-[500] text-[12px]">{t('add')}</p>
@@ -192,8 +189,8 @@ const MediaUploader = ({
 
       {/* Şəkil önizləmə modalı */}
       <Dialog open={!!previewImage} onOpenChange={() => setPreviewImage(null)}>
-        <DialogContent className="max-w-[500px] rounded-[3px] h-[389px] flex flex-col gap-[20px] justify-start p-0 overflow-hidden">
-          <DialogHeader className="relative space-y-0 p-5 h-auto pb-[10px] border-b-[1px] border-[#E5E5E5]">
+        <DialogContent className="max-w-[500px] rounded-[3px] h-[389px] flex flex-col gap-[0px] justify-start p-0 overflow-hidden">
+          <DialogHeader className="relative space-y-0 p-5 h-auto pb-[10px] ">
             <DialogTitle></DialogTitle>
             <p className="font-[700] text-[12px]">{t('previewImage')}</p>
             <div className="absolute top-2 right-2 z-10">
@@ -202,6 +199,7 @@ const MediaUploader = ({
               </button>
             </div>
           </DialogHeader>
+          <div className="border-b-[1px] border-[#E5E5E5] mx-5 mb-5"></div>
           {previewImage && (
             <div className="border-[1px] border-[#E5E5E5] w-[230px] h-[230px] mx-auto relative">
               <Image
@@ -224,7 +222,7 @@ const MediaUploader = ({
         </DialogHeader>
         <DialogContent className="max-w-[270px] rounded-[3px] flex flex-col gap-[16px] justify-start p-0 overflow-hidden">
           <div className="p-5 flex flex-col gap-[16px]">
-            <p className="font-[700] text-[12px] pb-[10px] border-b-[1px] border-[#E5E5E5] flex items-center gap-[7px] ">
+            <p className="font-[700] text-[12px] pb-[10px] border-b-[1px]  border-[#E5E5E5] flex items-center gap-[7px] ">
               <WarningIcon />
               {t('areYouSure')}
             </p>

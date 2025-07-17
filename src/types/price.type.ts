@@ -5,6 +5,7 @@ export type TPrice = {
   createdAt?: string;
   products?: any;
   currencyCode?: string;
+  prices?: TProductPrice[];
 };
 
 export type TProductPrice = {
