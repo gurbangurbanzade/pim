@@ -78,8 +78,8 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
       accessorKey: 'buyingPrice',
       header: t('buyingPrice'),
       cell: ({ row }) =>
-        // row.original?.prices?.find(price => price?.priceType === 'buy').price ||
-        '-'
+        row.original?.prices?.find(price => price?.priceType === 'cost')
+          ?.price || '-'
     },
     {
       accessorKey: 'currencyCode',
