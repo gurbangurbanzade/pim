@@ -48,6 +48,7 @@ const PriceListPage = async ({ searchParams }: Props) => {
     limit
   });
 
+
   return <PriceListsContainer priceLists={priceLists.data} />;
 };
 

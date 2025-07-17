@@ -6,7 +6,7 @@ import { FormType } from '@/types/enums/common';
 import { merchantsApi, rolesApi, usersApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const FormContainer = dynamic(() => import('@/containers/users/form'), {
+const FormContainer = dynamic(() => import('@/containers/merchants/form'), {
   loading: () => <Spinner />
 });
 
@@ -31,8 +31,9 @@ const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
 
   const merchant = await merchantsApi.detail(id);
-  return <div>edit</div>;
-  // return <FormContainer type={FormType.UPDATE} merchant={merchant.data} />;
+  console.log('merchant.data', merchant.data);
+  // return <div>edit</div>;
+  return <FormContainer type={FormType.UPDATE} merchant={merchant.data} />;
 };
 
 export default UpdatePage;
