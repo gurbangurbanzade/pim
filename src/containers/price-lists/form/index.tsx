@@ -42,20 +42,20 @@ import {
 
 type Props = {
   type: FormType;
-  priceList?: TPrice | null;
-  products?: TProduct[]; // Replace with actual type if available
+  priceList?: TPrice;
   priceListProducts?: {
     items: TProduct[];
-    totalCount: number;
+    pagination: {
+      total: number;
+      limit: number;
+      current: number;
+    };
   };
 };
 
-const PriceListFormContainer = ({
-  type,
-  priceList,
-  products,
-  priceListProducts
-}: Props) => {
+const FormContainer = ({ type, priceList, priceListProducts }: Props) => {
+  console.log('priceListProducts', priceListProducts);
+  console.log('priceList', priceList);
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [isEditConfirmOpen, setIsEditConfirmOpen] = useState(false);
@@ -304,14 +304,22 @@ const PriceListFormContainer = ({
           {t('addProduct')}
         </Button>
       </div>
-      <PriceListProducts pageType={PageType.UPDATE} priceList={priceList} products={priceListProducts} />
-      <AddProductDialog
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
-        priceList={priceList}
-        selectedProducts={selectedProducts}
-        setSelectedProducts={setSelectedProducts}
-      />
+      {priceList && (
+        <PriceListProducts
+          pageType={PageType.UPDATE}
+          priceList={priceList}
+          products={priceListProducts}
+        />
+      )}
+      {priceList && (
+        <AddProductDialog
+          open={dialogOpen}
+          onOpenChange={setDialogOpen}
+          priceList={priceList}
+          selectedProducts={selectedProducts}
+          setSelectedProducts={setSelectedProducts}
+        />
+      )}
       <ConfirmDialog
         onConfirm={onDeleteConfirm}
         onOpenChange={setIsDeleteConfirmOpen}
@@ -334,4 +342,4 @@ const PriceListFormContainer = ({
   );
 };
 
-export default PriceListFormContainer;
+export default FormContainer;

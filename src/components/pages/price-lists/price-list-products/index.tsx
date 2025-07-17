@@ -44,12 +44,10 @@ type Props = {
   priceList: TPrice;
   products?: {
     items: TProduct[];
-    filters: any;
     pagination: {
-      page: number;
-      pageSize: number;
       total: number;
-      totalPages: number;
+      limit: number;
+      current: number;
     };
   };
 };

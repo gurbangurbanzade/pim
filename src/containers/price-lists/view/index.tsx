@@ -21,8 +21,22 @@ import { priceListDeleteAction } from '@/app/(protected)/(sidebar)/price-lists/a
 
 type Props = {
   priceList: TPrice;
-  products?: TProduct[];
-  priceListProducts?: TProduct[];
+  products?: {
+    items: TProduct[];
+    pagination: {
+      total: number;
+      limit: number;
+      current: number;
+    };
+  };
+  priceListProducts?: {
+    items: TProduct[];
+    pagination: {
+      total: number;
+      limit: number;
+      current: number;
+    };
+  };
 };
 
 const ViewContainer = ({ priceList, products, priceListProducts }: Props) => {
@@ -137,7 +151,7 @@ const ViewContainer = ({ priceList, products, priceListProducts }: Props) => {
           <ViewList data={data} />
 
           <PriceListProducts
-            pagaeType={PageType.VIEW}
+            pageType={PageType.VIEW}
             priceList={priceList}
             products={priceListProducts}
           />

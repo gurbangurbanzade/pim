@@ -31,19 +31,13 @@ type Props = {
 
 const PriceListUpdatePage = async ({ params }: Props) => {
   const { id } = await params;
-  const [priceList, products, priceListProducts] = await Promise.all([
+  const [priceList, priceListProducts] = await Promise.all([
     priceListsApi.detail(id),
-    productsApi.list(),
     getPriceListProductAction(+id)
-    // priceListsApi.list({
-    //   priceListId: id
-    //   // include: true
-    // })
   ]);
 
   return (
     <FormContainer
-      products={products.data}
       priceListProducts={priceListProducts?.data}
       type={FormType.UPDATE}
       priceList={priceList.data}
