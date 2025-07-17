@@ -3,15 +3,14 @@ import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
 import { FormType } from '@/types/enums/common';
-import { priceListsApi } from '@/services/api';
+import { priceListsApi, productsApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const PriceListFormContainer = dynamic(
-  () => import('@/containers/price-lists/form'),
-  {
-    loading: () => <Spinner />
-  }
-);
+import { getPriceListProductAction } from '../../actions';
+
+const FormContainer = dynamic(() => import('@/containers/price-lists/form'), {
+  loading: () => <Spinner />
+});
 
 export async function generateMetadata() {
   const tCommon = await getTranslations('common');
@@ -32,10 +31,23 @@ type Props = {
 
 const PriceListUpdatePage = async ({ params }: Props) => {
   const { id } = await params;
-  const priceList = await priceListsApi.detail(id);
+  const [priceList, products, priceListProducts] = await Promise.all([
+    priceListsApi.detail(id),
+    productsApi.list(),
+    getPriceListProductAction(+id)
+    // priceListsApi.list({
+    //   priceListId: id
+    //   // include: true
+    // })
+  ]);
 
   return (
-    <PriceListFormContainer type={FormType.UPDATE} priceList={priceList.data} />
+    <FormContainer
+      products={products.data}
+      priceListProducts={priceListProducts?.data}
+      type={FormType.UPDATE}
+      priceList={priceList.data}
+    />
   );
 };
 

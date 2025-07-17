@@ -7,6 +7,7 @@ import { formatDateWithTime } from '@/helper/date';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
+import { PageType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
 import { TProduct } from '@/types/product.type';
 import { Button } from '@/components/ui/button';
@@ -30,8 +31,6 @@ const ViewContainer = ({ priceList, products, priceListProducts }: Props) => {
   const router = useRouter();
   const t = useTranslations('priceLists');
   const tCommon = useTranslations('common');
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [selectedProducts, setSelectedProducts] = useState<any[]>([]);
   async function onDeleteConfirm() {
     startTransition(async () => {
       const resultPromise = priceListDeleteAction(priceList?.id ?? 0);
@@ -136,26 +135,11 @@ const ViewContainer = ({ priceList, products, priceListProducts }: Props) => {
 
         <CardContent>
           <ViewList data={data} />
-          <div className="mt-5 flex items-center justify-end mb-4">
-            <Button
-              variant={'success'}
-              onClick={() => {
-                setDialogOpen(true);
-              }}>
-              {t('addProduct')}
-            </Button>
-          </div>
+
           <PriceListProducts
+            pagaeType={PageType.VIEW}
             priceList={priceList}
             products={priceListProducts}
-          />
-          <AddProductDialog
-            open={dialogOpen}
-            onOpenChange={setDialogOpen}
-            priceList={priceList}
-            selectedProducts={selectedProducts}
-            setSelectedProducts={setSelectedProducts}
-            extraColumns={columns}
           />
         </CardContent>
       </Card>

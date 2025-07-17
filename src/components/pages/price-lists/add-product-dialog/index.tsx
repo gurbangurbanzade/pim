@@ -130,7 +130,7 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
             tCommon('messages.updateSuccess', { field: t('title') })
           );
           onOpenChange(false);
-          router.push(`/price-lists/${priceList?.id}/view`);
+          router.push(`/price-lists/${priceList?.id}/edit`);
           setSelected([]);
           setPriceFields([]);
         }

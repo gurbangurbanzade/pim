@@ -9,8 +9,9 @@ import { toast } from 'react-toastify';
 import { z } from 'zod';
 
 import { getOptions } from '@/constants/options';
-import { FormType } from '@/types/enums/common';
+import { FormType, PageType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
+import { TProduct } from '@/types/product.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -30,6 +31,8 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
+import AddProductDialog from '@/components/pages/price-lists/add-product-dialog';
+import PriceListProducts from '@/components/pages/price-lists/price-list-products';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
   priceListCreateAction,
@@ -40,16 +43,28 @@ import {
 type Props = {
   type: FormType;
   priceList?: TPrice | null;
+  products?: TProduct[]; // Replace with actual type if available
+  priceListProducts?: {
+    items: TProduct[];
+    totalCount: number;
+  };
 };
 
-const PriceListFormContainer = ({ type, priceList }: Props) => {
+const PriceListFormContainer = ({
+  type,
+  priceList,
+  products,
+  priceListProducts
+}: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [isEditConfirmOpen, setIsEditConfirmOpen] = useState(false);
   const router = useRouter();
+  const [dialogOpen, setDialogOpen] = useState(false);
   const t = useTranslations('priceLists');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
+  const [selectedProducts, setSelectedProducts] = useState<any[]>([]);
   const STATUS_OPTIONS = getOptions(t, ['active', 'inactive']);
 
   const FormSchema = z.object({
@@ -280,6 +295,23 @@ const PriceListFormContainer = ({ type, priceList }: Props) => {
           </Form>
         </CardContent>
       </Card>
+      <div className="mt-5 flex items-center justify-end mb-4">
+        <Button
+          variant={'success'}
+          onClick={() => {
+            setDialogOpen(true);
+          }}>
+          {t('addProduct')}
+        </Button>
+      </div>
+      <PriceListProducts pageType={PageType.UPDATE} priceList={priceList} products={priceListProducts} />
+      <AddProductDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        priceList={priceList}
+        selectedProducts={selectedProducts}
+        setSelectedProducts={setSelectedProducts}
+      />
       <ConfirmDialog
         onConfirm={onDeleteConfirm}
         onOpenChange={setIsDeleteConfirmOpen}

@@ -5,6 +5,8 @@ import { getTranslations } from 'next-intl/server';
 import { priceListsApi, pricesApi, productsApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
+import { getPriceListProductAction } from '../../actions';
+
 const ViewContainer = dynamic(() => import('@/containers/price-lists/view'), {
   loading: () => <Spinner />
 });
@@ -31,18 +33,20 @@ const ViewPage = async ({ params }: Props) => {
   const [priceList, products, priceListProducts] = await Promise.all([
     priceListsApi.detail(id),
     productsApi.list(),
-    pricesApi.list({
-      priceListId: id
-      // include: true
-    })
+    getPriceListProductAction(+id)
+    // priceListsApi.list({
+    //   priceListId: id
+    //   // include: true
+    // })
   ]);
 
-
+  // console.log(priceListProducts, 'priceListProducts.data.items');
+  // return <div>salam</div>;
   return (
     <ViewContainer
       priceList={priceList.data}
       products={products.data}
-      priceListProducts={priceListProducts.data.items}
+      priceListProducts={priceListProducts?.data}
     />
   );
 };
