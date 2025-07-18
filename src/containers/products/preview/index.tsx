@@ -93,7 +93,6 @@ const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
       }
     });
   }, [productId]);
-  console.log('attributes', attributeGroups);
 
   return (
     <Sheet open={!!productId} onOpenChange={onClose}>
