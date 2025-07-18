@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
+import { DEFAULT_LOCALE } from '@/constants';
 import { languageAction } from '@/app/action';
 
 type LocaleItem = {
@@ -13,12 +14,12 @@ type LocaleItem = {
 };
 
 export function useLanguage() {
-  const [locale, setLocale] = useState('tr');
+  const [locale, setLocale] = useState(DEFAULT_LOCALE);
   const pathName = usePathname();
   const [availableLocales, setAvailableLocales] = useState<LocaleItem[]>([]);
 
   useEffect(() => {
-    setLocale(localStorage.getItem('locale') || 'tr');
+    setLocale(localStorage.getItem('locale') || DEFAULT_LOCALE);
     if (pathName.includes('auth')) return;
     const fetchLocales = async () => {
       const res = await languageAction();
@@ -32,7 +33,7 @@ export function useLanguage() {
           .find(row => row.startsWith('locale='))
           ?.split('=')[1] ||
         items.find(i => i.default)?.code ||
-        'tr';
+        DEFAULT_LOCALE;
 
       setLocale(cookieLocale);
     };

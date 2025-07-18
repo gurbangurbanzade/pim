@@ -18,6 +18,7 @@ import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
+import { DEFAULT_LOCALE } from '@/constants';
 import { TCurrency, TPagination } from '@/types/common.type';
 import { TProduct, TProductFamily } from '@/types/product.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
@@ -50,7 +51,7 @@ type Props = {
 const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
   const { settingsLocales } = useLanguageSettings();
   const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || 'tr'
+    settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
   );
 
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(

@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { DEFAULT_LOCALE } from '@/constants';
 import {
   Accordion,
   AccordionContent,
@@ -24,7 +25,8 @@ const FeaturesTab = ({ attributeGroups }: Props) => {
             value={String(ag.groupId)}
             className="!border border-lightGray rounded-[3px] overflow-hidden h-fit">
             <AccordionTrigger className="bg-[#3C82F64D] rounded-b-none rounded-t-[2px] pl-6 py-2.5 pr-3.5 uppercase font-bold text-xs !no-underline">
-              {ag.groupName.find(name => name.locale === 'tr')?.value ||
+              {ag.groupName.find(name => name.locale === DEFAULT_LOCALE)
+                ?.value ||
                 ag.groupAlias ||
                 '-'}
             </AccordionTrigger>
@@ -34,13 +36,15 @@ const FeaturesTab = ({ attributeGroups }: Props) => {
                   key={attr.id}
                   className="flex items-center justify-between">
                   <span>
-                    {attr.name.find(name => name.locale === 'tr')?.value ||
+                    {attr.name.find(name => name.locale === DEFAULT_LOCALE)
+                      ?.value ||
                       attr.alias ||
                       '-'}
                     :
                   </span>
                   <span>
-                    {attr.value.find(val => val.locale === 'tr')?.value || '-'}
+                    {attr.value.find(val => val.locale === DEFAULT_LOCALE)
+                      ?.value || '-'}
                   </span>
                 </div>
               ))}

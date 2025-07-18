@@ -7,6 +7,7 @@ import { formatDateWithTime } from '@/helper/date';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
+import { DEFAULT_LOCALE } from '@/constants';
 import { TProductFamily } from '@/types/product.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
@@ -24,7 +25,7 @@ type Props = {
 const ViewContainer = ({ productFamily }: Props) => {
   const { settingsLocales } = useLanguageSettings();
   const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || 'tr'
+    settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
   );
   const [, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);

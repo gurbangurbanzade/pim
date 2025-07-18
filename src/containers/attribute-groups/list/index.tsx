@@ -17,7 +17,9 @@ import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
+import { DEFAULT_LOCALE } from '@/constants';
 import { TAttributeGroup } from '@/types/attribute.type';
+import { TPagination } from '@/types/common.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -35,19 +37,18 @@ import StatusBadge from '@/components/shared/status-badge';
 import { attributeGroupDeleteAction } from '@/app/(protected)/(sidebar)/attribute-groups/actions';
 
 import FilterContainer from '../filter';
-import { TPagination } from '@/types/common.type';
 
 type Props = {
   data: {
     items: TAttributeGroup[];
-    pagination: TPagination
+    pagination: TPagination;
   };
 };
 
 const ListContainer = ({ data }: Props) => {
   const { settingsLocales } = useLanguageSettings();
   const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || 'tr'
+    settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
   );
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
