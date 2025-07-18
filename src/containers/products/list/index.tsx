@@ -85,7 +85,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
       cell: ({ row }) => {
         const image = row.original.image;
         return (
-          <div className="w-8 h-8 p-1 border border-[#E5E5E5] flex items-center justify-center rounded-[3px]">
+          <div className="w-8 h-8 p-1 border border-lightGray flex items-center justify-center rounded-[3px]">
             <img
               src={image || '/images/icons/image-placeholder.svg'}
               alt={

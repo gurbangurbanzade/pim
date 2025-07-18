@@ -163,7 +163,7 @@ const AddPriceListDialog: React.FC<ProductSelectDialogProps> = ({
             </button>
           </p>
         </DialogHeader>
-        <div className="border-b-[1px] border-[#E5E5E5] mx-5 mb-5"></div>
+        <div className="border-b-[1px] border-lightGray mx-5 mb-5"></div>
         <div className="p-5">
           <AddPriceListForm
             productId={productId}

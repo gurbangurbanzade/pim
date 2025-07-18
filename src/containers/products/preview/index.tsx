@@ -10,6 +10,12 @@ import { toast } from 'react-toastify';
 import { TAttribute } from '@/types/attribute.type';
 import { TProduct } from '@/types/product.type';
 import { getCurrencySymbolByCode } from '@/lib/utils';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger
+} from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -25,16 +31,34 @@ import {
   getProductDetailAction
 } from '@/app/(protected)/(sidebar)/products/actions';
 
+import DescriptionTab from './tabs/Description';
+import FeaturesTab from './tabs/Features';
+import ImagesTab from './tabs/Images';
+
 type Props = {
   productId?: number;
   onClose?: () => void;
   defaultCurrencyCode: string;
 };
 
+export type TProductAttributeGroup = {
+  attributes: (TAttribute & {
+    value: {
+      value: string;
+      locale: string;
+    }[];
+  })[];
+  groupAlias: string;
+  groupId: number;
+  groupName: { value: string; locale: string }[];
+};
+
 const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [product, setProduct] = useState<TProduct | null>(null);
-  const [attributes, setAttributes] = useState<TAttribute[]>([]);
+  const [attributeGroups, setAttributeGroups] = useState<
+    TProductAttributeGroup[]
+  >([]);
   const tCommon = useTranslations('common');
   const t = useTranslations('products');
   const currencySymbol = getCurrencySymbolByCode(defaultCurrencyCode);
@@ -60,7 +84,7 @@ const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
         );
       }
       if (attributesResult?.success) {
-        setAttributes(attributesResult.data);
+        setAttributeGroups(attributesResult.data?.attributes || []);
       } else {
         toast.error(
           attributesResult?.message ||
@@ -69,22 +93,7 @@ const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
       }
     });
   }, [productId]);
-
-  const productFields = [
-    { key: 'id', label: 'ID', value: product?.id },
-    { key: 'sku', label: t('sku'), value: product?.sku },
-    { key: 'status', label: t('status'), value: product?.status },
-    {
-      key: 'createdAt',
-      label: t('createdAt'),
-      value: formatDateWithTime(product?.createdAt || '')
-    },
-    {
-      key: 'price',
-      label: t('price'),
-      value: ` ${currencySymbol}`
-    }
-  ];
+  console.log('attributes', attributeGroups);
 
   return (
     <Sheet open={!!productId} onOpenChange={onClose}>
@@ -167,28 +176,14 @@ const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
             <Tabs defaultValue="features" className="w-full ">
               <TabsList className="w-full">
                 <TabsTrigger value="features">{t('features')}</TabsTrigger>
-                <TabsTrigger value="imageAndFile">
-                  {t('imageAndFile')}
-                </TabsTrigger>
+                <TabsTrigger value="images">{t('imageAndFile')}</TabsTrigger>
                 <TabsTrigger value="description">
                   {t('description')}
                 </TabsTrigger>
               </TabsList>
-              <TabsContent value="features">Features</TabsContent>
-              <TabsContent value="imageAndFile">ImageAndFiles</TabsContent>
-              <TabsContent value="description" className="bg-muted rounded-md">
-                {product.description.filter(Boolean).map(desc => (
-                  <div key={desc.locale} className="p-4">
-                    <h3 className="text-lg font-semibold mb-2">
-                      {desc.locale}
-                    </h3>
-                    <div
-                      className="prose max-w-none"
-                      dangerouslySetInnerHTML={{ __html: desc.value }}
-                    />
-                  </div>
-                ))}
-              </TabsContent>
+              <FeaturesTab attributeGroups={attributeGroups} />
+              <ImagesTab images={[]} />
+              <DescriptionTab product={product} />
             </Tabs>
           </SheetBody>
         ) : (

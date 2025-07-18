@@ -83,7 +83,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           </span>
         )}
         <input
-          type="text"
+          type={type === 'price' ? 'text' : type}
           inputMode={type === 'price' ? 'decimal' : undefined}
           className={cn(
             `flex h-9 w-full rounded-[3px] border border-input bg-transparent px-3 ${
