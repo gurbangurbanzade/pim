@@ -18,6 +18,7 @@ import { PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
+import { FormType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
 import { TPriceList, TProduct } from '@/types/product.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
@@ -209,6 +210,7 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
         priceList={priceList}
         extraColumns={columns}
         selectedPriceList={selectedPriceList}
+        type={FormType.UPDATE}
       />
 
       <ConfirmDialog

@@ -147,7 +147,7 @@ const AddPriceListForm = ({
             : tCommon('messages.createSuccess', { field: t('title') })
         );
         onOpenChange(false);
-        if (!isUpdate) router.push(`/products/${productId}/edit`);
+        router.push(`/products/${productId}/edit`);
       }
     });
   };

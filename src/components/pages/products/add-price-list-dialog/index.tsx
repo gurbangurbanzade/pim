@@ -81,7 +81,7 @@ type PriceField = {
 type ProductSelectDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-
+  type: FormType;
   extraColumns?: ColumnDef<any>[];
   priceList: TPriceList[];
   productId: number;
@@ -91,11 +91,11 @@ type ProductSelectDialogProps = {
 const AddPriceListDialog: React.FC<ProductSelectDialogProps> = ({
   open,
   onOpenChange,
-
   extraColumns = [],
   priceList,
   productId,
-  selectedPriceList
+  selectedPriceList,
+  type
 }) => {
   const router = useRouter();
   const [, startTransition] = useTransition();
@@ -143,7 +143,7 @@ const AddPriceListDialog: React.FC<ProductSelectDialogProps> = ({
         <div className="p-5">
           <AddPriceListForm
             productId={productId}
-            type={FormType.CREATE}
+            type={type}
             priceList={priceList}
             selectedPriceList={selectedPriceList}
             onOpenChange={onOpenChange}
