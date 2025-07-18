@@ -33,9 +33,9 @@ import {
 } from '@/components/ui/select';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
-  languageSettingsCreateAction,
-  languageSettingsDeleteAction,
-  languageSettingsUpdateAction
+  languageCreateAction,
+  languageDeleteAction,
+  languageUpdateAction
 } from '@/app/(protected)/(sidebar)/language-settings/actions';
 
 type Props = {
@@ -92,11 +92,8 @@ const FormContainer = ({ type, languageSettings }: Props) => {
 
       const isUpdate = type === FormType.UPDATE;
       const resultPromise = isUpdate
-        ? languageSettingsUpdateAction(
-            Number(languageSettings?.id) || 0,
-            payload
-          )
-        : languageSettingsCreateAction(payload);
+        ? languageUpdateAction(Number(languageSettings?.id) || 0, payload)
+        : languageCreateAction(payload);
 
       toast.promise(resultPromise, {
         pending: isUpdate
@@ -125,7 +122,7 @@ const FormContainer = ({ type, languageSettings }: Props) => {
 
   async function onDeleteConfirm() {
     startTransition(async () => {
-      const resultPromise = languageSettingsDeleteAction(
+      const resultPromise = languageDeleteAction(
         Number(languageSettings?.id) ?? 0
       );
 

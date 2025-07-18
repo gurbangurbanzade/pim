@@ -37,6 +37,7 @@ import StatusBadge from '@/components/shared/status-badge';
 import { productFamilyDeleteAction } from '@/app/(protected)/(sidebar)/product-families/actions';
 
 import FilterContainer from '../filter';
+import { PlaceType } from '@/types/enums/common';
 
 type Props = {
   data: {
@@ -45,7 +46,7 @@ type Props = {
   };
 };
 const ListContainer = ({ data }: Props) => {
-  const { settingsLocales } = useLanguageSettings();
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );

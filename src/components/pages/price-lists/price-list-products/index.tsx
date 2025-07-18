@@ -19,7 +19,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { TCatalogProduct } from '@/types/catalog.type';
-import { PageType } from '@/types/enums/common';
+import { PageType, PlaceType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
 import { TPriceList, TProduct } from '@/types/product.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
@@ -50,7 +50,7 @@ type Props = {
 };
 const PriceListProducts = ({ priceList, products, pageType }: Props) => {
   console.log(products, 'products');
-  const { settingsLocales } = useLanguageSettings();
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
   );

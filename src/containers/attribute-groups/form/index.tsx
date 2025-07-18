@@ -17,7 +17,7 @@ import { z, ZodRawShape } from 'zod';
 
 import { getOptions } from '@/constants/options';
 import { TAttribute, TAttributeGroup } from '@/types/attribute.type';
-import { FormType } from '@/types/enums/common';
+import { FormType, PlaceType } from '@/types/enums/common';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
@@ -71,7 +71,7 @@ type Props = {
 };
 
 const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
-  const { settingsLocales } = useLanguageSettings();
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [activeLocale, setActiveLocale] = useState<string | null>(null);
@@ -80,7 +80,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
   const t = useTranslations('attributeGroups');
   const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
-  const { locale } = useLanguage();
+  const { locale } = useLanguage(PlaceType.WEB);
   const router = useRouter();
   const isUpdate = type === FormType.UPDATE;
   const [searchTerm, setSearchTerm] = useState('');

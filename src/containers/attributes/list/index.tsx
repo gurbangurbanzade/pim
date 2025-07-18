@@ -37,6 +37,7 @@ import StatusBadge from '@/components/shared/status-badge';
 import { attributeDeleteAction } from '@/app/(protected)/(sidebar)/attributes/actions';
 
 import FilterContainer from '../filter';
+import { PlaceType } from '@/types/enums/common';
 
 type Props = {
   data: {
@@ -45,7 +46,7 @@ type Props = {
   };
 };
 const ListContainer = ({ data }: Props) => {
-  const { settingsLocales } = useLanguageSettings();
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
   );

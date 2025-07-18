@@ -22,6 +22,7 @@ import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import FilterClearIcon from '@/components/icons/filter-clear-icon';
 import SearchIcon from '@/components/icons/search-icon';
 import { getProductFamiliesWithNameAction } from '@/app/(protected)/(sidebar)/products/actions';
+import { PlaceType } from '@/types/enums/common';
 
 type Props = {
   productFamilies: TProductFamily[];
@@ -30,7 +31,7 @@ type Props = {
 const FilterContainer = ({ productFamilies }: Props) => {
   const t = useTranslations('products');
   const tCommon = useTranslations('common');
-  const { locale } = useLanguage();
+  const { locale } = useLanguage(PlaceType.WEB);
   const router = useRouter();
   const searchParams = useSearchParams();
   const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);

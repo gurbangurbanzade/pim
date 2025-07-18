@@ -19,6 +19,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { TCatalog, TCatalogProduct } from '@/types/catalog.type';
+import { PlaceType } from '@/types/enums/common';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -36,7 +37,7 @@ type Props = {
   catalog: TCatalog;
 };
 const CatalogProducts = ({ catalog }: Props) => {
-  const { settingsLocales } = useLanguageSettings();
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
   );

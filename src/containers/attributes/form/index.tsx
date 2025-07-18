@@ -15,7 +15,7 @@ import {
   TAttributeGroup,
   TAttributeValue
 } from '@/types/attribute.type';
-import { FormType } from '@/types/enums/common';
+import { FormType, PlaceType } from '@/types/enums/common';
 import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
@@ -72,8 +72,8 @@ const FormContainer = ({
   attributeGroups,
   attributeValues: defaultAttributeValues = []
 }: Props) => {
-  const { locale } = useLanguage();
-  const { settingsLocales } = useLanguageSettings();
+  const { locale } = useLanguage(PlaceType.WEB);
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [activeLocale, setActiveLocale] = useState<string | null>(null);
