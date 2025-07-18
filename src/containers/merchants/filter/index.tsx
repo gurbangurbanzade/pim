@@ -124,6 +124,7 @@ const FilterContainer = () => {
       <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
         {/* ID */}
         <Input
+          type="number"
           leftIcon={<SearchIcon />}
           placeholder={t('id')}
           {...register('id')}
@@ -131,6 +132,7 @@ const FilterContainer = () => {
 
         {/* Product ID */}
         <Input
+          type="number"
           leftIcon={<SearchIcon />}
           placeholder={t('productId')}
           {...register('productId')}
@@ -164,6 +166,7 @@ const FilterContainer = () => {
 
         {/* Tax Number */}
         <Input
+          type="number"
           leftIcon={<SearchIcon />}
           placeholder={t('taxNumber')}
           {...register('taxNumber')}
@@ -178,6 +181,7 @@ const FilterContainer = () => {
 
         {/* Phone Number */}
         <Input
+          type="number"
           leftIcon={<SearchIcon />}
           placeholder={t('phoneNumber')}
           {...register('phoneNumber')}
