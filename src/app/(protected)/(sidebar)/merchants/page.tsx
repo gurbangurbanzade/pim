@@ -20,13 +20,40 @@ type Props = {
   searchParams: Promise<{
     page?: string;
     limit?: string;
+    id?: string;
+    productId?: string;
+    name?: string;
+    merchantType?: string;
+    taxNumber?: string;
+    email?: string;
+    phoneNumber?: string;
+    include?: string;
   }>;
 };
 const ListPage = async ({ searchParams }: Props) => {
-  const { page = 1, limit = 10 } = await searchParams;
+  const {
+    page = 1,
+    limit = 10,
+    id = '',
+    productId = '',
+    merchantType = '',
+    taxNumber = '',
+    email = '',
+    phoneNumber = '',
+    name = '',
+    include = ''
+  } = await searchParams;
   const filter = {
     page,
-    limit
+    limit,
+    id,
+    productId,
+    merchantType,
+    taxNumber,
+    email,
+    phoneNumber,
+    name,
+    include
   };
   const merchants = await merchantsApi.list(filter);
   return <ListContainer merchants={merchants?.data} />;

@@ -41,6 +41,7 @@ type Props = {
   priceList: TPriceList[];
 };
 const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
+  console.log(priceLists, 'priceLists');
   const [dialogOpen, setDialogOpen] = useState(false);
   const router = useRouter();
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
@@ -77,8 +78,8 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
       accessorKey: 'buyingPrice',
       header: t('buyingPrice'),
       cell: ({ row }) =>
-        // row.original?.prices?.find(price => price?.priceType === 'buy').price ||
-        '-'
+        row.original?.prices?.find(price => price?.priceType === 'cost')
+          ?.price || '-'
     },
     {
       accessorKey: 'currencyCode',
@@ -153,7 +154,7 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
 
   return (
     <>
-      <div className="rounded-md border mt-5">
+      <div className="rounded-md border mt-[6px]">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -180,7 +181,7 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
                   {row.getVisibleCells().map(cell => (
                     <TableCell
                       key={cell.id}
-                      className="last:flex last:justify-end last:pr-5">
+                      className="last:flex last:justify-end last:pr-[16px]">
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext()
@@ -215,10 +216,10 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
         onOpenChange={() => setSelectedIdForDelete(null)}
         open={!!selectedIdForDelete}
         title={tCommon('messages.confirmDeleteTitle', {
-          field: t('title')
+          field: t('priceList')
         })}
         description={tCommon('messages.confirmDeleteDescription', {
-          field: t('title')
+          field: t('priceList')
         })}
       />
     </>

@@ -53,7 +53,6 @@ const AddPriceListForm = ({
   selectedPriceList,
   onOpenChange
 }: Props) => {
-
   const [isLoading, startTransition] = useTransition();
   const router = useRouter();
   const t = useTranslations('products');
@@ -158,7 +157,7 @@ const AddPriceListForm = ({
       <form
         id="permission-form"
         onSubmit={form.handleSubmit(onSubmit)}
-        className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        className="grid grid-cols-1 gap-y-9 gap-x-4 md:grid-cols-2">
         <FormField
           control={form.control}
           name="channel"

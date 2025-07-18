@@ -18,7 +18,7 @@ import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
-import { TCurrency } from '@/types/common.type';
+import { TCurrency, TPagination } from '@/types/common.type';
 import { TProduct, TProductFamily } from '@/types/product.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
@@ -42,10 +42,7 @@ import ProductPreview from '../preview';
 type Props = {
   data: {
     items: TProduct[];
-    pagination: {
-      total: number;
-      limit: number;
-    };
+    pagination: TPagination;
   };
   defaultCurrency: Omit<TCurrency, 'symbol'>;
   productFamilies: TProductFamily[];

@@ -13,6 +13,7 @@ import {
 } from '@tanstack/react-table';
 import { useTranslations } from 'next-intl';
 
+import { TPagination } from '@/types/common.type';
 import { TMedia } from '@/types/media.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -29,10 +30,7 @@ import Breadcrumb from '@/components/shared/breadcrumb';
 type Props = {
   data: {
     items: TMedia[];
-    pagination: {
-      total: number;
-      limit: number;
-    };
+    pagination: TPagination;
   };
 };
 const ListContainer = ({ data }: Props) => {

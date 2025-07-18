@@ -8,3 +8,8 @@ export enum PriceListType {
   REGULAR = 'regular',
   SALE = 'sale'
 }
+
+export enum PageType {
+  UPDATE = 'update',
+  VIEW = 'view'
+}
