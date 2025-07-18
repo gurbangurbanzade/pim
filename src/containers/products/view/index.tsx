@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
+import { PlaceType } from '@/types/enums/common';
 import { TProduct } from '@/types/product.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
@@ -23,7 +24,7 @@ type Props = {
 const ViewProduct = ({ product }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
-  const { settingsLocales } = useLanguageSettings();
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   const [activeLocale, setActiveLocale] = useState<string>(
     settingsLocales.find(l => l.isDefault)?.code || 'tr'
   );

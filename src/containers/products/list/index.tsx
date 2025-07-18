@@ -19,6 +19,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { TCurrency, TPagination } from '@/types/common.type';
+import { PlaceType } from '@/types/enums/common';
 import { TProduct, TProductFamily } from '@/types/product.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
@@ -48,7 +49,8 @@ type Props = {
   productFamilies: TProductFamily[];
 };
 const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
-  const { settingsLocales } = useLanguageSettings();
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
+  console.log(settingsLocales, 'settingsLocales');
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
   );

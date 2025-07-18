@@ -31,7 +31,7 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import StatusBadge from '@/components/shared/status-badge';
-import { languageSettingsDeleteAction } from '@/app/(protected)/(sidebar)/language-settings/actions';
+import { languageDeleteAction } from '@/app/(protected)/(sidebar)/language-settings/actions';
 
 type TProps = {
   languageSettings: {
@@ -196,7 +196,7 @@ const ListContainer = ({ languageSettings }: TProps) => {
   async function onDeleteConfirm() {
     if (!selectedIdForDelete) return;
     startTransition(async () => {
-      const resultPromise = languageSettingsDeleteAction(selectedIdForDelete);
+      const resultPromise = languageDeleteAction(selectedIdForDelete);
 
       toast.promise(resultPromise, {
         pending: tCommon('messages.deleting', { field: t('title') })

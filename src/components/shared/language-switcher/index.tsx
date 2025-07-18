@@ -2,6 +2,7 @@
 
 import React from 'react';
 
+import { PlaceType } from '@/types/enums/common';
 import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
 import {
@@ -12,7 +13,9 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 export default function LanguageSwitcher() {
-  const { locale, availableLocales, changeLocale } = useLanguage();
+  const { locale, availableLocales, changeLocale } = useLanguage(
+    PlaceType.PANEL
+  );
 
   return (
     <DropdownMenu>

@@ -1,7 +1,7 @@
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
-import { languageSettingsApi, priceListsApi, usersApi } from '@/services/api';
+import { languageApi, priceListsApi, usersApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 const ListContainer = dynamic(
@@ -29,6 +29,7 @@ type Props = {
     name?: string;
     code?: string;
     isDefault?: string;
+    place?: string;
   }>;
 };
 const ListPage = async ({ searchParams }: Props) => {
@@ -40,7 +41,8 @@ const ListPage = async ({ searchParams }: Props) => {
     id = '',
     ids = '',
     isDefault = '',
-    code = ''
+    code = '',
+    place = 'panel'
   } = await searchParams;
   const filter = {
     page,
@@ -50,11 +52,11 @@ const ListPage = async ({ searchParams }: Props) => {
     ids,
     limit,
     isDefault,
-    code
+    code,
+    place
   };
-  const [languageSettings] = await Promise.all([
-    languageSettingsApi.list(filter)
-  ]);
+  const [languageSettings] = await Promise.all([languageApi.list(filter)]);
+  console.log('languageSettings', languageSettings);
   return <ListContainer languageSettings={languageSettings?.data} />;
 };
 

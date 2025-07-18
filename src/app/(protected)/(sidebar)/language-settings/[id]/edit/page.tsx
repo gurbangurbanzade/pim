@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
 import { FormType } from '@/types/enums/common';
-import { languageSettingsApi, rolesApi, usersApi } from '@/services/api';
+import { languageApi, rolesApi, usersApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 const FormContainer = dynamic(
@@ -33,7 +33,7 @@ type Props = {
 const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
 
-  const languageSettings = await languageSettingsApi.detail(id);
+  const languageSettings = await languageApi.detail(id);
   return (
     <FormContainer
       type={FormType.UPDATE}

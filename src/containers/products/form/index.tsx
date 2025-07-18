@@ -10,7 +10,7 @@ import { z, ZodRawShape } from 'zod';
 
 import { getOptions } from '@/constants/options';
 import { TCurrency } from '@/types/common.type';
-import { FormType } from '@/types/enums/common';
+import { FormType, PlaceType } from '@/types/enums/common';
 import { TPriceList, TProduct, TProductFamily } from '@/types/product.type';
 import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
@@ -73,8 +73,8 @@ const FormContainer = ({
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [activeLocale, setActiveLocale] = useState<string | null>(null);
   const [isLoading, startTransition] = useTransition();
-  const { settingsLocales } = useLanguageSettings();
-  const { locale } = useLanguage();
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
+  const { locale } = useLanguage(PlaceType.WEB);
   const [dialogOpen, setDialogOpen] = useState(false);
   const router = useRouter();
   const tValidation = useTranslations('validation');

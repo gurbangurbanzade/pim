@@ -22,12 +22,13 @@ import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import FilterClearIcon from '@/components/icons/filter-clear-icon';
 import SearchIcon from '@/components/icons/search-icon';
 import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
+import { PlaceType } from '@/types/enums/common';
 
 const FilterContainer = () => {
   const tCommon = useTranslations('common');
   const t = useTranslations('attributes');
   const searchParams = useSearchParams();
-  const { locale } = useLanguage();
+  const { locale } = useLanguage(PlaceType.WEB);
   const router = useRouter();
   const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);
   const ATTRIBUTE_TYPE_OPTIONS = getOptions(
