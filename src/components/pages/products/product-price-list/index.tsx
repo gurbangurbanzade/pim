@@ -42,7 +42,6 @@ type Props = {
   priceList: TPriceList[];
 };
 const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
-  console.log(priceLists, 'priceLists');
   const [dialogOpen, setDialogOpen] = useState(false);
   const router = useRouter();
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(

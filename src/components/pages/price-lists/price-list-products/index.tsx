@@ -49,7 +49,6 @@ type Props = {
   };
 };
 const PriceListProducts = ({ priceList, products, pageType }: Props) => {
-  console.log(products, 'products');
   const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'

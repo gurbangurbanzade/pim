@@ -51,8 +51,6 @@ type Props = {
 };
 
 const FormContainer = ({ type, priceList, priceListProducts }: Props) => {
-  console.log('priceListProducts', priceListProducts);
-  console.log('priceList', priceList);
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [isEditConfirmOpen, setIsEditConfirmOpen] = useState(false);

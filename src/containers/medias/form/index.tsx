@@ -79,51 +79,27 @@ const FormContainer = ({ type, media }: Props) => {
   });
 
   const FormSchema = z.object({
-    name: z.object(nameShape),
-    alias: z.string().min(1, {
-      message: tValidation('required', { field: t('alias') })
+    entityType: z.string().min(1, {
+      message: tValidation('required', { field: t('entityType') })
     }),
-    status: z.enum(['active', 'draft', 'archived'], {
-      errorMap: () => ({
-        message: tValidation('required', { field: t('status') })
-      })
-    }),
-    attributeType: z
-      .enum(['text', 'number', 'boolean', 'image', 'file', 'date', 'select'])
-      .optional(),
-    attributeGroupId: z
-      .number({
-        required_error: tValidation('required', { field: t('group') })
-      })
-      .min(0, {
-        message: tValidation('required', { field: t('group') })
-      })
+    entityId: z.string().min(1, {
+      message: tValidation('required', { field: t('entityId') })
+    })
   });
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      name: []
+      entityType: media?.entityType || '',
+      entityId: media?.entityId || ''
     }
   });
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
-      const defaultLocale = settingsLocales.find(l => l.isDefault)?.code;
-      const defaultValue = defaultLocale ? data.name[defaultLocale] : '';
-
-      const nameArray = Object.entries(data.name).map(([locale, value]) => ({
-        locale,
-        value: value?.trim() !== '' ? value : defaultValue
-      }));
       const payload: TAttribute = {
-        alias: data.alias,
-        status: data.status,
-        name: nameArray,
-        ...(data.attributeType ? { attributeType: data.attributeType } : {}),
-        ...(data.attributeGroupId
-          ? { attributeGroupId: data.attributeGroupId }
-          : {})
+        entityType: data.entityType,
+        entityId: data.entityId
       };
 
       const isUpdate = type === FormType.UPDATE;
@@ -239,14 +215,16 @@ const FormContainer = ({ type, media }: Props) => {
       </div>
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-end gap-3">
-            <div className="w-[272px]">
-              <LanguageSelect
-                value={activeLocale || ''}
-                onValueChange={val => setActiveLocale(val)}
-              />
+          {FormType.UPDATE === type && (
+            <div className="flex items-center justify-end gap-3">
+              <div className="w-[272px]">
+                <LanguageSelect
+                  value={activeLocale || ''}
+                  onValueChange={val => setActiveLocale(val)}
+                />
+              </div>
             </div>
-          </div>
+          )}
         </CardHeader>
 
         <CardContent>
@@ -255,7 +233,7 @@ const FormContainer = ({ type, media }: Props) => {
               id="media-form"
               onSubmit={form.handleSubmit(onSubmit)}
               className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <FormField
+              {/* <FormField
                 control={form.control}
                 key={`${activeLocale}-name`}
                 name={`name.${activeLocale}` as const}
@@ -280,18 +258,18 @@ const FormContainer = ({ type, media }: Props) => {
                     <FormMessage />
                   </FormItem>
                 )}
-              />
+              /> */}
 
               <FormField
                 control={form.control}
-                name="alias"
+                name="entityType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{`${t('alias')} *`}</FormLabel>
+                    <FormLabel>{`${t('entityType')} *`}</FormLabel>
                     <FormControl>
                       <Input
                         placeholder={tCommon('placeholders.enter', {
-                          field: t('alias')
+                          field: t('entityType')
                         })}
                         {...field}
                       />
@@ -300,33 +278,21 @@ const FormContainer = ({ type, media }: Props) => {
                   </FormItem>
                 )}
               />
-
               <FormField
                 control={form.control}
-                name="status"
+                name="entityId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('status')} *</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue
-                            placeholder={tCommon('placeholders.select', {
-                              field: t('status')
-                            })}
-                          />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {STATUS_OPTIONS.map(option => (
-                          <SelectItem key={option.value} value={option.value}>
-                            {option.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <FormLabel>{`${t('entityId')} *`}</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        placeholder={tCommon('placeholders.enter', {
+                          field: t('entityId')
+                        })}
+                        {...field}
+                      />
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}

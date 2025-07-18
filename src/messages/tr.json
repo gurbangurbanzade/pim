@@ -176,10 +176,11 @@
   "medias": {
     "title": "Medya",
     "list": "Medyalar",
-    "entityType": "Entity Tipi",
-    "entityId": "Entity ID",
-    "mimeType": "MIME Tipi",
-    "file(s)": "Dosya(lar)"
+    "image": "Görsel",
+    "fileName": "Dosya Adı",
+    "fileType": "Dosya Tipi",
+    "entityType": "entityType",
+    "entityId": "entityId"
   },
   "brands": {
     "title": "Marka",
@@ -237,7 +238,8 @@
   "common": {
     "filter": "Filtre",
     "columns": {
-      "createdAt": "Oluşturulma Tarihi"
+      "createdAt": "Oluşturulma Tarihi",
+      "size": "Boyut"
     },
     "messages": {
       "updating": "{field} güncelleniyor",

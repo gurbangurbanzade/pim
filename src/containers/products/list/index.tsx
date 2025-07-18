@@ -50,7 +50,6 @@ type Props = {
 };
 const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
   const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
-  console.log(settingsLocales, 'settingsLocales');
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || 'tr'
   );

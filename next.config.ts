@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         hostname: 'i.ibb.co'
+      },
+      {
+        hostname: 'machinarium.fra1.digitaloceanspaces.com'
       }
     ]
   }
