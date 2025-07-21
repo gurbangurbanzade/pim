@@ -81,11 +81,11 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
       accessorKey: 'image',
       header: t('image'),
       cell: ({ row }) => {
-        const image = row.original.image;
+        const imageUrl = row.original.image?.uri?.[0]?.uri;
         return (
           <div className="w-8 h-8 p-1 border border-lightGray flex items-center justify-center rounded-[3px]">
             <img
-              src={image || '/images/icons/image-placeholder.svg'}
+              src={imageUrl || '/images/icons/image-placeholder.svg'}
               alt={
                 row.original.name?.find(l => l?.locale === activeLocale)
                   ?.value || ''

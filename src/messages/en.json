@@ -115,6 +115,7 @@
     "buyingPrice": "Buying Price",
     "currency": "Currency",
     "addPriceListTitle": "Add Price List",
+    "productAttributes": "Product Attributes",
     "statusOptions": {
       "active": "Active",
       "draft": "Draft",

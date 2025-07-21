@@ -14,7 +14,7 @@ export const attributeGroupsApi = createApi('/attribute-groups');
 
 export const languageApi = createApi('/languages');
 
-export const languageSettingsApi = createApi('/language-settings');
+export const languageSettingsApi = createApi('/languages');
 
 export const priceListsApi = createApi('/price-lists');
 

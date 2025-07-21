@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { DEFAULT_LOCALE } from '@/constants';
+import { TProductAttributeGroup } from '@/types/product.type';
 import {
   Accordion,
   AccordionContent,
@@ -8,8 +9,6 @@ import {
   AccordionTrigger
 } from '@/components/ui/accordion';
 import { TabsContent } from '@/components/ui/tabs';
-
-import { TProductAttributeGroup } from '..';
 
 type Props = {
   attributeGroups: TProductAttributeGroup[];
