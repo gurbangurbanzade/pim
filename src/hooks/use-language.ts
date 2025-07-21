@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
 import { DEFAULT_LOCALE } from '@/constants';
+import { PlaceType } from '@/types/enums/common';
 import { languageAction } from '@/app/action';
 
 type LocaleItem = {
@@ -13,7 +14,7 @@ type LocaleItem = {
   default: boolean;
 };
 
-export function useLanguage() {
+export function useLanguage(place: PlaceType) {
   const [locale, setLocale] = useState(DEFAULT_LOCALE);
   const pathName = usePathname();
   const [availableLocales, setAvailableLocales] = useState<LocaleItem[]>([]);
@@ -22,7 +23,7 @@ export function useLanguage() {
     setLocale(localStorage.getItem('locale') || DEFAULT_LOCALE);
     if (pathName.includes('auth')) return;
     const fetchLocales = async () => {
-      const res = await languageAction();
+      const res = await languageAction(place);
       const items: LocaleItem[] = res?.data?.items || [];
 
       setAvailableLocales(items);

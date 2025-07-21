@@ -17,7 +17,6 @@ import { FormLabel } from '@/components/ui/form';
 import CheckboxField from '@/components/customs/checkbox-field';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import { ViewList } from '@/components/shared/view-list';
-import { languageSettingsDeleteAction } from '@/app/(protected)/(sidebar)/language-settings/actions';
 import { roleDeleteAction } from '@/app/(protected)/(sidebar)/roles/actions';
 
 type Props = {

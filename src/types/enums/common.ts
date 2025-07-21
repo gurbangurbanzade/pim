@@ -13,3 +13,9 @@ export enum PageType {
   UPDATE = 'update',
   VIEW = 'view'
 }
+
+export enum PlaceType {
+  WEB = 'web',
+  PANEL = 'panel',
+  BOTH = 'both'
+}

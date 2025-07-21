@@ -21,6 +21,7 @@ import ImgIcon from '@/components/icons/image-icon';
 import FirstCardLine from '@/components/pages/dashboard/first-card-line';
 import SimpleTable, { TColumn } from '@/components/shared/simple-table';
 import StatusBadge from '@/components/shared/status-badge';
+import { PlaceType } from '@/types/enums/common';
 
 type TProps = {
   dashboardData: {
@@ -32,7 +33,7 @@ type TProps = {
   };
 };
 const DashboardContainer = ({ dashboardData }: TProps) => {
-  const { locale } = useLanguage();
+  const { locale } = useLanguage(PlaceType.WEB);
   const [dateFilter, setDateFilter] = useState<string>('last-month');
   const t = useTranslations('dashboard');
 

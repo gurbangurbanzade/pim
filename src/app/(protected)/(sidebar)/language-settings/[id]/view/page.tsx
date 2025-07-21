@@ -2,7 +2,7 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
-import { languageSettingsApi, permissionsApi, rolesApi } from '@/services/api';
+import { languageApi, permissionsApi, rolesApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 const ViewContainer = dynamic(
@@ -31,7 +31,7 @@ type Props = {
 
 const ViewPage = async ({ params }: Props) => {
   const { id } = await params;
-  const languageSettings = await languageSettingsApi.detail(id);
+  const languageSettings = await languageApi.detail(id);
   return <ViewContainer languageSettings={languageSettings?.data} />;
 };
 

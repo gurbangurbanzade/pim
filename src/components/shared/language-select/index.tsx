@@ -1,5 +1,6 @@
 'use client';
 
+import { PlaceType } from '@/types/enums/common';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import {
   Select,
@@ -18,7 +19,7 @@ export default function LanguageSelect({
   value: string;
   onValueChange: (val: string) => void;
 }) {
-  const { settingsLocales } = useLanguageSettings();
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   const current = settingsLocales.find(l => l.code === value);
 
   return (

@@ -11,7 +11,7 @@ import { z, ZodRawShape } from 'zod';
 
 import { getOptions } from '@/constants/options';
 import { TAttribute } from '@/types/attribute.type';
-import { FormType } from '@/types/enums/common';
+import { FormType, PlaceType } from '@/types/enums/common';
 import { TProductFamily } from '@/types/product.type';
 import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
@@ -61,8 +61,8 @@ type Props = {
   productFamily?: TProductFamily | null;
 };
 const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
-  const { locale } = useLanguage();
-  const { settingsLocales } = useLanguageSettings();
+  const { locale } = useLanguage(PlaceType.WEB);
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   const [isLoading, startTransition] = useTransition();
   const [activeLocale, setActiveLocale] = useState<string | null>(null);
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);

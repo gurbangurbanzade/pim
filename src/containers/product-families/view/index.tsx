@@ -17,13 +17,14 @@ import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageSelect from '@/components/shared/language-select';
 import { ViewList } from '@/components/shared/view-list';
 import { productFamilyDeleteAction } from '@/app/(protected)/(sidebar)/product-families/actions';
+import { PlaceType } from '@/types/enums/common';
 
 type Props = {
   productFamily: TProductFamily;
 };
 
 const ViewContainer = ({ productFamily }: Props) => {
-  const { settingsLocales } = useLanguageSettings();
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
   );

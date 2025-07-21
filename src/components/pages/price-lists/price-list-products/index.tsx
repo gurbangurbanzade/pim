@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, useTransition } from 'react';
-import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { formatDateWithTime } from '@/helper/date';
 import { truncateText } from '@/utils';
@@ -14,16 +13,15 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
-import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
+import { TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { DEFAULT_LOCALE } from '@/constants';
-import { TCatalogProduct } from '@/types/catalog.type';
 import { TPagination } from '@/types/common.type';
-import { PageType } from '@/types/enums/common';
+import { PageType, PlaceType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
-import { TPriceList, TProduct } from '@/types/product.type';
+import { TProduct } from '@/types/product.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -35,11 +33,7 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table';
-import {
-  addProductToPriceListAction,
-  deleteProductToPriceListAction
-} from '@/app/(protected)/(sidebar)/price-lists/actions';
-import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
+import { deleteProductToPriceListAction } from '@/app/(protected)/(sidebar)/price-lists/actions';
 
 type Props = {
   pageType?: PageType;
@@ -51,7 +45,7 @@ type Props = {
 };
 const PriceListProducts = ({ priceList, products, pageType }: Props) => {
   console.log(products, 'products');
-  const { settingsLocales } = useLanguageSettings();
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
   );

@@ -18,6 +18,7 @@ import LanguageFlag from '@/components/shared/language-flag';
 import LanguageSelect from '@/components/shared/language-select';
 import { ViewList } from '@/components/shared/view-list';
 import { attributeDeleteAction } from '@/app/(protected)/(sidebar)/attributes/actions';
+import { PlaceType } from '@/types/enums/common';
 
 type Props = {
   attribute: TAttribute;
@@ -26,7 +27,7 @@ type Props = {
 const ViewContainer = ({ attribute }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
-  const { settingsLocales } = useLanguageSettings();
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
   );

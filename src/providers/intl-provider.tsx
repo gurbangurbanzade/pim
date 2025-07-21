@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
+
+import { PlaceType } from '@/types/enums/common';
 import { useLanguage } from '@/hooks/use-language';
 
 export default function IntlProvider({
@@ -9,7 +11,7 @@ export default function IntlProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const { locale } = useLanguage();
+  const { locale } = useLanguage(PlaceType.WEB);
   const [messages, setMessages] = useState<any>(null);
 
   useEffect(() => {

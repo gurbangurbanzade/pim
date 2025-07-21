@@ -20,6 +20,7 @@ import { toast } from 'react-toastify';
 import { DEFAULT_LOCALE } from '@/constants';
 import { TAttributeGroup } from '@/types/attribute.type';
 import { TPagination } from '@/types/common.type';
+import { PlaceType } from '@/types/enums/common';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -46,7 +47,7 @@ type Props = {
 };
 
 const ListContainer = ({ data }: Props) => {
-  const { settingsLocales } = useLanguageSettings();
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
   );

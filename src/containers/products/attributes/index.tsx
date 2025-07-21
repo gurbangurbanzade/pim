@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
+import { PlaceType } from '@/types/enums/common';
 import { TProduct, TProductAttributeGroup } from '@/types/product.type';
 import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
@@ -32,8 +33,8 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [activeLocale, setActiveLocale] = useState<string | null>(null);
   const [isLoading, startTransition] = useTransition();
-  const { settingsLocales } = useLanguageSettings();
-  const { locale } = useLanguage();
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
+  const { locale } = useLanguage(PlaceType.WEB);
   const router = useRouter();
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
