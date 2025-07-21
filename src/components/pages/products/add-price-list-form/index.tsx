@@ -195,7 +195,7 @@ const AddPriceListForm = ({
               <FormLabel>{t('salePrice')} *</FormLabel>
               <FormControl>
                 <Input
-                  type="number"
+                  type="price"
                   placeholder={tCommon('placeholders.enter', {
                     field: t('salePrice')
                   })}
@@ -215,7 +215,7 @@ const AddPriceListForm = ({
               <FormLabel>{t('discountPrice')} *</FormLabel>
               <FormControl>
                 <Input
-                  type="number"
+                  type="price"
                   placeholder={tCommon('placeholders.enter', {
                     field: t('discountPrice')
                   })}
@@ -235,7 +235,7 @@ const AddPriceListForm = ({
               <FormLabel>{t('buyingPrice')} *</FormLabel>
               <FormControl>
                 <Input
-                  type="number"
+                  type="price"
                   placeholder={tCommon('placeholders.enter', {
                     field: t('buyingPrice')
                   })}

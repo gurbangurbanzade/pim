@@ -18,6 +18,7 @@ import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
+import { DEFAULT_LOCALE } from '@/constants';
 import { TCurrency, TPagination } from '@/types/common.type';
 import { PlaceType } from '@/types/enums/common';
 import { TProduct, TProductFamily } from '@/types/product.type';
@@ -52,7 +53,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
   const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   console.log(settingsLocales, 'settingsLocales');
   const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || 'tr'
+    settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
   );
 
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
@@ -82,11 +83,11 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
       accessorKey: 'image',
       header: t('image'),
       cell: ({ row }) => {
-        const image = row.original.image;
+        const imageUrl = row.original.image?.uri?.[0]?.uri;
         return (
-          <div className="w-8 h-8 p-1 border border-[#E5E5E5] flex items-center justify-center rounded-[3px]">
+          <div className="w-8 h-8 p-1 border border-lightGray flex items-center justify-center rounded-[3px]">
             <img
-              src={image || '/images/icons/image-placeholder.svg'}
+              src={imageUrl || '/images/icons/image-placeholder.svg'}
               alt={
                 row.original.name?.find(l => l?.locale === activeLocale)
                   ?.value || ''

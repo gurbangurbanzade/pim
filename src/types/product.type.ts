@@ -1,3 +1,5 @@
+import { TAttribute } from './attribute.type';
+
 export type TProduct = {
   id: number;
   name: {
@@ -16,6 +18,14 @@ export type TProduct = {
   brand?: TBrand;
   family?: TProductFamily;
   createdAt?: string;
+  image?: {
+    uri: {
+      uri: string;
+      locale: string;
+    }[];
+    createdAt: string;
+    id: string;
+  };
 };
 
 export type TPrice = {
@@ -56,4 +66,16 @@ export type TProductFamily = {
 
   // attributeGroupId?: number;
   // attributeGroup?: TAttributeGroup;
+};
+
+export type TProductAttributeGroup = {
+  attributes: (TAttribute & {
+    value: {
+      value: string;
+      locale: string;
+    }[];
+  })[];
+  groupAlias: string;
+  groupId: number;
+  groupName: { value: string; locale: string }[];
 };

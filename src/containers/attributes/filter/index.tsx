@@ -3,7 +3,7 @@
 import React, { useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { FormProvider, useForm, useWatch } from 'react-hook-form';
+import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form';
 import { toast } from 'react-toastify';
 
 import { getOptions } from '@/constants/options';
@@ -117,12 +117,18 @@ const FilterContainer = () => {
     <FormProvider {...form}>
       <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
         {/* Name */}
-        <Input
-          leftIcon={<SearchIcon />}
-          placeholder={tCommon('placeholders.enter', {
-            field: t('name')
-          })}
-          {...register('name')}
+        <Controller
+          name="name"
+          control={control}
+          render={({ field }) => (
+            <Input
+              clearable
+              type="text"
+              leftIcon={<SearchIcon />}
+              placeholder={tCommon('placeholders.searchInTable')}
+              {...field}
+            />
+          )}
         />
 
         {/* Status */}

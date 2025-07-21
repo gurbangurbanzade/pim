@@ -115,6 +115,7 @@
     "buyingPrice": "Einkaufspreis",
     "currency": "Währung",
     "addPriceListTitle": "Preisliste hinzufügen",
+    "productAttributes": "Produktattribute",
     "statusOptions": {
       "active": "Aktiv",
       "draft": "Entwurf",
@@ -284,7 +285,7 @@
       "enter": "{field}",
       "select": "{field}",
       "search": "{field}",
-      "searchInTable": "In Tabelle suchen"
+      "searchInTable": "In Tabelle Suchen"
     }
   },
   "roles": {

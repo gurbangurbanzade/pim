@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
+import { DEFAULT_LOCALE } from '@/constants';
 import { TProduct } from '@/types/product.type';
 import { useLanguage } from '@/hooks/use-language';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -40,11 +41,24 @@ const DashboardContainer = ({ dashboardData }: TProps) => {
     {
       key: 'view',
       header: t('view'),
-      render: row => (
-        <div className="flex items-center justify-start">
-          <ImgIcon />
-        </div>
-      )
+      render: row => {
+        const imageUrl = row.image?.uri?.[0]?.uri;
+        return (
+          <div className="w-8 h-8 p-1 border border-lightGray flex items-center justify-center rounded-[3px]">
+            <img
+              src={imageUrl || '/images/icons/image-placeholder.svg'}
+              alt={
+                row.name?.find(l => l?.locale === DEFAULT_LOCALE)?.value || ''
+              }
+              onError={e => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = '/images/icons/image-placeholder.svg';
+              }}
+              className="w-[18px] h-[18px] object-contain"
+            />
+          </div>
+        );
+      }
     },
     { key: 'sku', header: t('sku') },
     {

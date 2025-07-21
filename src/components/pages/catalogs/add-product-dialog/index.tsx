@@ -6,6 +6,7 @@ import { ColumnDef } from '@tanstack/react-table';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
+import { DEFAULT_LOCALE } from '@/constants';
 import { TCatalog } from '@/types/catalog.type';
 import { Button } from '@/components/ui/button';
 import {
@@ -126,7 +127,7 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
           onChange={setSelected}
           valueKey="id"
           labelKey={item => {
-            const label = item.name?.find(n => n?.locale === 'tr');
+            const label = item.name?.find(n => n?.locale === DEFAULT_LOCALE);
             return label?.value || '---';
           }}
           placeholder={t('searchProducts')}

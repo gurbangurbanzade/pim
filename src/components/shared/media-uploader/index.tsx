@@ -180,7 +180,7 @@ const MediaUploader = ({
             </button>
             <ImgIcon />
 
-            <p className="text-[12px] font-[700] text-[#8799AD]">
+            <p className="text-[12px] font-[700] text-steelMuted">
               {t('maxFilesAllowed')}
             </p>
           </div>
@@ -199,9 +199,9 @@ const MediaUploader = ({
               </button>
             </div>
           </DialogHeader>
-          <div className="border-b-[1px] border-[#E5E5E5] mx-5 mb-5"></div>
+          <div className="border-b-[1px] border-lightGray mx-5 mb-5"></div>
           {previewImage && (
-            <div className="border-[1px] border-[#E5E5E5] w-[230px] h-[230px] mx-auto relative">
+            <div className="border-[1px] border-lightGray w-[230px] h-[230px] mx-auto relative">
               <Image
                 src={previewImage}
                 alt="Preview"
@@ -213,7 +213,6 @@ const MediaUploader = ({
         </DialogContent>
       </Dialog>
 
-      {/* Şəkil silmə təsdiqi modalı */}
       <Dialog
         open={deleteImageIndex !== null}
         onOpenChange={open => !open && setDeleteImageIndex(null)}>
@@ -222,7 +221,7 @@ const MediaUploader = ({
         </DialogHeader>
         <DialogContent className="max-w-[270px] rounded-[3px] flex flex-col gap-[16px] justify-start p-0 overflow-hidden">
           <div className="p-5 flex flex-col gap-[16px]">
-            <p className="font-[700] text-[12px] pb-[10px] border-b-[1px]  border-[#E5E5E5] flex items-center gap-[7px] ">
+            <p className="font-[700] text-[12px] pb-[10px] border-b-[1px]  border-lightGray flex items-center gap-[7px] ">
               <WarningIcon />
               {t('areYouSure')}
             </p>

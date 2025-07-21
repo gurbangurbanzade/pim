@@ -1,8 +1,10 @@
 import { cookies } from 'next/headers';
 import { getRequestConfig } from 'next-intl/server';
 
+import { DEFAULT_LOCALE } from '@/constants';
+
 export default getRequestConfig(async () => {
-  const defaultLocale = 'tr';
+  const defaultLocale = DEFAULT_LOCALE;
   const fallbackLocale = 'en';
 
   const cookieStore = await cookies();

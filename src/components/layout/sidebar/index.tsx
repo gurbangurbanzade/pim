@@ -188,7 +188,7 @@ export default function Sidebar() {
                   }
                 }}
                 className={cn(
-                  'w-full text-xs flex items-center justify-between px-4 py-3 transition-all duration-300 text-[#8799AD] stroke-[#8799AD] hover:text-white hover:stroke-white font-medium',
+                  'w-full text-xs flex items-center justify-between px-4 py-3 transition-all duration-300 text-steelMuted stroke-steelMuted hover:text-white hover:stroke-white font-medium',
                   isParentActive && 'text-white stroke-white'
                 )}>
                 <div className="flex items-center gap-x-3.5">
@@ -220,7 +220,7 @@ export default function Sidebar() {
                             'w-full text-start ps-8 py-2 rounded-lg text-xs transition-all duration-300 flex items-center gap-x-[7.75px] hover:text-white hover:fill-white',
                             isActive
                               ? 'text-white fill-white '
-                              : 'fill-[#8799AD]'
+                              : 'fill-steelMuted'
                           )}>
                           <DotIcon />
                           {t(subItem.name)}

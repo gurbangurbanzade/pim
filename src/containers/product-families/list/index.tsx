@@ -18,6 +18,7 @@ import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
+import { DEFAULT_LOCALE } from '@/constants';
 import { TAttribute } from '@/types/attribute.type';
 import { TPagination } from '@/types/common.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
@@ -52,7 +53,7 @@ const ListContainer = ({ data }: Props) => {
   );
   const [, startTransition] = useTransition();
   const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || 'tr'
+    settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
   );
   const tUi = useTranslations('ui');
   const t = useTranslations('productFamilies');

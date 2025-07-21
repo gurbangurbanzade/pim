@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 import { z } from 'zod';
 
+import { DEFAULT_LOCALE } from '@/constants';
 import { TAttribute } from '@/types/attribute.type';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
@@ -28,7 +29,7 @@ const ViewContainer = ({ attribute }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || 'tr'
+    settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
   );
   const router = useRouter();
   const t = useTranslations('attributes');

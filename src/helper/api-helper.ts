@@ -1,6 +1,8 @@
 import { redirect } from 'next/navigation';
 import { deleteCookie } from 'cookies-next';
 
+import { DEFAULT_LOCALE } from '@/constants';
+
 import { getCookieByName, getTokenFromCookies } from './auth-helper';
 
 const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -31,15 +33,15 @@ async function handleResponse(response: Response) {
 }
 
 export async function get(url: string, config: RequestInit = {}) {
-  const language = (await getCookieByName('locale')) || 'tr';
+  const language = (await getCookieByName('locale')) || DEFAULT_LOCALE;
   const token = await getTokenFromCookies();
 
   try {
     const response = await fetch(`${API_URL}${url}`, {
       method: 'GET',
       headers: {
+        language,
         'Accept-Language': language,
-        language: language,
         'X-Location': location,
         ...config.headers,
         ...(token ? { token: `${token}` } : {})
@@ -55,7 +57,7 @@ export async function get(url: string, config: RequestInit = {}) {
 }
 
 export async function post(url: string, data: any, config: RequestInit = {}) {
-  const language = (await getCookieByName('locale')) || 'tr';
+  const language = (await getCookieByName('locale')) || DEFAULT_LOCALE;
   const token = await getTokenFromCookies();
   const response = await fetch(`${API_URL}${url}`, {
     method: 'POST',
@@ -79,7 +81,7 @@ export async function postFormData(
   data: FormData,
   config: RequestInit = {}
 ) {
-  const language = (await getCookieByName('locale')) || 'tr';
+  const language = (await getCookieByName('locale')) || DEFAULT_LOCALE;
   const token = await getTokenFromCookies();
   const response = await fetch(`${API_URL}${url}`, {
     method: 'POST',
@@ -97,7 +99,7 @@ export async function postFormData(
 }
 
 export async function put(url: string, data: any, config: RequestInit = {}) {
-  const language = (await getCookieByName('locale')) || 'tr';
+  const language = (await getCookieByName('locale')) || DEFAULT_LOCALE;
   const token = await getTokenFromCookies();
 
   const response = await fetch(`${API_URL}${url}`, {
@@ -121,7 +123,7 @@ export async function putFormData(
   data: FormData,
   config: RequestInit = {}
 ) {
-  const language = (await getCookieByName('locale')) || 'tr';
+  const language = (await getCookieByName('locale')) || DEFAULT_LOCALE;
   const token = await getTokenFromCookies();
   const response = await fetch(`${API_URL}${url}`, {
     method: 'PUT',
@@ -139,7 +141,7 @@ export async function putFormData(
 }
 
 export async function patch(url: string, data: any, config: RequestInit = {}) {
-  const language = (await getCookieByName('locale')) || 'tr';
+  const language = (await getCookieByName('locale')) || DEFAULT_LOCALE;
   const token = await getTokenFromCookies();
   const response = await fetch(`${API_URL}${url}`, {
     method: 'PATCH',
@@ -158,7 +160,7 @@ export async function patch(url: string, data: any, config: RequestInit = {}) {
 }
 
 export async function del(url: string, config: RequestInit = {}) {
-  const language = (await getCookieByName('locale')) || 'tr';
+  const language = (await getCookieByName('locale')) || DEFAULT_LOCALE;
   const token = await getTokenFromCookies();
   const response = await fetch(`${API_URL}${url}`, {
     method: 'DELETE',
