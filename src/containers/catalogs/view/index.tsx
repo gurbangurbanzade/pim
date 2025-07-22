@@ -78,17 +78,7 @@ const ViewContainer = ({ catalog, products }: Props) => {
     },
     {
       label: t('priceList'),
-      value: catalog?.priceList?.name
-    },
-    {
-      label: t('priceListStatus'),
-      value: catalog?.priceList?.status
-    },
-    {
-      label: t('priceListCreatedAt'),
-      value:
-        catalog?.priceList?.createdAt &&
-        formatDateWithTime(catalog?.priceList?.createdAt)
+      value: catalog?.priceLists?.map(pl => pl.name).join(', ') || '-'
     }
   ];
 
