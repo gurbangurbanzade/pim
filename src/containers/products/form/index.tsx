@@ -619,7 +619,6 @@ const FormContainer = ({
                 open={dialogOpen}
                 onOpenChange={setDialogOpen}
                 priceList={priceList || []}
-                extraColumns={columns}
                 type={FormType.CREATE}
               />
             </div>

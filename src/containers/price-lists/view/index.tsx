@@ -14,7 +14,6 @@ import { TProduct } from '@/types/product.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
-import AddProductDialog from '@/components/pages/price-lists/add-product-dialog';
 import PriceListProducts from '@/components/pages/price-lists/price-list-products';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import { ViewList } from '@/components/shared/view-list';

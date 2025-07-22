@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FilterXIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -18,6 +18,7 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
+import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import FilterClearIcon from '@/components/icons/filter-clear-icon';
 import SearchIcon from '@/components/icons/search-icon';
 
@@ -32,21 +33,31 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
   const router = useRouter();
   const STATUS_OPTIONS = getOptions(t, ['active', 'inactive']);
 
+  const rawPriceListIds = searchParams.get('priceListIds');
   const form = useForm({
     defaultValues: {
       name: searchParams.get('name') || '',
       status: searchParams.get('status') || '',
-      priceListId: searchParams.get('priceListId') || ''
+      priceListIds: rawPriceListIds ? rawPriceListIds.split(',') : []
     }
   });
 
-  const { control, register, setValue, reset } = form;
+  const { control, setValue, reset } = form;
 
   const name = useWatch({ control, name: 'name' });
   const status = useWatch({ control, name: 'status' });
-  const priceListId = useWatch({ control, name: 'priceListId' });
+  const priceListId = useWatch({ control, name: 'priceListIds' });
 
   const debouncedName = useDebounce(name, 300);
+
+  const priceListsOptions = useMemo(
+    () =>
+      priceLists.map(pl => ({
+        label: pl.name,
+        value: String(pl.id) || ''
+      })),
+    []
+  );
 
   const updateQuery = (key: string, value?: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -72,14 +83,18 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
   }, [status]);
 
   useEffect(() => {
-    updateQuery('priceListId', priceListId);
+    if (Array.isArray(priceListId) && priceListId.length > 0) {
+      updateQuery('priceListIds', priceListId.join(','));
+    } else {
+      updateQuery('priceListIds', '');
+    }
   }, [priceListId]);
 
   const handleReset = () => {
     reset({
       name: '',
       status: '',
-      priceListId: ''
+      priceListIds: []
     });
     router.replace('/catalogs');
   };
@@ -120,25 +135,27 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
           </SelectContent>
         </Select>
 
-        {/* Price List */}
-        <Select
-          value={priceListId}
-          onValueChange={val => setValue('priceListId', val)}>
-          <SelectTrigger>
-            <SelectValue
-              placeholder={tCommon('placeholders.select', {
-                field: t('priceList')
-              })}
-            />
-          </SelectTrigger>
-          <SelectContent>
-            {priceLists.map(option => (
-              <SelectItem key={option.id} value={`${option.id}`}>
-                {option.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <AutocompleteSelect
+          multi
+          name="priceListIds"
+          className="col-span-2"
+          onValueChange={value => {
+            if (Array.isArray(value)) {
+              setValue('priceListIds', value.map(String));
+            } else {
+              setValue('priceListIds', []);
+            }
+          }}
+          fetchOptions={query =>
+            Promise.resolve(
+              priceListsOptions.filter(pl =>
+                pl.label.toLowerCase().includes(query.toLowerCase())
+              )
+            )
+          }
+          defaultOptions={priceListsOptions}
+        />
+
         <Button
           type="button"
           disabled={searchParams.size < 1}

@@ -198,6 +198,7 @@
     "name": "Name",
     "status": "Status",
     "priceList": "Preisliste",
+    "priceLists": "Preislisten",
     "priceListStatus": "Preisliste Status",
     "priceListCreatedAt": "Preisliste erstellt am",
     "addProduct": "Produkt hinzufügen",

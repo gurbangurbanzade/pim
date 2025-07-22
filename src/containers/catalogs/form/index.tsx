@@ -31,6 +31,7 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
+import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
   catalogCreateAction,
@@ -57,6 +58,7 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
   const tCommon = useTranslations('common');
 
   const STATUS_OPTIONS = getOptions(t, ['active', 'inactive']);
+  console.log('catalog', catalog);
 
   const FormSchema = z.object({
     name: z.string().min(1, {
@@ -67,17 +69,24 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
         message: tValidation('required', { field: t('status') })
       })
     }),
-    priceListId: z.string().min(1, {
-      message: tValidation('required', { field: t('priceList') })
-    })
+    priceListIds: z.array(
+      z.string().min(1, {
+        message: tValidation('required', { field: t('priceList') })
+      })
+    )
   });
+
+  const priceListsOptions = priceLists.map(priceList => ({
+    label: priceList.name,
+    value: String(priceList.id)
+  }));
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
       name: catalog?.name || '',
       status: catalog?.status || 'active',
-      priceListId: catalog ? String(catalog?.priceList?.id) : '1'
+      priceListIds: catalog?.priceLists?.map(p => p.id).map(String) || []
     }
   });
   const onSubmit = (data: z.infer<typeof FormSchema>) => {
@@ -93,7 +102,7 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
       const payload: TCatalog = {
         status: data.status,
         name: data.name,
-        priceListId: Number(data.priceListId),
+        priceListIds: data.priceListIds.map(Number),
         products: catalog?.products || []
       };
 
@@ -240,6 +249,7 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('status')} *</FormLabel>
+
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}>
@@ -264,35 +274,32 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
                   </FormItem>
                 )}
               />
+
               <FormField
                 control={form.control}
                 disabled={isLoading}
-                name="priceListId"
+                name="priceListIds"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('priceList')} *</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={`${field.value}`}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue
-                            placeholder={tCommon('placeholders.select', {
-                              field: t('priceList')
-                            })}
-                          />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {priceLists.map(option => (
-                          <SelectItem key={option.id} value={`${option.id}`}>
-                            {option.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
+                  <AutocompleteSelect
+                    multi
+                    fetchOptions={query => {
+                      return Promise.resolve(
+                        priceListsOptions.filter(option =>
+                          option.label
+                            .toLowerCase()
+                            .includes(query.toLowerCase())
+                        )
+                      );
+                    }}
+                    name="priceListIds"
+                    placeholder={tCommon('placeholders.select', {
+                      field: t('priceList')
+                    })}
+                    label={t('priceList')}
+                    defaultValue={field.value}
+                    onValueChange={field.onChange}
+                    defaultOptions={priceListsOptions}
+                  />
                 )}
               />
             </form>

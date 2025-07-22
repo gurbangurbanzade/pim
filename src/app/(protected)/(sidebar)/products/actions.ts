@@ -371,6 +371,7 @@ export async function productPriceListUpdateAction(
       `/${priceListId}/products/${productId}`,
       data
     );
+    revalidatePath(`/products/${productId}/edit`);
     if (resp.code === 200) {
       return {
         status: resp.status,

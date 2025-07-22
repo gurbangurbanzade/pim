@@ -56,7 +56,6 @@ const AddPriceListForm = ({
   const [isLoading, startTransition] = useTransition();
   const router = useRouter();
   const t = useTranslations('products');
-  const tMenu = useTranslations('menu');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
 

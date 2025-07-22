@@ -13,7 +13,7 @@ const ProductInfo = ({ product }: Props) => {
   const imageUrl = product.image?.uri?.[0]?.uri;
   return (
     <div className="grid md:grid-cols-[180px,1fr] gap-5">
-      <div className="w-full h-[180px] border border-softGray rounded-[3px] p-4 md:p-[23px]">
+      <div className="w-full h-[180px] border border-softGray rounded-[3px] p-1">
         <img
           src={imageUrl || '/images/icons/image-placeholder.svg'}
           onError={e => {

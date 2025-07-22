@@ -133,7 +133,8 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
               {multi &&
                 chips &&
                 selectedValues.map(val => {
-                  const selectedOption = options.find(o => o.value === val);
+                  const selectedOption = options.find(o => o.value == val);
+                  console.log(options);
                   return (
                     <div
                       key={val}
@@ -176,7 +177,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
               <ul
                 className={cn(
                   'absolute z-50 mt-1 w-full rounded-md border bg-white max-h-64 overflow-y-auto shadow',
-                  label ? 'top-[72px]' : 'top-[40px]'
+                  label ? 'top-[72px]' : 'bottom-[-150px]'
                 )}>
                 {loading ? (
                   <li className="px-3 py-2 text-sm text-gray">

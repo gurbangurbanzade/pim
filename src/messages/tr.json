@@ -198,6 +198,7 @@
     "name": "Adı",
     "status": "Statü",
     "priceList": "Fiyat Listesi",
+    "priceLists": "Fiyat Listeleri",
     "priceListStatus": "Fiyat Listesi Statüsü",
     "priceListCreatedAt": "Fiyat Listesi Oluşturulma Tarihi",
     "addProduct": "Ürün Ekle",

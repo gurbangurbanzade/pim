@@ -44,7 +44,9 @@ const ImagesTab = ({ images }: Props) => {
       <div className="w-full p-6 border border-lightGray flex flex-col items-center gap-y-4">
         <div className="grid grid-cols-3 md:grid-cols-4 gap-7">
           {images.map((image, index) => (
-            <div className="border border-lightGray rounded-[3px]" key={index}>
+            <div
+              className="border border-lightGray rounded-[3px] pt-3.5 px-[13px] pb-4"
+              key={index}>
               <img
                 src={image || '/images/icons/image-placeholder.svg'}
                 alt={`Product Image ${index + 1}`}
