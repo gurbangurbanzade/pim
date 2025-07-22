@@ -199,6 +199,7 @@
     "name": "Name",
     "status": "Status",
     "priceList": "Price List",
+    "priceLists": "Price Lists",
     "priceListStatus": "Price List Status",
     "priceListCreatedAt": "Price List Created At",
     "addProduct": "Add Product",

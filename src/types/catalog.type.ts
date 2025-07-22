@@ -12,7 +12,7 @@ export type TCatalog = {
   status?: 'active' | 'inactive';
   id?: number;
   createdAt?: string;
-  priceListId?: number;
-  priceList?: TPrice;
+  priceListIds?: number[];
+  priceLists?: TPrice[];
   products?: TCatalogProduct[];
 };

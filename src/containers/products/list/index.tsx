@@ -85,7 +85,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
       cell: ({ row }) => {
         const imageUrl = row.original.image?.uri?.[0]?.uri;
         return (
-          <div className="w-8 h-8 p-1 border border-lightGray flex items-center justify-center rounded-[3px]">
+          <div className="w-12 h-12 p-1 border border-lightGray flex items-center justify-center rounded-[3px]">
             <img
               src={imageUrl || '/images/icons/image-placeholder.svg'}
               alt={
@@ -96,7 +96,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
                 e.currentTarget.onerror = null;
                 e.currentTarget.src = '/images/icons/image-placeholder.svg';
               }}
-              className="w-[18px] h-[18px] object-contain"
+              className="w-full h-full object-contain"
             />
           </div>
         );

@@ -76,7 +76,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     }, [props.value, type]);
 
     return (
-      <div className={cn('relative w-full', wrapperClassName)}>
+      <div className={cn('relative w-full h-fit', wrapperClassName)}>
         {leftIcon && (
           <span className="absolute left-4 top-1/2 -translate-y-1/2">
             {leftIcon}

@@ -56,6 +56,7 @@ const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
+
   const columns: ColumnDef<any>[] = [
     {
       accessorKey: 'name',
@@ -73,9 +74,9 @@ const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
       }
     },
     {
-      accessorKey: 'priceList',
-      header: t('priceList'),
-      cell: ({ row }) => row.original.priceList?.name
+      accessorKey: 'priceLists',
+      header: t('priceLists'),
+      cell: ({ row }) => row.original.priceLists?.map(i => i.name).join(', ')
     },
     {
       accessorKey: '',

@@ -150,7 +150,7 @@ export default function Sidebar() {
   };
 
   return (
-    <div className="fixed min-w-[240px] bg-[#2b3a4a] text-[#8699ad] min-h-full  max-h-screen overflow-y-auto">
+    <div className="fixed min-w-[240px] bg-[#2b3a4a] text-[#8699ad] min-h-full  max-h-screen overflow-y-auto z-10">
       <Link href="/" className="p-4 pt-6 block">
         <div className="w-full flex items-center gap-x-4">
           <Image
