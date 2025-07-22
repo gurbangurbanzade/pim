@@ -133,7 +133,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
               {multi &&
                 chips &&
                 selectedValues.map(val => {
-                  const selectedOption = options.find(o => o.value == val);
+                  const selectedOption = options.find(o => o.value === val);
                   console.log(options);
                   return (
                     <div
