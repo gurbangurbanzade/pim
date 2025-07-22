@@ -56,7 +56,7 @@ const CatalogsFilter = ({ priceLists }: TProps) => {
         label: pl.name,
         value: String(pl.id) || ''
       })),
-    []
+    [priceLists]
   );
 
   const updateQuery = (key: string, value?: string) => {
