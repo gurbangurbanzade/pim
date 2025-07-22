@@ -58,7 +58,6 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
   const tCommon = useTranslations('common');
 
   const STATUS_OPTIONS = getOptions(t, ['active', 'inactive']);
-  console.log('catalog', catalog);
 
   const FormSchema = z.object({
     name: z.string().min(1, {
