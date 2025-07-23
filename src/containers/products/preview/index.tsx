@@ -92,7 +92,7 @@ const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
           </SheetTitle>
         ) : product ? (
           <SheetBody className="gap-y-4">
-            <SheetTitle className="w-full pb-2.5 border-b border-softGray">
+            <SheetTitle className="w-full pb-2.5 border-b border-softGray text-xs">
               {tCommon('actions.preview', {
                 field: t('title')
               })}
@@ -107,10 +107,14 @@ const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
             </div>
             <ProductInfo product={product} />
             <Tabs defaultValue="features" className="w-full ">
-              <TabsList className="w-full">
-                <TabsTrigger value="features">{t('features')}</TabsTrigger>
-                <TabsTrigger value="images">{t('imageAndFile')}</TabsTrigger>
-                <TabsTrigger value="description">
+              <TabsList className="w-full text-xs">
+                <TabsTrigger value="features" className="text-xs">
+                  {t('features')}
+                </TabsTrigger>
+                <TabsTrigger value="images" className="text-xs">
+                  {t('imageAndFile')}
+                </TabsTrigger>
+                <TabsTrigger value="description" className="text-xs">
                   {t('description')}
                 </TabsTrigger>
               </TabsList>

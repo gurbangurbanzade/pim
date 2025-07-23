@@ -64,7 +64,7 @@ const ListContainer = ({ merchants }: TProps) => {
       cell: ({ row }) => (
         <span className="whitespace-nowrap">
           {row.original?.authorizedPerson?.firstName +
-            ' - ' +
+            ' ' +
             row.original?.authorizedPerson?.lastName}
         </span>
       )

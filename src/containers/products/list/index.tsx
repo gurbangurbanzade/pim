@@ -51,7 +51,6 @@ type Props = {
 };
 const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
   const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
-  console.log(settingsLocales, 'settingsLocales');
   const [activeLocale, setActiveLocale] = useState<string | null>(
     settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
   );
@@ -133,11 +132,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
       accessorKey: 'name',
       header: t('name'),
       cell: ({ row }) => (
-        <div>
-          {truncateText(
-            row?.original?.name?.find(l => l?.locale === activeLocale)?.value
-          )}
-        </div>
+        <div>{truncateText(row?.original?.name?.[0]?.value)}</div>
       )
     },
     {

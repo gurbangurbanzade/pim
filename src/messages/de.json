@@ -130,6 +130,7 @@
     "status": "Status",
     "type": "Attributtyp",
     "group": "Attributgruppe",
+    "groups": "Attributgruppen",
     "priceList": "Preisliste",
     "attributeValue": "Attributwert",
     "attributeValues": "Attributwerte",

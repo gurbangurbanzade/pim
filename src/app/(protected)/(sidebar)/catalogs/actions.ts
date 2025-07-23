@@ -1,5 +1,7 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
+
 import { TCatalog, TCatalogProduct } from '@/types/catalog.type';
 import { catalogsApi } from '@/services/api';
 
@@ -86,6 +88,7 @@ export async function addProductToCatalogAction(
   try {
     const resp = await catalogsApi.custom.post(`${id}/product`, data);
     if (resp.code === 200) {
+      revalidatePath(`/catalogs/${id}/edit`);
       return {
         status: resp.status,
         success: true,
