@@ -43,7 +43,7 @@ import {
 
 type Props = {
   type: FormType;
-  catalog: TCatalog;
+  catalog?: TCatalog;
   priceLists: TPrice[];
   products?: any[];
 };
@@ -313,15 +313,17 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
               {t('addProduct')}
             </Button>
           </div>
-          <CatalogProducts catalog={catalog} />
+          {catalog && <CatalogProducts catalog={catalog} />}
         </CardContent>
       </Card>
 
-      <AddProductDialog
-        open={addProductDialogOpen}
-        onOpenChange={setAddProductDialogOpen}
-        catalog={catalog}
-      />
+      {catalog && (
+        <AddProductDialog
+          open={addProductDialogOpen}
+          onOpenChange={setAddProductDialogOpen}
+          catalog={catalog}
+        />
+      )}
 
       <ConfirmDialog
         onConfirm={onDeleteConfirm}

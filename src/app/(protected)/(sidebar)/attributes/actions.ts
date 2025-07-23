@@ -9,7 +9,11 @@ import {
   attributeValuesApi
 } from '@/services/api';
 
-export async function attributeCreateAction(data: TAttribute) {
+export async function attributeCreateAction(
+  data:
+    | Omit<TAttribute, 'attributeGroups'>
+    | { attributeGroups: { id: number }[] }
+) {
   try {
     const resp = await attributesApi.create(data);
     if (resp.code === 200) {
@@ -34,7 +38,12 @@ export async function attributeCreateAction(data: TAttribute) {
   }
 }
 
-export async function attributeUpdateAction(id: number, data: TAttribute) {
+export async function attributeUpdateAction(
+  id: number,
+  data:
+    | Omit<TAttribute, 'attributeGroups'>
+    | { attributeGroups: { id: number }[] }
+) {
   try {
     const resp = await attributesApi.update(id, data);
     if (resp.code === 200) {
