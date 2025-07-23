@@ -277,10 +277,10 @@ export async function getPriceListsWithNameAction(name: string) {
   }
 }
 
-export async function getProductsWithNameAction(name: string) {
+export async function getProductsWithNameAction(q: string) {
   try {
     const resp = await productsApi.list({
-      name,
+      q,
       limit: 100
     });
     if (resp.code === 200) {

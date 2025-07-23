@@ -5,20 +5,18 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
-import { z } from 'zod';
 
 import { DEFAULT_LOCALE } from '@/constants';
 import { TAttribute } from '@/types/attribute.type';
+import { PlaceType } from '@/types/enums/common';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import LanguageFlag from '@/components/shared/language-flag';
 import LanguageSelect from '@/components/shared/language-select';
 import { ViewList } from '@/components/shared/view-list';
 import { attributeDeleteAction } from '@/app/(protected)/(sidebar)/attributes/actions';
-import { PlaceType } from '@/types/enums/common';
 
 type Props = {
   attribute: TAttribute;
@@ -54,19 +52,12 @@ const ViewContainer = ({ attribute }: Props) => {
       value: attribute?.attributeType
     },
     {
-      label: `${t('group')} ${t('name')}`,
-      value: attribute?.attributeGroup?.name?.find(
-        l => l.locale === activeLocale
-      )?.value
+      label: `${t('groups')} ${t('name')}`,
+      value:
+        attribute?.attributeGroups
+          ?.map(g => g.name.find(n => n.locale === activeLocale)?.value)
+          .join(', ') || '-'
     }
-    // {
-    //   label: t('description'),
-    //   value: role?.description
-    // },
-    // {
-    //   label: t('createdAt'),
-    //   value: role?.createdAt && formatDateWithTime(role?.createdAt)
-    // }
   ];
 
   async function onDeleteConfirm() {

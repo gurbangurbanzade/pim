@@ -44,7 +44,7 @@ const DashboardContainer = ({ dashboardData }: TProps) => {
       render: row => {
         const imageUrl = row.image?.uri?.[0]?.uri;
         return (
-          <div className="w-12 h-12 p-1 border border-lightGray flex items-center justify-center rounded-[3px]">
+          <div className="w-12 h-12 border border-lightGray flex items-center justify-center rounded-[3px]">
             <img
               src={imageUrl || '/images/icons/image-placeholder.svg'}
               alt={

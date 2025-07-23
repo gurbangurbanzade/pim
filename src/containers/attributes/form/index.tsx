@@ -179,7 +179,9 @@ const FormContainer = ({
         value: value?.trim() !== '' ? value : defaultValue
       }));
 
-      const payload: TAttribute = {
+      const payload:
+        | Omit<TAttribute, 'attributeGroups'>
+        | { attributeGroups: { id: number }[] } = {
         status: data.status,
         name: nameArray,
         ...(data.attributeType ? { attributeType: data.attributeType } : {}),

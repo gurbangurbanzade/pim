@@ -313,8 +313,6 @@ const FormContainer = ({ type, priceList, priceListProducts }: Props) => {
           open={dialogOpen}
           onOpenChange={setDialogOpen}
           priceList={priceList}
-          selectedProducts={selectedProducts}
-          setSelectedProducts={setSelectedProducts}
         />
       )}
       <ConfirmDialog

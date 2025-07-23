@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { ColumnDef } from '@tanstack/react-table';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
@@ -21,40 +20,21 @@ import { getProductsWithNameAction } from '@/app/(protected)/(sidebar)/products/
 
 import { MultiSelectSearch } from '../../../shared/multi-select-seacrh';
 
-type Product = {
-  id: number;
-  name: string;
-  price: number;
-};
-type Option = {
-  label: string;
-  value: string | number;
-};
-
 type ProductSelectDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  selectedProducts: Product[];
-  setSelectedProducts: (products: Product[]) => void;
-  extraColumns?: ColumnDef<any>[];
   catalog: TCatalog;
 };
 
 const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
   open,
   onOpenChange,
-  selectedProducts,
-  setSelectedProducts,
-  extraColumns = [],
   catalog
 }) => {
   const router = useRouter();
   const [, startTransition] = useTransition();
   const t = useTranslations('products');
   const tCommon = useTranslations('common');
-  const [query, setQuery] = useState('');
-  const [options, setOptions] = useState<Option[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
   const [selected, setSelected] = useState<any[]>([]);
 
   const handleSave = async () => {
@@ -81,7 +61,6 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
             tCommon('messages.updateSuccess', { field: t('title') })
           );
           onOpenChange(false);
-          router.push(`/catalogs/${catalog?.id}/view`);
           setSelected([]);
         }
       } else {
@@ -89,26 +68,6 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
       }
     });
   };
-
-  const fetchOptions = async (search: string) => {
-    setIsLoading(true);
-    const res = await getProductsWithNameAction(search);
-
-    setOptions(res?.data?.items);
-    setIsLoading(false);
-  };
-
-  useEffect(() => {
-    const delayDebounce = setTimeout(() => {
-      if (query.length >= 2) {
-        fetchOptions(query);
-      } else {
-        setOptions([]);
-      }
-    }, 400);
-
-    return () => clearTimeout(delayDebounce);
-  }, [query]);
 
   const fetchProducts = async (q: string) => {
     const res = await getProductsWithNameAction(q);
@@ -127,7 +86,7 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
           onChange={setSelected}
           valueKey="id"
           labelKey={item => {
-            const label = item.name?.find(n => n?.locale === DEFAULT_LOCALE);
+            const label = item.name[0];
             return label?.value || '---';
           }}
           placeholder={t('searchProducts')}
