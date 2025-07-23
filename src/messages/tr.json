@@ -116,6 +116,10 @@
     "currency": "Para Birimi",
     "addPriceListTitle": "Fiyat Listesi Ekleme",
     "productAttributes": "Ürün Attribute'ları",
+    "supplier": "Tedarikçi",
+    "barcode": "Barkod",
+    "desi": "Desi",
+    "hsCode": "HS Kodu",
     "statusOptions": {
       "active": "Aktif",
       "draft": "Taslak",

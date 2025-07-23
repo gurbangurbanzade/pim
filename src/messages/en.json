@@ -116,6 +116,10 @@
     "currency": "Currency",
     "addPriceListTitle": "Add Price List",
     "productAttributes": "Product Attributes",
+    "supplier": "Supplier",
+    "barcode": "Barcode",
+    "desi": "Desi",
+    "hsCode": "HS Code",
     "statusOptions": {
       "active": "Active",
       "draft": "Draft",

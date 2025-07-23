@@ -9,8 +9,8 @@ import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
 import { getOptions } from '@/constants/options';
-import { TCurrency } from '@/types/common.type';
 import { FormType, PlaceType } from '@/types/enums/common';
+import { TMerchant } from '@/types/merchant.type';
 import { TPriceList, TProduct, TProductFamily } from '@/types/product.type';
 import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
@@ -38,13 +38,11 @@ import CkEditor from '@/components/customs/rich-text-editor';
 import AddPriceListDialog from '@/components/pages/products/add-price-list-dialog';
 import ProductPriceList from '@/components/pages/products/product-price-list';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import LanguageFlag from '@/components/shared/language-flag';
 import LanguageSelect from '@/components/shared/language-select';
 import MediaUploader from '@/components/shared/media-uploader';
-import { ViewList } from '@/components/shared/view-list';
 import {
   getBrandsWithNameAction,
-  getPriceListsWithNameAction,
+  getMerchantsWithNameAction,
   getProductFamiliesWithNameAction,
   productCreateAction,
   productDeleteAction,
@@ -54,56 +52,61 @@ import {
 type Props = {
   type: FormType;
   product?: TProduct | null;
-  currencies: TCurrency[];
   brands: { id: number; name: string }[];
   productFamilies: TProductFamily[];
   productPriceList?: TPriceList[];
   priceList?: TPriceList[];
+  merchants: TMerchant[];
 };
 
 const FormContainer = ({
   type,
   product,
-  currencies,
   brands,
   productFamilies,
   productPriceList,
-  priceList
+  priceList,
+  merchants
 }: Props) => {
+  console.log('FormContainer rendered with type:', merchants);
+
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [activeLocale, setActiveLocale] = useState<string | null>(null);
-  const [isLoading, startTransition] = useTransition();
+  const [mediaFiles, setMediaFiles] = useState<
+    { id?: number; url: string; name?: string }[]
+  >([]);
+
   const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
   const { locale } = useLanguage(PlaceType.WEB);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [isLoading, startTransition] = useTransition();
   const router = useRouter();
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
   const t = useTranslations('products');
   const tMenu = useTranslations('menu');
-  const [selectedPriceList, setSelectedPriceList] = useState<any[]>([]);
-  const isUpdate = type === FormType.UPDATE;
   const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);
+
+  const isUpdate = type === FormType.UPDATE;
+  console.log('product', product);
+
   const defaultBrandOptions =
     brands?.map(brand => ({
       value: brand.id || '',
       label: brand.name
     })) || [];
+
+  const defaultMerchantOptions =
+    merchants?.map(m => ({
+      value: m.id || '',
+      label: m.name || ''
+    })) || [];
+
   const defaultProductFamilyOptions =
     productFamilies?.map(pf => ({
       value: pf.id || '',
       label: pf.name?.find(n => n.locale === locale)?.value || ''
     })) || [];
-  const [mediaFiles, setMediaFiles] = useState<
-    { id?: number; url: string; name?: string }[]
-  >(
-    // product?.media?.map(m => ({
-    //   id: m.id,
-    //   url: m.url,
-    //   name: m.name
-    // })) ||
-    []
-  );
 
   const handleMediaChange = (
     files: { id?: number; url: string; name?: string }[]
@@ -170,9 +173,12 @@ const FormContainer = ({
           })
         })
     ),
-
+    merchants: z.array(z.number()),
     brandId: z.number().optional(),
-    familyId: z.number().optional()
+    familyId: z.number().optional(),
+    barcode: z.string().optional(),
+    cargoDesi: z.string().optional(),
+    cargoHsCode: z.string().optional()
   });
 
   const defaultNameValues = useMemo(
@@ -201,24 +207,6 @@ const FormContainer = ({
     [settingsLocales, product]
   );
 
-  const defaultPrices = useMemo(
-    () =>
-      currencies.map(currency => {
-        const existing = product?.prices?.find(
-          p => p.currencyCode === currency.code && p.priceType === 'regular'
-        );
-        const sale = product?.prices?.find(
-          p => p.currencyCode === currency.code && p.priceType === 'sale'
-        );
-
-        return {
-          currencyCode: currency.code,
-          priceRegular: existing?.price ?? 0,
-          priceSale: sale?.price ?? 0
-        };
-      }),
-    [currencies, product]
-  );
   const defaultTaxRate = product?.prices?.[0]?.taxRate ?? 0;
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
@@ -229,7 +217,11 @@ const FormContainer = ({
       status: product?.status || 'active',
       taxRate: defaultTaxRate,
       brandId: undefined,
-      familyId: undefined
+      familyId: undefined,
+      merchants: [],
+      barcode: String(product?.barcode) || '',
+      cargoDesi: String(product?.cargoDesi) || '',
+      cargoHsCode: String(product?.cargoHsCode) || ''
     }
   });
 
@@ -249,7 +241,7 @@ const FormContainer = ({
         })
       );
 
-      const payload: Omit<TProduct, 'id'> = {
+      const payload: Omit<TProduct, 'id'> & { merchants: number[] } = {
         name,
         description,
         prices: [
@@ -263,10 +255,16 @@ const FormContainer = ({
         sku: data.sku,
         status: data.status,
         brandId: data.brandId || undefined,
-        familyId: data.familyId || undefined
+        familyId: data.familyId || undefined,
+        merchants: data.merchants || [],
+        barcode: data.barcode?.trim() || '',
+        cargoDesi: data.cargoDesi?.trim() || '',
+        cargoHsCode: data.cargoHsCode?.trim() || ''
       };
 
       const isUpdate = type === FormType.UPDATE;
+      console.log('payload', payload);
+
       const resultPromise = isUpdate
         ? productUpdateAction(product?.id || 0, payload)
         : productCreateAction(payload);
@@ -336,6 +334,25 @@ const FormContainer = ({
       label: item.name
     }));
   }
+
+  async function fetchMerchantOptions(query: string) {
+    const result = await getMerchantsWithNameAction(query);
+
+    if (!result?.success || !result?.data?.items) {
+      toast.error(
+        result?.message ||
+          tCommon('messages.fetchError', {
+            field: t('supplier')
+          })
+      );
+      return [];
+    }
+    return result.data.items.map((item: any) => ({
+      value: item.id,
+      label: item.name
+    }));
+  }
+
   async function fetchProductFamilyOptions(query: string) {
     const result = await getProductFamiliesWithNameAction(query);
 
@@ -364,21 +381,7 @@ const FormContainer = ({
       );
     }
   }, [settingsLocales]);
-  const columns = [
-    {
-      accessorKey: 'id',
-      header: 'ID'
-    },
-    {
-      accessorKey: 'sku',
-      header: 'SKU'
-    },
 
-    {
-      accessorKey: 'status',
-      header: t('status')
-    }
-  ];
   return (
     <>
       <div className="flex justify-between">
@@ -585,6 +588,83 @@ const FormContainer = ({
                   </FormItem>
                 )}
               />
+
+              <FormField
+                control={form.control}
+                name="merchants"
+                render={({ field }) => (
+                  <FormItem>
+                    <AutocompleteSelect
+                      multi
+                      label={`${t('supplier')}`}
+                      name={field.name}
+                      defaultOptions={defaultMerchantOptions}
+                      // defaultValue={product?.brand?.name}
+                      placeholder={tCommon('placeholders.search', {
+                        field: `${t('supplier')}`
+                      })}
+                      fetchOptions={fetchMerchantOptions}
+                    />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="barcode"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('barcode')}</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={tCommon('placeholders.enter', {
+                          field: t('barcode')
+                        })}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="cargoDesi"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('desi')}</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={tCommon('placeholders.enter', {
+                          field: t('desi')
+                        })}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="cargoHsCode"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('hsCode')}</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={tCommon('placeholders.enter', {
+                          field: t('hsCode')
+                        })}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
               <MediaUploader
                 className="md:col-span-4"
                 mediaFiles={mediaFiles}

@@ -26,6 +26,9 @@ export type TProduct = {
     createdAt: string;
     id: string;
   };
+  barcode: string;
+  cargoDesi: string;
+  cargoHsCode: string;
 };
 
 export type TPrice = {
