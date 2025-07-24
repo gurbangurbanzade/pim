@@ -1,4 +1,5 @@
 import { TAttribute } from './attribute.type';
+import { TMerchant } from './merchant.type';
 
 export type TProduct = {
   id: number;
@@ -29,6 +30,8 @@ export type TProduct = {
   barcode: string;
   cargoDesi: string;
   cargoHsCode: string;
+  tags: string[];
+  merchants: TMerchant[];
 };
 
 export type TPrice = {

@@ -8,6 +8,7 @@ import { toast } from 'react-toastify';
 
 import { DEFAULT_LOCALE } from '@/constants';
 import { TPrice } from '@/types/price.type';
+import { TProduct } from '@/types/product.type';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -36,12 +37,14 @@ type ProductSelectDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   priceList: TPrice;
+  priceListProducts?: TProduct[];
 };
 
 const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
   open,
   onOpenChange,
-  priceList
+  priceList,
+  priceListProducts
 }) => {
   const router = useRouter();
   const [, startTransition] = useTransition();
@@ -89,7 +92,13 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
 
   const fetchProducts = async (q: string) => {
     const res = await getProductsWithNameAction(q);
-    return res?.data?.items || [];
+    const items =
+      res?.data?.items?.filter(
+        i =>
+          priceListProducts?.findIndex(p => p.id === i.id) === -1 &&
+          (!selected.id || selected.id !== i.id)
+      ) || [];
+    return items;
   };
 
   const handleAddField = () => {

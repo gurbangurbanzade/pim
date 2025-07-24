@@ -92,7 +92,7 @@ const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
           </SheetTitle>
         ) : product ? (
           <SheetBody className="gap-y-4">
-            <SheetTitle className="w-full pb-2.5 border-b border-softGray text-xs">
+            <SheetTitle className="w-full pb-2.5 border-b border-softGray text-xs font-bold">
               {tCommon('actions.preview', {
                 field: t('title')
               })}

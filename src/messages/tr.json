@@ -101,7 +101,6 @@
     "imageAndFile": "Görsel & Dosya",
     "addProduct": "Ürün Ekle",
     "selectedProducts": "Seçilen Ürünler",
-    "enter3OrMoreCharacters": "Lütfen 3 veya daha fazla karakter girin",
     "searchProducts": "Ürünleri ara",
     "searching": "Ürünler aranıyor...",
     "add": "Ekle",
@@ -120,6 +119,7 @@
     "barcode": "Barkod",
     "desi": "Desi",
     "hsCode": "HS Kodu",
+    "tag": "Etiket (tag)",
     "statusOptions": {
       "active": "Aktif",
       "draft": "Taslak",
@@ -262,7 +262,8 @@
       "fetchError": "{field} alınırken hata oluştu",
       "confirmDeleteTitle": "{field} silmek istediğinize emin misiniz?",
       "confirmDeleteDescription": "{field} silindiğinde geri alınamaz.",
-      "notFound": "{field} bulunamadı"
+      "notFound": "{field} bulunamadı",
+      "noResultsFound": "Aramaya uygun sonuç bulunamadı"
     },
     "actions": {
       "title": "İşlemler",
@@ -271,6 +272,7 @@
       "delete": "{field} Sil",
       "viewField": "{field} Görüntüle",
       "preview": "{field} Önizleme",
+      "searching": "Aranıyor...",
       "save": "Kaydet",
       "back": "Geri",
       "edit": "Düzenle",
@@ -292,7 +294,9 @@
       "enter": "{field}",
       "select": "{field}",
       "search": "{field}",
-      "searchInTable": "Tabloda arama yapın"
+      "searchInTable": "Tabloda arama yapın",
+      "addFieldAndPressEnter": "{field} Ekleyin ve Enter’a Basın",
+      "enter3OrMoreCharacters": "Lütfen 3 veya daha fazla karakter girin"
     }
   },
   "roles": {

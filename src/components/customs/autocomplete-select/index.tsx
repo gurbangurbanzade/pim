@@ -50,6 +50,8 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   const [loading, setLoading] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const inputWrapperRef = useRef<HTMLDivElement>(null);
+  const [inputWrapperHeight, setInputWrapperHeight] = useState(0);
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
 
   const fetch = (query: string) => {
@@ -77,6 +79,26 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
     };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
+  }, []);
+
+  useEffect(() => {
+    const observer = new ResizeObserver(entries => {
+      for (let entry of entries) {
+        if (entry.target === inputWrapperRef.current) {
+          setInputWrapperHeight(entry.contentRect.height);
+        }
+      }
+    });
+
+    if (inputWrapperRef.current) {
+      observer.observe(inputWrapperRef.current);
+    }
+
+    return () => {
+      if (inputWrapperRef.current) {
+        observer.unobserve(inputWrapperRef.current);
+      }
+    };
   }, []);
 
   return (
@@ -125,6 +147,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
               </label>
             )}
             <div
+              ref={inputWrapperRef}
               className={cn(
                 'relative flex flex-wrap gap-1 w-full items-center border border-input rounded-[3px] px-3 py-2',
                 disabled && 'bg-[#F9F9F9] text-gray pointer-events-none',
@@ -175,9 +198,11 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
             {showDropdown && (
               <ul
                 className={cn(
-                  'absolute z-50 mt-1 w-full rounded-md border bg-white max-h-64 overflow-y-auto shadow',
-                  label ? 'top-[72px]' : 'bottom-[-150px]'
-                )}>
+                  'absolute z-50 mt-1 w-full rounded-md border bg-white max-h-64 overflow-y-auto shadow'
+                )}
+                style={{
+                  top: inputWrapperHeight + (label ? 50 : 20)
+                }}>
                 {loading ? (
                   <li className="px-3 py-2 text-sm text-gray">
                     {t('loading')} ...

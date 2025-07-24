@@ -1,11 +1,9 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
-import { DEFAULT_LOCALE } from '@/constants';
 import { TCatalog } from '@/types/catalog.type';
 import { Button } from '@/components/ui/button';
 import {
@@ -31,7 +29,6 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
   onOpenChange,
   catalog
 }) => {
-  const router = useRouter();
   const [, startTransition] = useTransition();
   const t = useTranslations('products');
   const tCommon = useTranslations('common');
@@ -71,7 +68,13 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
 
   const fetchProducts = async (q: string) => {
     const res = await getProductsWithNameAction(q);
-    return res?.data?.items || [];
+    const items =
+      res?.data?.items?.filter(
+        i =>
+          catalog?.products?.findIndex(p => p.id === i.id) === -1 &&
+          selected.findIndex(p => p.id === i.id) === -1
+      ) || [];
+    return items;
   };
 
   return (

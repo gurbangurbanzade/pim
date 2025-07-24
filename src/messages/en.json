@@ -101,7 +101,6 @@
     "imageAndFile": "Image & File",
     "addProduct": "Add Product",
     "selectedProducts": "Selected Products",
-    "enter3OrMoreCharacters": "Please enter at least 3 characters",
     "searchProducts": "Search Products",
     "searching": "Searching...",
     "add": "Add",
@@ -120,6 +119,7 @@
     "barcode": "Barcode",
     "desi": "Desi",
     "hsCode": "HS Code",
+    "tag": "Tag",
     "statusOptions": {
       "active": "Active",
       "draft": "Draft",
@@ -197,7 +197,6 @@
       "inactive": "Inactive"
     }
   },
-
   "catalogs": {
     "title": "Catalog",
     "list": "Catalogs",
@@ -263,7 +262,8 @@
       "fetchError": "An error occurred while fetching {field}",
       "confirmDeleteTitle": "Are you sure you want to delete {field}?",
       "confirmDeleteDescription": "{field} cannot be recovered once deleted.",
-      "notFound": "{field} not found"
+      "notFound": "{field} not found",
+      "noResultsFound": "No results found for your search"
     },
     "actions": {
       "title": "Actions",
@@ -272,6 +272,7 @@
       "delete": "Delete {field}",
       "viewField": "View {field}",
       "preview": "{field} Preview",
+      "searching": "Searching...",
       "save": "Save",
       "back": "Back",
       "edit": "Edit",
@@ -291,7 +292,10 @@
       "enter": "{field}",
       "select": "{field}",
       "search": "{field}",
-      "searchInTable": "Search In Table"
+      "searchInTable": "Search In Table",
+      "addFieldAndPressEnter": "Add {field} and press Enter",
+      "enter3OrMoreCharacters": "Please enter at least 3 characters"
+
     }
   },
   "roles": {

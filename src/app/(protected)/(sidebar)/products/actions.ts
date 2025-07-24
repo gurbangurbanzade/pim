@@ -12,7 +12,9 @@ import {
   productsApi
 } from '@/services/api';
 
-export async function productCreateAction(data: Omit<TProduct, 'id'>) {
+export async function productCreateAction(
+  data: Omit<TProduct, 'id' | 'merchants'>
+) {
   try {
     const resp = await productsApi.create(data);
     if (resp.code === 200) {
@@ -39,7 +41,7 @@ export async function productCreateAction(data: Omit<TProduct, 'id'>) {
 
 export async function productUpdateAction(
   id: number,
-  data: Omit<TProduct, 'id'>
+  data: Omit<TProduct, 'id' | 'merchants'>
 ) {
   try {
     const resp = await productsApi.update(id, data);

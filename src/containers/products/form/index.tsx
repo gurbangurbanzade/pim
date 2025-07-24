@@ -35,6 +35,7 @@ import {
 } from '@/components/ui/select';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import CkEditor from '@/components/customs/rich-text-editor';
+import XIcon from '@/components/icons/x-icon';
 import AddPriceListDialog from '@/components/pages/products/add-price-list-dialog';
 import ProductPriceList from '@/components/pages/products/product-price-list';
 import Breadcrumb from '@/components/shared/breadcrumb';
@@ -68,8 +69,6 @@ const FormContainer = ({
   priceList,
   merchants
 }: Props) => {
-  console.log('FormContainer rendered with type:', merchants);
-
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [activeLocale, setActiveLocale] = useState<string | null>(null);
   const [mediaFiles, setMediaFiles] = useState<
@@ -88,7 +87,6 @@ const FormContainer = ({
   const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);
 
   const isUpdate = type === FormType.UPDATE;
-  console.log('product', product);
 
   const defaultBrandOptions =
     brands?.map(brand => ({
@@ -178,7 +176,8 @@ const FormContainer = ({
     familyId: z.number().optional(),
     barcode: z.string().optional(),
     cargoDesi: z.string().optional(),
-    cargoHsCode: z.string().optional()
+    cargoHsCode: z.string().optional(),
+    tags: z.array(z.string()).optional()
   });
 
   const defaultNameValues = useMemo(
@@ -218,10 +217,11 @@ const FormContainer = ({
       taxRate: defaultTaxRate,
       brandId: undefined,
       familyId: undefined,
-      merchants: [],
+      merchants: product?.merchants.map(m => m.id) || [],
       barcode: String(product?.barcode) || '',
       cargoDesi: String(product?.cargoDesi) || '',
-      cargoHsCode: String(product?.cargoHsCode) || ''
+      cargoHsCode: String(product?.cargoHsCode) || '',
+      tags: product?.tags || []
     }
   });
 
@@ -241,7 +241,9 @@ const FormContainer = ({
         })
       );
 
-      const payload: Omit<TProduct, 'id'> & { merchants: number[] } = {
+      const payload: Omit<TProduct, 'id' | 'merchants'> & {
+        merchants: number[];
+      } = {
         name,
         description,
         prices: [
@@ -259,11 +261,11 @@ const FormContainer = ({
         merchants: data.merchants || [],
         barcode: data.barcode?.trim() || '',
         cargoDesi: data.cargoDesi?.trim() || '',
-        cargoHsCode: data.cargoHsCode?.trim() || ''
+        cargoHsCode: data.cargoHsCode?.trim() || '',
+        tags: data.tags || []
       };
 
       const isUpdate = type === FormType.UPDATE;
-      console.log('payload', payload);
 
       const resultPromise = isUpdate
         ? productUpdateAction(product?.id || 0, payload)
@@ -672,7 +674,81 @@ const FormContainer = ({
                 maxFiles={50}
                 label={t('media')}
               />
-              {/* media add ende */}
+
+              <FormField
+                control={form.control}
+                name="tags"
+                render={({ field }) => {
+                  const currentTags = field.value || [];
+                  const [inputValue, setInputValue] = React.useState('');
+
+                  const addTag = (tag: string) => {
+                    const trimmed = tag.trim();
+                    if (trimmed && !currentTags.includes(trimmed)) {
+                      field.onChange([...currentTags, trimmed]);
+                    }
+                  };
+
+                  const removeTag = (index: number) => {
+                    const updated = [...currentTags];
+                    updated.splice(index, 1);
+                    field.onChange(updated);
+                  };
+
+                  return (
+                    <FormItem className="md:col-span-4">
+                      <FormLabel>{t('tag')}</FormLabel>
+                      <FormControl>
+                        <div>
+                          <Input
+                            value={inputValue}
+                            onChange={e => setInputValue(e.target.value)}
+                            onKeyDown={e => {
+                              if (e.key === 'Enter') {
+                                e.preventDefault();
+                                addTag(inputValue);
+                                setInputValue('');
+                              }
+                              if (
+                                e.key === 'Backspace' &&
+                                inputValue === '' &&
+                                currentTags.length > 0
+                              ) {
+                                removeTag(currentTags.length - 1);
+                              }
+                            }}
+                            placeholder={tCommon(
+                              'placeholders.addFieldAndPressEnter',
+                              {
+                                field: t('tag')
+                              }
+                            )}
+                          />
+
+                          {currentTags.length > 0 && (
+                            <div className="mt-5 flex flex-wrap gap-3">
+                              {currentTags.map((tag, index) => (
+                                <div
+                                  key={index}
+                                  className="flex items-center gap-2.5 pl-4 pr-3 py-[10px] text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-full font-medium">
+                                  {tag}
+                                  <button
+                                    type="button"
+                                    className="text-muted-foreground bg-[#939393] rounded-full p-1"
+                                    onClick={() => removeTag(index)}>
+                                    <XIcon className="w-1.5 h-1.5 !fill-white !text-white" />
+                                  </button>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  );
+                }}
+              />
             </form>
           </Form>
 
