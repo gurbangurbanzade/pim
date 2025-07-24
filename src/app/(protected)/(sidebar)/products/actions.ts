@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { TProduct } from '@/types/product.type';
+import { TProductPayload } from '@/types/product.type';
 import {
   attributeGroupsApi,
   brandsApi,
@@ -12,9 +12,7 @@ import {
   productsApi
 } from '@/services/api';
 
-export async function productCreateAction(
-  data: Omit<TProduct, 'id' | 'merchants'>
-) {
+export async function productCreateAction(data: TProductPayload) {
   try {
     const resp = await productsApi.create(data);
     if (resp.code === 200) {
@@ -39,10 +37,7 @@ export async function productCreateAction(
   }
 }
 
-export async function productUpdateAction(
-  id: number,
-  data: Omit<TProduct, 'id' | 'merchants'>
-) {
+export async function productUpdateAction(id: number, data: TProductPayload) {
   try {
     const resp = await productsApi.update(id, data);
     if (resp.code === 200) {

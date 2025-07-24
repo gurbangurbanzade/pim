@@ -84,7 +84,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   const resizeObserver = React.useMemo(
     () =>
       new ResizeObserver(entries => {
-        for (let entry of entries) {
+        for (const entry of entries) {
           if (entry.target === inputWrapperRef.current) {
             setInputWrapperHeight(entry.contentRect.height);
           }

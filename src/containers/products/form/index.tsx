@@ -11,7 +11,12 @@ import { z, ZodRawShape } from 'zod';
 import { getOptions } from '@/constants/options';
 import { FormType, PlaceType } from '@/types/enums/common';
 import { TMerchant } from '@/types/merchant.type';
-import { TPriceList, TProduct, TProductFamily } from '@/types/product.type';
+import {
+  TPriceList,
+  TProduct,
+  TProductFamily,
+  TProductPayload
+} from '@/types/product.type';
 import { useLanguage } from '@/hooks/use-language';
 import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
@@ -241,7 +246,7 @@ const FormContainer = ({
         })
       );
 
-      const payload: ProductPayload = {
+      const payload: TProductPayload = {
         name,
         description,
         prices: [
@@ -676,76 +681,7 @@ const FormContainer = ({
               <FormField
                 control={form.control}
                 name="tags"
-                render={({ field }) => {
-                  const currentTags = field.value || [];
-                  const [inputValue, setInputValue] = React.useState('');
-
-                  const addTag = (tag: string) => {
-                    const trimmed = tag.trim();
-                    if (trimmed && !currentTags.includes(trimmed)) {
-                      field.onChange([...currentTags, trimmed]);
-                    }
-                  };
-
-                  const removeTag = (index: number) => {
-                    const updated = [...currentTags];
-                    updated.splice(index, 1);
-                    field.onChange(updated);
-                  };
-
-                  return (
-                    <FormItem className="md:col-span-4">
-                      <FormLabel>{t('tag')}</FormLabel>
-                      <FormControl>
-                        <div>
-                          <Input
-                            value={inputValue}
-                            onChange={e => setInputValue(e.target.value)}
-                            onKeyDown={e => {
-                              if (e.key === 'Enter') {
-                                e.preventDefault();
-                                addTag(inputValue);
-                                setInputValue('');
-                              }
-                              if (
-                                e.key === 'Backspace' &&
-                                inputValue === '' &&
-                                currentTags.length > 0
-                              ) {
-                                removeTag(currentTags.length - 1);
-                              }
-                            }}
-                            placeholder={tCommon(
-                              'placeholders.addFieldAndPressEnter',
-                              {
-                                field: t('tag')
-                              }
-                            )}
-                          />
-
-                          {currentTags.length > 0 && (
-                            <div className="mt-5 flex flex-wrap gap-3">
-                              {currentTags.map((tag, index) => (
-                                <div
-                                  key={index}
-                                  className="flex items-center gap-2.5 pl-4 pr-3 py-[10px] text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-full font-medium">
-                                  {tag}
-                                  <button
-                                    type="button"
-                                    className="text-muted-foreground bg-[#939393] rounded-full p-1"
-                                    onClick={() => removeTag(index)}>
-                                    <XIcon className="w-1.5 h-1.5 !fill-white !text-white" />
-                                  </button>
-                                </div>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  );
-                }}
+                render={TagInputField}
               />
             </form>
           </Form>
@@ -794,3 +730,73 @@ const FormContainer = ({
 };
 
 export default FormContainer;
+
+export const TagInputField = ({ field }) => {
+  const t = useTranslations('products');
+  const tCommon = useTranslations('common');
+  const currentTags = field.value || [];
+  const [inputValue, setInputValue] = React.useState('');
+
+  const addTag = (tag: string) => {
+    const trimmed = tag.trim();
+    if (trimmed && !currentTags.includes(trimmed)) {
+      field.onChange([...currentTags, trimmed]);
+    }
+  };
+
+  const removeTag = (index: number) => {
+    const updated = [...currentTags];
+    updated.splice(index, 1);
+    field.onChange(updated);
+  };
+
+  return (
+    <FormItem className="md:col-span-4">
+      <FormLabel>{t('tag')}</FormLabel>
+      <FormControl>
+        <div>
+          <Input
+            value={inputValue}
+            onChange={e => setInputValue(e.target.value)}
+            onKeyDown={e => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                addTag(inputValue);
+                setInputValue('');
+              }
+              if (
+                e.key === 'Backspace' &&
+                inputValue === '' &&
+                currentTags.length > 0
+              ) {
+                removeTag(currentTags.length - 1);
+              }
+            }}
+            placeholder={tCommon('placeholders.addFieldAndPressEnter', {
+              field: t('tag')
+            })}
+          />
+
+          {currentTags.length > 0 && (
+            <div className="mt-5 flex flex-wrap gap-3">
+              {currentTags.map((tag, index) => (
+                <div
+                  key={index}
+                  className="flex items-center gap-2.5 pl-4 pr-3 py-[10px] text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-full font-medium">
+                  {tag}
+                  <button
+                    type="button"
+                    className="text-muted-foreground bg-[#939393] rounded-full p-1"
+                    onClick={() => removeTag(index)}>
+                    <XIcon className="w-1.5 h-1.5 !fill-white !text-white" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </FormControl>
+      <FormMessage />
+    </FormItem>
+  );
+};

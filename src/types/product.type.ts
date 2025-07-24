@@ -34,6 +34,10 @@ export type TProduct = {
   merchants: TMerchant[];
 };
 
+export type TProductPayload = Omit<TProduct, 'id' | 'merchants'> & {
+  merchants: number[];
+};
+
 export type TPrice = {
   currencyCode?: string;
   price: number;
