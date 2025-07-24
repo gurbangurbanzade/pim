@@ -81,25 +81,29 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
-  useEffect(() => {
-    const observer = new ResizeObserver(entries => {
-      for (let entry of entries) {
-        if (entry.target === inputWrapperRef.current) {
-          setInputWrapperHeight(entry.contentRect.height);
+  const resizeObserver = React.useMemo(
+    () =>
+      new ResizeObserver(entries => {
+        for (let entry of entries) {
+          if (entry.target === inputWrapperRef.current) {
+            setInputWrapperHeight(entry.contentRect.height);
+          }
         }
-      }
-    });
+      }),
+    []
+  );
 
+  useEffect(() => {
     if (inputWrapperRef.current) {
-      observer.observe(inputWrapperRef.current);
+      resizeObserver.observe(inputWrapperRef.current);
     }
 
     return () => {
       if (inputWrapperRef.current) {
-        observer.unobserve(inputWrapperRef.current);
+        resizeObserver.unobserve(inputWrapperRef.current);
       }
     };
-  }, []);
+  }, [resizeObserver]);
 
   return (
     <Controller
