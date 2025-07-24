@@ -241,9 +241,7 @@ const FormContainer = ({
         })
       );
 
-      const payload: Omit<TProduct, 'id' | 'merchants'> & {
-        merchants: number[];
-      } = {
+      const payload: ProductPayload = {
         name,
         description,
         prices: [
