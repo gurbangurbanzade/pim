@@ -19,41 +19,16 @@ export async function generateMetadata() {
 type Props = {
   searchParams: Promise<{
     page?: string;
-    limit?: string;
-    id?: string;
-    productId?: string;
-    name?: string;
-    merchantType?: string;
-    taxNumber?: string;
-    email?: string;
-    phoneNumber?: string;
-    include?: string;
+    q?: string;
+    status?: string;
   }>;
 };
 const ListPage = async ({ searchParams }: Props) => {
-  const {
-    page = 1,
-    limit = 10,
-    id = '',
-    productId = '',
-    merchantType = '',
-    taxNumber = '',
-    email = '',
-    phoneNumber = '',
-    name = '',
-    include = ''
-  } = await searchParams;
+  const { page = 1, q = '', status = '' } = await searchParams;
   const filter = {
     page,
-    limit,
-    id,
-    productId,
-    merchantType,
-    taxNumber,
-    email,
-    phoneNumber,
-    name,
-    include
+    q,
+    status
   };
   const merchants = await merchantsApi.list(filter);
   return <ListContainer merchants={merchants?.data} />;
