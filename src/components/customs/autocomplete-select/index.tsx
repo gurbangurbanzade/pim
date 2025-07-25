@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { Controller, useFormContext } from 'react-hook-form';
 
 import { cn } from '@/lib/utils';
+import { useResizeObserver } from '@/hooks/use-resize-observer';
 
 interface Option {
   label: string;
@@ -50,10 +51,10 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   const [loading, setLoading] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const inputWrapperRef = useRef<HTMLDivElement>(null);
-  const [inputWrapperHeight, setInputWrapperHeight] = useState(0);
+  const { ref: inputWrapperRef, height: inputWrapperHeight } =
+    useResizeObserver<HTMLDivElement>();
+
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
-  const resizeObserver = React.useRef<ResizeObserver | null>(null);
 
   const fetch = (query: string) => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
@@ -80,25 +81,6 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
     };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
-  }, []);
-
-  useEffect(() => {
-    if (typeof window !== 'undefined' && inputWrapperRef.current) {
-      resizeObserver.current = new ResizeObserver(entries => {
-        for (const entry of entries) {
-          if (entry.target === inputWrapperRef.current) {
-            setInputWrapperHeight(entry.contentRect.height);
-          }
-        }
-      });
-      resizeObserver.current.observe(inputWrapperRef.current);
-    }
-
-    return () => {
-      if (resizeObserver.current && inputWrapperRef.current) {
-        resizeObserver.current.unobserve(inputWrapperRef.current);
-      }
-    };
   }, []);
 
   return (
