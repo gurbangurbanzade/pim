@@ -5,13 +5,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { FormType } from '@/types/enums/common';
 import { TProduct } from '@/types/product.type';
-import {
-  currenciesApi,
-  merchantsApi,
-  priceListsApi,
-  pricesApi,
-  productsApi
-} from '@/services/api';
+import { merchantsApi, priceListsApi, productsApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 import {
