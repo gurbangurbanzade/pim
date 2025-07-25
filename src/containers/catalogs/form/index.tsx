@@ -53,6 +53,7 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [isEditConfirmOpen, setIsEditConfirmOpen] = useState(false);
   const [addProductDialogOpen, setAddProductDialogOpen] = useState(false);
+  const isUpdate = type === FormType.UPDATE;
 
   const router = useRouter();
   const t = useTranslations('catalogs');
@@ -306,13 +307,15 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
               />
             </form>
           </Form>
-          <div className="mt-5 flex items-center justify-end mb-4">
-            <Button
-              variant={'success'}
-              onClick={() => setAddProductDialogOpen(true)}>
-              {t('addProduct')}
-            </Button>
-          </div>
+          {isUpdate && (
+            <div className="mt-5 flex items-center justify-end mb-4">
+              <Button
+                variant={'success'}
+                onClick={() => setAddProductDialogOpen(true)}>
+                {t('addProduct')}
+              </Button>
+            </div>
+          )}
           {catalog && <CatalogProducts catalog={catalog} />}
         </CardContent>
       </Card>

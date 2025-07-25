@@ -2,16 +2,17 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { TProduct } from '@/types/product.type';
+import { TProductPayload } from '@/types/product.type';
 import {
   attributeGroupsApi,
   brandsApi,
+  merchantsApi,
   priceListsApi,
   productFamiliesApi,
   productsApi
 } from '@/services/api';
 
-export async function productCreateAction(data: Omit<TProduct, 'id'>) {
+export async function productCreateAction(data: TProductPayload) {
   try {
     const resp = await productsApi.create(data);
     if (resp.code === 200) {
@@ -36,10 +37,7 @@ export async function productCreateAction(data: Omit<TProduct, 'id'>) {
   }
 }
 
-export async function productUpdateAction(
-  id: number,
-  data: Omit<TProduct, 'id'>
-) {
+export async function productUpdateAction(id: number, data: TProductPayload) {
   try {
     const resp = await productsApi.update(id, data);
     if (resp.code === 200) {
@@ -196,6 +194,34 @@ export async function getAttributeGroupsWithNameAction(name: string) {
 export async function getBrandsWithNameAction(name: string) {
   try {
     const resp = await brandsApi.list({
+      name,
+      limit: 100
+    });
+    if (resp.code === 200) {
+      return {
+        status: resp.status,
+        success: true,
+        message: resp?.data?.message,
+        data: resp?.data
+      };
+    }
+  } catch (error: any) {
+    return {
+      status: error?.code || 500,
+      success: false,
+      message:
+        error?.data?.message ||
+        Object.values(error?.data ?? {})
+          .flat()
+          .join(' '),
+      error: error
+    };
+  }
+}
+
+export async function getMerchantsWithNameAction(name: string) {
+  try {
+    const resp = await merchantsApi.list({
       name,
       limit: 100
     });
