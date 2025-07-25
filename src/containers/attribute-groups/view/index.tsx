@@ -5,17 +5,13 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
-import { z } from 'zod';
 
-import { DEFAULT_LOCALE } from '@/constants';
 import { TAttributeGroup } from '@/types/attribute.type';
-import { PlaceType } from '@/types/enums/common';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import LanguageFlag from '@/components/shared/language-flag';
 import LanguageSelect from '@/components/shared/language-select';
 import { ViewList } from '@/components/shared/view-list';
 import { attributeGroupDeleteAction } from '@/app/(protected)/(sidebar)/attribute-groups/actions';
@@ -27,10 +23,7 @@ type Props = {
 const ViewContainer = ({ attributeGroup }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
-  const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
-  );
+  const { activeLocale, setActiveLocale } = useLocale();
   const router = useRouter();
   const t = useTranslations('attributeGroups');
   const tMenu = useTranslations('menu');

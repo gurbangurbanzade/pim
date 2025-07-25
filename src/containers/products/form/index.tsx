@@ -9,7 +9,7 @@ import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
 import { getOptions } from '@/constants/options';
-import { FormType, PlaceType } from '@/types/enums/common';
+import { FormType } from '@/types/enums/common';
 import { TMerchant } from '@/types/merchant.type';
 import {
   TPriceList,
@@ -17,8 +17,7 @@ import {
   TProductFamily,
   TProductPayload
 } from '@/types/product.type';
-import { useLanguage } from '@/hooks/use-language';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -75,13 +74,11 @@ const FormContainer = ({
   merchants
 }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
-  const [activeLocale, setActiveLocale] = useState<string | null>(null);
   const [mediaFiles, setMediaFiles] = useState<
     { id?: number; url: string; name?: string }[]
   >([]);
+  const { activeLocale, setActiveLocale, settingsLocales } = useLocale();
 
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
-  const { locale } = useLanguage(PlaceType.WEB);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [isLoading, startTransition] = useTransition();
   const router = useRouter();
@@ -108,7 +105,7 @@ const FormContainer = ({
   const defaultProductFamilyOptions =
     productFamilies?.map(pf => ({
       value: pf.id || '',
-      label: pf.name?.find(n => n.locale === locale)?.value || ''
+      label: pf.name?.find(n => n.locale === activeLocale)?.value || ''
     })) || [];
 
   const handleMediaChange = (
@@ -373,7 +370,7 @@ const FormContainer = ({
 
     return result.data.items.map((item: any) => ({
       value: item.id,
-      label: item.name?.find((n: any) => n.locale === locale)?.value || ''
+      label: item.name?.find((n: any) => n.locale === activeLocale)?.value || ''
     }));
   }
 
@@ -381,9 +378,6 @@ const FormContainer = ({
     if (!!settingsLocales?.length) {
       form.setValue('name', defaultNameValues);
       form.setValue('description', defaultDescriptionValues);
-      setActiveLocale(
-        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
-      );
     }
   }, [settingsLocales]);
 
@@ -403,7 +397,8 @@ const FormContainer = ({
               label:
                 type === FormType.CREATE
                   ? tCommon('actions.create', { field: t('title') })
-                  : product?.name?.find(n => n?.locale === locale)?.value || '',
+                  : product?.name?.find(n => n?.locale === activeLocale)
+                      ?.value || '',
               href: '#'
             }
           ]}
@@ -561,8 +556,9 @@ const FormContainer = ({
                       name={field.name}
                       defaultOptions={defaultProductFamilyOptions}
                       defaultValue={
-                        product?.family?.name?.find(n => n.locale === locale)
-                          ?.value || ''
+                        product?.family?.name?.find(
+                          n => n.locale === activeLocale
+                        )?.value || ''
                       }
                       placeholder={tCommon('placeholders.search', {
                         field: t('productFamily')

@@ -1,15 +1,13 @@
 'use client';
 
-import React, { useEffect, useState, useTransition } from 'react';
+import React, { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
-import { PlaceType } from '@/types/enums/common';
 import { TProduct, TProductAttributeGroup } from '@/types/product.type';
-import { useLanguage } from '@/hooks/use-language';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { useLocale } from '@/hooks/use-locale';
 import {
   Accordion,
   AccordionContent,
@@ -17,7 +15,7 @@ import {
   AccordionTrigger
 } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import ProductInfo from '@/components/pages/products/product-info';
 import Breadcrumb from '@/components/shared/breadcrumb';
@@ -31,10 +29,8 @@ type Props = {
 
 const FormContainer = ({ product, attributeGroups }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
-  const [activeLocale, setActiveLocale] = useState<string | null>(null);
+  const { activeLocale, settingsLocales, setActiveLocale } = useLocale();
   const [isLoading, startTransition] = useTransition();
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
-  const { locale } = useLanguage(PlaceType.WEB);
   const router = useRouter();
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
@@ -95,14 +91,6 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
     });
   }
 
-  useEffect(() => {
-    if (!!settingsLocales?.length) {
-      setActiveLocale(
-        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
-      );
-    }
-  }, [settingsLocales]);
-
   return (
     <>
       <div className="flex justify-between">
@@ -113,7 +101,8 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
             { label: t('list'), href: '/products' },
             {
               label:
-                product?.name?.find(n => n?.locale === locale)?.value || '',
+                product?.name?.find(n => n?.locale === activeLocale)?.value ||
+                '',
               href: '#'
             }
           ]}

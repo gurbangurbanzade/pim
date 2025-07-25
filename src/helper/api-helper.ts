@@ -48,8 +48,9 @@ export async function get(url: string, config: RequestInit = {}) {
       },
       ...config
     });
-
-    return handleResponse(response);
+    const result = await handleResponse(response);
+    logRequest('GET', url, null, result);
+    return result;
   } catch (error) {
     console.error('Failed to parse response body as JSON:', error);
     return null;
@@ -73,7 +74,9 @@ export async function post(url: string, data: any, config: RequestInit = {}) {
     ...config
   });
 
-  return handleResponse(response);
+  const result = await handleResponse(response);
+  logRequest('POST', url, data, result);
+  return result;
 }
 
 export async function postFormData(
@@ -95,7 +98,11 @@ export async function postFormData(
     body: data,
     ...config
   });
-  return handleResponse(response);
+  const result = await handleResponse(response);
+  const payload =
+    data instanceof FormData ? Object.fromEntries(data.entries()) : data;
+  logRequest('POST_FORM', url, payload, result);
+  return result;
 }
 
 export async function put(url: string, data: any, config: RequestInit = {}) {
@@ -115,7 +122,9 @@ export async function put(url: string, data: any, config: RequestInit = {}) {
     body: JSON.stringify(data),
     ...config
   });
-  return handleResponse(response);
+  const result = await handleResponse(response);
+  logRequest('PUT', url, data, result);
+  return result;
 }
 
 export async function putFormData(
@@ -137,7 +146,11 @@ export async function putFormData(
       ...config.headers
     }
   });
-  return handleResponse(response);
+  const result = await handleResponse(response);
+  const payload =
+    data instanceof FormData ? Object.fromEntries(data.entries()) : data;
+  logRequest('PUT_FORM', url, payload, result);
+  return result;
 }
 
 export async function patch(url: string, data: any, config: RequestInit = {}) {
@@ -156,7 +169,9 @@ export async function patch(url: string, data: any, config: RequestInit = {}) {
     body: JSON.stringify(data),
     ...config
   });
-  return handleResponse(response);
+  const result = await handleResponse(response);
+  logRequest('PATCH', url, data, result);
+  return result;
 }
 
 export async function del(url: string, config: RequestInit = {}) {
@@ -173,7 +188,9 @@ export async function del(url: string, config: RequestInit = {}) {
     },
     ...config
   });
-  return handleResponse(response);
+  const result = await handleResponse(response);
+  logRequest('DELETE', url, null, result);
+  return result;
 }
 
 type ApiResponse<T = any> = {
@@ -220,4 +237,14 @@ export function wrapResponse<T = any>(
       data: input?.data
     };
   }
+}
+
+function logRequest(method: string, url: string, payload: any, response: any) {
+  if (process.env.NODE_ENV !== 'development') return;
+  console.log(
+    `[${method.toUpperCase()}] ${url} - Payload:`,
+    payload,
+    '- Response:',
+    response
+  );
 }
