@@ -53,6 +53,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   const inputWrapperRef = useRef<HTMLDivElement>(null);
   const [inputWrapperHeight, setInputWrapperHeight] = useState(0);
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
+  const resizeObserver = React.useRef<ResizeObserver | null>(null);
 
   const fetch = (query: string) => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
@@ -81,29 +82,24 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
-  const resizeObserver = React.useMemo(
-    () =>
-      new ResizeObserver(entries => {
+  useEffect(() => {
+    if (typeof window !== 'undefined' && inputWrapperRef.current) {
+      resizeObserver.current = new ResizeObserver(entries => {
         for (const entry of entries) {
           if (entry.target === inputWrapperRef.current) {
             setInputWrapperHeight(entry.contentRect.height);
           }
         }
-      }),
-    []
-  );
-
-  useEffect(() => {
-    if (inputWrapperRef.current) {
-      resizeObserver.observe(inputWrapperRef.current);
+      });
+      resizeObserver.current.observe(inputWrapperRef.current);
     }
 
     return () => {
-      if (inputWrapperRef.current) {
-        resizeObserver.unobserve(inputWrapperRef.current);
+      if (resizeObserver.current && inputWrapperRef.current) {
+        resizeObserver.current.unobserve(inputWrapperRef.current);
       }
     };
-  }, [resizeObserver]);
+  }, []);
 
   return (
     <Controller

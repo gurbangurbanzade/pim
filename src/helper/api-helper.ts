@@ -175,3 +175,49 @@ export async function del(url: string, config: RequestInit = {}) {
   });
   return handleResponse(response);
 }
+
+type ApiResponse<T = any> = {
+  status: number;
+  success: boolean;
+  message: string;
+  data?: T;
+  error?: any;
+};
+
+export function wrapResponse<T = any>(
+  input: {
+    code?: number;
+    status?: number;
+    data?: any;
+    error?: any;
+    message?: string;
+  },
+  isError: boolean = false
+): ApiResponse<T> {
+  if (isError) {
+    const errorData = input?.error?.data ?? input?.data ?? {};
+    const message =
+      input?.error?.message ||
+      input?.message ||
+      input?.error?.data?.message ||
+      Object.values(errorData).flat?.().join?.(' ') ||
+      'Bilinmeyen bir hata oluştu';
+
+    return {
+      status: input?.error?.code || input?.status || 500,
+      success: false,
+      message,
+      error: input?.error
+    };
+  } else {
+    const message =
+      input?.data?.message || input?.message || 'İşlem başarıyla tamamlandı';
+
+    return {
+      status: input?.status || input?.code || 200,
+      success: true,
+      message,
+      data: input?.data
+    };
+  }
+}
