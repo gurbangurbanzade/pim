@@ -1,3 +1,6 @@
+import { TAttribute } from './attribute.type';
+import { TMerchant } from './merchant.type';
+
 export type TProduct = {
   id: number;
   name: {
@@ -16,6 +19,23 @@ export type TProduct = {
   brand?: TBrand;
   family?: TProductFamily;
   createdAt?: string;
+  image?: {
+    uri: {
+      uri: string;
+      locale: string;
+    }[];
+    createdAt: string;
+    id: string;
+  };
+  barcode: string;
+  cargoDesi: string;
+  cargoHsCode: string;
+  tags: string[];
+  merchants: TMerchant[];
+};
+
+export type TProductPayload = Omit<TProduct, 'id' | 'merchants'> & {
+  merchants: number[];
 };
 
 export type TPrice = {
@@ -56,4 +76,16 @@ export type TProductFamily = {
 
   // attributeGroupId?: number;
   // attributeGroup?: TAttributeGroup;
+};
+
+export type TProductAttributeGroup = {
+  attributes: (TAttribute & {
+    value: {
+      value: string;
+      locale: string;
+    }[];
+  })[];
+  groupAlias: string;
+  groupId: number;
+  groupName: { value: string; locale: string }[];
 };

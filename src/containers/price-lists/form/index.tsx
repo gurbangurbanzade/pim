@@ -61,6 +61,7 @@ const FormContainer = ({ type, priceList, priceListProducts }: Props) => {
   const tCommon = useTranslations('common');
   const [selectedProducts, setSelectedProducts] = useState<any[]>([]);
   const STATUS_OPTIONS = getOptions(t, ['active', 'inactive']);
+  const isUpdate = type === FormType.UPDATE;
 
   const FormSchema = z.object({
     name: z.string().min(1, {
@@ -206,7 +207,6 @@ const FormContainer = ({ type, priceList, priceListProducts }: Props) => {
           </Button>
         </div>
       </div>
-
       <Card>
         <CardHeader></CardHeader>
 
@@ -291,13 +291,15 @@ const FormContainer = ({ type, priceList, priceListProducts }: Props) => {
         </CardContent>
       </Card>
       <div className="mt-5 flex items-center justify-end mb-4">
-        <Button
-          variant={'success'}
-          onClick={() => {
-            setDialogOpen(true);
-          }}>
-          {t('addProduct')}
-        </Button>
+        {isUpdate && (
+          <Button
+            variant={'success'}
+            onClick={() => {
+              setDialogOpen(true);
+            }}>
+            {t('addProduct')}
+          </Button>
+        )}
       </div>
       {priceList && (
         <PriceListProducts
@@ -311,8 +313,7 @@ const FormContainer = ({ type, priceList, priceListProducts }: Props) => {
           open={dialogOpen}
           onOpenChange={setDialogOpen}
           priceList={priceList}
-          selectedProducts={selectedProducts}
-          setSelectedProducts={setSelectedProducts}
+          priceListProducts={priceListProducts?.items}
         />
       )}
       <ConfirmDialog

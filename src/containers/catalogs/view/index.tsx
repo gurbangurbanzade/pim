@@ -31,7 +31,6 @@ const ViewContainer = ({ catalog, products }: Props) => {
   const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [selectedProducts, setSelectedProducts] = useState<any[]>([]);
   async function onDeleteConfirm() {
     startTransition(async () => {
       const resultPromise = catalogDeleteAction(catalog?.id ?? 0);
@@ -78,17 +77,7 @@ const ViewContainer = ({ catalog, products }: Props) => {
     },
     {
       label: t('priceList'),
-      value: catalog?.priceList?.name
-    },
-    {
-      label: t('priceListStatus'),
-      value: catalog?.priceList?.status
-    },
-    {
-      label: t('priceListCreatedAt'),
-      value:
-        catalog?.priceList?.createdAt &&
-        formatDateWithTime(catalog?.priceList?.createdAt)
+      value: catalog?.priceLists?.map(pl => pl.name).join(', ') || '-'
     }
   ];
 
@@ -146,20 +135,7 @@ const ViewContainer = ({ catalog, products }: Props) => {
 
         <CardContent>
           <ViewList data={data} />
-          <div className="mt-5 flex items-center justify-end mb-4">
-            <Button variant={'success'} onClick={() => setDialogOpen(true)}>
-              {t('addProduct')}
-            </Button>
-          </div>
-          <CatalogProducts catalog={catalog} />
-          <AddProductDialog
-            open={dialogOpen}
-            onOpenChange={setDialogOpen}
-            catalog={catalog}
-            selectedProducts={selectedProducts}
-            setSelectedProducts={setSelectedProducts}
-            extraColumns={columns}
-          />
+          <CatalogProducts hideActions catalog={catalog} />
         </CardContent>
       </Card>
 

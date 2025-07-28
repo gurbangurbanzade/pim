@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { Controller, useFormContext } from 'react-hook-form';
 
 import { cn } from '@/lib/utils';
+import { useResizeObserver } from '@/hooks/use-resize-observer';
 
 interface Option {
   label: string;
@@ -50,6 +51,9 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   const [loading, setLoading] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const { ref: inputWrapperRef, height: inputWrapperHeight } =
+    useResizeObserver<HTMLDivElement>();
+
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
 
   const fetch = (query: string) => {
@@ -125,6 +129,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
               </label>
             )}
             <div
+              ref={inputWrapperRef}
               className={cn(
                 'relative flex flex-wrap gap-1 w-full items-center border border-input rounded-[3px] px-3 py-2',
                 disabled && 'bg-[#F9F9F9] text-gray pointer-events-none',
@@ -158,19 +163,28 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
                 onFocus={() => setShowDropdown(true)}
                 placeholder={placeholder || t('placeholder')}
                 disabled={disabled}
-                className="flex-1 min-w-[100px] bg-transparent  outline-none placeholder:text-muted-foreground text-[12px] font-[500] "
+                className="flex-1 min-w-[100px] bg-transparent  outline-none placeholder:text-steelMuted placeholder:font-medium text-[12px] font-[500] "
               />
               <label htmlFor="autocomplete-input" className="absolute right-3">
-                <ChevronDown className="h-4 w-4 text-[#949494]" />
+                <ChevronDown
+                  className={cn('h-4 w-4 text-[#949494] transition-all')}
+                  onClick={e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setShowDropdown(prev => !prev);
+                  }}
+                />
               </label>
             </div>
 
             {showDropdown && (
               <ul
                 className={cn(
-                  'absolute z-50 mt-1 w-full rounded-md border bg-white max-h-64 overflow-y-auto shadow',
-                  label ? 'top-[72px]' : 'top-[40px]'
-                )}>
+                  'absolute z-50 mt-1 w-full rounded-md border bg-white max-h-64 overflow-y-auto shadow'
+                )}
+                style={{
+                  top: inputWrapperHeight + (label ? 50 : 20)
+                }}>
                 {loading ? (
                   <li className="px-3 py-2 text-sm text-gray">
                     {t('loading')} ...

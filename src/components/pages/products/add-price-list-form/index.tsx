@@ -56,7 +56,6 @@ const AddPriceListForm = ({
   const [isLoading, startTransition] = useTransition();
   const router = useRouter();
   const t = useTranslations('products');
-  const tMenu = useTranslations('menu');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
 
@@ -195,7 +194,7 @@ const AddPriceListForm = ({
               <FormLabel>{t('salePrice')} *</FormLabel>
               <FormControl>
                 <Input
-                  type="number"
+                  type="price"
                   placeholder={tCommon('placeholders.enter', {
                     field: t('salePrice')
                   })}
@@ -215,7 +214,7 @@ const AddPriceListForm = ({
               <FormLabel>{t('discountPrice')} *</FormLabel>
               <FormControl>
                 <Input
-                  type="number"
+                  type="price"
                   placeholder={tCommon('placeholders.enter', {
                     field: t('discountPrice')
                   })}
@@ -235,7 +234,7 @@ const AddPriceListForm = ({
               <FormLabel>{t('buyingPrice')} *</FormLabel>
               <FormControl>
                 <Input
-                  type="number"
+                  type="price"
                   placeholder={tCommon('placeholders.enter', {
                     field: t('buyingPrice')
                   })}

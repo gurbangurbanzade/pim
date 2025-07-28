@@ -9,7 +9,7 @@ import {
   DropResult
 } from '@hello-pangea/dnd';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { GripVerticalIcon, TrashIcon } from 'lucide-react';
+import { TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
@@ -17,10 +17,9 @@ import { z, ZodRawShape } from 'zod';
 
 import { getOptions } from '@/constants/options';
 import { TAttribute, TAttributeGroup } from '@/types/attribute.type';
-import { FormType, PlaceType } from '@/types/enums/common';
+import { FormType } from '@/types/enums/common';
 import { cn } from '@/lib/utils';
-import { useLanguage } from '@/hooks/use-language';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -53,7 +52,6 @@ import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import DragIcon from '@/components/icons/drag-icon';
 import SearchIcon from '@/components/icons/search-icon';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import LanguageFlag from '@/components/shared/language-flag';
 import LanguageSelect from '@/components/shared/language-select';
 import StatusBadge from '@/components/shared/status-badge';
 import {
@@ -71,16 +69,15 @@ type Props = {
 };
 
 const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
+  const { activeLocale, settingsLocales, setActiveLocale } = useLocale();
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
-  const [activeLocale, setActiveLocale] = useState<string | null>(null);
+
   const tValidation = useTranslations('validation');
   const tAttribute = useTranslations('attributes');
   const t = useTranslations('attributeGroups');
   const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
-  const { locale } = useLanguage(PlaceType.WEB);
   const router = useRouter();
   const isUpdate = type === FormType.UPDATE;
   const [searchTerm, setSearchTerm] = useState('');
@@ -164,9 +161,9 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
     () =>
       attributes?.map(attribute => ({
         value: attribute.id || '',
-        label: attribute.name?.find(n => n.locale === locale)?.value || ''
+        label: attribute.name?.find(n => n.locale === activeLocale)?.value || ''
       })) || [],
-    [attributes, locale]
+    [attributes, activeLocale]
   );
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
@@ -258,16 +255,13 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
     }
     return result.data.items.map((item: any) => ({
       value: item.id,
-      label: item.name?.find((n: any) => n.locale === locale)?.value || ''
+      label: item.name?.find((n: any) => n.locale === activeLocale)?.value || ''
     }));
   }
 
   useEffect(() => {
     if (!!settingsLocales?.length) {
       form.setValue('name', defaultNameValues);
-      setActiveLocale(
-        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
-      );
     }
   }, [settingsLocales]);
 
@@ -287,7 +281,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
               label:
                 type === FormType.CREATE
                   ? tCommon('actions.create', { field: t('title') })
-                  : attributeGroup?.name.find(n => n.locale === locale)
+                  : attributeGroup?.name.find(n => n.locale === activeLocale)
                       ?.value || '',
               href: '#'
             }

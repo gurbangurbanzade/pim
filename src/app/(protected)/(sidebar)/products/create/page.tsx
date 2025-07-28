@@ -4,12 +4,7 @@ import dynamic from 'next/dynamic';
 import { getTranslations } from 'next-intl/server';
 
 import { FormType } from '@/types/enums/common';
-import {
-  brandsApi,
-  currenciesApi,
-  priceListsApi,
-  productFamiliesApi
-} from '@/services/api';
+import { brandsApi, merchantsApi, productFamiliesApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 const FormContainer = dynamic(() => import('@/containers/products/form'), {
@@ -28,18 +23,18 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const CreatePage = async () => {
-  const [currencies, brands, productFamilies] = await Promise.all([
-    currenciesApi.list(),
+  const [brands, productFamilies, merchants] = await Promise.all([
     brandsApi.list(),
-    productFamiliesApi.list()
+    productFamiliesApi.list(),
+    merchantsApi.list()
   ]);
 
   return (
     <FormContainer
-      currencies={currencies.data}
       brands={brands.data.items}
       productFamilies={productFamilies.data.items}
       type={FormType.CREATE}
+      merchants={merchants.data.items}
     />
   );
 };

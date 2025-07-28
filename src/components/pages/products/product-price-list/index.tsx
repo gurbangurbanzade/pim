@@ -1,10 +1,8 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { formatDateWithTime } from '@/helper/date';
-import { truncateText } from '@/utils';
+import { useRouter } from 'next/navigation';
 import {
   ColumnDef,
   flexRender,
@@ -20,8 +18,8 @@ import { toast } from 'react-toastify';
 
 import { FormType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
-import { TPriceList, TProduct } from '@/types/product.type';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { TPriceList } from '@/types/product.type';
+import { formatPrice } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
@@ -64,22 +62,28 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
       accessorKey: 'salePrice',
       header: t('salePrice'),
       cell: ({ row }) =>
-        row.original?.prices?.find(price => price?.priceType === 'regular')
-          .price || '-'
+        formatPrice(
+          row.original?.prices?.find(price => price?.priceType === 'regular')
+            ?.price
+        )
     },
     {
       accessorKey: 'discountPrice',
       header: t('discountPrice'),
       cell: ({ row }) =>
-        row.original?.prices?.find(price => price?.priceType === 'sale')
-          ?.price || '-'
+        formatPrice(
+          row.original?.prices?.find(price => price?.priceType === 'sale')
+            ?.price
+        )
     },
     {
       accessorKey: 'buyingPrice',
       header: t('buyingPrice'),
       cell: ({ row }) =>
-        row.original?.prices?.find(price => price?.priceType === 'cost')
-          ?.price || '-'
+        formatPrice(
+          row.original?.prices?.find(price => price?.priceType === 'cost')
+            ?.price
+        )
     },
     {
       accessorKey: 'currencyCode',
@@ -134,7 +138,7 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
         selectedIdForDelete || 0
       );
       toast.promise(resultPromise, {
-        pending: tCommon('messages.deleting', { field: t('title') })
+        pending: tCommon('messages.deleting', { field: t('priceList') })
       });
       const result = await resultPromise;
       if (!result?.success) {
@@ -145,7 +149,9 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
             })
         );
       } else {
-        toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
+        toast.success(
+          tCommon('messages.deleteSuccess', { field: t('priceList') })
+        );
         setSelectedIdForDelete(null);
         router.push(`/products/${productId}/edit`);
       }
@@ -207,7 +213,6 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         priceList={priceList}
-        extraColumns={columns}
         selectedPriceList={selectedPriceList}
         type={FormType.UPDATE}
       />

@@ -101,12 +101,11 @@
     "imageAndFile": "Görsel & Dosya",
     "addProduct": "Ürün Ekle",
     "selectedProducts": "Seçilen Ürünler",
-    "enter3OrMoreCharacters": "Lütfen 3 veya daha fazla karakter girin",
     "searchProducts": "Ürünleri ara",
     "searching": "Ürünler aranıyor...",
     "add": "Ekle",
     "edit-info": "Ürün Bilgilerini Düzenle",
-    "edit-attributes": "Ürün Niteliklerini Düzenle",
+    "edit-attributes": "Ürün Attribute'larını Düzenle",
     "media": "Medya",
     "addPriceList": "Fiyat Listesi Ekle",
     "channel": "Kanal",
@@ -115,6 +114,12 @@
     "buyingPrice": "Alış Fiyatı",
     "currency": "Para Birimi",
     "addPriceListTitle": "Fiyat Listesi Ekleme",
+    "productAttributes": "Ürün Attribute'ları",
+    "supplier": "Tedarikçi",
+    "barcode": "Barkod",
+    "desi": "Desi",
+    "hsCode": "HS Kodu",
+    "tag": "Etiket (tag)",
     "statusOptions": {
       "active": "Aktif",
       "draft": "Taslak",
@@ -122,16 +127,17 @@
     }
   },
   "attributes": {
-    "title": "Nitelik",
-    "list": "Nitelikler",
+    "title": "Attribute",
+    "list": "Attribute'lar",
     "alias": "Alias",
     "name": "Adı",
     "status": "Statü",
-    "type": "Nitelik Tipi",
-    "group": "Nitelik Grubu",
+    "type": "Attribute Tipi",
+    "group": "Attribute Grubu",
+    "groups": "Attribute Grupları",
     "priceList": "Fiyat Listesi",
-    "attributeValue": "Nitelik Değeri",
-    "attributeValues": "Nitelik Değerleri",
+    "attributeValue": "Attribute Değeri",
+    "attributeValues": "Attribute Değerleri",
     "typeOptions": {
       "text": "Text",
       "number": "Number",
@@ -148,12 +154,13 @@
     }
   },
   "attributeGroups": {
-    "title": "Nitelik Grubu",
-    "list": "Nitelik Grupları",
+    "title": "Attribute Grubu",
+    "list": "Attribute Grupları",
     "alias": "Alias",
     "name": "Adı",
     "status": "Statü",
     "required": "Zorunluluk",
+    "familyCount": "Bağlı Aile Sayısı",
     "statusOptions": {
       "active": "Aktif",
       "draft": "Taslak",
@@ -198,6 +205,7 @@
     "name": "Adı",
     "status": "Statü",
     "priceList": "Fiyat Listesi",
+    "priceLists": "Fiyat Listeleri",
     "priceListStatus": "Fiyat Listesi Statüsü",
     "priceListCreatedAt": "Fiyat Listesi Oluşturulma Tarihi",
     "addProduct": "Ürün Ekle",
@@ -257,7 +265,8 @@
       "fetchError": "{field} alınırken hata oluştu",
       "confirmDeleteTitle": "{field} silmek istediğinize emin misiniz?",
       "confirmDeleteDescription": "{field} silindiğinde geri alınamaz.",
-      "notFound": "{field} bulunamadı"
+      "notFound": "{field} bulunamadı",
+      "noResultsFound": "Aramaya uygun sonuç bulunamadı"
     },
     "actions": {
       "title": "İşlemler",
@@ -266,6 +275,7 @@
       "delete": "{field} Sil",
       "viewField": "{field} Görüntüle",
       "preview": "{field} Önizleme",
+      "searching": "Aranıyor...",
       "save": "Kaydet",
       "back": "Geri",
       "edit": "Düzenle",
@@ -287,7 +297,9 @@
       "enter": "{field}",
       "select": "{field}",
       "search": "{field}",
-      "searchInTable": "Tabloda arama yapın"
+      "searchInTable": "Tabloda arama yapın",
+      "addFieldAndPressEnter": "{field} Ekleyin ve Enter’a Basın",
+      "enter3OrMoreCharacters": "Lütfen 3 veya daha fazla karakter girin"
     }
   },
   "roles": {
@@ -330,11 +342,17 @@
     "status": "Statü",
     "isDefault": "Varsayılan",
     "code": "Kod",
+    "place": "Yer",
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif",
       "true": "Aktif",
       "false": "Pasif"
+    },
+    "placeOptions": {
+      "web": "Web",
+      "panel": "Panel",
+      "both": "Her İkisi"
     }
   },
   "menu": {
@@ -342,8 +360,8 @@
     "productManagement": "Ürün Yönetimi",
     "products": "Ürünler",
     "productFamilies": "Ürün Aileleri",
-    "attributeGroups": "Nitelik Grupları",
-    "attributes": "Nitelikler",
+    "attributeGroups": "Attribute Grupları",
+    "attributes": "Attribute'lar",
     "priceLists": "Fiyat Listesi",
     "catalogAndBrandManagement": "Katalog ve Marka Yönetimi",
     "catalogs": "Kataloglar",

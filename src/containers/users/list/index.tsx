@@ -66,7 +66,7 @@ const ListContainer = ({ users, roles }: TProps) => {
       accessorKey: 'nameSurname',
       header: t('nameSurname'),
       cell: ({ row }) => (
-        <span>{row.original?.firstName + ' - ' + row.original?.lastName}</span>
+        <span>{row.original?.firstName + ' ' + row.original?.lastName}</span>
       )
     },
     {

@@ -1,6 +1,8 @@
 import { redirect } from 'next/navigation';
 import { deleteCookie } from 'cookies-next';
 
+import { DEFAULT_LOCALE } from '@/constants';
+
 import { getCookieByName, getTokenFromCookies } from './auth-helper';
 
 const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -31,23 +33,24 @@ async function handleResponse(response: Response) {
 }
 
 export async function get(url: string, config: RequestInit = {}) {
-  const language = (await getCookieByName('locale')) || 'tr';
+  const language = (await getCookieByName('locale')) || DEFAULT_LOCALE;
   const token = await getTokenFromCookies();
 
   try {
     const response = await fetch(`${API_URL}${url}`, {
       method: 'GET',
       headers: {
+        language,
         'Accept-Language': language,
-        language: language,
         'X-Location': location,
         ...config.headers,
         ...(token ? { token: `${token}` } : {})
       },
       ...config
     });
-
-    return handleResponse(response);
+    const result = await handleResponse(response);
+    logRequest('GET', url, null, result);
+    return result;
   } catch (error) {
     console.error('Failed to parse response body as JSON:', error);
     return null;
@@ -55,7 +58,7 @@ export async function get(url: string, config: RequestInit = {}) {
 }
 
 export async function post(url: string, data: any, config: RequestInit = {}) {
-  const language = (await getCookieByName('locale')) || 'tr';
+  const language = (await getCookieByName('locale')) || DEFAULT_LOCALE;
   const token = await getTokenFromCookies();
   const response = await fetch(`${API_URL}${url}`, {
     method: 'POST',
@@ -71,7 +74,9 @@ export async function post(url: string, data: any, config: RequestInit = {}) {
     ...config
   });
 
-  return handleResponse(response);
+  const result = await handleResponse(response);
+  logRequest('POST', url, data, result);
+  return result;
 }
 
 export async function postFormData(
@@ -79,7 +84,7 @@ export async function postFormData(
   data: FormData,
   config: RequestInit = {}
 ) {
-  const language = (await getCookieByName('locale')) || 'tr';
+  const language = (await getCookieByName('locale')) || DEFAULT_LOCALE;
   const token = await getTokenFromCookies();
   const response = await fetch(`${API_URL}${url}`, {
     method: 'POST',
@@ -93,11 +98,15 @@ export async function postFormData(
     body: data,
     ...config
   });
-  return handleResponse(response);
+  const result = await handleResponse(response);
+  const payload =
+    data instanceof FormData ? Object.fromEntries(data.entries()) : data;
+  logRequest('POST_FORM', url, payload, result);
+  return result;
 }
 
 export async function put(url: string, data: any, config: RequestInit = {}) {
-  const language = (await getCookieByName('locale')) || 'tr';
+  const language = (await getCookieByName('locale')) || DEFAULT_LOCALE;
   const token = await getTokenFromCookies();
 
   const response = await fetch(`${API_URL}${url}`, {
@@ -113,7 +122,9 @@ export async function put(url: string, data: any, config: RequestInit = {}) {
     body: JSON.stringify(data),
     ...config
   });
-  return handleResponse(response);
+  const result = await handleResponse(response);
+  logRequest('PUT', url, data, result);
+  return result;
 }
 
 export async function putFormData(
@@ -121,7 +132,7 @@ export async function putFormData(
   data: FormData,
   config: RequestInit = {}
 ) {
-  const language = (await getCookieByName('locale')) || 'tr';
+  const language = (await getCookieByName('locale')) || DEFAULT_LOCALE;
   const token = await getTokenFromCookies();
   const response = await fetch(`${API_URL}${url}`, {
     method: 'PUT',
@@ -135,11 +146,15 @@ export async function putFormData(
       ...config.headers
     }
   });
-  return handleResponse(response);
+  const result = await handleResponse(response);
+  const payload =
+    data instanceof FormData ? Object.fromEntries(data.entries()) : data;
+  logRequest('PUT_FORM', url, payload, result);
+  return result;
 }
 
 export async function patch(url: string, data: any, config: RequestInit = {}) {
-  const language = (await getCookieByName('locale')) || 'tr';
+  const language = (await getCookieByName('locale')) || DEFAULT_LOCALE;
   const token = await getTokenFromCookies();
   const response = await fetch(`${API_URL}${url}`, {
     method: 'PATCH',
@@ -154,11 +169,13 @@ export async function patch(url: string, data: any, config: RequestInit = {}) {
     body: JSON.stringify(data),
     ...config
   });
-  return handleResponse(response);
+  const result = await handleResponse(response);
+  logRequest('PATCH', url, data, result);
+  return result;
 }
 
 export async function del(url: string, config: RequestInit = {}) {
-  const language = (await getCookieByName('locale')) || 'tr';
+  const language = (await getCookieByName('locale')) || DEFAULT_LOCALE;
   const token = await getTokenFromCookies();
   const response = await fetch(`${API_URL}${url}`, {
     method: 'DELETE',
@@ -171,5 +188,63 @@ export async function del(url: string, config: RequestInit = {}) {
     },
     ...config
   });
-  return handleResponse(response);
+  const result = await handleResponse(response);
+  logRequest('DELETE', url, null, result);
+  return result;
+}
+
+type ApiResponse<T = any> = {
+  status: number;
+  success: boolean;
+  message: string;
+  data?: T;
+  error?: any;
+};
+
+export function wrapResponse<T = any>(
+  input: {
+    code?: number;
+    status?: number;
+    data?: any;
+    error?: any;
+    message?: string;
+  },
+  isError: boolean = false
+): ApiResponse<T> {
+  if (isError) {
+    const errorData = input?.error?.data ?? input?.data ?? {};
+    const message =
+      input?.error?.message ||
+      input?.message ||
+      input?.error?.data?.message ||
+      Object.values(errorData).flat?.().join?.(' ') ||
+      'Bilinmeyen bir hata oluştu';
+
+    return {
+      status: input?.error?.code || input?.status || 500,
+      success: false,
+      message,
+      error: input?.error
+    };
+  } else {
+    const message =
+      input?.data?.message || input?.message || 'İşlem başarıyla tamamlandı';
+
+    return {
+      status: input?.status || input?.code || 200,
+      success: true,
+      message,
+      data: input?.data
+    };
+  }
+}
+
+function logRequest(method: string, url: string, payload: any, response: any) {
+  if (process.env.NODE_ENV !== 'development') return;
+  console.log(
+    `[${method.toUpperCase()}] ${url} - Payload:`,
+    payload,
+    '- Response:',
+    response
+  );
 }

@@ -3,7 +3,7 @@
 import React, { useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { FormProvider, useForm, useWatch } from 'react-hook-form';
+import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form';
 
 import { useDebounce } from '@/hooks/use-debounce';
 import { Button } from '@/components/ui/button';
@@ -54,13 +54,20 @@ const RolesFilter = () => {
   return (
     <FormProvider {...form}>
       <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-        <Input
-          leftIcon={<SearchIcon />}
-          placeholder={tCommon('placeholders.enter', {
-            field: t('name')
-          })}
-          {...register('name')}
+        <Controller
+          name="name"
+          control={control}
+          render={({ field }) => (
+            <Input
+              clearable
+              type="text"
+              leftIcon={<SearchIcon />}
+              placeholder={tCommon('placeholders.searchInTable')}
+              {...field}
+            />
+          )}
         />
+
         <Button
           type="button"
           disabled={searchParams.size < 1}

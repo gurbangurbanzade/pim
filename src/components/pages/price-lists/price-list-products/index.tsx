@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
-import Link from 'next/link';
+import { useState, useTransition } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { formatDateWithTime } from '@/helper/date';
 import { truncateText } from '@/utils';
@@ -14,15 +13,15 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
-import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
+import { TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
-import { TCatalogProduct } from '@/types/catalog.type';
+import { TPagination } from '@/types/common.type';
 import { PageType, PlaceType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
-import { TPriceList, TProduct } from '@/types/product.type';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { TProduct } from '@/types/product.type';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
@@ -33,12 +32,8 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table';
-import {
-  addProductToPriceListAction,
-  deleteProductToPriceListAction
-} from '@/app/(protected)/(sidebar)/price-lists/actions';
-import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
-import { TPagination } from '@/types/common.type';
+import { deleteProductToPriceListAction } from '@/app/(protected)/(sidebar)/price-lists/actions';
+import { useLanguageSettings } from '@/hooks/use-language-settings';
 
 type Props = {
   pageType?: PageType;
@@ -63,14 +58,6 @@ const PriceListProducts = ({ priceList, products, pageType }: Props) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
-
-  useEffect(() => {
-    if (!!settingsLocales?.length) {
-      setActiveLocale(
-        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
-      );
-    }
-  }, [settingsLocales]);
 
   const columns: ColumnDef<any>[] = [
     {

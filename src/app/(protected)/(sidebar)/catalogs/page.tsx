@@ -26,7 +26,7 @@ type Props = {
     status?: string;
     name?: string;
     include?: string;
-    priceListId?: string;
+    priceListIds?: string;
     externalChannelId?: string;
     alias?: string;
   }>;
@@ -41,7 +41,7 @@ const CatalogsPage = async ({ searchParams }: Props) => {
     id = '',
     ids = '',
     include = '',
-    priceListId = '',
+    priceListIds = '',
     externalChannelId = ''
   } = await searchParams;
   const filter = {
@@ -52,7 +52,7 @@ const CatalogsPage = async ({ searchParams }: Props) => {
     id,
     ids,
     include,
-    priceListId,
+    priceListIds: priceListIds.split(','),
     externalChannelId,
     limit
   };
@@ -62,7 +62,6 @@ const CatalogsPage = async ({ searchParams }: Props) => {
   ]);
 
   return (
- 
     <ListContainer
       priceLists={priceLists?.data?.items || []}
       catalogs={catalogs.data}

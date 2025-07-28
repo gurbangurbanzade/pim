@@ -101,7 +101,7 @@
     "imageAndFile": "Bild & Datei",
     "addProduct": "Produkt hinzufügen",
     "selectedProducts": "Ausgewählte Produkte",
-    "enter3OrMoreCharacters": "Bitte geben Sie mindestens 3 Zeichen ein",
+
     "searchProducts": "Produkte suchen",
     "searching": "Suche...",
     "add": "Hinzufügen",
@@ -115,6 +115,12 @@
     "buyingPrice": "Einkaufspreis",
     "currency": "Währung",
     "addPriceListTitle": "Preisliste hinzufügen",
+    "productAttributes": "Produktattribute",
+    "supplier": "Lieferant",
+    "barcode": "Barcode",
+    "desi": "Desi",
+    "hsCode": "HS-Code",
+    "tag": "Tag",
     "statusOptions": {
       "active": "Aktiv",
       "draft": "Entwurf",
@@ -129,6 +135,7 @@
     "status": "Status",
     "type": "Attributtyp",
     "group": "Attributgruppe",
+    "groups": "Attributgruppen",
     "priceList": "Preisliste",
     "attributeValue": "Attributwert",
     "attributeValues": "Attributwerte",
@@ -154,6 +161,7 @@
     "name": "Name",
     "status": "Status",
     "required": "Erforderlich",
+    "familyCount": "Anzahl der verbundenen Familien",
     "statusOptions": {
       "active": "Aktiv",
       "draft": "Entwurf",
@@ -197,6 +205,7 @@
     "name": "Name",
     "status": "Status",
     "priceList": "Preisliste",
+    "priceLists": "Preislisten",
     "priceListStatus": "Preisliste Status",
     "priceListCreatedAt": "Preisliste erstellt am",
     "addProduct": "Produkt hinzufügen",
@@ -255,7 +264,8 @@
       "fetchError": "Fehler beim Abrufen von {field}",
       "confirmDeleteTitle": "{field} löschen?",
       "confirmDeleteDescription": "{field} kann nicht wiederhergestellt werden, wenn es gelöscht wird.",
-      "notFound": "{field} nicht gefunden"
+      "notFound": "{field} nicht gefunden",
+      "noResultsFound": "Keine Ergebnisse gefunden"
     },
     "actions": {
       "title": "Aktionen",
@@ -264,6 +274,7 @@
       "delete": "{field} Löschen",
       "viewField": "{field} Anzeigen",
       "preview": "{field} Vorschau",
+      "searching": "Suche...",
       "save": "Speichern",
       "back": "Zurück",
       "edit": "Bearbeiten",
@@ -284,7 +295,9 @@
       "enter": "{field}",
       "select": "{field}",
       "search": "{field}",
-      "searchInTable": "In Tabelle suchen"
+      "searchInTable": "In Tabelle Suchen",
+      "addFieldAndPressEnter": "{field} hinzufügen und Eingabetaste drücken",
+      "enter3OrMoreCharacters": "Bitte geben Sie mindestens 3 Zeichen ein"
     }
   },
   "roles": {
@@ -326,11 +339,17 @@
     "status": "Status",
     "isDefault": "Standard",
     "code": "Code",
+    "place": "Ort",
     "statusOptions": {
       "active": "Aktiv",
       "inactive": "Inaktiv",
       "true": "Aktiv",
       "false": "Inaktiv"
+    },
+    "placeOptions": {
+      "web": "Web",
+      "panel": "Panel",
+      "both": "Beide"
     }
   },
   "menu": {

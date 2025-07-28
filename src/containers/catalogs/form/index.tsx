@@ -31,6 +31,9 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
+import AutocompleteSelect from '@/components/customs/autocomplete-select';
+import AddProductDialog from '@/components/pages/catalogs/add-product-dialog';
+import CatalogProducts from '@/components/pages/catalogs/catalog-products';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
   catalogCreateAction,
@@ -40,7 +43,7 @@ import {
 
 type Props = {
   type: FormType;
-  catalog?: TCatalog | null;
+  catalog?: TCatalog;
   priceLists: TPrice[];
   products?: any[];
 };
@@ -49,6 +52,8 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [isEditConfirmOpen, setIsEditConfirmOpen] = useState(false);
+  const [addProductDialogOpen, setAddProductDialogOpen] = useState(false);
+  const isUpdate = type === FormType.UPDATE;
 
   const router = useRouter();
   const t = useTranslations('catalogs');
@@ -67,17 +72,24 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
         message: tValidation('required', { field: t('status') })
       })
     }),
-    priceListId: z.string().min(1, {
-      message: tValidation('required', { field: t('priceList') })
-    })
+    priceListIds: z.array(
+      z.string().min(1, {
+        message: tValidation('required', { field: t('priceList') })
+      })
+    )
   });
+
+  const priceListsOptions = priceLists.map(priceList => ({
+    label: priceList.name,
+    value: String(priceList.id)
+  }));
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
       name: catalog?.name || '',
       status: catalog?.status || 'active',
-      priceListId: catalog ? String(catalog?.priceList?.id) : '1'
+      priceListIds: catalog?.priceLists?.map(p => p.id).map(String) || []
     }
   });
   const onSubmit = (data: z.infer<typeof FormSchema>) => {
@@ -93,7 +105,7 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
       const payload: TCatalog = {
         status: data.status,
         name: data.name,
-        priceListId: Number(data.priceListId),
+        priceListIds: data.priceListIds.map(Number),
         products: catalog?.products || []
       };
 
@@ -240,6 +252,7 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('status')} *</FormLabel>
+
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}>
@@ -264,41 +277,56 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
                   </FormItem>
                 )}
               />
+
               <FormField
                 control={form.control}
                 disabled={isLoading}
-                name="priceListId"
+                name="priceListIds"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('priceList')} *</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={`${field.value}`}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue
-                            placeholder={tCommon('placeholders.select', {
-                              field: t('priceList')
-                            })}
-                          />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {priceLists.map(option => (
-                          <SelectItem key={option.id} value={`${option.id}`}>
-                            {option.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
+                  <AutocompleteSelect
+                    multi
+                    fetchOptions={query => {
+                      return Promise.resolve(
+                        priceListsOptions.filter(option =>
+                          option.label
+                            .toLowerCase()
+                            .includes(query.toLowerCase())
+                        )
+                      );
+                    }}
+                    name="priceListIds"
+                    placeholder={tCommon('placeholders.select', {
+                      field: t('priceList')
+                    })}
+                    label={t('priceList')}
+                    defaultValue={field.value}
+                    onValueChange={field.onChange}
+                    defaultOptions={priceListsOptions}
+                  />
                 )}
               />
             </form>
           </Form>
+          {isUpdate && (
+            <div className="mt-5 flex items-center justify-end mb-4">
+              <Button
+                variant={'success'}
+                onClick={() => setAddProductDialogOpen(true)}>
+                {t('addProduct')}
+              </Button>
+            </div>
+          )}
+          {catalog && <CatalogProducts catalog={catalog} />}
         </CardContent>
       </Card>
+
+      {catalog && (
+        <AddProductDialog
+          open={addProductDialogOpen}
+          onOpenChange={setAddProductDialogOpen}
+          catalog={catalog}
+        />
+      )}
 
       <ConfirmDialog
         onConfirm={onDeleteConfirm}

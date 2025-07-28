@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { formatDateWithTime } from '@/helper/date';
@@ -19,9 +19,8 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { TCurrency, TPagination } from '@/types/common.type';
-import { PlaceType } from '@/types/enums/common';
 import { TProduct, TProductFamily } from '@/types/product.type';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -39,6 +38,8 @@ import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/action
 
 import FilterContainer from '../filter';
 import ProductPreview from '../preview';
+import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { PlaceType } from '@/types/enums/common';
 
 type Props = {
   data: {
@@ -68,24 +69,16 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
 
-  useEffect(() => {
-    if (!!settingsLocales?.length) {
-      setActiveLocale(
-        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
-      );
-    }
-  }, [settingsLocales]);
-
   const columns: ColumnDef<any>[] = [
     {
       accessorKey: 'image',
       header: t('image'),
       cell: ({ row }) => {
-        const image = row.original.image;
+        const imageUrl = row.original.image?.uri?.[0]?.uri;
         return (
-          <div className="w-8 h-8 p-1 border border-[#E5E5E5] flex items-center justify-center rounded-[3px]">
+          <div className="w-12 h-12 border border-lightGray flex items-center justify-center rounded-[3px]">
             <img
-              src={image || '/images/icons/image-placeholder.svg'}
+              src={imageUrl || '/images/icons/image-placeholder.svg'}
               alt={
                 row.original.name?.find(l => l?.locale === activeLocale)
                   ?.value || ''
@@ -94,7 +87,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
                 e.currentTarget.onerror = null;
                 e.currentTarget.src = '/images/icons/image-placeholder.svg';
               }}
-              className="w-[18px] h-[18px] object-contain"
+              className="w-full h-full object-contain"
             />
           </div>
         );
@@ -131,11 +124,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
       accessorKey: 'name',
       header: t('name'),
       cell: ({ row }) => (
-        <div>
-          {truncateText(
-            row?.original?.name?.find(l => l?.locale === activeLocale)?.value
-          )}
-        </div>
+        <div>{truncateText(row?.original?.name?.[0]?.value)}</div>
       )
     },
     {

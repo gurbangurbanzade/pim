@@ -1,5 +1,7 @@
 'use server';
 
+import { wrapResponse } from '@/helper/api-helper';
+
 import { TLanguageSetting } from '@/types/language-settings.type';
 import { TUser } from '@/types/user.type';
 import { languageApi } from '@/services/api';
@@ -7,75 +9,26 @@ import { languageApi } from '@/services/api';
 export async function languageCreateAction(data: TLanguageSetting) {
   try {
     const resp = await languageApi.create(data);
-
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }
 
 export async function languageUpdateAction(id: number, data: TUser) {
   try {
     const resp = await languageApi.update(id, data);
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }
 
 export async function languageDeleteAction(id: number) {
   try {
     const resp = await languageApi.remove(id);
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }

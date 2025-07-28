@@ -3,7 +3,7 @@
 import React, { useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { FormProvider, useForm, useWatch } from 'react-hook-form';
+import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form';
 
 import { getOptions } from '@/constants/options';
 import { TProductFamily } from '@/types/product.type';
@@ -105,10 +105,18 @@ const FilterContainer = ({ productFamilies }: Props) => {
   return (
     <FormProvider {...form}>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4">
-        <Input
-          leftIcon={<SearchIcon />}
-          placeholder={tCommon('placeholders.searchInTable')}
-          {...form.register('q')}
+        <Controller
+          name="q"
+          control={control}
+          render={({ field }) => (
+            <Input
+              clearable
+              type="text"
+              leftIcon={<SearchIcon />}
+              placeholder={tCommon('placeholders.searchInTable')}
+              {...field}
+            />
+          )}
         />
 
         <Select
@@ -116,6 +124,7 @@ const FilterContainer = ({ productFamilies }: Props) => {
           onValueChange={val => form.setValue('status', val)}>
           <SelectTrigger>
             <SelectValue
+              className="radix-placeholder:text-red-400"
               placeholder={tCommon('placeholders.select', {
                 field: t('status')
               })}
@@ -133,7 +142,11 @@ const FilterContainer = ({ productFamilies }: Props) => {
         {/* Product Family */}
         <AutocompleteSelect
           name="familyId"
-          defaultValue={familyId}
+          defaultValue={
+            productFamilies
+              ?.find(f => String(f.id) === familyId)
+              ?.name?.find(n => n.locale === locale)?.value
+          }
           defaultOptions={defaultProductFamilyOptions}
           placeholder={tCommon('placeholders.search', {
             field: t('productFamily')

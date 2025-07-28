@@ -9,11 +9,15 @@ import { toast } from 'react-toastify';
 import { z, ZodRawShape } from 'zod';
 
 import { getOptions } from '@/constants/options';
-import { TCurrency } from '@/types/common.type';
-import { FormType, PlaceType } from '@/types/enums/common';
-import { TPriceList, TProduct, TProductFamily } from '@/types/product.type';
-import { useLanguage } from '@/hooks/use-language';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { FormType } from '@/types/enums/common';
+import { TMerchant } from '@/types/merchant.type';
+import {
+  TPriceList,
+  TProduct,
+  TProductFamily,
+  TProductPayload
+} from '@/types/product.type';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -35,16 +39,16 @@ import {
 } from '@/components/ui/select';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import CkEditor from '@/components/customs/rich-text-editor';
+import SearchIcon from '@/components/icons/search-icon';
+import XIcon from '@/components/icons/x-icon';
 import AddPriceListDialog from '@/components/pages/products/add-price-list-dialog';
 import ProductPriceList from '@/components/pages/products/product-price-list';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import LanguageFlag from '@/components/shared/language-flag';
 import LanguageSelect from '@/components/shared/language-select';
 import MediaUploader from '@/components/shared/media-uploader';
-import { ViewList } from '@/components/shared/view-list';
 import {
   getBrandsWithNameAction,
-  getPriceListsWithNameAction,
+  getMerchantsWithNameAction,
   getProductFamiliesWithNameAction,
   productCreateAction,
   productDeleteAction,
@@ -54,56 +58,56 @@ import {
 type Props = {
   type: FormType;
   product?: TProduct | null;
-  currencies: TCurrency[];
   brands: { id: number; name: string }[];
   productFamilies: TProductFamily[];
   productPriceList?: TPriceList[];
   priceList?: TPriceList[];
+  merchants: TMerchant[];
 };
 
 const FormContainer = ({
   type,
   product,
-  currencies,
   brands,
   productFamilies,
   productPriceList,
-  priceList
+  priceList,
+  merchants
 }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
-  const [activeLocale, setActiveLocale] = useState<string | null>(null);
-  const [isLoading, startTransition] = useTransition();
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
-  const { locale } = useLanguage(PlaceType.WEB);
+  const [mediaFiles, setMediaFiles] = useState<
+    { id?: number; url: string; name?: string }[]
+  >([]);
+  const { activeLocale, setActiveLocale, settingsLocales } = useLocale();
+
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [isLoading, startTransition] = useTransition();
   const router = useRouter();
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
   const t = useTranslations('products');
   const tMenu = useTranslations('menu');
-  const [selectedPriceList, setSelectedPriceList] = useState<any[]>([]);
-  const isUpdate = type === FormType.UPDATE;
   const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);
+
+  const isUpdate = type === FormType.UPDATE;
+
   const defaultBrandOptions =
     brands?.map(brand => ({
       value: brand.id || '',
       label: brand.name
     })) || [];
+
+  const defaultMerchantOptions =
+    merchants?.map(m => ({
+      value: m.id || '',
+      label: m.name || ''
+    })) || [];
+
   const defaultProductFamilyOptions =
     productFamilies?.map(pf => ({
       value: pf.id || '',
-      label: pf.name?.find(n => n.locale === locale)?.value || ''
+      label: pf.name?.find(n => n.locale === activeLocale)?.value || ''
     })) || [];
-  const [mediaFiles, setMediaFiles] = useState<
-    { id?: number; url: string; name?: string }[]
-  >(
-    // product?.media?.map(m => ({
-    //   id: m.id,
-    //   url: m.url,
-    //   name: m.name
-    // })) ||
-    []
-  );
 
   const handleMediaChange = (
     files: { id?: number; url: string; name?: string }[]
@@ -170,9 +174,13 @@ const FormContainer = ({
           })
         })
     ),
-
+    merchants: z.array(z.number()),
     brandId: z.number().optional(),
-    familyId: z.number().optional()
+    familyId: z.number().optional(),
+    barcode: z.string().optional(),
+    cargoDesi: z.string().optional(),
+    cargoHsCode: z.string().optional(),
+    tags: z.array(z.string()).optional()
   });
 
   const defaultNameValues = useMemo(
@@ -201,24 +209,6 @@ const FormContainer = ({
     [settingsLocales, product]
   );
 
-  const defaultPrices = useMemo(
-    () =>
-      currencies.map(currency => {
-        const existing = product?.prices?.find(
-          p => p.currencyCode === currency.code && p.priceType === 'regular'
-        );
-        const sale = product?.prices?.find(
-          p => p.currencyCode === currency.code && p.priceType === 'sale'
-        );
-
-        return {
-          currencyCode: currency.code,
-          priceRegular: existing?.price ?? 0,
-          priceSale: sale?.price ?? 0
-        };
-      }),
-    [currencies, product]
-  );
   const defaultTaxRate = product?.prices?.[0]?.taxRate ?? 0;
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
@@ -229,7 +219,12 @@ const FormContainer = ({
       status: product?.status || 'active',
       taxRate: defaultTaxRate,
       brandId: undefined,
-      familyId: undefined
+      familyId: undefined,
+      merchants: product?.merchants.map(m => m.id) || [],
+      barcode: product?.barcode ? String(product?.barcode) : '',
+      cargoDesi: product?.cargoDesi ? String(product?.cargoDesi) : '',
+      cargoHsCode: product?.cargoHsCode ? String(product?.cargoHsCode) : '',
+      tags: product?.tags || []
     }
   });
 
@@ -249,7 +244,7 @@ const FormContainer = ({
         })
       );
 
-      const payload: Omit<TProduct, 'id'> = {
+      const payload: TProductPayload = {
         name,
         description,
         prices: [
@@ -263,10 +258,16 @@ const FormContainer = ({
         sku: data.sku,
         status: data.status,
         brandId: data.brandId || undefined,
-        familyId: data.familyId || undefined
+        familyId: data.familyId || undefined,
+        merchants: data.merchants || [],
+        barcode: data.barcode?.trim() || '',
+        cargoDesi: data.cargoDesi?.trim() || '',
+        cargoHsCode: data.cargoHsCode?.trim() || '',
+        tags: data.tags || []
       };
 
       const isUpdate = type === FormType.UPDATE;
+
       const resultPromise = isUpdate
         ? productUpdateAction(product?.id || 0, payload)
         : productCreateAction(payload);
@@ -336,6 +337,25 @@ const FormContainer = ({
       label: item.name
     }));
   }
+
+  async function fetchMerchantOptions(query: string) {
+    const result = await getMerchantsWithNameAction(query);
+
+    if (!result?.success || !result?.data?.items) {
+      toast.error(
+        result?.message ||
+          tCommon('messages.fetchError', {
+            field: t('supplier')
+          })
+      );
+      return [];
+    }
+    return result.data.items.map((item: any) => ({
+      value: item.id,
+      label: item.name
+    }));
+  }
+
   async function fetchProductFamilyOptions(query: string) {
     const result = await getProductFamiliesWithNameAction(query);
 
@@ -351,7 +371,7 @@ const FormContainer = ({
 
     return result.data.items.map((item: any) => ({
       value: item.id,
-      label: item.name?.find((n: any) => n.locale === locale)?.value || ''
+      label: item.name?.find((n: any) => n.locale === activeLocale)?.value || ''
     }));
   }
 
@@ -359,26 +379,9 @@ const FormContainer = ({
     if (!!settingsLocales?.length) {
       form.setValue('name', defaultNameValues);
       form.setValue('description', defaultDescriptionValues);
-      setActiveLocale(
-        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
-      );
     }
   }, [settingsLocales]);
-  const columns = [
-    {
-      accessorKey: 'id',
-      header: 'ID'
-    },
-    {
-      accessorKey: 'sku',
-      header: 'SKU'
-    },
 
-    {
-      accessorKey: 'status',
-      header: t('status')
-    }
-  ];
   return (
     <>
       <div className="flex justify-between">
@@ -395,7 +398,8 @@ const FormContainer = ({
               label:
                 type === FormType.CREATE
                   ? tCommon('actions.create', { field: t('title') })
-                  : product?.name?.find(n => n?.locale === locale)?.value || '',
+                  : product?.name?.find(n => n?.locale === activeLocale)
+                      ?.value || '',
               href: '#'
             }
           ]}
@@ -553,8 +557,9 @@ const FormContainer = ({
                       name={field.name}
                       defaultOptions={defaultProductFamilyOptions}
                       defaultValue={
-                        product?.family?.name?.find(n => n.locale === locale)
-                          ?.value || ''
+                        product?.family?.name?.find(
+                          n => n.locale === activeLocale
+                        )?.value || ''
                       }
                       placeholder={tCommon('placeholders.search', {
                         field: t('productFamily')
@@ -585,6 +590,83 @@ const FormContainer = ({
                   </FormItem>
                 )}
               />
+
+              <FormField
+                control={form.control}
+                name="merchants"
+                render={({ field }) => (
+                  <FormItem>
+                    <AutocompleteSelect
+                      multi
+                      label={`${t('supplier')}`}
+                      name={field.name}
+                      defaultOptions={defaultMerchantOptions}
+                      // defaultValue={product?.brand?.name}
+                      placeholder={tCommon('placeholders.search', {
+                        field: `${t('supplier')}`
+                      })}
+                      fetchOptions={fetchMerchantOptions}
+                    />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="barcode"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('barcode')}</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={tCommon('placeholders.enter', {
+                          field: t('barcode')
+                        })}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="cargoDesi"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('desi')}</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={tCommon('placeholders.enter', {
+                          field: t('desi')
+                        })}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="cargoHsCode"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('hsCode')}</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={tCommon('placeholders.enter', {
+                          field: t('hsCode')
+                        })}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
               <MediaUploader
                 className="md:col-span-4"
                 mediaFiles={mediaFiles}
@@ -592,7 +674,12 @@ const FormContainer = ({
                 maxFiles={50}
                 label={t('media')}
               />
-              {/* media add ende */}
+
+              <FormField
+                control={form.control}
+                name="tags"
+                render={TagInputField}
+              />
             </form>
           </Form>
 
@@ -619,7 +706,6 @@ const FormContainer = ({
                 open={dialogOpen}
                 onOpenChange={setDialogOpen}
                 priceList={priceList || []}
-                extraColumns={columns}
                 type={FormType.CREATE}
               />
             </div>
@@ -641,3 +727,74 @@ const FormContainer = ({
 };
 
 export default FormContainer;
+
+export const TagInputField = ({ field }) => {
+  const t = useTranslations('products');
+  const tCommon = useTranslations('common');
+  const currentTags = field.value || [];
+  const [inputValue, setInputValue] = React.useState('');
+
+  const addTag = (tag: string) => {
+    const trimmed = tag.trim();
+    if (trimmed && !currentTags.includes(trimmed)) {
+      field.onChange([...currentTags, trimmed]);
+    }
+  };
+
+  const removeTag = (index: number) => {
+    const updated = [...currentTags];
+    updated.splice(index, 1);
+    field.onChange(updated);
+  };
+
+  return (
+    <FormItem className="md:col-span-4">
+      <FormLabel>{t('tag')}</FormLabel>
+      <FormControl>
+        <div>
+          <Input
+            value={inputValue}
+            onChange={e => setInputValue(e.target.value)}
+            leftIcon={<SearchIcon />}
+            onKeyDown={e => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                addTag(inputValue);
+                setInputValue('');
+              }
+              if (
+                e.key === 'Backspace' &&
+                inputValue === '' &&
+                currentTags.length > 0
+              ) {
+                removeTag(currentTags.length - 1);
+              }
+            }}
+            placeholder={tCommon('placeholders.addFieldAndPressEnter', {
+              field: t('tag')
+            })}
+          />
+
+          {currentTags.length > 0 && (
+            <div className="mt-5 flex flex-wrap gap-3">
+              {currentTags.map((tag, index) => (
+                <div
+                  key={index}
+                  className="flex items-center gap-2.5 pl-4 pr-3 py-[10px] text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-full font-medium">
+                  {tag}
+                  <button
+                    type="button"
+                    className="text-muted-foreground bg-[#939393] rounded-full p-1"
+                    onClick={() => removeTag(index)}>
+                    <XIcon className="w-1.5 h-1.5 !fill-white !text-white" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </FormControl>
+      <FormMessage />
+    </FormItem>
+  );
+};

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { use, useEffect, useState, useTransition } from 'react';
+import React, { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { formatDateWithTime } from '@/helper/date';
@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { TProductFamily } from '@/types/product.type';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -16,17 +16,13 @@ import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageSelect from '@/components/shared/language-select';
 import { ViewList } from '@/components/shared/view-list';
 import { productFamilyDeleteAction } from '@/app/(protected)/(sidebar)/product-families/actions';
-import { PlaceType } from '@/types/enums/common';
 
 type Props = {
   productFamily: TProductFamily;
 };
 
 const ViewContainer = ({ productFamily }: Props) => {
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
-  const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || 'tr'
-  );
+  const { activeLocale, setActiveLocale } = useLocale();
   const [, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
@@ -34,13 +30,7 @@ const ViewContainer = ({ productFamily }: Props) => {
   const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
   const tAGroup = useTranslations('attributeGroups');
-  useEffect(() => {
-    if (!!settingsLocales?.length) {
-      setActiveLocale(
-        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
-      );
-    }
-  }, [settingsLocales]);
+
   async function onDeleteConfirm() {
     startTransition(async () => {
       const resultPromise = productFamilyDeleteAction(

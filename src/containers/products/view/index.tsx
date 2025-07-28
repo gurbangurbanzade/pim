@@ -6,9 +6,8 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
-import { PlaceType } from '@/types/enums/common';
 import { TProduct } from '@/types/product.type';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -24,10 +23,7 @@ type Props = {
 const ViewProduct = ({ product }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
-  const [activeLocale, setActiveLocale] = useState<string>(
-    settingsLocales.find(l => l.isDefault)?.code || 'tr'
-  );
+  const { activeLocale, settingsLocales, setActiveLocale } = useLocale();
   const router = useRouter();
   const t = useTranslations('products');
   const tMenu = useTranslations('menu');

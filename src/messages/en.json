@@ -101,7 +101,6 @@
     "imageAndFile": "Image & File",
     "addProduct": "Add Product",
     "selectedProducts": "Selected Products",
-    "enter3OrMoreCharacters": "Please enter at least 3 characters",
     "searchProducts": "Search Products",
     "searching": "Searching...",
     "add": "Add",
@@ -115,6 +114,12 @@
     "buyingPrice": "Buying Price",
     "currency": "Currency",
     "addPriceListTitle": "Add Price List",
+    "productAttributes": "Product Attributes",
+    "supplier": "Supplier",
+    "barcode": "Barcode",
+    "desi": "Desi",
+    "hsCode": "HS Code",
+    "tag": "Tag",
     "statusOptions": {
       "active": "Active",
       "draft": "Draft",
@@ -129,6 +134,7 @@
     "status": "Status",
     "type": "Attribute Type",
     "group": "Attribute Group",
+    "groups": "Attribute Groups",
     "priceList": "Price List",
     "attributeValue": "Attribute Value",
     "attributeValues": "Attribute Values",
@@ -154,6 +160,7 @@
     "name": "Name",
     "status": "Status",
     "required": "Required",
+    "familyCount": "Linked Family Count",
     "statusOptions": {
       "active": "Active",
       "draft": "Draft",
@@ -191,13 +198,13 @@
       "inactive": "Inactive"
     }
   },
-
   "catalogs": {
     "title": "Catalog",
     "list": "Catalogs",
     "name": "Name",
     "status": "Status",
     "priceList": "Price List",
+    "priceLists": "Price Lists",
     "priceListStatus": "Price List Status",
     "priceListCreatedAt": "Price List Created At",
     "addProduct": "Add Product",
@@ -256,7 +263,8 @@
       "fetchError": "An error occurred while fetching {field}",
       "confirmDeleteTitle": "Are you sure you want to delete {field}?",
       "confirmDeleteDescription": "{field} cannot be recovered once deleted.",
-      "notFound": "{field} not found"
+      "notFound": "{field} not found",
+      "noResultsFound": "No results found for your search"
     },
     "actions": {
       "title": "Actions",
@@ -265,6 +273,7 @@
       "delete": "Delete {field}",
       "viewField": "View {field}",
       "preview": "{field} Preview",
+      "searching": "Searching...",
       "save": "Save",
       "back": "Back",
       "edit": "Edit",
@@ -284,7 +293,9 @@
       "enter": "{field}",
       "select": "{field}",
       "search": "{field}",
-      "searchInTable": "Search in table"
+      "searchInTable": "Search In Table",
+      "addFieldAndPressEnter": "Add {field} and press Enter",
+      "enter3OrMoreCharacters": "Please enter at least 3 characters"
     }
   },
   "roles": {
@@ -326,11 +337,17 @@
     "status": "Status",
     "isDefault": "Default",
     "code": "Code",
+    "place": "Place",
     "statusOptions": {
       "active": "Active",
       "inactive": "Inactive",
       "true": "Active",
       "false": "Inactive"
+    },
+    "placeOptions": {
+      "web": "Web",
+      "panel": "Panel",
+      "both": "Both"
     }
   },
   "menu": {

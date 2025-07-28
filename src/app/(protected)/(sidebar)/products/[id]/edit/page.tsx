@@ -5,12 +5,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { FormType } from '@/types/enums/common';
 import { TProduct } from '@/types/product.type';
-import {
-  currenciesApi,
-  priceListsApi,
-  pricesApi,
-  productsApi
-} from '@/services/api';
+import { merchantsApi, priceListsApi, productsApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
 import {
@@ -43,26 +38,26 @@ type Props = {
 const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
   const product = await productsApi.detail(id);
-  const [currencies, brands, productFamilies, productPriceList, priceList] =
+  const [brands, productFamilies, productPriceList, priceList, merchants] =
     await Promise.all([
-      currenciesApi.list(),
       getBrandsWithNameAction((product.data as TProduct).brand?.name || ''),
       getProductFamiliesWithNameAction(
         (product.data as TProduct).family?.name?.[0]?.value || ''
       ),
       getProductPriceListAction(id),
-      priceListsApi.list()
+      priceListsApi.list(),
+      merchantsApi.list()
     ]);
 
   return (
     <FormContainer
       type={FormType.UPDATE}
       product={product.data}
-      currencies={currencies.data}
       productFamilies={productFamilies?.data?.items || []}
       brands={brands?.data.items || []}
       productPriceList={productPriceList?.data?.items || []}
       priceList={priceList?.data?.items || []}
+      merchants={merchants?.data?.items || []}
     />
   );
 };

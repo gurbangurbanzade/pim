@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
         hostname: 'i.ibb.co'
       },
       {
-        hostname: 'machinarium.fra1.digitaloceanspaces.com'
+        hostname: 'machinarium.fra1.cdn.digitaloceanspaces.com'
       }
     ]
   }

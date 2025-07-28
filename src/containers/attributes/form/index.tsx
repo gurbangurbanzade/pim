@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Trash2Icon, TrashIcon } from 'lucide-react';
+import { TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
@@ -15,9 +15,8 @@ import {
   TAttributeGroup,
   TAttributeValue
 } from '@/types/attribute.type';
-import { FormType, PlaceType } from '@/types/enums/common';
-import { useLanguage } from '@/hooks/use-language';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { FormType } from '@/types/enums/common';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -47,7 +46,6 @@ import {
 } from '@/components/ui/table';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import LanguageFlag from '@/components/shared/language-flag';
 import LanguageSelect from '@/components/shared/language-select';
 import {
   attributeCreateAction,
@@ -72,11 +70,9 @@ const FormContainer = ({
   attributeGroups,
   attributeValues: defaultAttributeValues = []
 }: Props) => {
-  const { locale } = useLanguage(PlaceType.WEB);
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
+  const { settingsLocales, activeLocale, setActiveLocale } = useLocale();
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
-  const [activeLocale, setActiveLocale] = useState<string | null>(null);
   const router = useRouter();
   const t = useTranslations('attributes');
   const tMenu = useTranslations('menu');
@@ -104,7 +100,7 @@ const FormContainer = ({
   const defaultAttributeGroupOptions =
     attributeGroups?.map(group => ({
       value: group.id || '',
-      label: group.name?.find(n => n.locale === locale)?.value || ''
+      label: group.name?.find(n => n.locale === activeLocale)?.value || ''
     })) || [];
 
   const nameShape: ZodRawShape = {};
@@ -179,7 +175,9 @@ const FormContainer = ({
         value: value?.trim() !== '' ? value : defaultValue
       }));
 
-      const payload: TAttribute = {
+      const payload:
+        | Omit<TAttribute, 'attributeGroups'>
+        | { attributeGroups: { id: number }[] } = {
         status: data.status,
         name: nameArray,
         ...(data.attributeType ? { attributeType: data.attributeType } : {}),
@@ -306,7 +304,7 @@ const FormContainer = ({
     }
     return result.data.items.map((item: any) => ({
       value: item.id,
-      label: item.name?.find((n: any) => n.locale === locale)?.value || ''
+      label: item.name?.find((n: any) => n.locale === activeLocale)?.value || ''
     }));
   }
 
@@ -364,9 +362,6 @@ const FormContainer = ({
   useEffect(() => {
     if (!!settingsLocales?.length) {
       form.setValue('name', defaultNameValues);
-      setActiveLocale(
-        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
-      );
     }
   }, [settingsLocales]);
 
@@ -386,7 +381,8 @@ const FormContainer = ({
               label:
                 type === FormType.CREATE
                   ? tCommon('actions.create', { field: t('title') })
-                  : attribute?.name.find(n => n.locale === locale)?.value || '',
+                  : attribute?.name.find(n => n.locale === activeLocale)
+                      ?.value || '',
               href: '#'
             }
           ]}

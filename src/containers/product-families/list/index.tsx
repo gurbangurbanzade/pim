@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { formatDateWithTime } from '@/helper/date';
@@ -20,7 +20,7 @@ import { toast } from 'react-toastify';
 
 import { TAttribute } from '@/types/attribute.type';
 import { TPagination } from '@/types/common.type';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -37,7 +37,6 @@ import StatusBadge from '@/components/shared/status-badge';
 import { productFamilyDeleteAction } from '@/app/(protected)/(sidebar)/product-families/actions';
 
 import FilterContainer from '../filter';
-import { PlaceType } from '@/types/enums/common';
 
 type Props = {
   data: {
@@ -46,14 +45,12 @@ type Props = {
   };
 };
 const ListContainer = ({ data }: Props) => {
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
+  const { activeLocale } = useLocale();
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
   const [, startTransition] = useTransition();
-  const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || 'tr'
-  );
+
   const tUi = useTranslations('ui');
   const t = useTranslations('productFamilies');
   const tMenu = useTranslations('menu');
@@ -61,14 +58,6 @@ const ListContainer = ({ data }: Props) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
-
-  useEffect(() => {
-    if (!!settingsLocales?.length) {
-      setActiveLocale(
-        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
-      );
-    }
-  }, [settingsLocales]);
 
   const columns: ColumnDef<any>[] = [
     {

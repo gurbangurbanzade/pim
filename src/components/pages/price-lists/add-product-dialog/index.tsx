@@ -1,17 +1,14 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
-import Link from 'next/link';
+import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Checkbox } from '@radix-ui/react-checkbox';
-import { ColumnDef } from '@tanstack/react-table';
-import { set } from 'date-fns';
 import { Trash2Icon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
-import { TCatalog } from '@/types/catalog.type';
+import { DEFAULT_LOCALE } from '@/constants';
 import { TPrice } from '@/types/price.type';
+import { TProduct } from '@/types/product.type';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -20,53 +17,16 @@ import {
   DialogHeader,
   DialogTitle
 } from '@/components/ui/dialog';
-import {
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage
-} from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { Select } from '@/components/ui/select';
-import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow
-} from '@/components/ui/table';
-import AutocompleteSelect from '@/components/customs/autocomplete-select';
-import { MultiSelectSearch } from '@/components/shared/multi-select-seacrh';
 import SingleSelectSearch from '@/components/shared/single-select-seacrh';
-import StatusBadge from '@/components/shared/status-badge';
-import {
-  addProductToCatalogAction,
-  catalogUpdateAction
-} from '@/app/(protected)/(sidebar)/catalogs/actions';
 import { addProductToPriceListAction } from '@/app/(protected)/(sidebar)/price-lists/actions';
-import {
-  getProductsWithNameAction,
-  productUpdateAction
-} from '@/app/(protected)/(sidebar)/products/actions';
+import { getProductsWithNameAction } from '@/app/(protected)/(sidebar)/products/actions';
 
 const priceTypeOptions = [
   { label: 'Cost', value: 'cost' },
   { label: 'Regular', value: 'regular' },
   { label: 'Sale', value: 'sale' }
 ];
-
-type Product = {
-  id: number;
-  name: string;
-  price: number;
-};
-type Option = {
-  label: string;
-  value: string | number;
-};
 
 type PriceField = {
   price: number;
@@ -76,28 +36,20 @@ type PriceField = {
 type ProductSelectDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  selectedProducts: Product[];
-  setSelectedProducts: (products: Product[]) => void;
-  extraColumns?: ColumnDef<any>[];
   priceList: TPrice;
+  priceListProducts?: TProduct[];
 };
 
 const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
   open,
   onOpenChange,
-  selectedProducts,
-  setSelectedProducts,
-  extraColumns = [],
-  priceList
+  priceList,
+  priceListProducts
 }) => {
   const router = useRouter();
   const [, startTransition] = useTransition();
   const t = useTranslations('products');
   const tCommon = useTranslations('common');
-  const tAGroup = useTranslations('attributeGroups');
-  const [query, setQuery] = useState('');
-  const [options, setOptions] = useState<Option[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
   const [selected, setSelected] = useState<any>({});
   const [priceFields, setPriceFields] = useState<PriceField[]>([]);
 
@@ -138,28 +90,15 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
     });
   };
 
-  const fetchOptions = async (search: string) => {
-    setIsLoading(true);
-    const res = await getProductsWithNameAction(search);
-    setOptions(res?.data?.items);
-    setIsLoading(false);
-  };
-
-  useEffect(() => {
-    const delayDebounce = setTimeout(() => {
-      if (query.length >= 2) {
-        fetchOptions(query);
-      } else {
-        setOptions([]);
-      }
-    }, 400);
-
-    return () => clearTimeout(delayDebounce);
-  }, [query]);
-
   const fetchProducts = async (q: string) => {
     const res = await getProductsWithNameAction(q);
-    return res?.data?.items || [];
+    const items =
+      res?.data?.items?.filter(
+        i =>
+          priceListProducts?.findIndex(p => p.id === i.id) === -1 &&
+          (!selected.id || selected.id !== i.id)
+      ) || [];
+    return items;
   };
 
   const handleAddField = () => {
@@ -195,7 +134,7 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
           onChange={setSelected}
           valueKey="id"
           labelKey={item => {
-            const label = item.name?.find(n => n?.locale === 'tr');
+            const label = item.name?.find(n => n?.locale === DEFAULT_LOCALE);
             return label?.value || '';
           }}
           placeholder={t('searchProducts')}
