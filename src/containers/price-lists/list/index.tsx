@@ -35,6 +35,7 @@ import StatusBadge from '@/components/shared/status-badge';
 import { priceListDeleteAction } from '@/app/(protected)/(sidebar)/price-lists/actions';
 
 import PriceListsFilter from '../filter';
+import ExcelUploadDialog from '@/components/customs/excel-upload-dialog';
 
 type TProps = {
   priceLists: {
@@ -50,6 +51,7 @@ const ListContainer = ({ priceLists }: TProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
+  const [openExcelUploadDialog, setOpenExcelUploadDialog] = useState(false);
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
@@ -226,19 +228,34 @@ const ListContainer = ({ priceLists }: TProps) => {
 
   return (
     <>
+      <ExcelUploadDialog
+        open={openExcelUploadDialog}
+        handleClose={() => setOpenExcelUploadDialog(false)}
+        subtitle={'Sadece SKU içeren bir .CSV dosyası yükleyin'}
+      />
       <div className="flex justify-between">
         <Breadcrumb
           title={t('list')}
           items={[{ label: t('list'), href: '#' }]}
         />
-        <Button
-          variant="success"
-          className="w-fit"
-          onClick={() => router.push('/price-lists/create')}>
-          {tCommon('actions.create', {
-            field: t('title')
-          })}
-        </Button>
+        <div>
+          <Button
+            variant="success"
+            className="w-fit mr-1"
+            onClick={() => setOpenExcelUploadDialog(true)}>
+            {tCommon('actions.addExcel', {
+              field: t('title')
+            })}
+          </Button>
+          <Button
+            variant="success"
+            className="w-fit"
+            onClick={() => router.push('/price-lists/create')}>
+            {tCommon('actions.create', {
+              field: t('title')
+            })}
+          </Button>
+        </div>
       </div>
       <Card>
         <CardHeader>

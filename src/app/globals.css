@@ -86,6 +86,38 @@
   color: #8799ad;
 }
 
+.dropzone {
+  min-height: 230px;
+  border: 2px dashed #e5e5e5;
+  background: white;
+  border-radius: 6px;
+  padding: 20px 20px;
+  .dz-message {
+    font-size: 24px;
+  &:focus{
+    outline: none;
+  }
+  }
+}
+
+/* Dropzone */
+.dropzone {
+  border: 1px dashed #ced4da;
+  background: #fff;
+  border-radius: 6px;
+  margin-top: 10px;
+  min-height: 40px;
+}
+.dropzone .dz-message {
+  font-size: 20px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
 /* 
 @layer base {
   * {

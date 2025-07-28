@@ -281,7 +281,8 @@
       "del": "Sil",
       "doCancel": "İptal Et",
       "true": "Doğru",
-      "false": "Yanlış"
+      "false": "Yanlış",
+      "addExcel": "Toplu Ürün Ekle"
     },
     "placeholders": {
       "enter": "{field}",
