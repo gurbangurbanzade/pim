@@ -1,0 +1,272 @@
+'use client';
+
+import React, { useState, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useTranslations } from 'next-intl';
+import { useForm } from 'react-hook-form';
+import { toast } from 'react-toastify';
+import { z, ZodRawShape } from 'zod';
+
+import { getOptions } from '@/constants/options';
+import { TAttribute } from '@/types/attribute.type';
+import { FormType, PlaceType } from '@/types/enums/common';
+import { TMedia } from '@/types/media.type';
+import { useLanguage } from '@/hooks/use-language';
+import { useLocale } from '@/hooks/use-locale';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from '@/components/ui/select';
+import Breadcrumb from '@/components/shared/breadcrumb';
+import LanguageSelect from '@/components/shared/language-select';
+import {
+  attributeCreateAction,
+  attributeDeleteAction,
+  attributeUpdateAction,
+  getAttributeGroupsWithNameAction
+} from '@/app/(protected)/(sidebar)/attributes/actions';
+import { mediaCreateAction } from '@/app/(protected)/(sidebar)/medias/actions';
+
+type Props = {
+  type: FormType;
+  media?: TMedia | null;
+};
+
+const FormContainer = ({ type, media }: Props) => {
+  const { locale } = useLanguage(PlaceType.WEB);
+  const { activeLocale, settingsLocales, setActiveLocale } = useLocale();
+  const [isLoading, startTransition] = useTransition();
+  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+
+  const router = useRouter();
+  const t = useTranslations('medias');
+  const tValidation = useTranslations('validation');
+  const tCommon = useTranslations('common');
+
+  const nameShape: ZodRawShape = {};
+  settingsLocales.forEach(lang => {
+    nameShape[lang.code] = lang.isDefault
+      ? z
+          .string({
+            required_error: tValidation('required', {
+              field: `${t('name')} (${lang.name})`
+            })
+          })
+          .min(1, {
+            message: tValidation('required', {
+              field: `${t('name')} (${lang.name})`
+            })
+          })
+      : z.string().optional();
+  });
+
+  const FormSchema = z.object({
+    entityType: z.string().min(1, {
+      message: tValidation('required', { field: t('entityType') })
+    }),
+    entityId: z.string().min(1, {
+      message: tValidation('required', { field: t('entityId') })
+    })
+  });
+
+  const form = useForm<z.infer<typeof FormSchema>>({
+    resolver: zodResolver(FormSchema),
+    defaultValues: {
+      entityType: media?.entityType || '',
+      entityId: media?.entityId || ''
+    }
+  });
+
+  const onSubmit = async (data: z.infer<typeof FormSchema>) => {
+    console.log(data, 'data');
+    startTransition(async () => {
+      const payload: TAttribute = {
+        entityType: data.entityType,
+        entityId: data.entityId
+      };
+
+      const isUpdate = type === FormType.UPDATE;
+      const resultPromise = isUpdate
+        ? mediaCreateAction(payload)
+        : mediaCreateAction(payload);
+
+      toast.promise(resultPromise, {
+        pending: isUpdate
+          ? tCommon('messages.updating', { field: t('title') })
+          : tCommon('messages.creating', { field: t('title') })
+      });
+
+      const result = await resultPromise;
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            (isUpdate
+              ? tCommon('messages.updateError', { field: t('title') })
+              : tCommon('messages.createError', { field: t('title') }))
+        );
+      } else {
+        toast.success(
+          isUpdate
+            ? tCommon('messages.updateSuccess', { field: t('title') })
+            : tCommon('messages.createSuccess', { field: t('title') })
+        );
+        if (!isUpdate) router.push('/medias');
+      }
+    });
+  };
+
+  async function onDeleteConfirm() {
+    startTransition(async () => {
+      const resultPromise = attributeDeleteAction(Number(media?.id) || 0);
+
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.deleting', { field: t('title') })
+      });
+      const result = await resultPromise;
+
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.deleteError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
+        router.push('/medias');
+      }
+    });
+  }
+
+  return (
+    <>
+      <div className="flex items-start justify-between">
+        <Breadcrumb
+          title={
+            type === FormType.CREATE
+              ? tCommon('actions.create', { field: t('title') })
+              : tCommon('actions.update', { field: t('title') })
+          }
+          items={[
+            { label: t('list'), href: '/medias' },
+            {
+              label:
+                type === FormType.CREATE
+                  ? tCommon('actions.create', { field: t('title') })
+                  : tCommon('actions.update', { field: t('title') }),
+              href: '#'
+            }
+          ]}
+        />
+        <div className="flex items-center gap-3">
+          <Button variant="outline" onClick={() => router.push('/medias')}>
+            {tCommon('actions.back')}
+          </Button>
+          {type === FormType.UPDATE && (
+            <Button
+              variant="destructive"
+              onClick={() => setIsDeleteConfirmOpen(true)}>
+              {tCommon('actions.delete', { field: t('title') })}
+            </Button>
+          )}
+          <Button
+            disabled={isLoading}
+            type="submit"
+            form="media-form"
+            variant="primary">
+            {tCommon('actions.save')}
+          </Button>
+        </div>
+      </div>
+      <Card>
+        <CardHeader>
+          {FormType.UPDATE === type && (
+            <div className="flex items-center justify-end gap-3">
+              <div className="w-[272px]">
+                <LanguageSelect
+                  value={activeLocale || ''}
+                  onValueChange={val => setActiveLocale(val)}
+                />
+              </div>
+            </div>
+          )}
+        </CardHeader>
+
+        <CardContent>
+          <Form {...form}>
+            <form
+              id="media-form"
+              onSubmit={form.handleSubmit(onSubmit)}
+              className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="entityType"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{`${t('entityType')} *`}</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={tCommon('placeholders.enter', {
+                          field: t('entityType')
+                        })}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="entityId"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{`${t('entityId')} *`}</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        placeholder={tCommon('placeholders.enter', {
+                          field: t('entityId')
+                        })}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
+
+      <ConfirmDialog
+        onConfirm={onDeleteConfirm}
+        onOpenChange={setIsDeleteConfirmOpen}
+        open={isDeleteConfirmOpen}
+        title={tCommon('messages.confirmDeleteTitle', { field: t('title') })}
+        description={tCommon('messages.confirmDeleteDescription', {
+          field: t('title')
+        })}
+      />
+    </>
+  );
+};
+
+export default FormContainer;

@@ -89,9 +89,8 @@ const ListContainer = ({ data }: Props) => {
       header: tCommon('columns.createdAt'),
       cell: ({ row }) => formatDateWithTime(row.original.createdAt || '-')
     },
-    ,
     {
-      accessorKey: 'createdAt',
+      accessorKey: 'size',
       header: tCommon('columns.size'),
       cell: ({ row }) => <div>-</div>
     }

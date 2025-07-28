@@ -1,8 +1,10 @@
 'use client';
 
-import React, { useState, useTransition } from 'react';
+import React, { useRef, useState, useTransition } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { UploadIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
@@ -35,12 +37,14 @@ import {
 } from '@/components/ui/select';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageSelect from '@/components/shared/language-select';
+import MediaUploader from '@/components/shared/media-uploader';
 import {
   attributeCreateAction,
   attributeDeleteAction,
   attributeUpdateAction,
   getAttributeGroupsWithNameAction
 } from '@/app/(protected)/(sidebar)/attributes/actions';
+import { mediaCreateAction } from '@/app/(protected)/(sidebar)/medias/actions';
 
 type Props = {
   type: FormType;
@@ -52,12 +56,19 @@ const FormContainer = ({ type, media }: Props) => {
   const { activeLocale, settingsLocales, setActiveLocale } = useLocale();
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+  const [mediaFiles, setMediaFiles] = useState<
+    { id?: number; url: string; name?: string }[]
+  >(
+    media?.files
+      ? [{ url: media.files[0]?.url || '', name: media.files[0]?.name }]
+      : []
+  );
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const router = useRouter();
   const t = useTranslations('medias');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
-  const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);
 
   const nameShape: ZodRawShape = {};
   settingsLocales.forEach(lang => {
@@ -82,28 +93,47 @@ const FormContainer = ({ type, media }: Props) => {
     }),
     entityId: z.string().min(1, {
       message: tValidation('required', { field: t('entityId') })
-    })
+    }),
+    file: z.any() // Şəkil faylı üçün validasiya
   });
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
       entityType: media?.entityType || '',
-      entityId: media?.entityId || ''
+      entityId: media?.entityId || '',
+      file: undefined
     }
   });
 
-  const onSubmit = async (data: z.infer<typeof FormSchema>) => {
-    startTransition(async () => {
-      const payload: TAttribute = {
-        entityType: data.entityType,
-        entityId: data.entityId
-      };
+  const handleMediaChange = (
+    files: { id?: number; url: string; name?: string }[]
+  ) => {
+    setMediaFiles(files);
+    form.setValue('file', files.length > 0 ? files[0] : undefined);
+  };
 
+  const onSubmit = async (data: z.infer<typeof FormSchema>) => {
+    if (mediaFiles.length === 0) {
+      toast.error(t('pleaseAddImage'));
+      return;
+    }
+
+    startTransition(async () => {
+      // FormData oluştur - bu dosya yüklemek için gerekli
+      const formData = new FormData();
+      formData.append('entityType', data.entityType);
+      formData.append('entityId', data.entityId);
+
+      // Dosya ekle - eğer bir URL değil, gerçek bir dosya ise
+      if (data.file instanceof File) {
+        formData.append('file', data.file);
+      }
+      console.log(formData, 'formData');
       const isUpdate = type === FormType.UPDATE;
       const resultPromise = isUpdate
-        ? attributeUpdateAction(Number(media?.id) || 0, payload)
-        : attributeCreateAction(payload);
+        ? mediaCreateAction(formData as any)
+        : mediaCreateAction(formData as any);
 
       toast.promise(resultPromise, {
         pending: isUpdate
@@ -129,24 +159,6 @@ const FormContainer = ({ type, media }: Props) => {
       }
     });
   };
-
-  async function fetchAttributeGroupOptions(query: string) {
-    const result = await getAttributeGroupsWithNameAction(query);
-
-    if (!result?.success || !result?.data?.items) {
-      toast.error(
-        result?.message ||
-          tCommon('messages.fetchError', {
-            field: t('group')
-          })
-      );
-      return [];
-    }
-    return result.data.items.map((item: any) => ({
-      value: item.id,
-      label: item.name?.find((n: any) => n.locale === locale)?.value || ''
-    }));
-  }
 
   async function onDeleteConfirm() {
     startTransition(async () => {
@@ -231,33 +243,6 @@ const FormContainer = ({ type, media }: Props) => {
               id="media-form"
               onSubmit={form.handleSubmit(onSubmit)}
               className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {/* <FormField
-                control={form.control}
-                key={`${activeLocale}-name`}
-                name={`name.${activeLocale}` as const}
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>
-                      {t('name')} (
-                      {settingsLocales.find(l => l.code === activeLocale)?.name}
-                      )
-                      {settingsLocales.find(l => l.code === activeLocale)
-                        ?.isDefault && ' *'}
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder={tCommon('placeholders.enter', {
-                          field: `${t('name')}`
-                        })}
-                        {...field}
-                        value={field.value ?? ''}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              /> */}
-
               <FormField
                 control={form.control}
                 name="entityType"
@@ -295,6 +280,28 @@ const FormContainer = ({ type, media }: Props) => {
                   </FormItem>
                 )}
               />
+
+              {/* Şəkil əlavə etmə bölməsi */}
+              <div className="md:col-span-2">
+                <FormField
+                  control={form.control}
+                  name="file"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{`${'file'} *`}</FormLabel>
+                      <FormControl>
+                        <MediaUploader
+                          mediaFiles={mediaFiles}
+                          onChange={handleMediaChange}
+                          maxFiles={1}
+                          label={'uploadImage'}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
             </form>
           </Form>
         </CardContent>
