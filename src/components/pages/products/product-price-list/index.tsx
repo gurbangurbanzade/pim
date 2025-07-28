@@ -1,10 +1,8 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { formatDateWithTime } from '@/helper/date';
-import { truncateText } from '@/utils';
+import { useRouter } from 'next/navigation';
 import {
   ColumnDef,
   flexRender,
@@ -20,9 +18,8 @@ import { toast } from 'react-toastify';
 
 import { FormType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
-import { TPriceList, TProduct } from '@/types/product.type';
+import { TPriceList } from '@/types/product.type';
 import { formatPrice } from '@/lib/utils';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {

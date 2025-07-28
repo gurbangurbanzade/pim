@@ -1,81 +1,33 @@
 'use server';
 
-import { TCatalog } from '@/types/catalog.type';
+import { wrapResponse } from '@/helper/api-helper';
+
 import { TMerchant } from '@/types/merchant.type';
-import { TUser } from '@/types/user.type';
-import { catalogsApi, merchantsApi, usersApi } from '@/services/api';
+import { merchantsApi } from '@/services/api';
 
 export async function merchantCreateAction(data: TMerchant) {
   try {
     const resp = await merchantsApi.create(data);
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }
 
 export async function merchantUpdateAction(id: number, data: TMerchant) {
   try {
     const resp = await merchantsApi.patch(id, data);
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }
 
 export async function merchantDeleteAction(id: number) {
   try {
     const resp = await merchantsApi.remove(id);
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }

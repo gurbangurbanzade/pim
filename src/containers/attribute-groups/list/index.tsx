@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { truncateText } from '@/utils';
@@ -17,11 +17,9 @@ import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
-import { DEFAULT_LOCALE } from '@/constants';
 import { TAttributeGroup } from '@/types/attribute.type';
 import { TPagination } from '@/types/common.type';
-import { PlaceType } from '@/types/enums/common';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -47,10 +45,7 @@ type Props = {
 };
 
 const ListContainer = ({ data }: Props) => {
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
-  const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
-  );
+  const { activeLocale } = useLocale();
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
@@ -62,14 +57,6 @@ const ListContainer = ({ data }: Props) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
-
-  useEffect(() => {
-    if (!!settingsLocales?.length) {
-      setActiveLocale(
-        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
-      );
-    }
-  }, [settingsLocales]);
 
   const columns: ColumnDef<any>[] = [
     {

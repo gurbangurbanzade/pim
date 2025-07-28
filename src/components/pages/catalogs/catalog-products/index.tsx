@@ -1,8 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
-import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useState, useTransition } from 'react';
 import { formatDateWithTime } from '@/helper/date';
 import { truncateText } from '@/utils';
 import {
@@ -18,11 +16,9 @@ import { TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
-import { DEFAULT_LOCALE } from '@/constants';
-import { TCatalog, TCatalogProduct } from '@/types/catalog.type';
-import { PlaceType } from '@/types/enums/common';
+import { TCatalog } from '@/types/catalog.type';
 import { cn } from '@/lib/utils';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
@@ -40,10 +36,7 @@ type Props = {
   hideActions?: boolean;
 };
 const CatalogProducts = ({ catalog, hideActions = false }: Props) => {
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
-  const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
-  );
+  const { activeLocale } = useLocale();
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
@@ -51,15 +44,6 @@ const CatalogProducts = ({ catalog, hideActions = false }: Props) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('products');
   const tCommon = useTranslations('common');
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!!settingsLocales?.length) {
-      setActiveLocale(
-        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
-      );
-    }
-  }, [settingsLocales]);
 
   const columns: ColumnDef<any>[] = [
     {

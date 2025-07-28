@@ -13,7 +13,7 @@ import { TAttribute } from '@/types/attribute.type';
 import { FormType, PlaceType } from '@/types/enums/common';
 import { TMedia } from '@/types/media.type';
 import { useLanguage } from '@/hooks/use-language';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -33,9 +33,7 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
-import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import LanguageFlag from '@/components/shared/language-flag';
 import LanguageSelect from '@/components/shared/language-select';
 import {
   attributeCreateAction,
@@ -51,10 +49,10 @@ type Props = {
 
 const FormContainer = ({ type, media }: Props) => {
   const { locale } = useLanguage(PlaceType.WEB);
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
+  const { activeLocale, settingsLocales, setActiveLocale } = useLocale();
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
-  const [activeLocale, setActiveLocale] = useState<string | null>(null);
+
   const router = useRouter();
   const t = useTranslations('medias');
   const tValidation = useTranslations('validation');

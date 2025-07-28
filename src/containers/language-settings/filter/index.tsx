@@ -6,7 +6,6 @@ import { useForm } from 'react-hook-form';
 
 import { getOptions } from '@/constants/options';
 import { TPrice } from '@/types/price.type';
-import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';

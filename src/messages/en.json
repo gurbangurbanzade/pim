@@ -160,6 +160,7 @@
     "name": "Name",
     "status": "Status",
     "required": "Required",
+    "familyCount": "Linked Family Count",
     "statusOptions": {
       "active": "Active",
       "draft": "Draft",
