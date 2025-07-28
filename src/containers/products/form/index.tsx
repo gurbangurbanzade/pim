@@ -39,6 +39,7 @@ import {
 } from '@/components/ui/select';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import CkEditor from '@/components/customs/rich-text-editor';
+import SearchIcon from '@/components/icons/search-icon';
 import XIcon from '@/components/icons/x-icon';
 import AddPriceListDialog from '@/components/pages/products/add-price-list-dialog';
 import ProductPriceList from '@/components/pages/products/product-price-list';
@@ -754,6 +755,7 @@ export const TagInputField = ({ field }) => {
           <Input
             value={inputValue}
             onChange={e => setInputValue(e.target.value)}
+            leftIcon={<SearchIcon />}
             onKeyDown={e => {
               if (e.key === 'Enter') {
                 e.preventDefault();
