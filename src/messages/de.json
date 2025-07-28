@@ -161,6 +161,7 @@
     "name": "Name",
     "status": "Status",
     "required": "Erforderlich",
+    "familyCount": "Anzahl der verbundenen Familien",
     "statusOptions": {
       "active": "Aktiv",
       "draft": "Entwurf",

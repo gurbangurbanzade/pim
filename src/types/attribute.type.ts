@@ -14,6 +14,7 @@ export type TAttribute = {
     | 'file'
     | 'date'
     | 'select';
+  familyCount?: number;
   attributeGroupId?: number;
   attributeGroup?: TAttributeGroup;
   attributeGroups?: TAttributeGroup[];

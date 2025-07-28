@@ -411,13 +411,16 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                 {attributeGroupValues.length > 0 && (
                   <div className="mt-5">
                     <Table>
-                      <TableHeader className="bg-white">
+                      <TableHeader>
                         <TableRow className="hover:bg-transparent">
                           <TableHead className="w-[240px]">
                             {tAGroup('title')} {tAGroup('name')}
                           </TableHead>
                           <TableHead className="w-[240px]">
                             {tAGroup('status')}
+                          </TableHead>
+                          <TableHead className="w-[240px]">
+                            {tAGroup('familyCount')}
                           </TableHead>
 
                           <TableHead className="pr-5">
@@ -429,7 +432,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                               })}
                               value={searchTerm}
                               onChange={e => setSearchTerm(e.target.value)}
-                              wrapperClassName="max-w-[200px] ml-auto font-medium"
+                              wrapperClassName="max-w-[200px] ml-auto font-medium bg-white"
                             />
                           </TableHead>
                         </TableRow>
@@ -445,6 +448,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                               ?.value || '-';
 
                           const status = matched?.status;
+                          const familyCount = matched?.familyCount ?? '-';
 
                           return (
                             <TableRow
@@ -461,6 +465,8 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                                   '-'
                                 )}
                               </TableCell>
+                              <TableCell>{familyCount}</TableCell>
+
                               <TableCell className="text-end pr-5">
                                 <Button
                                   type="button"

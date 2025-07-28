@@ -160,6 +160,7 @@
     "name": "Adı",
     "status": "Statü",
     "required": "Zorunluluk",
+    "familyCount": "Bağlı Aile Sayısı",
     "statusOptions": {
       "active": "Aktif",
       "draft": "Taslak",
