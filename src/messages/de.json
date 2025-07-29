@@ -187,7 +187,8 @@
     "entityType": "Entitätstyp",
     "entityId": "Entitäts-ID",
     "mimeType": "Mime-Typ",
-    "file(s)": "Datei(en)"
+    "file(s)": "Datei(en)",
+    "uploadImage": "Bild hochladen"
   },
   "brands": {
     "title": "Marke",

@@ -183,10 +183,12 @@
   "medias": {
     "title": "Media",
     "list": "Medias",
+    "image": "Image",
+    "fileName": "File Name",
+    "fileType": "File Type",
     "entityType": "Entity Type",
     "entityId": "Entity ID",
-    "mimeType": "MIME Type",
-    "file(s)": "File(s)"
+    "uploadImage": "Upload Image"
   },
   "brands": {
     "title": "Brand",
@@ -245,7 +247,8 @@
   "common": {
     "filter": "Filter",
     "columns": {
-      "createdAt": "Created At"
+      "createdAt": "Created At",
+      "size": "Size"
     },
     "messages": {
       "updating": "Updating {field}",

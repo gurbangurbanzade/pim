@@ -10,6 +10,8 @@ export async function mediaCreateAction(data: TAttribute) {
 
   try {
     const resp = await mediasApi.custom.postForm('', data);
+
+    console.log(resp, 'response from mediaCreateAction');
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);

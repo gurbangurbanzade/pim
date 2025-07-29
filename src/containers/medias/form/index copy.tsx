@@ -1,8 +1,10 @@
 'use client';
 
-import React, { useState, useTransition } from 'react';
+import React, { useRef, useState, useTransition } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { UploadIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
@@ -35,6 +37,7 @@ import {
 } from '@/components/ui/select';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageSelect from '@/components/shared/language-select';
+import MediaUploader from '@/components/shared/media-uploader';
 import {
   attributeCreateAction,
   attributeDeleteAction,
@@ -53,6 +56,14 @@ const FormContainer = ({ type, media }: Props) => {
   const { activeLocale, settingsLocales, setActiveLocale } = useLocale();
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+  const [mediaFiles, setMediaFiles] = useState<
+    { id?: number; url: string; name?: string }[]
+  >(
+    media?.files
+      ? [{ url: media.files[0]?.url || '', name: media.files[0]?.name }]
+      : []
+  );
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const router = useRouter();
   const t = useTranslations('medias');
@@ -82,51 +93,109 @@ const FormContainer = ({ type, media }: Props) => {
     }),
     entityId: z.string().min(1, {
       message: tValidation('required', { field: t('entityId') })
-    })
+    }),
+    file: z.any() // Şəkil faylı üçün validasiya
   });
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
       entityType: media?.entityType || '',
-      entityId: media?.entityId || ''
+      entityId: media?.entityId || '',
+      file: undefined
     }
   });
 
+  const handleMediaChange = (
+    files: { id?: number; url: string; name?: string }[]
+  ) => {
+    setMediaFiles(files);
+    form.setValue('file', files.length > 0 ? files[0] : undefined);
+  };
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
-    console.log(data, 'data');
+    if (mediaFiles.length === 0) {
+      toast.error(t('pleaseAddImage'));
+      return;
+    }
+
     startTransition(async () => {
-      const payload: TAttribute = {
-        entityType: data.entityType,
-        entityId: data.entityId
-      };
+      try {
+        // FormData oluştur
+        const formData = new FormData();
+        formData.append('entityType', data.entityType);
+        formData.append('entityId', data.entityId);
 
-      const isUpdate = type === FormType.UPDATE;
-      const resultPromise = isUpdate
-        ? mediaCreateAction(payload)
-        : mediaCreateAction(payload);
+        // Faylın doğru şəkildə əlavə edilməsini təmin et
+        const fileObject = data.file;
 
-      toast.promise(resultPromise, {
-        pending: isUpdate
-          ? tCommon('messages.updating', { field: t('title') })
-          : tCommon('messages.creating', { field: t('title') })
-      });
+        // Əgər data.file bir File obyektidirsə, birbaşa əlavə et
+        if (fileObject instanceof File) {
+          formData.append('file', fileObject);
+          console.log('File əlavə edildi:', fileObject.name, fileObject.type);
+        }
+        // Əgər mediaFiles array-indən gələn bir obyektdirsə və bir File referansı varsa
+        else if (mediaFiles[0]?.file instanceof File) {
+          formData.append('file', mediaFiles[0].file);
+          console.log(
+            'MediaFiles-dən file əlavə edildi:',
+            mediaFiles[0].file.name
+          );
+        }
+        // URL obyekti və ya Blob varsa
+        else if (mediaFiles[0]?.url && !media?.files) {
+          // URL string-ini File-a çevir
+          const response = await fetch(mediaFiles[0].url);
+          const blob = await response.blob();
+          const fileName = mediaFiles[0].name || 'image.jpg';
+          const file = new File([blob], fileName, { type: blob.type });
+          formData.append('file', file);
+          console.log('URL-dən file əlavə edildi:', fileName);
+        } else {
+          // Əgər file yoxdursa və update əməliyyatıdırsa, server üçün xüsusi bir flag əlavə et
+          if (type === FormType.UPDATE) {
+            formData.append('keepExistingFile', 'true');
+          } else {
+            toast.error(t('pleaseAddImage'));
+            return;
+          }
+        }
 
-      const result = await resultPromise;
-      if (!result?.success) {
-        toast.error(
-          result?.message ||
-            (isUpdate
-              ? tCommon('messages.updateError', { field: t('title') })
-              : tCommon('messages.createError', { field: t('title') }))
-        );
-      } else {
-        toast.success(
-          isUpdate
-            ? tCommon('messages.updateSuccess', { field: t('title') })
-            : tCommon('messages.createSuccess', { field: t('title') })
-        );
-        if (!isUpdate) router.push('/medias');
+        // FormData içəriyi yoxla
+        for (const pair of formData.entries()) {
+          console.log(pair[0], pair[1]);
+        }
+
+        const isUpdate = type === FormType.UPDATE;
+        const resultPromise = isUpdate
+          ? mediaCreateAction(formData)
+          : mediaCreateAction(formData);
+
+        toast.promise(resultPromise, {
+          pending: isUpdate
+            ? tCommon('messages.updating', { field: t('title') })
+            : tCommon('messages.creating', { field: t('title') })
+        });
+
+        const result = await resultPromise;
+
+        if (!result?.success) {
+          toast.error(
+            result?.message ||
+              (isUpdate
+                ? tCommon('messages.updateError', { field: t('title') })
+                : tCommon('messages.createError', { field: t('title') }))
+          );
+        } else {
+          toast.success(
+            isUpdate
+              ? tCommon('messages.updateSuccess', { field: t('title') })
+              : tCommon('messages.createSuccess', { field: t('title') })
+          );
+          if (!isUpdate) router.push('/medias');
+        }
+      } catch (error) {
+        console.error('Şəkil yüklənməsi zamanı xəta:', error);
+        toast.error(tCommon('messages.unknownError'));
       }
     });
   };
@@ -251,6 +320,28 @@ const FormContainer = ({ type, media }: Props) => {
                   </FormItem>
                 )}
               />
+
+              {/* Şəkil əlavə etmə bölməsi */}
+              <div className="md:col-span-2">
+                <FormField
+                  control={form.control}
+                  name="file"
+                  render={({ field }) => (
+                    <FormItem>
+                      {/* <FormLabel>{`${t('file')} *`}</FormLabel> */}
+                      <FormControl>
+                        <MediaUploader
+                          mediaFiles={mediaFiles}
+                          onChange={handleMediaChange}
+                          maxFiles={1}
+                          label={t('uploadImage')}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
             </form>
           </Form>
         </CardContent>

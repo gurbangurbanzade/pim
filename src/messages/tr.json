@@ -187,7 +187,8 @@
     "fileName": "Dosya Adı",
     "fileType": "Dosya Tipi",
     "entityType": "entityType",
-    "entityId": "entityId"
+    "entityId": "entityId",
+    "uploadImage": "Görsel Yükle"
   },
   "brands": {
     "title": "Marka",
