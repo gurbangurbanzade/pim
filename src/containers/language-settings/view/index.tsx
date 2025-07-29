@@ -41,12 +41,6 @@ const ViewContainer = ({ languageSettings }: Props) => {
       value: languageSettings?.code
     },
     {
-      label: t('status'),
-      value: languageSettings?.status
-        ? t('statusOptions.active')
-        : t('statusOptions.inactive')
-    },
-    {
       label: t('isDefault'),
       value: languageSettings?.status
         ? t('statusOptions.active')
