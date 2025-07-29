@@ -1,3 +1,5 @@
+import { PlaceType } from './enums/common';
+
 export type TLanguageSetting = {
   id?: string;
   status: boolean;
@@ -5,4 +7,5 @@ export type TLanguageSetting = {
   flag: string;
   isDefault: boolean;
   name: string;
+  place: PlaceType;
 };

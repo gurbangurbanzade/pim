@@ -56,7 +56,6 @@ const ListPage = async ({ searchParams }: Props) => {
     place
   };
   const [languageSettings] = await Promise.all([languageApi.list(filter)]);
-  console.log('languageSettings', languageSettings);
   return <ListContainer languageSettings={languageSettings?.data} />;
 };
 

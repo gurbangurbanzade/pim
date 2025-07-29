@@ -1,7 +1,9 @@
 'use client';
 
+import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { formatDateWithTime } from '@/helper/date';
+import { truncateText } from '@/utils';
 import {
   ColumnDef,
   flexRender,
@@ -14,7 +16,9 @@ import {
 import { useTranslations } from 'next-intl';
 
 import { TPagination } from '@/types/common.type';
+import { PlaceType } from '@/types/enums/common';
 import { TMedia } from '@/types/media.type';
+import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
@@ -34,6 +38,7 @@ type Props = {
   };
 };
 const ListContainer = ({ data }: Props) => {
+  const { locale } = useLanguage(PlaceType.WEB);
   const tUi = useTranslations('ui');
   const t = useTranslations('medias');
   const tCommon = useTranslations('common');
@@ -43,47 +48,49 @@ const ListContainer = ({ data }: Props) => {
 
   const columns: ColumnDef<any>[] = [
     {
-      accessorKey: 'id',
-      header: 'ID'
-    },
-    {
-      accessorKey: 'entityId',
-      header: t('entityId')
+      accessorKey: 'image',
+      header: t('image'),
+      cell: ({ row }) => (
+        <div>
+          <Image
+            src={
+              row?.original?.uri?.find(u => u?.locale === locale)?.uri ||
+              '/images/icons/image-placeholder.svg'
+            }
+            alt={row.original.entityType}
+            width={30}
+            height={30}
+          />
+        </div>
+      )
     },
     {
       accessorKey: 'entityType',
-      header: t('entityType')
-    },
-    {
-      accessorKey: 'mimeType',
-      header: t('mimeType')
-    },
-    {
-      accessorKey: 'uri',
-      header: t('file(s)'),
+      header: t('fileName'),
       cell: ({ row }) => (
         <div>
-          {row?.original?.uri?.map(
-            (item: { uri: string; locale: string }, index: number) => (
-              <div key={index} className="mb-1">
-                <a
-                  onClick={e => e.stopPropagation()}
-                  href={item.uri}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline">
-                  {item.locale}
-                </a>
-              </div>
-            )
+          {truncateText(
+            row?.original?.uri
+              ?.find(u => u?.locale === locale)
+              ?.uri?.split('/')
+              .pop() || '-'
           )}
         </div>
       )
     },
     {
+      accessorKey: 'mimeType',
+      header: t('fileType')
+    },
+    {
       accessorKey: 'createdAt',
       header: tCommon('columns.createdAt'),
       cell: ({ row }) => formatDateWithTime(row.original.createdAt || '-')
+    },
+    {
+      accessorKey: 'size',
+      header: tCommon('columns.size'),
+      cell: ({ row }) => <div>-</div>
     }
   ];
 

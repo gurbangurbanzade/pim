@@ -38,6 +38,8 @@ import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/action
 
 import FilterContainer from '../filter';
 import ProductPreview from '../preview';
+import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { PlaceType } from '@/types/enums/common';
 
 type Props = {
   data: {
@@ -48,7 +50,10 @@ type Props = {
   productFamilies: TProductFamily[];
 };
 const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
-  const { activeLocale } = useLocale();
+  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
+  const [activeLocale, setActiveLocale] = useState<string | null>(
+    settingsLocales?.find(l => l.isDefault)?.code || 'tr'
+  );
 
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null

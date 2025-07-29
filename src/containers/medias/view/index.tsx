@@ -1,15 +1,14 @@
 'use client';
 
 import React, { useState, useTransition } from 'react';
-import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { formatDateWithTime } from '@/helper/date';
 import { useTranslations } from 'next-intl';
-import { toast } from 'react-toastify';
-
+import { PlaceType } from '@/types/enums/common';
 import { TMedia } from '@/types/media.type';
 import { TPermission } from '@/types/permission.type';
 import { TRole } from '@/types/role.type';
+import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -24,30 +23,12 @@ type Props = {
 };
 
 const ViewContainer = ({ media }: Props) => {
+  const { locale } = useLanguage(PlaceType.WEB);
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('medias');
   const tCommon = useTranslations('common');
-
-  const data = [
-    {
-      label: 'ID',
-      value: media?.id
-    },
-    // {
-    //   label: t('name'),
-    //   value: media?.name
-    // },
-    // {
-    //   label: t('description'),
-    //   value: media?.description
-    // },
-    {
-      label: t('createdAt'),
-      value: media?.createdAt && formatDateWithTime(media?.createdAt)
-    }
-  ];
 
   return (
     <>
@@ -68,7 +49,19 @@ const ViewContainer = ({ media }: Props) => {
           </div>
         </CardHeader>
 
-        <CardContent>{/* <ViewList data={data} /> */}</CardContent>
+        <CardContent>
+          <div>
+            <Image
+              src={
+                media?.uri?.find(u => u?.locale === locale)?.uri ||
+                '/images/icons/image-placeholder.svg'
+              }
+              alt={media.entityType}
+              width={250}
+              height={250}
+            />
+          </div>
+        </CardContent>
       </Card>
     </>
   );

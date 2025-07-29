@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
       },
       {
         hostname: 'machinarium.fra1.cdn.digitaloceanspaces.com'
+      },
+      {
+        hostname: 'machinarium.fra1.digitaloceanspaces.com'
       }
     ]
   }
