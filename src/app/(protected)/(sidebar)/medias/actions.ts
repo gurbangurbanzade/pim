@@ -5,13 +5,11 @@ import { wrapResponse } from '@/helper/api-helper';
 import { TAttribute } from '@/types/attribute.type';
 import { attributeGroupsApi, attributesApi, mediasApi } from '@/services/api';
 
-export async function mediaCreateAction(data: TAttribute) {
-  console.log(data, 'data in mediaCreateAction');
+export async function mediaCreateAction(data: FormData) {
 
   try {
     const resp = await mediasApi.custom.postForm('', data);
 
-    console.log(resp, 'response from mediaCreateAction');
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);

@@ -57,7 +57,7 @@ const FormContainer = ({ type, media }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [mediaFiles, setMediaFiles] = useState<
-    { id?: number; url: string; name?: string }[]
+    { id?: number; url: string; name?: string; file?: File }[]
   >(
     media?.files
       ? [{ url: media.files[0]?.url || '', name: media.files[0]?.name }]
@@ -131,15 +131,11 @@ const FormContainer = ({ type, media }: Props) => {
         // Əgər data.file bir File obyektidirsə, birbaşa əlavə et
         if (fileObject instanceof File) {
           formData.append('file', fileObject);
-          console.log('File əlavə edildi:', fileObject.name, fileObject.type);
         }
         // Əgər mediaFiles array-indən gələn bir obyektdirsə və bir File referansı varsa
         else if (mediaFiles[0]?.file instanceof File) {
           formData.append('file', mediaFiles[0].file);
-          console.log(
-            'MediaFiles-dən file əlavə edildi:',
-            mediaFiles[0].file.name
-          );
+          s;
         }
         // URL obyekti və ya Blob varsa
         else if (mediaFiles[0]?.url && !media?.files) {
@@ -149,7 +145,6 @@ const FormContainer = ({ type, media }: Props) => {
           const fileName = mediaFiles[0].name || 'image.jpg';
           const file = new File([blob], fileName, { type: blob.type });
           formData.append('file', file);
-          console.log('URL-dən file əlavə edildi:', fileName);
         } else {
           // Əgər file yoxdursa və update əməliyyatıdırsa, server üçün xüsusi bir flag əlavə et
           if (type === FormType.UPDATE) {
@@ -158,11 +153,6 @@ const FormContainer = ({ type, media }: Props) => {
             toast.error(t('pleaseAddImage'));
             return;
           }
-        }
-
-        // FormData içəriyi yoxla
-        for (const pair of formData.entries()) {
-          console.log(pair[0], pair[1]);
         }
 
         const isUpdate = type === FormType.UPDATE;

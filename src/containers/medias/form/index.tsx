@@ -210,12 +210,6 @@ const FormContainer = ({ type, media }: Props) => {
           return;
         }
 
-        // FormData içeriğini kontrol et
-        console.log('FormData içeriği:');
-        for (const pair of formData.entries()) {
-          console.log(pair[0], pair[1]);
-        }
-
         const isUpdate = type === FormType.UPDATE;
         const resultPromise = isUpdate
           ? mediaCreateAction(formData)
@@ -251,28 +245,28 @@ const FormContainer = ({ type, media }: Props) => {
     });
   };
 
-  async function onDeleteConfirm() {
-    startTransition(async () => {
-      const resultPromise = mediaDeleteAction(Number(media?.id) || 0);
+  // async function onDeleteConfirm() {
+  //   startTransition(async () => {
+  //     const resultPromise = mediaDeleteAction(Number(media?.id) || 0);
 
-      toast.promise(resultPromise, {
-        pending: tCommon('messages.deleting', { field: t('title') })
-      });
-      const result = await resultPromise;
+  //     toast.promise(resultPromise, {
+  //       pending: tCommon('messages.deleting', { field: t('title') })
+  //     });
+  //     const result = await resultPromise;
 
-      if (!result?.success) {
-        toast.error(
-          result?.message ||
-            tCommon('messages.deleteError', {
-              field: t('title')
-            })
-        );
-      } else {
-        toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
-        router.push('/medias');
-      }
-    });
-  }
+  //     if (!result?.success) {
+  //       toast.error(
+  //         result?.message ||
+  //           tCommon('messages.deleteError', {
+  //             field: t('title')
+  //           })
+  //       );
+  //     } else {
+  //       toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
+  //       router.push('/medias');
+  //     }
+  //   });
+  // }
 
   return (
     <>
@@ -416,7 +410,7 @@ const FormContainer = ({ type, media }: Props) => {
         </CardContent>
       </Card>
 
-      <ConfirmDialog
+      {/* <ConfirmDialog
         onConfirm={onDeleteConfirm}
         onOpenChange={setIsDeleteConfirmOpen}
         open={isDeleteConfirmOpen}
@@ -424,7 +418,7 @@ const FormContainer = ({ type, media }: Props) => {
         description={tCommon('messages.confirmDeleteDescription', {
           field: t('title')
         })}
-      />
+      /> */}
     </>
   );
 };
