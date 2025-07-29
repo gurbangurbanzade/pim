@@ -448,7 +448,10 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                               ?.value || '-';
 
                           const status = matched?.status;
-                          const familyCount = matched?.familyCount ?? '-';
+                          const familyCount =
+                            productFamily?.attributeGroups.find(
+                              group => group.id === attrObj.id
+                            )?.familyCount ?? '-';
 
                           return (
                             <TableRow
