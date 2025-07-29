@@ -20,6 +20,7 @@ import { toast } from 'react-toastify';
 
 import { TCurrency, TPagination } from '@/types/common.type';
 import { TProduct, TProductFamily } from '@/types/product.type';
+import { cn } from '@/lib/utils';
 import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -50,11 +51,7 @@ type Props = {
   productFamilies: TProductFamily[];
 };
 const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
-  const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || 'tr'
-  );
-
+  const { activeLocale } = useLocale();
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
@@ -68,11 +65,14 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
+  const sort = searchParams.get('sort') || '';
+  const order = searchParams.get('order') || '';
 
   const columns: ColumnDef<any>[] = [
     {
       accessorKey: 'image',
       header: t('image'),
+      enableSorting: false,
       cell: ({ row }) => {
         const imageUrl = row.original.image?.uri?.[0]?.uri;
         return (
@@ -96,6 +96,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
     {
       accessorKey: 'sku',
       header: t('sku'),
+      enableSorting: true,
       cell: ({ row }) => {
         const sku = row.original.sku;
         if (!sku) return '-';
@@ -113,6 +114,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
     {
       accessorKey: 'brand',
       header: t('brand'),
+      enableSorting: true,
       cell: ({ row }) => {
         const brand = row.original.brand;
         if (!brand) return '-';
@@ -123,6 +125,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
     {
       accessorKey: 'name',
       header: t('name'),
+      enableSorting: true,
       cell: ({ row }) => (
         <div>{truncateText(row?.original?.name?.[0]?.value)}</div>
       )
@@ -130,6 +133,8 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
     {
       accessorKey: 'status',
       header: t('status'),
+      enableSorting: false,
+
       cell: ({ row }) => {
         const status = row.original.status;
         if (!status) return '-';
@@ -139,8 +144,9 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
       }
     },
     {
-      accessorKey: 'createdAt',
+      accessorKey: 'created_at',
       header: t('createdAt'),
+      enableSorting: true,
       cell: ({ row }) => formatDateWithTime(row.original.createdAt || '-')
     },
     {
@@ -265,6 +271,22 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
     return buttons;
   };
 
+  function handleSort(column: string) {
+    const params = new URLSearchParams(searchParams.toString());
+    const currentSort = params.get('sort');
+    const currentOrder = params.get('order') || 'ASC';
+    params.delete('page');
+
+    if (currentSort === column) {
+      params.set('order', currentOrder === 'ASC' ? 'DESC' : 'ASC');
+    } else {
+      params.set('sort', column);
+      params.set('order', 'ASC');
+    }
+
+    router.push(`/products?${params.toString()}`);
+  }
+
   async function onDeleteConfirm() {
     startTransition(async () => {
       const resultPromise = productDeleteAction(selectedIdForDelete ?? 0);
@@ -318,14 +340,27 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
                 <TableRow key={headerGroup.id}>
                   {headerGroup.headers.map(header => (
                     <TableHead
-                      className="whitespace-nowrap last:text-center"
-                      key={header.id}>
+                      className={cn(
+                        'whitespace-nowrap last:text-center',
+                        header.column.getCanSort() && 'cursor-pointer'
+                      )}
+                      key={header.id}
+                      onClick={() => {
+                        if (!header.column.getCanSort()) return;
+                        const sortKey = header.column.id;
+                        handleSort(sortKey);
+                      }}>
                       {header.isPlaceholder
                         ? null
                         : flexRender(
                             header.column.columnDef.header,
                             header.getContext()
                           )}
+                      {sort === header.column.id && (
+                        <span className="text-[10px] ml-2">
+                          {order === 'ASC' ? '▲' : '▼'}
+                        </span>
+                      )}
                     </TableHead>
                   ))}
                 </TableRow>

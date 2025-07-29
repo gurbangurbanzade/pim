@@ -27,10 +27,19 @@ type Props = {
     q?: string;
     status?: string;
     familyId?: string;
+    sort?: string;
+    order?: 'ASC' | 'DESC';
   }>;
 };
 const ListPage = async ({ searchParams }: Props) => {
-  const { page = 1, q = '', status = '', familyId = '' } = await searchParams;
+  const {
+    page = 1,
+    q = '',
+    status = '',
+    familyId = '',
+    sort,
+    order
+  } = await searchParams;
 
   const [products, productFamilies, defaultCurrency] = await Promise.all([
     productsApi.list({
@@ -38,7 +47,8 @@ const ListPage = async ({ searchParams }: Props) => {
       q,
       status,
       familyId,
-      include: 'true'
+      include: 'true',
+      ...(sort && order ? { sort, order } : {})
     }),
     productFamiliesApi.list({
       limit: 100

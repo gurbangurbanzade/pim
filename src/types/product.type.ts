@@ -72,6 +72,7 @@ export type TProductFamily = {
     id: number;
     isAttributeRequired?: boolean;
     alias?: string;
+    familyCount?: number;
   }[];
 
   // attributeGroupId?: number;
