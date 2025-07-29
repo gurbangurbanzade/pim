@@ -14,7 +14,6 @@ import {
   useReactTable
 } from '@tanstack/react-table';
 import { useTranslations } from 'next-intl';
-import { truncateByDomain } from 'recharts/types/util/ChartUtils';
 
 import { TPagination } from '@/types/common.type';
 import { PlaceType } from '@/types/enums/common';
