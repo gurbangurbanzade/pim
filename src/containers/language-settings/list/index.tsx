@@ -60,20 +60,6 @@ const ListContainer = ({ languageSettings }: TProps) => {
     },
 
     {
-      accessorKey: 'status',
-      header: t('status'),
-      cell: ({ row }) => {
-        const status: boolean = row.original.status;
-        if (!status) return '-';
-        return (
-          <StatusBadge
-            status={`${status}`}
-            label={t(`statusOptions.${status}`)}
-          />
-        );
-      }
-    },
-    {
       accessorKey: '',
       header: '',
       id: 'actions',
@@ -97,16 +83,6 @@ const ListContainer = ({ languageSettings }: TProps) => {
               <PencilIcon />
             </Button>
           </Link>
-
-          {/* <Button
-            variant="destructive"
-            size="sm"
-            onClick={e => {
-              e.stopPropagation();
-              setSelectedIdForDelete(Number(row.original.id));
-            }}>
-            <TrashIcon />
-          </Button> */}
         </div>
       )
     }

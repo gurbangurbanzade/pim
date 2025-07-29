@@ -18,9 +18,10 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { TPagination } from '@/types/common.type';
-import { PageType } from '@/types/enums/common';
+import { PageType, PlaceType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
 import { TProduct } from '@/types/product.type';
+import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -43,7 +44,7 @@ type Props = {
   };
 };
 const PriceListProducts = ({ priceList, products, pageType }: Props) => {
-  const { activeLocale } = useLocale();
+  const { activeLocale } = useLocale(PlaceType.WEB);
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
