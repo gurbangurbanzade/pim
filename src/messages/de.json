@@ -184,10 +184,11 @@
   "medias": {
     "title": "Mediendatei",
     "list": "Mediendateien",
+    "image": "Bild",
+    "fileName": "Dateiname",
+    "fileType": "Dateityp",
     "entityType": "Entitätstyp",
     "entityId": "Entitäts-ID",
-    "mimeType": "Mime-Typ",
-    "file(s)": "Datei(en)",
     "uploadImage": "Bild hochladen"
   },
   "brands": {
