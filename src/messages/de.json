@@ -101,7 +101,7 @@
     "imageAndFile": "Bild & Datei",
     "addProduct": "Produkt hinzufügen",
     "selectedProducts": "Ausgewählte Produkte",
-    
+
     "searchProducts": "Produkte suchen",
     "searching": "Suche...",
     "add": "Hinzufügen",
@@ -187,7 +187,8 @@
     "entityType": "Entitätstyp",
     "entityId": "Entitäts-ID",
     "mimeType": "Mime-Typ",
-    "file(s)": "Datei(en)"
+    "file(s)": "Datei(en)",
+    "uploadImage": "Bild hochladen"
   },
   "brands": {
     "title": "Marke",
@@ -339,11 +340,17 @@
     "status": "Status",
     "isDefault": "Standard",
     "code": "Code",
+    "place": "Ort",
     "statusOptions": {
       "active": "Aktiv",
       "inactive": "Inaktiv",
       "true": "Aktiv",
       "false": "Inaktiv"
+    },
+    "placeOptions": {
+      "web": "Web",
+      "panel": "Panel",
+      "both": "Beide"
     }
   },
   "menu": {

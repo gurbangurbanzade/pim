@@ -39,6 +39,8 @@ import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/action
 
 import FilterContainer from '../filter';
 import ProductPreview from '../preview';
+import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { PlaceType } from '@/types/enums/common';
 
 type Props = {
   data: {

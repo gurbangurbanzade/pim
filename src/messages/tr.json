@@ -183,10 +183,12 @@
   "medias": {
     "title": "Medya",
     "list": "Medyalar",
-    "entityType": "Entity Tipi",
-    "entityId": "Entity ID",
-    "mimeType": "MIME Tipi",
-    "file(s)": "Dosya(lar)"
+    "image": "Görsel",
+    "fileName": "Dosya Adı",
+    "fileType": "Dosya Tipi",
+    "entityType": "entityType",
+    "entityId": "entityId",
+    "uploadImage": "Görsel Yükle"
   },
   "brands": {
     "title": "Marka",
@@ -245,7 +247,8 @@
   "common": {
     "filter": "Filtre",
     "columns": {
-      "createdAt": "Oluşturulma Tarihi"
+      "createdAt": "Oluşturulma Tarihi",
+      "size": "Boyut"
     },
     "messages": {
       "updating": "{field} güncelleniyor",
@@ -340,11 +343,17 @@
     "status": "Statü",
     "isDefault": "Varsayılan",
     "code": "Kod",
+    "place": "Yer",
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif",
       "true": "Aktif",
       "false": "Pasif"
+    },
+    "placeOptions": {
+      "web": "Web",
+      "panel": "Panel",
+      "both": "Her İkisi"
     }
   },
   "menu": {

@@ -452,6 +452,25 @@ const FormContainer = ({
               className="grid grid-cols-1 gap-6 md:grid-cols-4">
               <FormField
                 control={form.control}
+                name="brandId"
+                render={({ field }) => (
+                  <FormItem>
+                    <AutocompleteSelect
+                      label={`${t('brand')}`}
+                      name={field.name}
+                      defaultOptions={defaultBrandOptions}
+                      defaultValue={product?.brand?.name}
+                      placeholder={tCommon('placeholders.search', {
+                        field: `${t('brand')}`
+                      })}
+                      fetchOptions={fetchBrandOptions}
+                    />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
                 key={`${activeLocale}-name`}
                 name={`name.${activeLocale}` as const}
                 render={({ field, fieldState }) => (
@@ -528,25 +547,7 @@ const FormContainer = ({
                   </FormItem>
                 )}
               />
-              <FormField
-                control={form.control}
-                name="brandId"
-                render={({ field }) => (
-                  <FormItem>
-                    <AutocompleteSelect
-                      label={`${t('brand')}`}
-                      name={field.name}
-                      defaultOptions={defaultBrandOptions}
-                      defaultValue={product?.brand?.name}
-                      placeholder={tCommon('placeholders.search', {
-                        field: `${t('brand')}`
-                      })}
-                      fetchOptions={fetchBrandOptions}
-                    />
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+
               <FormField
                 control={form.control}
                 name="familyId"

@@ -31,38 +31,7 @@ const ViewContainer = ({ languageSettings }: Props) => {
   const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
 
-  // async function onDeleteConfirm() {
-  //   startTransition(async () => {
-  //     const resultPromise = languageSettingsDeleteAction(languageSettings?.id ?? 0);
-
-  //     toast.promise(resultPromise, {
-  //       pending: tCommon('messages.deleting', { field: t('title') })
-  //     });
-  //     const result = await resultPromise;
-
-  //     if (!result?.success) {
-  //       toast.error(
-  //         result?.message ||
-  //           tCommon('messages.deleteError', {
-  //             field: t('title')
-  //           })
-  //       );
-  //     } else {
-  //       toast.success(
-  //         tCommon('messages.deleteSuccess', {
-  //           field: t('title')
-  //         })
-  //       );
-  //       router.push('/roles');
-  //     }
-  //   });
-  // }
-
   const data = [
-    {
-      label: 'ID',
-      value: languageSettings?.id
-    },
     {
       label: t('name'),
       value: languageSettings?.name
