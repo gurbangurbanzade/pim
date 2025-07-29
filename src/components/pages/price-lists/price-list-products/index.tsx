@@ -21,6 +21,7 @@ import { TPagination } from '@/types/common.type';
 import { PageType, PlaceType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
 import { TProduct } from '@/types/product.type';
+import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -33,7 +34,6 @@ import {
   TableRow
 } from '@/components/ui/table';
 import { deleteProductToPriceListAction } from '@/app/(protected)/(sidebar)/price-lists/actions';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
 
 type Props = {
   pageType?: PageType;
@@ -44,10 +44,7 @@ type Props = {
   };
 };
 const PriceListProducts = ({ priceList, products, pageType }: Props) => {
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
-  const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || 'tr'
-  );
+  const { activeLocale } = useLocale(PlaceType.WEB);
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
