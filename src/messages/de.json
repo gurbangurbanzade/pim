@@ -267,7 +267,10 @@
       "confirmDeleteTitle": "{field} löschen?",
       "confirmDeleteDescription": "{field} kann nicht wiederhergestellt werden, wenn es gelöscht wird.",
       "notFound": "{field} nicht gefunden",
-      "noResultsFound": "Keine Ergebnisse gefunden"
+      "noResultsFound": "Keine Ergebnisse gefunden",
+      "exporting": "{field} wird exportiert",
+      "exportError": "Fehler beim Exportieren von {field}",
+      "exportSuccess": "{field} wurde erfolgreich exportiert"
     },
     "actions": {
       "title": "Aktionen",
