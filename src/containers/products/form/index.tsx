@@ -76,7 +76,7 @@ const FormContainer = ({
 }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [mediaFiles, setMediaFiles] = useState<
-    { id?: number; url: string; name?: string }[]
+    { id?: number; url: string; name?: string; position: number }[]
   >([]);
   const { activeLocale, setActiveLocale, settingsLocales } = useLocale();
 
@@ -110,7 +110,7 @@ const FormContainer = ({
     })) || [];
 
   const handleMediaChange = (
-    files: { id?: number; url: string; name?: string }[]
+    files: { id?: number; url: string; name?: string; position: number }[]
   ) => {
     setMediaFiles(files);
   };
@@ -174,7 +174,7 @@ const FormContainer = ({
           })
         })
     ),
-    merchants: z.array(z.number()),
+    merchants: z.number(),
     brandId: z.number().optional(),
     familyId: z.number().optional(),
     barcode: z.string().optional(),
@@ -210,6 +210,8 @@ const FormContainer = ({
   );
 
   const defaultTaxRate = product?.prices?.[0]?.taxRate ?? 0;
+  
+
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
@@ -220,7 +222,7 @@ const FormContainer = ({
       taxRate: defaultTaxRate,
       brandId: undefined,
       familyId: undefined,
-      merchants: product?.merchants.map(m => m.id) || [],
+      merchants: product?.merchants?.map(m => m.id)?.[0] || undefined,
       barcode: product?.barcode ? String(product?.barcode) : '',
       cargoDesi: product?.cargoDesi ? String(product?.cargoDesi) : '',
       cargoHsCode: product?.cargoHsCode ? String(product?.cargoHsCode) : '',
@@ -233,16 +235,18 @@ const FormContainer = ({
       const defaultLocale = settingsLocales.find(l => l.isDefault)?.code;
       const defaultValue = defaultLocale ? data.name[defaultLocale] : '';
 
-      const name = Object.entries(data.name).map(([locale, value]) => ({
-        locale,
-        value: value?.trim() !== '' ? value : defaultValue
-      }));
-      const description = Object.entries(data.description).map(
-        ([locale, value]) => ({
+      const name = Object.entries(data.name)
+        .map(([locale, value]) => ({
           locale,
           value: value?.trim() !== '' ? value : defaultValue
-        })
-      );
+        }))
+        .filter(i => i.value);
+      const description = Object.entries(data.description)
+        .map(([locale, value]) => ({
+          locale,
+          value: value?.trim() !== '' ? value : defaultValue
+        }))
+        .filter(i => i.value);
 
       const payload: TProductPayload = {
         name,
@@ -259,7 +263,7 @@ const FormContainer = ({
         status: data.status,
         brandId: data.brandId || undefined,
         familyId: data.familyId || undefined,
-        merchants: data.merchants || [],
+        merchants: data.merchants ? [data.merchants] : [],
         barcode: data.barcode?.trim() || '',
         cargoDesi: data.cargoDesi?.trim() || '',
         cargoHsCode: data.cargoHsCode?.trim() || '',
@@ -598,11 +602,11 @@ const FormContainer = ({
                 render={({ field }) => (
                   <FormItem>
                     <AutocompleteSelect
-                      multi
+                      leftIcon={<SearchIcon />}
                       label={`${t('supplier')}`}
                       name={field.name}
                       defaultOptions={defaultMerchantOptions}
-                      // defaultValue={product?.brand?.name}
+                      defaultValue={product?.merchants?.[0]?.name || ''}
                       placeholder={tCommon('placeholders.search', {
                         field: `${t('supplier')}`
                       })}
@@ -754,6 +758,7 @@ export const TagInputField = ({ field }) => {
       <FormControl>
         <div>
           <Input
+            maxLength={30}
             value={inputValue}
             onChange={e => setInputValue(e.target.value)}
             leftIcon={<SearchIcon />}

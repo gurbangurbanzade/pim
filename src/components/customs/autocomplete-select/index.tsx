@@ -27,6 +27,7 @@ interface AutocompleteSelectProps {
   multi?: boolean;
   chips?: boolean;
   onValueChange?: (values: (string | number)[] | string | number) => void;
+  leftIcon?: React.ReactNode;
 }
 
 const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
@@ -40,7 +41,8 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   className = '',
   multi = false,
   chips = true,
-  onValueChange
+  onValueChange,
+  leftIcon = null
 }) => {
   const t = useTranslations('ui.select');
   const { control } = useFormContext();
@@ -151,6 +153,11 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
                     </div>
                   );
                 })}
+              {leftIcon && (
+                <span className="absolute left-4 top-1/2 -translate-y-1/2">
+                  {leftIcon}
+                </span>
+              )}
               <input
                 id="autocomplete-input"
                 autoComplete="off"
@@ -163,7 +170,10 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
                 onFocus={() => setShowDropdown(true)}
                 placeholder={placeholder || t('placeholder')}
                 disabled={disabled}
-                className="flex-1 min-w-[100px] bg-transparent  outline-none placeholder:text-steelMuted placeholder:font-medium text-[12px] font-[500] "
+                className={cn(
+                  'flex-1 min-w-[100px] bg-transparent  outline-none placeholder:text-steelMuted placeholder:font-medium text-[12px] font-[500] ',
+                  leftIcon && 'ps-[30px]'
+                )}
               />
               <label htmlFor="autocomplete-input" className="absolute right-3">
                 <ChevronDown

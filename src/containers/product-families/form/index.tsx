@@ -152,10 +152,12 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
 
       const defaultValue = defaultLocale ? data.name[defaultLocale] : '';
 
-      const nameArray = Object.entries(data.name).map(([locale, value]) => ({
-        locale,
-        value: value?.trim() !== '' ? value : defaultValue
-      }));
+      const nameArray = Object.entries(data.name)
+        .map(([locale, value]) => ({
+          locale,
+          value: value?.trim() !== '' ? value : defaultValue
+        }))
+        .filter(i => i.value);
 
       const payload: Omit<TProductFamily, 'id'> = {
         status: data.status,

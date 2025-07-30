@@ -1,24 +1,19 @@
 'use client';
 
-import React, { useRef, useState, useTransition } from 'react';
-import Image from 'next/image';
+import React, { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { UploadIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
-import { z, ZodRawShape } from 'zod';
+import { z } from 'zod';
 
-import { getOptions } from '@/constants/options';
-import { TAttribute } from '@/types/attribute.type';
 import { FormType, PlaceType } from '@/types/enums/common';
 import { TMedia } from '@/types/media.type';
 import { useLanguage } from '@/hooks/use-language';
 import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Form,
   FormControl,
@@ -28,16 +23,8 @@ import {
   FormMessage
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import LanguageSelect from '@/components/shared/language-select';
 import MediaUploader from '@/components/shared/media-uploader';
 import { mediaCreateAction } from '@/app/(protected)/(sidebar)/medias/actions';
 
@@ -53,6 +40,7 @@ type MediaByLocale = {
     url: string;
     name?: string;
     file?: File;
+    position: number;
   }[];
 };
 
@@ -80,12 +68,12 @@ const FormContainer = ({ type, media }: Props) => {
           initialState[fileLocale].push({
             id: file.id,
             url: file.url || '',
-            name: file.name
+            name: file.name,
+            position: 0
           });
         });
       }
 
-      // Desteklenen tüm diller için boş array'ler oluştur
       settingsLocales.forEach(lang => {
         if (!initialState[lang.code]) {
           initialState[lang.code] = [];
@@ -101,7 +89,6 @@ const FormContainer = ({ type, media }: Props) => {
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
 
-  // Form şeması
   const FormSchema = z.object({
     entityType: z.string().min(1, {
       message: tValidation('required', { field: t('entityType') })
@@ -109,7 +96,7 @@ const FormContainer = ({ type, media }: Props) => {
     entityId: z.string().min(1, {
       message: tValidation('required', { field: t('entityId') })
     }),
-    // Dosyalar için validasyon
+
     files: z.any()
   });
 
@@ -122,9 +109,14 @@ const FormContainer = ({ type, media }: Props) => {
     }
   });
 
-  // Belirli bir dil için medya değişikliğini yönetme
   const handleMediaChangeByLocale = (
-    files: { id?: number; url: string; name?: string; file?: File }[],
+    files: {
+      id?: number;
+      url: string;
+      name?: string;
+      file?: File;
+      position: number;
+    }[],
     localeCode: string
   ) => {
     setMediaFilesByLocale(prev => ({
@@ -132,12 +124,10 @@ const FormContainer = ({ type, media }: Props) => {
       [localeCode]: files
     }));
 
-    // Form state'ini güncelle
     form.setValue('files', mediaFilesByLocale);
   };
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
-    // En az bir dilde bir medya dosyası olup olmadığını kontrol et
     const hasAnyFile = Object.values(mediaFilesByLocale).some(
       files => files.length > 0
     );
@@ -149,27 +139,22 @@ const FormContainer = ({ type, media }: Props) => {
 
     startTransition(async () => {
       try {
-        // FormData oluştur
         const formData = new FormData();
         formData.append('entityType', data.entityType);
         formData.append('entityId', data.entityId);
 
-        // Her dil için dosyaları ekle
         let fileIndex = 0;
         let hasValidFiles = false;
 
         for (const [localeCode, files] of Object.entries(mediaFilesByLocale)) {
           if (files.length > 0) {
             for (const file of files) {
-              // Dosya varsa ekle
               if (file.file instanceof File) {
                 formData.append(`files[${fileIndex}][file]`, file.file);
                 formData.append(`files[${fileIndex}][locale]`, localeCode);
                 hasValidFiles = true;
                 fileIndex++;
-              }
-              // URL'den dosya oluşturma
-              else if (file.url && !file.id) {
+              } else if (file.url && !file.id) {
                 try {
                   const response = await fetch(file.url);
                   const blob = await response.blob();
@@ -188,9 +173,7 @@ const FormContainer = ({ type, media }: Props) => {
                     error
                   );
                 }
-              }
-              // Mevcut dosyayı korumak için id'yi gönder
-              else if (file.id && type === FormType.UPDATE) {
+              } else if (file.id && type === FormType.UPDATE) {
                 formData.append(
                   `existingFiles[${fileIndex}]`,
                   file.id.toString()
@@ -244,29 +227,6 @@ const FormContainer = ({ type, media }: Props) => {
       }
     });
   };
-
-  // async function onDeleteConfirm() {
-  //   startTransition(async () => {
-  //     const resultPromise = mediaDeleteAction(Number(media?.id) || 0);
-
-  //     toast.promise(resultPromise, {
-  //       pending: tCommon('messages.deleting', { field: t('title') })
-  //     });
-  //     const result = await resultPromise;
-
-  //     if (!result?.success) {
-  //       toast.error(
-  //         result?.message ||
-  //           tCommon('messages.deleteError', {
-  //             field: t('title')
-  //           })
-  //       );
-  //     } else {
-  //       toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
-  //       router.push('/medias');
-  //     }
-  //   });
-  // }
 
   return (
     <>

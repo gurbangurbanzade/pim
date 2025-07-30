@@ -171,10 +171,12 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
       const defaultLocale = settingsLocales.find(l => l.isDefault)?.code;
       const defaultValue = defaultLocale ? data.name[defaultLocale] : '';
 
-      const nameArray = Object.entries(data.name).map(([locale, value]) => ({
-        locale,
-        value: value?.trim() !== '' ? value : defaultValue
-      }));
+      const nameArray = Object.entries(data.name)
+        .map(([locale, value]) => ({
+          locale,
+          value: value?.trim() !== '' ? value : defaultValue
+        }))
+        .filter(i => i.value);
       const payload: TAttribute = {
         status: data.status,
         name: nameArray
