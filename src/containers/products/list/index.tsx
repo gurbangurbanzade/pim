@@ -321,7 +321,6 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
       });
 
       const result = await resultPromise;
-
       if (!result?.success) {
         toast.error(
           result?.message ||
