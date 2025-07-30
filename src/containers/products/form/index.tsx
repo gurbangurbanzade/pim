@@ -222,7 +222,7 @@ const FormContainer = ({
       taxRate: defaultTaxRate,
       brandId: undefined,
       familyId: undefined,
-      merchants: product?.merchants.map(m => m.id)[0],
+      merchants: product?.merchants?.map(m => m.id)?.[0] || undefined,
       barcode: product?.barcode ? String(product?.barcode) : '',
       cargoDesi: product?.cargoDesi ? String(product?.cargoDesi) : '',
       cargoHsCode: product?.cargoHsCode ? String(product?.cargoHsCode) : '',
