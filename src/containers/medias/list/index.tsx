@@ -183,14 +183,14 @@ const ListContainer = ({ data }: Props) => {
           title={t('list')}
           items={[{ label: t('list'), href: '#' }]}
         />
-        <Button
+        {/* <Button
           variant="success"
           className="w-fit"
           onClick={() => router.push('/medias/create')}>
           {tCommon('actions.create', {
             field: t('title')
           })}
-        </Button>
+        </Button> */}
       </div>
       <Card>
         <CardHeader></CardHeader>
