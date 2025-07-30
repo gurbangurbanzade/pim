@@ -13,3 +13,12 @@ export async function permissionCreateAction(data: TRole) {
     return wrapResponse({ error }, true);
   }
 }
+
+export async function productsExportAction() {
+  try {
+    const resp = await productsApi.custom.get(`/export`);
+    return wrapResponse(resp);
+  } catch (error: any) {
+    return wrapResponse({ error }, true);
+  }
+}
