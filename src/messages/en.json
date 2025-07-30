@@ -267,7 +267,10 @@
       "confirmDeleteTitle": "Are you sure you want to delete {field}?",
       "confirmDeleteDescription": "{field} cannot be recovered once deleted.",
       "notFound": "{field} not found",
-      "noResultsFound": "No results found for your search"
+      "noResultsFound": "No results found for your search",
+      "exporting": "Exporting {field}",
+      "exportError": "An error occurred while exporting {field}",
+      "exportSuccess": "{field} has been successfully exported"
     },
     "actions": {
       "title": "Actions",

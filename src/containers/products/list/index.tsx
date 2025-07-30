@@ -14,13 +14,15 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
-import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
+import { EyeIcon, FolderDown, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { TCurrency, TPagination } from '@/types/common.type';
+import { PlaceType } from '@/types/enums/common';
 import { TProduct, TProductFamily } from '@/types/product.type';
 import { cn } from '@/lib/utils';
+import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -35,12 +37,13 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import StatusBadge from '@/components/shared/status-badge';
-import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
+import {
+  productDeleteAction,
+  productsExportAction
+} from '@/app/(protected)/(sidebar)/products/actions';
 
 import FilterContainer from '../filter';
 import ProductPreview from '../preview';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
-import { PlaceType } from '@/types/enums/common';
 
 type Props = {
   data: {
@@ -309,6 +312,29 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
       }
     });
   }
+  const exportList = () => {
+    startTransition(async () => {
+      const resultPromise = productsExportAction();
+
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.exporting', { field: t('title') })
+      });
+
+      const result = await resultPromise;
+      console.log(result, 'result');
+
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.exportError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(tCommon('messages.exportSuccess', { field: t('title') }));
+      }
+    });
+  };
 
   return (
     <>
@@ -320,14 +346,19 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
             { label: t('list'), href: '#' }
           ]}
         />
-        <Button
-          variant="success"
-          className="w-fit"
-          onClick={() => router.push('/products/create')}>
-          {tCommon('actions.create', {
-            field: t('title')
-          })}
-        </Button>
+        <div className="flex  gap-2">
+          <Button variant="outline" className="w-fit" onClick={exportList}>
+            <FolderDown />
+          </Button>
+          <Button
+            variant="success"
+            className="w-fit"
+            onClick={() => router.push('/products/create')}>
+            {tCommon('actions.create', {
+              field: t('title')
+            })}
+          </Button>
+        </div>
       </div>
       <Card>
         <CardHeader>
