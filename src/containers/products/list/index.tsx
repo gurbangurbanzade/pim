@@ -321,7 +321,6 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
       });
 
       const result = await resultPromise;
-      console.log(result, 'result');
 
       if (!result?.success) {
         toast.error(
@@ -331,7 +330,10 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
             })
         );
       } else {
-        toast.success(tCommon('messages.exportSuccess', { field: t('title') }));
+        toast.success(
+          result?.message ||
+            tCommon('messages.exportSuccess', { field: t('title') })
+        );
       }
     });
   };
