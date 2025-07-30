@@ -210,7 +210,7 @@ const FormContainer = ({
   );
 
   const defaultTaxRate = product?.prices?.[0]?.taxRate ?? 0;
-  console.log(product?.merchants);
+  
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
