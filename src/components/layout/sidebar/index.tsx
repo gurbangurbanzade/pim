@@ -114,7 +114,7 @@ const menuItems: IMenuItems[] = [
     children: [
       {
         name: 'languageSettings',
-        path: '/language-settings'
+        path: '/languages'
       }
     ]
   },

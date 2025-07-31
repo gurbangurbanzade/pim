@@ -6,7 +6,6 @@ import { TAttribute } from '@/types/attribute.type';
 import { attributeGroupsApi, attributesApi, mediasApi } from '@/services/api';
 
 export async function mediaCreateAction(data: FormData) {
-
   try {
     const resp = await mediasApi.custom.postForm('', data);
 

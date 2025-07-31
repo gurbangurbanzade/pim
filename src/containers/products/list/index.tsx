@@ -22,7 +22,7 @@ import { TCurrency, TPagination } from '@/types/common.type';
 import { PlaceType } from '@/types/enums/common';
 import { TProduct, TProductFamily } from '@/types/product.type';
 import { cn } from '@/lib/utils';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { exportsApi } from '@/services/api';
 import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -330,6 +330,11 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
             })
         );
       } else {
+        console.log(result);
+        const res = await exportsApi.list({
+          batchId: result?.data?.batchId
+        });
+        console.log(res, 'res');
         toast.success(
           result?.message ||
             tCommon('messages.exportSuccess', { field: t('title') })

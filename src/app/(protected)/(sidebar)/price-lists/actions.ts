@@ -70,3 +70,12 @@ export async function deleteProductToPriceListAction(
     return wrapResponse({ error }, true);
   }
 }
+
+export async function priceListsExportAction() {
+  try {
+    const resp = await priceListsApi.custom.get(`/export`);
+    return wrapResponse(resp);
+  } catch (error: any) {
+    return wrapResponse({ error }, true);
+  }
+}

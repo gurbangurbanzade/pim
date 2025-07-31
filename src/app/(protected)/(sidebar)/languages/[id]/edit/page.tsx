@@ -6,16 +6,13 @@ import { FormType } from '@/types/enums/common';
 import { languageApi, rolesApi, usersApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const FormContainer = dynamic(
-  () => import('@/containers/language-settings/form'),
-  {
-    loading: () => <Spinner />
-  }
-);
+const FormContainer = dynamic(() => import('@/containers/languages/form'), {
+  loading: () => <Spinner />
+});
 
 export async function generateMetadata() {
   const tCommon = await getTranslations('common');
-  const t = await getTranslations('language-settings');
+  const t = await getTranslations('languages');
 
   return {
     title: tCommon('actions.update', {

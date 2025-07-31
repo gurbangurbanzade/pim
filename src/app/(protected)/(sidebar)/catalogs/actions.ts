@@ -47,3 +47,12 @@ export async function addProductToCatalogAction(
     return wrapResponse({ error }, true);
   }
 }
+
+export async function catalogsExportAction() {
+  try {
+    const resp = await catalogsApi.custom.get(`/export`);
+    return wrapResponse(resp);
+  } catch (error: any) {
+    return wrapResponse({ error }, true);
+  }
+}

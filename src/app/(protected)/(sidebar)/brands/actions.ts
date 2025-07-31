@@ -31,3 +31,12 @@ export async function brandDeleteAction(id: number) {
     return wrapResponse({ error }, true);
   }
 }
+
+export async function brandsExportAction() {
+  try {
+    const resp = await brandsApi.custom.get(`/export`);
+    return wrapResponse(resp);
+  } catch (error: any) {
+    return wrapResponse({ error }, true);
+  }
+}

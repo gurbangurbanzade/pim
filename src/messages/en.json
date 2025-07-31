@@ -336,7 +336,7 @@
     "description": "Description",
     "createdAt": "Created At"
   },
-  "language-settings": {
+  "languages": {
     "title": "Language",
     "list": "Language Settings",
     "name": "Name",
