@@ -356,7 +356,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
                             header.getContext()
                           )}
                       {header.column.getCanSort() && (
-                        <span className="text-[10px] ml-2 inline-block absolute ">
+                        <span className="text-[10px] ml-2 inline-block absolute">
                           <SortIcon
                             value={sort === header.column.id ? order : null}
                           />
