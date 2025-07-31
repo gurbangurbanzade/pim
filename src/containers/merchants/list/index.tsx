@@ -31,9 +31,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import StatusBadge from '@/components/shared/status-badge';
 import { merchantDeleteAction } from '@/app/(protected)/(sidebar)/merchants/actions';
-import { userDeleteAction } from '@/app/(protected)/(sidebar)/users/actions';
 
 import FilterContainer from '../filter';
 
@@ -48,7 +46,6 @@ type TProps = {
 const ListContainer = ({ merchants }: TProps) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('merchants');
-  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -60,13 +57,9 @@ const ListContainer = ({ merchants }: TProps) => {
   const columns: ColumnDef<any>[] = [
     {
       accessorKey: 'nameSurname',
-      header: t('nameSurname'),
+      header: `${t('title')} ${t('name')}`,
       cell: ({ row }) => (
-        <span className="whitespace-nowrap">
-          {row.original?.authorizedPerson?.firstName +
-            ' ' +
-            row.original?.authorizedPerson?.lastName}
-        </span>
+        <span className="whitespace-nowrap">{row.original?.name || '-'}</span>
       )
     },
     {
