@@ -39,7 +39,7 @@ const ListPage = async ({ searchParams }: Props) => {
     ids = '',
     isDefault = '',
     code = '',
-    place = 'panel'
+    place = ''
   } = await searchParams;
   const filter = {
     page,
