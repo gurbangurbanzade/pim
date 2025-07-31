@@ -35,6 +35,7 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table';
+import SortIcon from '@/components/icons/sort-icon';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import StatusBadge from '@/components/shared/status-badge';
 import {
@@ -388,9 +389,11 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
                             header.column.columnDef.header,
                             header.getContext()
                           )}
-                      {sort === header.column.id && (
-                        <span className="text-[10px] ml-2">
-                          {order === 'ASC' ? '▲' : '▼'}
+                      {header.column.getCanSort() && (
+                        <span className="text-[10px] ml-2 inline-block absolute">
+                          <SortIcon
+                            value={sort === header.column.id ? order : null}
+                          />
                         </span>
                       )}
                     </TableHead>

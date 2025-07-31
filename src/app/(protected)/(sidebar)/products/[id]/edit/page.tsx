@@ -38,16 +38,23 @@ type Props = {
 const UpdatePage = async ({ params }: Props) => {
   const { id } = await params;
   const product = await productsApi.detail(id);
-  const [brands, productFamilies, productPriceList, priceList, merchants] =
-    await Promise.all([
-      getBrandsWithNameAction((product.data as TProduct).brand?.name || ''),
-      getProductFamiliesWithNameAction(
-        (product.data as TProduct).family?.name?.[0]?.value || ''
-      ),
-      getProductPriceListAction(id),
-      priceListsApi.list(),
-      merchantsApi.list()
-    ]);
+  const [
+    brands,
+    productFamilies,
+    productPriceList,
+    priceList,
+    merchants,
+    productImages
+  ] = await Promise.all([
+    getBrandsWithNameAction((product.data as TProduct).brand?.name || ''),
+    getProductFamiliesWithNameAction(
+      (product.data as TProduct).family?.name?.[0]?.value || ''
+    ),
+    getProductPriceListAction(id),
+    priceListsApi.list(),
+    merchantsApi.list(),
+    productsApi.custom.get(`${id}/images`)
+  ]);
 
   return (
     <FormContainer
@@ -58,6 +65,7 @@ const UpdatePage = async ({ params }: Props) => {
       productPriceList={productPriceList?.data?.items || []}
       priceList={priceList?.data?.items || []}
       merchants={merchants?.data?.items || []}
+      productImages={productImages?.data?.items || []}
     />
   );
 };

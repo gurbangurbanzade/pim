@@ -23,6 +23,7 @@ type MediaFile = {
   url: string;
   name?: string;
   position: number;
+  file?: File;
 };
 
 type MediaUploaderProps = {
@@ -59,7 +60,8 @@ const MediaUploader = ({
       (file, index) => ({
         url: URL.createObjectURL(file),
         name: file.name,
-        position: mediaFiles.length + index
+        position: mediaFiles.length + index,
+        file
       })
     );
 
@@ -87,7 +89,8 @@ const MediaUploader = ({
       (file, index) => ({
         url: URL.createObjectURL(file),
         name: file.name,
-        position: mediaFiles.length + index
+        position: mediaFiles.length + index,
+        file
       })
     );
 
