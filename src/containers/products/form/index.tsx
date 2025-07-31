@@ -10,6 +10,7 @@ import { z, ZodRawShape } from 'zod';
 
 import { getOptions } from '@/constants/options';
 import { FormType } from '@/types/enums/common';
+import { TMedia } from '@/types/media.type';
 import { TMerchant } from '@/types/merchant.type';
 import {
   TPriceList,
@@ -52,6 +53,7 @@ import {
   getProductFamiliesWithNameAction,
   productCreateAction,
   productDeleteAction,
+  productImageCreateAction,
   productUpdateAction
 } from '@/app/(protected)/(sidebar)/products/actions';
 
@@ -63,6 +65,7 @@ type Props = {
   productPriceList?: TPriceList[];
   priceList?: TPriceList[];
   merchants: TMerchant[];
+  productImages?: TMedia[];
 };
 
 const FormContainer = ({
@@ -72,12 +75,18 @@ const FormContainer = ({
   productFamilies,
   productPriceList,
   priceList,
-  merchants
+  merchants,
+  productImages
 }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [mediaFiles, setMediaFiles] = useState<
-    { id?: number; url: string; name?: string; position: number }[]
-  >([]);
+    { name?: string; url: string; position: number; file?: File }[]
+  >(
+    productImages?.map((image, idx) => ({
+      url: image.uri[0].uri,
+      position: idx
+    })) || []
+  );
   const { activeLocale, setActiveLocale, settingsLocales } = useLocale();
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -210,7 +219,6 @@ const FormContainer = ({
   );
 
   const defaultTaxRate = product?.prices?.[0]?.taxRate ?? 0;
-  
 
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
@@ -276,6 +284,36 @@ const FormContainer = ({
         ? productUpdateAction(product?.id || 0, payload)
         : productCreateAction(payload);
 
+      const formData = new FormData();
+      let idx = 0;
+      for (let i = 0; i < mediaFiles.length; i++) {
+        const item = mediaFiles[i];
+        let file: File | undefined;
+
+        if (item.file instanceof File) {
+          file = item.file;
+        } else if (item.url.startsWith('http')) {
+          try {
+            const response = await fetch(item.url);
+            const blob = await response.blob();
+            const filename = item.url.split('/').pop() || `remote-${i}.jpg`;
+            file = new File([blob], filename, { type: blob.type });
+          } catch (error) {
+            console.warn(`Failed to fetch remote file: ${item.url}`, error);
+            continue;
+          }
+        }
+
+        if (!file) {
+          console.warn(`Dosya hazırlanamadı: ${item.url}`);
+          continue;
+        }
+        formData.append(`files[${idx}][file]`, file);
+        formData.append(`files[${idx}][group]`, idx.toString());
+        formData.append(`files[${idx}][position]`, String(item.position + 1));
+        idx++;
+      }
+
       toast.promise(resultPromise, {
         pending: isUpdate
           ? tCommon('messages.updating', { field: t('title') })
@@ -291,6 +329,27 @@ const FormContainer = ({
               : tCommon('messages.createError', { field: t('title') }))
         );
       } else {
+        const productId = isUpdate ? product?.id : result.data.id;
+        const resultPromise = productImageCreateAction(productId, formData);
+
+        toast.promise(resultPromise, {
+          pending: isUpdate
+            ? tCommon('messages.updating', { field: t('title') })
+            : tCommon('messages.creating', { field: t('title') })
+        });
+
+        const imageResult = await resultPromise;
+
+        if (!imageResult?.success) {
+          toast.error(
+            imageResult?.message ||
+              (isUpdate
+                ? tCommon('messages.updateError', { field: t('title') })
+                : tCommon('messages.createError', { field: t('title') }))
+          );
+          return;
+        }
+
         toast.success(
           isUpdate
             ? tCommon('messages.updateSuccess', { field: t('title') })
@@ -481,9 +540,6 @@ const FormContainer = ({
                   <FormItem className="md:col-span-4">
                     <FormLabel>
                       {t('name')}
-                      {/* (
-                      {settingsLocales.find(l => l.code === activeLocale)?.name}
-                      ) */}
                       {settingsLocales.find(l => l.code === activeLocale)
                         ?.isDefault && ' *'}
                     </FormLabel>
