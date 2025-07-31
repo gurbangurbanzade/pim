@@ -27,7 +27,7 @@ const ViewContainer = ({ languageSettings }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
-  const t = useTranslations('language-settings');
+  const t = useTranslations('languages');
   const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
 
@@ -54,8 +54,8 @@ const ViewContainer = ({ languageSettings }: Props) => {
         <Breadcrumb
           title={tCommon('actions.viewField', { field: t('title') })}
           items={[
-            { label: tMenu('settings'), href: '/language-settings' },
-            { label: t('list'), href: '/language-settings' },
+            { label: tMenu('settings'), href: '/languages' },
+            { label: t('list'), href: '/languages' },
             {
               label: languageSettings?.name || '',
               href: '#'
@@ -63,7 +63,7 @@ const ViewContainer = ({ languageSettings }: Props) => {
           ]}
         />
         <div className="flex items-center justify-end gap-3">
-          <Link href={`/language-settings/${languageSettings?.code}/edit`}>
+          <Link href={`/languages/${languageSettings?.code}/edit`}>
             <Button variant="warning">
               {tCommon('actions.update', {
                 field: t('title')
@@ -71,7 +71,7 @@ const ViewContainer = ({ languageSettings }: Props) => {
             </Button>
           </Link>
 
-          <Link href={`/language-settings`}>
+          <Link href={`/languages`}>
             <Button variant="outline">{tCommon('actions.back')}</Button>
           </Link>
         </div>

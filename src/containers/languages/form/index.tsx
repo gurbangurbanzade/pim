@@ -47,7 +47,7 @@ const FormContainer = ({ type, languageSettings }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
-  const t = useTranslations('language-settings');
+  const t = useTranslations('languages');
   const tMenu = useTranslations('menu');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
@@ -116,7 +116,7 @@ const FormContainer = ({ type, languageSettings }: Props) => {
             ? tCommon('messages.updateSuccess', { field: t('title') })
             : tCommon('messages.createSuccess', { field: t('title') })
         );
-        if (!isUpdate) router.push('/language-settings');
+        if (!isUpdate) router.push('/languages');
       }
     });
   };
@@ -145,7 +145,7 @@ const FormContainer = ({ type, languageSettings }: Props) => {
             field: t('title')
           })
         );
-        router.push('/language-settings');
+        router.push('/languages');
       }
     });
   }
@@ -160,8 +160,8 @@ const FormContainer = ({ type, languageSettings }: Props) => {
               : tCommon('actions.update', { field: t('title') })
           }
           items={[
-            { label: tMenu('settings'), href: '/language-settings' },
-            { label: t('list'), href: '/language-settings' },
+            { label: tMenu('settings'), href: '/languages' },
+            { label: t('list'), href: '/languages' },
             {
               label:
                 type === FormType.CREATE
@@ -174,7 +174,7 @@ const FormContainer = ({ type, languageSettings }: Props) => {
         <div className="flex items-center justify-end gap-3">
           <Button
             variant="outline"
-            onClick={() => router.push('/language-settings')}>
+            onClick={() => router.push('/languages')}>
             {tCommon('actions.back')}
           </Button>
           <Button
