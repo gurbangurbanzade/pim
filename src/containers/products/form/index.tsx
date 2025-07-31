@@ -299,7 +299,7 @@ const FormContainer = ({
             const filename = item.url.split('/').pop() || `remote-${i}.jpg`;
             file = new File([blob], filename, { type: blob.type });
           } catch (error) {
-            console.warn(`Uzak dosya alınamadı: ${item.url}`, error);
+            console.warn(`Failed to fetch remote file: ${item.url}`, error);
             continue;
           }
         }
