@@ -17,7 +17,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { TFilter, TPagination } from '@/types/common.type';
-import { TLanguageSetting } from '@/types/language-settings.type';
+import { TLanguageSetting } from '@/types/languages.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -31,7 +31,7 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import StatusBadge from '@/components/shared/status-badge';
-import { languageDeleteAction } from '@/app/(protected)/(sidebar)/language-settings/actions';
+import { languageDeleteAction } from '@/app/(protected)/(sidebar)/languages/actions';
 
 type TProps = {
   languageSettings: {

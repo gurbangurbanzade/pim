@@ -10,7 +10,7 @@ import { z } from 'zod';
 
 import { getOptions } from '@/constants/options';
 import { FormType } from '@/types/enums/common';
-import { TLanguageSetting } from '@/types/language-settings.type';
+import { TLanguageSetting } from '@/types/languages.type';
 import { TRole } from '@/types/role.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -36,7 +36,7 @@ import {
   languageCreateAction,
   languageDeleteAction,
   languageUpdateAction
-} from '@/app/(protected)/(sidebar)/language-settings/actions';
+} from '@/app/(protected)/(sidebar)/languages/actions';
 
 type Props = {
   type: FormType;

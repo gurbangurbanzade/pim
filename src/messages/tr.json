@@ -339,7 +339,7 @@
     "description": "Açıklama",
     "createdAt": "Oluşturulma Tarihi"
   },
-  "language-settings": {
+  "languages": {
     "title": "Dil",
     "list": "Dil Ayarları",
     "name": "Adı",

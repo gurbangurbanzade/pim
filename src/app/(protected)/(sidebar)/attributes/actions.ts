@@ -109,9 +109,9 @@ export async function attributeValueDeleteAction(id: number) {
   }
 }
 
-export async function productsExportAction() {
+export async function attributesExportAction() {
   try {
-    const resp = await productsApi.custom.get(`/export`);
+    const resp = await attributesApi.custom.get(`/export`);
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);

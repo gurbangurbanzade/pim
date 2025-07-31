@@ -337,7 +337,7 @@
     "description": "Beschreibung",
     "createdAt": "Erstellt am"
   },
-  "language-settings": {
+  "languages": {
     "title": "Sprache",
     "list": "Spracheinstellungen",
     "name": "Name",

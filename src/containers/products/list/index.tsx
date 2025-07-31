@@ -23,7 +23,6 @@ import { PlaceType } from '@/types/enums/common';
 import { TProduct, TProductFamily } from '@/types/product.type';
 import { cn } from '@/lib/utils';
 import { exportsApi } from '@/services/api';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';

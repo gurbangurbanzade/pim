@@ -32,9 +32,9 @@ export async function brandDeleteAction(id: number) {
   }
 }
 
-export async function productsExportAction() {
+export async function brandsExportAction() {
   try {
-    const resp = await productsApi.custom.get(`/export`);
+    const resp = await brandsApi.custom.get(`/export`);
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);

@@ -48,9 +48,9 @@ export async function addProductToCatalogAction(
   }
 }
 
-export async function productsExportAction() {
+export async function catalogsExportAction() {
   try {
-    const resp = await productsApi.custom.get(`/export`);
+    const resp = await catalogsApi.custom.get(`/export`);
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);

@@ -7,7 +7,7 @@ import { formatDateWithTime } from '@/helper/date';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
-import { TLanguageSetting } from '@/types/language-settings.type';
+import { TLanguageSetting } from '@/types/languages.type';
 import { TPermission } from '@/types/permission.type';
 import { TRole } from '@/types/role.type';
 import { Button } from '@/components/ui/button';

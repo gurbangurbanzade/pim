@@ -71,9 +71,9 @@ export async function deleteProductToPriceListAction(
   }
 }
 
-export async function productsExportAction() {
+export async function priceListsExportAction() {
   try {
-    const resp = await productsApi.custom.get(`/export`);
+    const resp = await priceListsApi.custom.get(`/export`);
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);

@@ -41,9 +41,9 @@ export async function productFamilyDeleteAction(id: number) {
   }
 }
 
-export async function productsExportAction() {
+export async function productFamiliesExportAction() {
   try {
-    const resp = await productsApi.custom.get(`/export`);
+    const resp = await productFamiliesApi.custom.get(`/export`);
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);

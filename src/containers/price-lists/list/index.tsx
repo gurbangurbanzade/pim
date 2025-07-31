@@ -13,7 +13,7 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
-import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
+import { EyeIcon, FolderDown, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
@@ -231,14 +231,19 @@ const ListContainer = ({ priceLists }: TProps) => {
           title={t('list')}
           items={[{ label: t('list'), href: '#' }]}
         />
-        <Button
-          variant="success"
-          className="w-fit"
-          onClick={() => router.push('/price-lists/create')}>
-          {tCommon('actions.create', {
-            field: t('title')
-          })}
-        </Button>
+        <div className="flex  gap-2">
+          <Button variant="outline" className="w-fit">
+            <FolderDown />
+          </Button>
+          <Button
+            variant="success"
+            className="w-fit"
+            onClick={() => router.push('/price-lists/create')}>
+            {tCommon('actions.create', {
+              field: t('title')
+            })}
+          </Button>
+        </div>
       </div>
       <Card>
         <CardHeader>
