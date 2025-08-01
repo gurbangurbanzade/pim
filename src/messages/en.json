@@ -368,6 +368,8 @@
     "catalogs": "Catalogs",
     "brands": "Brands",
     "medias": "Medias",
+    "media": "Media",
+    "exports": "Exported Files",
     "userManagement": "User Management",
     "users": "Users",
     "roles": "Roles",

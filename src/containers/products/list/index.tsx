@@ -19,7 +19,6 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { TCurrency, TPagination } from '@/types/common.type';
-import { PlaceType } from '@/types/enums/common';
 import { TProduct, TProductFamily } from '@/types/product.type';
 import { cn } from '@/lib/utils';
 import { exportsApi } from '@/services/api';

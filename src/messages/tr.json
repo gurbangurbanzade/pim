@@ -371,6 +371,8 @@
     "catalogs": "Kataloglar",
     "brands": "Markalar",
     "medias": "Medyalar",
+    "media": "Medya",
+    "exports": "İndirilen Dosyalar",
     "userManagement": "Kullanıcı Yönetimi",
     "users": "Kullanıcılar",
     "roles": "Roller",
@@ -401,6 +403,34 @@
     "productId": "Ürün ID",
     "include": "Dahil Et",
     "status": "Statü",
+    "statusOptions": {
+      "active": "Aktif",
+      "inactive": "Pasif"
+    }
+  },
+  "exports": {
+    "title": "İndirilen Dosyalar",
+    "list": "İndirilen Dosyalar",
+    "fileName": "Dosya Adı",
+    "downloadAt": "İndirme Tarihi",
+    "type": "Tip",
+    "downloadStatus": "İndirme Durumu",
+
+    "nameSurname": "Adı Soyadı",
+    "taxNumber": "Vergi Numarası",
+    "email": "E-posta",
+    "phoneNumber": "Telefon",
+    "phoneCode": "Telefon Kodu",
+    "merchantType": "Satıcı Tipi",
+    "address": "Adres",
+    "firstName": "Satıcı Adı",
+    "lastName": "Satıcı Soyadı",
+    "name": "Adı",
+    "supplier": "Satıcı",
+    "producer": "Tedarikçi",
+    "id": "ID",
+    "productId": "Ürün ID",
+    "include": "Dahil Et",
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif"
