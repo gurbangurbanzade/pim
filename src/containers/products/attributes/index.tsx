@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState, useTransition } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -39,7 +40,6 @@ import {
   productDeleteAction
 } from '@/app/(protected)/(sidebar)/products/actions';
 
-// local type
 interface AttributeFormValues {
   attributes: {
     [attributeKey: string]: {
@@ -59,7 +59,7 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
   const [openedAccordions, setOpenedAccordions] = useState<string[]>(
     attributeGroups.map(ag => String(ag.groupId)) || []
   );
-  // console.log('attributeGroups', attributeGroups);
+  console.log('FormContainer rendered with attributeGroups:', attributeGroups);
 
   const [isLoading, startTransition] = useTransition();
   const router = useRouter();
@@ -77,7 +77,6 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
         const key = `${group.groupId}_${attr.id}`;
         if (!attributes[key]) attributes[key] = {};
 
-        // image özel durumu
         if (attr.type === 'image') {
           attr.images?.forEach(image => {
             attributes[key][DEFAULT_LOCALE] = image.uri?.[0]?.uri || '';
@@ -85,10 +84,8 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
           return;
         }
 
-        // sadece ilk kez gördüğümüz attribute id için value yaz
         if (!seenAttrIds.has(attr.id!)) {
           seenAttrIds.add(attr.id!);
-
           attr.value?.forEach(val => {
             attributes[key][val.locale] =
               attr.type === 'boolean'
@@ -125,6 +122,7 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
     formData.append(`files[0][group]`, String(groupIndex));
 
     const result = await attributeValueMediaCreateAction(formData);
+
     if (!result?.success) {
       toast.error(result?.message || tCommon('messages.uploadError'));
     } else {
@@ -167,7 +165,7 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
     startTransition(async () => {
       const payload = Object.entries(data.attributes)
         .map(([key, locales]) => {
-          const [groupIdStr, attrIdStr] = key.split('_');
+          const [_, attrIdStr] = key.split('_');
           const attr = attributeGroups
             .flatMap(group => group.attributes)
             .find(a => String(a.id) === attrIdStr);
@@ -196,11 +194,13 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
                   ]
                 : [];
           } else {
-            values = settingsLocales.map(({ code }) => ({
-              locale: code,
-              value:
-                attr.type === 'number' ? Number(defaultValue) : defaultValue
-            }));
+            values = settingsLocales
+              .map(({ code }) => ({
+                locale: code,
+                value:
+                  attr.type === 'number' ? Number(defaultValue) : defaultValue
+              }))
+              .filter(i => i.value !== undefined && i.value !== null);
           }
 
           return {
@@ -390,6 +390,15 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
                                 case 'file':
                                   return (
                                     <div className="flex gap-2 items-center">
+                                      {value && (
+                                        <Link
+                                          href={value}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="text-[#6e42c1c9] text-nowrap  text-xs">
+                                          {tCommon('actions.openFile')}
+                                        </Link>
+                                      )}
                                       <Input
                                         type="file"
                                         className="max-w-[200px] ml-auto"
@@ -403,15 +412,6 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
                                             );
                                         }}
                                       />
-                                      {value && (
-                                        <a
-                                          href={value}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="text-blue-500 underline text-xs">
-                                          {tCommon('actions.openFile')}
-                                        </a>
-                                      )}
                                     </div>
                                   );
                                 case 'image':
