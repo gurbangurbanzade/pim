@@ -1,5 +1,7 @@
 'use server';
 
+import { wrapResponse } from '@/helper/api-helper';
+
 import { PlaceType } from '@/types/enums/common';
 import { languageApi } from '@/services/api';
 
@@ -8,19 +10,9 @@ export async function languageAction(place: PlaceType) {
     const resp = await languageApi.list({ place: place });
 
     if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
+      return wrapResponse(resp);
     }
   } catch (error: any) {
-    return {
-      status: error?.response?.status || 500,
-      success: false,
-      message: error?.data?.message,
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }

@@ -4,15 +4,12 @@ import { getTranslations } from 'next-intl/server';
 import { languageApi, priceListsApi, usersApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const ListContainer = dynamic(
-  () => import('@/containers/language-settings/list'),
-  {
-    loading: () => <Spinner />
-  }
-);
+const ListContainer = dynamic(() => import('@/containers/languages/list'), {
+  loading: () => <Spinner />
+});
 
 export async function generateMetadata() {
-  const t = await getTranslations('language-settings');
+  const t = await getTranslations('languages');
 
   return {
     title: t('list')
@@ -42,7 +39,7 @@ const ListPage = async ({ searchParams }: Props) => {
     ids = '',
     isDefault = '',
     code = '',
-    place = 'panel'
+    place = ''
   } = await searchParams;
   const filter = {
     page,

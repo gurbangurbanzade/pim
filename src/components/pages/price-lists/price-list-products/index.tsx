@@ -21,7 +21,6 @@ import { TPagination } from '@/types/common.type';
 import { PageType, PlaceType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
 import { TProduct } from '@/types/product.type';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
 import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';

@@ -40,3 +40,12 @@ export async function productFamilyDeleteAction(id: number) {
     return wrapResponse({ error }, true);
   }
 }
+
+export async function productFamiliesExportAction() {
+  try {
+    const resp = await productFamiliesApi.custom.get(`/export`);
+    return wrapResponse(resp);
+  } catch (error: any) {
+    return wrapResponse({ error }, true);
+  }
+}

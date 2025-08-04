@@ -108,3 +108,12 @@ export async function attributeValueDeleteAction(id: number) {
     return wrapResponse({ error }, true);
   }
 }
+
+export async function attributesExportAction() {
+  try {
+    const resp = await attributesApi.custom.get(`/export`);
+    return wrapResponse(resp);
+  } catch (error: any) {
+    return wrapResponse({ error }, true);
+  }
+}

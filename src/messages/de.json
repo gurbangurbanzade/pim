@@ -184,10 +184,11 @@
   "medias": {
     "title": "Mediendatei",
     "list": "Mediendateien",
+    "image": "Bild",
+    "fileName": "Dateiname",
+    "fileType": "Dateityp",
     "entityType": "Entitätstyp",
     "entityId": "Entitäts-ID",
-    "mimeType": "Mime-Typ",
-    "file(s)": "Datei(en)",
     "uploadImage": "Bild hochladen"
   },
   "brands": {
@@ -267,7 +268,10 @@
       "confirmDeleteTitle": "{field} löschen?",
       "confirmDeleteDescription": "{field} kann nicht wiederhergestellt werden, wenn es gelöscht wird.",
       "notFound": "{field} nicht gefunden",
-      "noResultsFound": "Keine Ergebnisse gefunden"
+      "noResultsFound": "Keine Ergebnisse gefunden",
+      "exporting": "{field} wird exportiert",
+      "exportError": "Fehler beim Exportieren von {field}",
+      "exportSuccess": "{field} wurde erfolgreich exportiert"
     },
     "actions": {
       "title": "Aktionen",
@@ -334,7 +338,7 @@
     "description": "Beschreibung",
     "createdAt": "Erstellt am"
   },
-  "language-settings": {
+  "languages": {
     "title": "Sprache",
     "list": "Spracheinstellungen",
     "name": "Name",

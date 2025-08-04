@@ -12,12 +12,12 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
-import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
+import { EyeIcon, PencilIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { TFilter, TPagination } from '@/types/common.type';
-import { TLanguageSetting } from '@/types/language-settings.type';
+import { TLanguageSetting } from '@/types/languages.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -30,8 +30,7 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import StatusBadge from '@/components/shared/status-badge';
-import { languageDeleteAction } from '@/app/(protected)/(sidebar)/language-settings/actions';
+import { languageDeleteAction } from '@/app/(protected)/(sidebar)/languages/actions';
 
 type TProps = {
   languageSettings: {
@@ -43,7 +42,7 @@ type TProps = {
 
 const ListContainer = ({ languageSettings }: TProps) => {
   const tUi = useTranslations('ui');
-  const t = useTranslations('language-settings');
+  const t = useTranslations('languages');
   const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
   const router = useRouter();
@@ -66,7 +65,7 @@ const ListContainer = ({ languageSettings }: TProps) => {
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
           <Link
-            href={`/language-settings/${row.original.code}/view`}
+            href={`/languages/${row.original.code}/view`}
             onClick={e => {
               e.stopPropagation();
             }}>
@@ -75,7 +74,7 @@ const ListContainer = ({ languageSettings }: TProps) => {
             </Button>
           </Link>
           <Link
-            href={`/language-settings/${row.original.code}/edit`}
+            href={`/languages/${row.original.code}/edit`}
             onClick={e => {
               e.stopPropagation();
             }}>
@@ -100,7 +99,7 @@ const ListContainer = ({ languageSettings }: TProps) => {
   const handlePageChange = (index: number) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set('page', (index + 1).toString());
-    router.push(`/language-settings?${params.toString()}`);
+    router.push(`/languages?${params.toString()}`);
   };
 
   const renderPaginationButtons = () => {
@@ -188,7 +187,7 @@ const ListContainer = ({ languageSettings }: TProps) => {
         );
       } else {
         toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
-        router.push(`/language-settings`);
+        router.push(`/languages`);
       }
       setSelectedIdForDelete(null);
     });
@@ -206,7 +205,7 @@ const ListContainer = ({ languageSettings }: TProps) => {
         <Button
           variant="success"
           className="w-fit"
-          onClick={() => router.push('/language-settings/create')}>
+          onClick={() => router.push('/languages/create')}>
           {tCommon('actions.create', {
             field: t('title')
           })}
@@ -243,9 +242,7 @@ const ListContainer = ({ languageSettings }: TProps) => {
                       data-state={row.getIsSelected() && 'selected'}
                       onClick={e => {
                         e.stopPropagation();
-                        router.push(
-                          `/language-settings/${row.original.code}/view`
-                        );
+                        router.push(`/languages/${row.original.code}/view`);
                       }}>
                       {row.getVisibleCells().map(cell => (
                         <TableCell

@@ -2,7 +2,7 @@
 
 import { wrapResponse } from '@/helper/api-helper';
 
-import { TLanguageSetting } from '@/types/language-settings.type';
+import { TLanguageSetting } from '@/types/languages.type';
 import { TUser } from '@/types/user.type';
 import { languageApi } from '@/services/api';
 

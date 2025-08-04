@@ -268,7 +268,10 @@
       "confirmDeleteTitle": "{field} silmek istediğinize emin misiniz?",
       "confirmDeleteDescription": "{field} silindiğinde geri alınamaz.",
       "notFound": "{field} bulunamadı",
-      "noResultsFound": "Aramaya uygun sonuç bulunamadı"
+      "noResultsFound": "Aramaya uygun sonuç bulunamadı",
+      "exporting": "{field} dışa aktarılıyor",
+      "exportError": "{field} dışa aktarılırken hata oluştu",
+      "exportSuccess": "{field} başarıyla dışa aktarıldı"
     },
     "actions": {
       "title": "İşlemler",
@@ -337,7 +340,7 @@
     "description": "Açıklama",
     "createdAt": "Oluşturulma Tarihi"
   },
-  "language-settings": {
+  "languages": {
     "title": "Dil",
     "list": "Dil Ayarları",
     "name": "Adı",

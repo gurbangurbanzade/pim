@@ -69,3 +69,12 @@ export async function getAttributesWithNameAction(name: string) {
     return wrapResponse({ error }, true);
   }
 }
+
+export async function attributeGroupsExportAction() {
+  try {
+    const resp = await attributeGroupsApi.custom.get(`/export`);
+    return wrapResponse(resp);
+  } catch (error: any) {
+    return wrapResponse({ error }, true);
+  }
+}

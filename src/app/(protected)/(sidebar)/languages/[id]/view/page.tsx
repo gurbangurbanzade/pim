@@ -5,16 +5,13 @@ import { getTranslations } from 'next-intl/server';
 import { languageApi, permissionsApi, rolesApi } from '@/services/api';
 import Spinner from '@/components/shared/spinner';
 
-const ViewContainer = dynamic(
-  () => import('@/containers/language-settings/view'),
-  {
-    loading: () => <Spinner />
-  }
-);
+const ViewContainer = dynamic(() => import('@/containers/languages/view'), {
+  loading: () => <Spinner />
+});
 
 export async function generateMetadata() {
   const tCommon = await getTranslations('common');
-  const t = await getTranslations('language-settings');
+  const t = await getTranslations('languages');
 
   return {
     title: tCommon('actions.update', {
