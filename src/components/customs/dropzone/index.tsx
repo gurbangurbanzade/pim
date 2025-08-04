@@ -18,7 +18,9 @@ const ExcelFileUpload = ({ onChange, title }: ExcelFileUploadProps) => {
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "application/vnd.ms-excel",
         "application/xml",
-        "text/xml", 
+        "text/xml",
+        "text/csv", // <-- Add this line
+        "application/csv", // <-- Add this line
       ];
 
       if (validMimeTypes.includes(file.type)) {
@@ -36,11 +38,11 @@ const ExcelFileUpload = ({ onChange, title }: ExcelFileUploadProps) => {
     <form>
       <Dropzone
         accept={{
-          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
-            ".xlsx",
-          ],
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
           "application/vnd.ms-excel": [".xls"],
-          'text/xml': ['.xml']
+          "text/xml": [".xml"],
+          "text/csv": [".csv"], // <-- Add this line
+          "application/csv": [".csv"], // <-- Some browsers use this MIME type
         }}
         onDrop={(acceptedFiles) => handleAcceptedFiles(acceptedFiles)}
         multiple={true}

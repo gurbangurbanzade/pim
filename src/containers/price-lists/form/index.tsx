@@ -38,8 +38,12 @@ import Breadcrumb from '@/components/shared/breadcrumb';
 import {
   priceListCreateAction,
   priceListDeleteAction,
-  priceListUpdateAction
+  priceListUpdateAction,
+  priceListUploadAction,
+  priceListUploadBatchIdAction
 } from '@/app/(protected)/(sidebar)/price-lists/actions';
+import ExcelUploadDialog from '@/components/customs/excel-upload-dialog';
+
 
 type Props = {
   type: FormType;
@@ -62,6 +66,8 @@ const FormContainer = ({ type, priceList, priceListProducts }: Props) => {
   const [selectedProducts, setSelectedProducts] = useState<any[]>([]);
   const STATUS_OPTIONS = getOptions(t, ['active', 'inactive']);
   const isUpdate = type === FormType.UPDATE;
+  const [openExcelUploadDialog, setOpenExcelUploadDialog] = useState(false);
+
 
   const FormSchema = z.object({
     name: z.string().min(1, {
@@ -165,8 +171,57 @@ const FormContainer = ({ type, priceList, priceListProducts }: Props) => {
     setIsEditConfirmOpen(false);
   };
 
+  const handleonSampleExcelUpload = () => {
+    const fileUrl = "/files/fiyatListesiCSV.csv";
+    const fileName = "Fiyat Ürün Yükleme.csv";
+    const link = document.createElement("a");
+    link.download = fileName;
+    link.href = fileUrl;
+    link.click();
+  };
+
+  const handleUpload = async (acceptedFiles: File) => {
+    startTransition(async () => {
+      const formData = new FormData();
+      if (acceptedFiles) {
+        formData.append('file', acceptedFiles);
+      }
+      const resultPromise = priceListUploadAction(priceList?.id ?? 0, formData);
+
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.creating', { field: t('title') })
+      });
+      const result = await resultPromise;
+
+      console.log('Upload result:', result);
+
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.createError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(
+          tCommon('messages.createSuccess', {
+            field: t('title')
+          })
+        );
+        const resultImports = await priceListUploadBatchIdAction(result?.data?.batchId);
+      }
+    });
+  }
+
   return (
     <>
+      <ExcelUploadDialog
+        open={openExcelUploadDialog}
+        onSampleDownload={handleonSampleExcelUpload}
+        onUpload={handleUpload}
+        handleClose={() => setOpenExcelUploadDialog(false)}
+        subtitle={ t('excelUploadSubtitle')}
+      />
       <div className="flex items-start justify-between">
         <Breadcrumb
           title={
@@ -292,13 +347,23 @@ const FormContainer = ({ type, priceList, priceListProducts }: Props) => {
       </Card>
       <div className="mt-5 flex items-center justify-end mb-4">
         {isUpdate && (
-          <Button
-            variant={'success'}
-            onClick={() => {
-              setDialogOpen(true);
-            }}>
-            {t('addProduct')}
-          </Button>
+          <div>
+            <Button
+              variant="success"
+              className="w-fit mr-1"
+              onClick={() => setOpenExcelUploadDialog(true)}>
+              {tCommon('actions.addExcel', {
+                field: t('title')
+              })}
+            </Button>
+            <Button
+              variant={'success'}
+              onClick={() => {
+                setDialogOpen(true);
+              }}>
+              {t('addProduct')}
+            </Button>
+          </div>
         )}
       </div>
       {priceList && (

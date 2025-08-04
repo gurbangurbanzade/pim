@@ -222,7 +222,8 @@
     "statusOptions": {
       "active": "Aktiv",
       "inactive": "Inaktiv"
-    }
+    },
+    "excelUploadSubtitle": "Produkte im Bulk mit einer CSV-Datei hochladen."
   },
   "validation": {
     "required": "{field} ist erforderlich",
@@ -235,6 +236,13 @@
     "phoneNumberOnlyDigits": "Telefonnummer darf nur Ziffern enthalten.",
     "phoneCodeValidationMessage": "Ländervorwahl darf nur +, (), - Zeichen und Ziffern enthalten.",
     "phoneCodeStartWithPlus": "Ländervorwahl muss mit + beginnen."
+  },
+  "excelUploadDialog":{
+    "title": "Massenprodukt-Upload",
+    "downloadSample": "Beispiel-CSV herunterladen",
+    "close": "Schließen",
+    "upload": "Hochladen",
+    "dropzoneTitle": "Datei auswählen oder hierher ziehen"
   },
   "common": {
     "filter": "Filtern",
