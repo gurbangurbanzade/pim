@@ -280,6 +280,7 @@
       "delete": "Delete {field}",
       "viewField": "View {field}",
       "preview": "{field} Preview",
+      "openFile": "Open File",
       "searching": "Searching...",
       "save": "Save",
       "back": "Back",

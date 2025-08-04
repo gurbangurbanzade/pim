@@ -280,6 +280,7 @@
       "delete": "{field} Sil",
       "viewField": "{field} Görüntüle",
       "preview": "{field} Önizleme",
+      "openFile": "Dosyayı Aç",
       "searching": "Aranıyor...",
       "save": "Kaydet",
       "back": "Geri",

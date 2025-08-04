@@ -138,7 +138,7 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
           `attributes.${groupIndex}_${attrId}.${DEFAULT_LOCALE}` as const;
         methods.setValue(fieldPath, imageUrl);
       } else {
-        toast.error(`'${DEFAULT_LOCALE}' dilində görsel URL tapılmadı.`);
+        toast.error('Image URL not found in response');
       }
     }
   };
@@ -405,7 +405,7 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
                                           target="_blank"
                                           rel="noopener noreferrer"
                                           className="text-blue-500 underline text-xs">
-                                          Dosyayı Aç
+                                          {tCommon('actions.openFile')}
                                         </a>
                                       )}
                                     </div>
