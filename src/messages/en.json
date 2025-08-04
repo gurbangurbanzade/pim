@@ -208,7 +208,8 @@
     "statusOptions": {
       "active": "Active",
       "inactive": "Inactive"
-    }
+    },
+    "excelUploadSubtitle": "Please upload a .CSV file that contains only SKUs."
   },
   "priceLists": {
     "title": "Price List",

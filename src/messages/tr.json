@@ -207,7 +207,8 @@
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif"
-    }
+    },
+    "excelUploadSubtitle": "Sadece SKU içeren bir .CSV dosyası yükleyin."
   },
   "priceLists": {
     "title": "Fiyat Listesi",

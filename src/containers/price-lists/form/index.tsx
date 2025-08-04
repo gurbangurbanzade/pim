@@ -193,8 +193,6 @@ const FormContainer = ({ type, priceList, priceListProducts }: Props) => {
       });
       const result = await resultPromise;
 
-      console.log('Upload result:', result);
-
       if (!result?.success) {
         toast.error(
           result?.message ||
@@ -209,6 +207,7 @@ const FormContainer = ({ type, priceList, priceListProducts }: Props) => {
           })
         );
         const resultImports = await priceListUploadBatchIdAction(result?.data?.batchId);
+        setOpenExcelUploadDialog(false);
       }
     });
   }
