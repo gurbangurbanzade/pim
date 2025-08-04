@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 
 import { DEFAULT_LOCALE } from '@/constants';
 import { TProductAttributeGroup } from '@/types/product.type';
@@ -8,6 +10,7 @@ import {
   AccordionItem,
   AccordionTrigger
 } from '@/components/ui/accordion';
+import { Switch } from '@/components/ui/switch';
 import { TabsContent } from '@/components/ui/tabs';
 
 type Props = {
@@ -15,6 +18,8 @@ type Props = {
 };
 
 const FeaturesTab = ({ attributeGroups }: Props) => {
+  const tCommon = useTranslations('common');
+
   return (
     <TabsContent value="features" className="mt-6">
       <Accordion type="multiple" className="w-full  grid grid-cols-2 gap-4">
@@ -41,9 +46,42 @@ const FeaturesTab = ({ attributeGroups }: Props) => {
                       '-'}
                     :
                   </span>
-                  <span>
-                    {attr.value.find(val => val.locale === DEFAULT_LOCALE)
-                      ?.value || '-'}
+                  <span className="max-w-[120px] truncate">
+                    {(attr.type === 'text' ||
+                      attr.type === 'number' ||
+                      attr.type === 'date') &&
+                      (attr.value.find(val => val.locale === DEFAULT_LOCALE)
+                        ?.value ||
+                        '-')}
+                    {attr.type === 'select' &&
+                      (attr.options?.find(
+                        opt => String(opt.id) === attr.value[0]?.value
+                      )?.value[0]?.value ||
+                        '-')}
+                    {attr.type === 'boolean' && (
+                      <Switch checked={!!attr.value[0]?.value} readOnly />
+                    )}
+                    {attr.type === 'file' &&
+                      (attr.value[0]?.value ? (
+                        <Link
+                          href={attr.value[0].value}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#6e42c1c9] text-nowrap  text-xs">
+                          {tCommon('actions.openFile')}
+                        </Link>
+                      ) : (
+                        '-'
+                      ))}
+                    {attr.type === 'image' &&
+                      (attr.images?.[0]?.uri ? (
+                        <img
+                          className="w-16  object-contain"
+                          src={attr.images?.[0]?.uri[0].uri}
+                        />
+                      ) : (
+                        ''
+                      ))}
                   </span>
                 </div>
               ))}
