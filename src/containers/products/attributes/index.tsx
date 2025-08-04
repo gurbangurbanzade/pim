@@ -65,6 +65,7 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
   const router = useRouter();
   const tCommon = useTranslations('common');
   const t = useTranslations('products');
+  const tUi = useTranslations('ui');
   const tMenu = useTranslations('menu');
 
   const defaultValues = useMemo<AttributeFormValues>(() => {
@@ -367,7 +368,11 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
                                         methods.setValue(fieldPath, String(val))
                                       }>
                                       <SelectTrigger className="max-w-[200px] ml-auto">
-                                        <SelectValue placeholder="Select option" />
+                                        <SelectValue
+                                          placeholder={tUi(
+                                            'select.placeholder'
+                                          )}
+                                        />
                                       </SelectTrigger>
                                       <SelectContent>
                                         {attr.options?.map(opt => (
