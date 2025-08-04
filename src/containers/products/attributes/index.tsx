@@ -1,6 +1,5 @@
 'use client';
 
-import { type } from 'os';
 import React, { useEffect, useMemo, useState, useTransition } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
