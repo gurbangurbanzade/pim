@@ -240,7 +240,7 @@ export function wrapResponse<T = any>(
 }
 
 function logRequest(method: string, url: string, payload: any, response: any) {
-  if (process.env.NODE_ENV !== 'development') return;
+  // if (process.env.NODE_ENV !== 'development') return;
   console.log(
     `[${method.toUpperCase()}] ${url} - Payload:`,
     payload,

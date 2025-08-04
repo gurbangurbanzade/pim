@@ -6,19 +6,21 @@ export type TAttribute = {
     value: string;
     locale: string;
   }[];
-  attributeType?:
-    | 'text'
-    | 'number'
-    | 'boolean'
-    | 'image'
-    | 'file'
-    | 'date'
-    | 'select';
+  attributeType?: TAttributeType;
   familyCount?: number;
   attributeGroupId?: number;
   attributeGroup?: TAttributeGroup;
   attributeGroups?: TAttributeGroup[];
 };
+
+export type TAttributeType =
+  | 'text'
+  | 'number'
+  | 'boolean'
+  | 'image'
+  | 'file'
+  | 'date'
+  | 'select';
 
 export type TAttributeValue = {
   id: number;

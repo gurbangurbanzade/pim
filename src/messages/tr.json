@@ -261,6 +261,7 @@
       "deleteSuccess": "{field} silindi",
       "updateError": "{field} güncellenirken hata oluştu",
       "createError": "{field} oluşturulurken hata oluştu",
+      "uploadError": "Dosya yüklenirken hata oluştu",
       "addError": "{field} eklenirken hata oluştu",
       "deleteError": "{field} silinirken hata oluştu",
       "fetchError": "{field} alınırken hata oluştu",

@@ -261,6 +261,7 @@
       "deleteSuccess": "{field} has been deleted",
       "updateError": "An error occurred while updating {field}",
       "createError": "An error occurred while creating {field}",
+      "uploadError": "An error occurred while uploading the file",
       "addError": "An error occurred while adding {field}",
       "deleteError": "An error occurred while deleting {field}",
       "fetchError": "An error occurred while fetching {field}",

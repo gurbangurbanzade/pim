@@ -260,6 +260,7 @@
       "deleteSuccess": "{field} wurde gelöscht",
       "updateError": "Fehler beim Aktualisieren von {field}",
       "createError": "Fehler beim Erstellen von {field}",
+      "uploadError": "Fehler beim Hochladen der Datei",
       "addError": "Fehler beim Hinzufügen von {field}",
       "deleteError": "Fehler beim Löschen von {field}",
       "fetchError": "Fehler beim Abrufen von {field}",

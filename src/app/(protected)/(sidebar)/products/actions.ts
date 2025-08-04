@@ -6,7 +6,9 @@ import { wrapResponse } from '@/helper/api-helper';
 import { TProductPayload } from '@/types/product.type';
 import {
   attributeGroupsApi,
+  attributeValuesApi,
   brandsApi,
+  mediasApi,
   merchantsApi,
   priceListsApi,
   productFamiliesApi,
@@ -181,6 +183,24 @@ export async function productPriceListDeleteAction(
     const resp = await priceListsApi.custom.delete(
       `/${priceListId}/products/${productId}`
     );
+    return wrapResponse(resp);
+  } catch (error: any) {
+    return wrapResponse({ error }, true);
+  }
+}
+
+export async function attributeValueMediaCreateAction(data: FormData) {
+  try {
+    const resp = await mediasApi.custom.postForm('', data);
+    return wrapResponse(resp);
+  } catch (error: any) {
+    return wrapResponse({ error }, true);
+  }
+}
+
+export async function productAttributeValueCreateAction(data: any) {
+  try {
+    const resp = await attributeValuesApi.custom.post('bulk', data);
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);
