@@ -59,7 +59,10 @@ const FeaturesTab = ({ attributeGroups }: Props) => {
                       )?.value[0]?.value ||
                         '-')}
                     {attr.type === 'boolean' && (
-                      <Switch checked={!!attr.value[0]?.value} readOnly />
+                      <Switch
+                        checked={attr.value[0]?.value === 'true'}
+                        readOnly
+                      />
                     )}
                     {attr.type === 'file' &&
                       (attr.value[0]?.value ? (
@@ -76,7 +79,7 @@ const FeaturesTab = ({ attributeGroups }: Props) => {
                     {attr.type === 'image' &&
                       (attr.images?.[0]?.uri ? (
                         <img
-                          className="w-16  object-contain"
+                          className="w-[46px] h-[46px] object-contain"
                           src={attr.images?.[0]?.uri[0].uri}
                         />
                       ) : (

@@ -318,7 +318,7 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
                         <div
                           key={key}
                           className="flex items-center justify-between gap-4">
-                          <label className="text-sm w-1/3">
+                          <label className="text-xs w-1/3">
                             {attr.name.find(n => n.locale === activeLocale)
                               ?.value ||
                               attr.alias ||
@@ -395,7 +395,7 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
                                           href={value}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          className="text-[#6e42c1c9] text-nowrap  text-xs">
+                                          className="text-[#6e42c1c9] text-nowrap text-xs">
                                           {tCommon('actions.openFile')}
                                         </Link>
                                       )}
@@ -424,14 +424,16 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
                                             alt="Preview"
                                             width={80}
                                             height={80}
-                                            className="rounded border"
+                                            className=""
                                           />
-                                          <TrashIcon
-                                            className="absolute right-0.5 top-0.5 w-4 h-4 cursor-pointer text-destructive"
-                                            onClick={() =>
-                                              methods.setValue(fieldPath, '')
-                                            }
-                                          />
+                                          <div className="absolute top-0 left-0 bottom-0 right-0 opacity-0 hover:opacity-100 bg-black/30 transition-all ">
+                                            <TrashIcon
+                                              className="absolute right-0.5 top-0.5 w-3.5 h-3.5 cursor-pointer text-white"
+                                              onClick={() =>
+                                                methods.setValue(fieldPath, '')
+                                              }
+                                            />
+                                          </div>
                                         </div>
                                       )}
                                       <Input
