@@ -46,6 +46,8 @@
     },
     "media": {
       "browseFiles": "Görsel & Dosya Ekle",
+      "addFile": "Dosya Ekle",
+      "addImage": "Görsel Ekle",
       "maxFilesAllowed": "Maksimum 7MB boyutunda .jpeg, .jpg, .png, .webp ya da .mp4 türlerinde dosya yükleyebilirsiniz.",
       "add": "Ekle",
       "previewImage": "Görsel Önizleme",

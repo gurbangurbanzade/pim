@@ -46,6 +46,8 @@
     },
     "media": {
       "browseFiles": "Browse Files",
+      "addFile": "Add File",
+      "addImage": "Add Image",
       "maxFilesAllowed": "You can upload files up to 7MB in size with .jpeg, .jpg, .png, .webp, or .mp4 formats.",
       "add": "Add",
       "previewImage": "Preview Image",

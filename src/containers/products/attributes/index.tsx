@@ -31,6 +31,7 @@ import {
   SelectValue
 } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
+import FileUploader from '@/components/customs/file-uploader';
 import ProductInfo from '@/components/pages/products/product-info';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import LanguageSelect from '@/components/shared/language-select';
@@ -112,7 +113,8 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
   const handleFileUpload = async (
     file: File,
     attrId: number,
-    groupIndex: number
+    groupIndex: number,
+    groupId: number
   ) => {
     const formData = new FormData();
     formData.append('entityId', String(attrId));
@@ -133,7 +135,7 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
 
       if (imageUrl) {
         const fieldPath =
-          `attributes.${groupIndex}_${attrId}.${DEFAULT_LOCALE}` as const;
+          `attributes.${groupId}_${attrId}.${DEFAULT_LOCALE}` as const;
         methods.setValue(fieldPath, imageUrl);
       } else {
         toast.error('Image URL not found in response');
@@ -313,6 +315,7 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
                       const fieldPath =
                         `attributes.${key}.${activeLocale}` as const;
                       const value = methods.watch(fieldPath);
+                      console.log('fieldPath: ', fieldPath, ' value: ', value);
 
                       return (
                         <div
@@ -389,35 +392,41 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
                                   );
                                 case 'file':
                                   return (
-                                    <div className="flex gap-2 items-center">
-                                      {value && (
-                                        <Link
-                                          href={value}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="text-[#6e42c1c9] text-nowrap text-xs">
-                                          {tCommon('actions.openFile')}
-                                        </Link>
-                                      )}
-                                      <Input
+                                    <div className="max-w-[200px] ml-auto">
+                                      <FileUploader
                                         type="file"
-                                        className="max-w-[200px] ml-auto"
-                                        onChange={e => {
-                                          const file = e.target.files?.[0];
+                                        value={value}
+                                        onChange={file => {
                                           if (file)
                                             handleFileUpload(
                                               file,
                                               attr.id!,
-                                              groupIndex
+                                              groupIndex,
+                                              ag.groupId
                                             );
+                                          else methods.setValue(fieldPath, '');
                                         }}
                                       />
                                     </div>
                                   );
                                 case 'image':
                                   return (
-                                    <div className="flex items-center gap-2">
-                                      {value && (
+                                    <div className="max-w-[200px] ml-auto">
+                                      <FileUploader
+                                        type="image"
+                                        value={value}
+                                        onChange={file => {
+                                          if (file)
+                                            handleFileUpload(
+                                              file,
+                                              attr.id!,
+                                              groupIndex,
+                                              ag.groupId
+                                            );
+                                          else methods.setValue(fieldPath, '');
+                                        }}
+                                      />
+                                      {/* {value && (
                                         <div className="relative">
                                           <Image
                                             src={value}
@@ -445,10 +454,11 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
                                             handleFileUpload(
                                               file,
                                               attr.id!,
-                                              groupIndex
+                                              groupIndex,
+                                              ag.groupId
                                             );
                                         }}
-                                      />
+                                      /> */}
                                     </div>
                                   );
                                 default:

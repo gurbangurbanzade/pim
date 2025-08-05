@@ -19,6 +19,7 @@ type Props = {
 
 const FeaturesTab = ({ attributeGroups }: Props) => {
   const tCommon = useTranslations('common');
+  console.log('attributeGroups', attributeGroups);
 
   return (
     <TabsContent value="features" className="mt-6">

@@ -46,6 +46,8 @@
     },
     "media": {
       "browseFiles": "Dateien durchsuchen",
+      "addFile": "Datei hinzufügen",
+      "addImage": "Bild hinzufügen",
       "maxFilesAllowed": "Sie können Dateien mit einer Größe von bis zu 7 MB im .jpeg, .jpg, .png, .webp oder .mp4 Format hochladen.",
       "add": "Hinzufügen",
       "previewImage": "Vorschau-Bild",
