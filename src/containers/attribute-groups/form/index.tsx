@@ -309,89 +309,91 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
           </Button>
         </div>
       </div>
-      <Card>
-        <CardHeader>
-          <div className="flex items-center justify-end gap-3">
-            {isUpdate && (
-              <div className="w-[272px]">
-                <LanguageSelect
-                  value={activeLocale || ''}
-                  onValueChange={setActiveLocale}
+      <Form {...form}>
+        <form id="attribute-group-form" onSubmit={form.handleSubmit(onSubmit)}>
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-end gap-3">
+                {isUpdate && (
+                  <div className="w-[272px]">
+                    <LanguageSelect
+                      value={activeLocale || ''}
+                      onValueChange={setActiveLocale}
+                    />
+                  </div>
+                )}
+                <div className="flex items-center gap-3">
+                  {isUpdate && (
+                    <Button type="button" variant={'default'}>
+                      {tCommon('actions.translate')}
+                    </Button>
+                  )}
+                </div>
+              </div>
+            </CardHeader>
+
+            <CardContent>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <FormField
+                  control={form.control}
+                  key={`${activeLocale}-name`}
+                  name={`name.${activeLocale}` as const}
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>
+                        {t('name')}
+                        {settingsLocales.find(l => l.code === activeLocale)
+                          ?.isDefault && ' *'}
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder={tCommon('placeholders.enter', {
+                            field: t('name')
+                          })}
+                          {...field}
+                          value={field.value ?? ''}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="status"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('status')} *</FormLabel>
+                      <Select
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue
+                              placeholder={tCommon('placeholders.select', {
+                                field: t('status')
+                              })}
+                            />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {STATUS_OPTIONS.map(option => (
+                            <SelectItem key={option.value} value={option.value}>
+                              {option.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
                 />
               </div>
-            )}
-            <div className="flex items-center gap-3">
-              {isUpdate && (
-                <Button type="button" variant={'default'}>
-                  {tCommon('actions.translate')}
-                </Button>
-              )}
-            </div>
-          </div>
-        </CardHeader>
-
-        <CardContent>
-          <Form {...form}>
-            <form
-              id="attribute-group-form"
-              onSubmit={form.handleSubmit(onSubmit)}
-              className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <FormField
-                control={form.control}
-                key={`${activeLocale}-name`}
-                name={`name.${activeLocale}` as const}
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>
-                      {t('name')}
-                      {settingsLocales.find(l => l.code === activeLocale)
-                        ?.isDefault && ' *'}
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder={tCommon('placeholders.enter', {
-                          field: t('name')
-                        })}
-                        {...field}
-                        value={field.value ?? ''}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="status"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('status')} *</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue
-                            placeholder={tCommon('placeholders.select', {
-                              field: t('status')
-                            })}
-                          />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {STATUS_OPTIONS.map(option => (
-                          <SelectItem key={option.value} value={option.value}>
-                            {option.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
+            </CardContent>
+          </Card>
+          <Card className="mt-5 pt-4">
+            <CardContent>
               {isUpdate && (
                 <>
                   <FormField
@@ -436,16 +438,18 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                         <TableHeader className="bg-white">
                           <TableRow className="hover:bg-transparent">
                             <TableHead></TableHead>
-                            <TableHead className="w-16">
+                            <TableHead className="w-28 !text-black">
                               {t('required')}
                             </TableHead>
-                            <TableHead className="w-[240px]">
-                              {tAttribute('name')}
+                            <TableHead className="w-[240px] !text-black">
+                              {tAttribute('title')} {tAttribute('name')}
                             </TableHead>
-                            <TableHead className="w-40">
+                            <TableHead className="w-40 !text-black">
                               {tAttribute('type')}
                             </TableHead>
-                            <TableHead>{tAttribute('status')}</TableHead>
+                            <TableHead className="!text-black">
+                              {tAttribute('status')}
+                            </TableHead>
                             <TableHead className="!pr-5">
                               <Input
                                 clearable
@@ -589,10 +593,10 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                   )}
                 </>
               )}
-            </form>
-          </Form>
-        </CardContent>
-      </Card>
+            </CardContent>
+          </Card>
+        </form>
+      </Form>
 
       <ConfirmDialog
         onConfirm={onDeleteConfirm}

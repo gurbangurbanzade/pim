@@ -214,8 +214,9 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
                           handleSelect(option.value);
                         }}
                         className={cn(
-                          'flex items-center justify-between px-3 py-2 text-sm cursor-pointer hover:bg-accent hover:text-accent-foreground rounded-md',
-                          option.disabled && 'opacity-50 pointer-events-none'
+                          'flex items-center justify-between px-3 py-2 text-sm cursor-pointer hover:bg-accent hover:text-accent-foreground ',
+                          option.disabled && 'opacity-50 pointer-events-none',
+                          isSelected && 'bg-accent'
                         )}>
                         {option.label}
                         {isSelected && <Check className="h-4 w-4" />}

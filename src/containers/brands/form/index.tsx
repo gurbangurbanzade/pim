@@ -70,6 +70,9 @@ const BrandFormContainer = ({ type, brand }: Props) => {
       status: (brand?.status as 'active' | 'inactive') || 'active'
     }
   });
+  const brandNameValue = form.watch('name');
+
+  const isBrandNameChanged = brandNameValue !== brand?.name;
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
@@ -170,7 +173,7 @@ const BrandFormContainer = ({ type, brand }: Props) => {
             </Button>
           )}
           <Button
-            disabled={isLoading}
+            disabled={isLoading || !isBrandNameChanged}
             type="submit"
             variant="primary"
             form="brands-form">
