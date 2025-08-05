@@ -315,7 +315,6 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
                       const fieldPath =
                         `attributes.${key}.${activeLocale}` as const;
                       const value = methods.watch(fieldPath);
-                      console.log('fieldPath: ', fieldPath, ' value: ', value);
 
                       return (
                         <div
