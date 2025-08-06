@@ -408,5 +408,13 @@
       "active": "Active",
       "inactive": "Inactive"
     }
+  },
+  "exports": {
+    "title": "Exported File",
+    "list": "Exported Files",
+    "fileName": "File Name",
+    "downloadAt": "Download Date",
+    "type": "Type",
+    "downloadStatus": "Download Status"
   }
 }

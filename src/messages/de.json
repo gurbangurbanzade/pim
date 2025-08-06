@@ -281,7 +281,7 @@
       "update": "{field} Aktualisieren",
       "delete": "{field} Löschen",
       "viewField": "{field} Anzeigen",
-      "preview": "{field} Vorschau",      
+      "preview": "{field} Vorschau",
       "openFile": "Datei öffnen",
       "searching": "Suche...",
       "save": "Speichern",
@@ -409,5 +409,13 @@
       "active": "Aktiv",
       "inactive": "Inaktiv"
     }
+  },
+  "exportedFiles": {
+    "title": "Exportierte Dateien",
+    "list": "Exportierte Dateien",
+    "fileName": "Dateiname",
+    "downloadAt": "Herunterladen am",
+    "type": "Typ",
+    "downloadStatus": "Download-Status"
   }
 }
