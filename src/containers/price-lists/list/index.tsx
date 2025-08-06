@@ -35,6 +35,7 @@ import StatusBadge from '@/components/shared/status-badge';
 import { priceListDeleteAction } from '@/app/(protected)/(sidebar)/price-lists/actions';
 
 import PriceListsFilter from '../filter';
+import ExcelUploadDialog from '@/components/customs/excel-upload-dialog';
 
 type TProps = {
   priceLists: {
@@ -50,6 +51,7 @@ const ListContainer = ({ priceLists }: TProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
+  const [openExcelUploadDialog, setOpenExcelUploadDialog] = useState(false);
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
