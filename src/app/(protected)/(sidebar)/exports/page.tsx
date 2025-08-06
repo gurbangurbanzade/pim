@@ -1,0 +1,35 @@
+import dynamic from 'next/dynamic';
+import { getTranslations } from 'next-intl/server';
+
+import { exportsApi, merchantsApi } from '@/services/api';
+import Spinner from '@/components/shared/spinner';
+
+const ListContainer = dynamic(() => import('@/containers/exports/list'), {
+  loading: () => <Spinner />
+});
+
+export async function generateMetadata() {
+  const t = await getTranslations('exports');
+
+  return {
+    title: t('list')
+  };
+}
+
+type Props = {
+  searchParams: Promise<{
+    page?: string;
+    limit?: string;
+  }>;
+};
+const ListPage = async ({ searchParams }: Props) => {
+  const { page = 1, limit = 10 } = await searchParams;
+  const filter = {
+    page,
+    limit
+  };
+  const exports = await exportsApi.list(filter);
+  return <ListContainer data={exports?.data} />;
+};
+
+export default ListPage;

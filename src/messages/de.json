@@ -290,7 +290,7 @@
       "update": "{field} Aktualisieren",
       "delete": "{field} Löschen",
       "viewField": "{field} Anzeigen",
-      "preview": "{field} Vorschau",      
+      "preview": "{field} Vorschau",
       "openFile": "Datei öffnen",
       "searching": "Suche...",
       "save": "Speichern",
@@ -382,6 +382,8 @@
     "catalogs": "Kataloge",
     "brands": "Marken",
     "medias": "Medien",
+    "media": "Medien",
+    "exports": "Exportierte Dateien",
     "userManagement": "Benutzerverwaltung",
     "users": "Benutzer",
     "roles": "Rollen",
@@ -416,5 +418,13 @@
       "active": "Aktiv",
       "inactive": "Inaktiv"
     }
+  },
+  "exportedFiles": {
+    "title": "Exportierte Dateien",
+    "list": "Exportierte Dateien",
+    "fileName": "Dateiname",
+    "downloadAt": "Herunterladen am",
+    "type": "Typ",
+    "downloadStatus": "Download-Status"
   }
 }

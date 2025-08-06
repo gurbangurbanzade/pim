@@ -385,6 +385,8 @@
     "catalogs": "Kataloglar",
     "brands": "Markalar",
     "medias": "Medyalar",
+    "media": "Medya",
+    "exports": "İndirilen Dosyalar",
     "userManagement": "Kullanıcı Yönetimi",
     "users": "Kullanıcılar",
     "roles": "Roller",
@@ -419,5 +421,13 @@
       "active": "Aktif",
       "inactive": "Pasif"
     }
+  },
+  "exports": {
+    "title": "İndirilen Dosyalar",
+    "list": "İndirilen Dosyalar",
+    "fileName": "Dosya Adı",
+    "downloadAt": "İndirme Tarihi",
+    "type": "Tip",
+    "downloadStatus": "İndirme Durumu"
   }
 }

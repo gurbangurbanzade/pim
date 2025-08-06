@@ -381,6 +381,8 @@
     "catalogs": "Catalogs",
     "brands": "Brands",
     "medias": "Medias",
+    "media": "Media",
+    "exports": "Exported Files",
     "userManagement": "User Management",
     "users": "Users",
     "roles": "Roles",
@@ -415,5 +417,13 @@
       "active": "Active",
       "inactive": "Inactive"
     }
+  },
+  "exports": {
+    "title": "Exported File",
+    "list": "Exported Files",
+    "fileName": "File Name",
+    "downloadAt": "Download Date",
+    "type": "Type",
+    "downloadStatus": "Download Status"
   }
 }
