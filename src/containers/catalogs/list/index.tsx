@@ -33,7 +33,6 @@ import {
 import Breadcrumb from '@/components/shared/breadcrumb';
 import StatusBadge from '@/components/shared/status-badge';
 import { catalogDeleteAction } from '@/app/(protected)/(sidebar)/catalogs/actions';
-import ExcelUploadDialog from '@/components/customs/excel-upload-dialog';
 
 import CatalogsFilter from '../filter';
 
@@ -225,28 +224,8 @@ const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
     });
   }
 
-  const handleonSampleExcelUpload = () => {
-    const fileUrl = "/files/kataloqCSV.csv";
-    const fileName = "Katalog Yükleme.csv";
-    const link = document.createElement("a");
-    link.download = fileName;
-    link.href = fileUrl;
-    link.click();
-  };
-
-  const handleUpload = async (acceptedFiles: File[]) => {
-    
-  }
-
   return (
     <>
-      <ExcelUploadDialog
-        open={openExcelUploadDialog}
-        onSampleDownload={handleonSampleExcelUpload}
-        onUpload={handleUpload}
-        handleClose={() => setOpenExcelUploadDialog(false)}
-        subtitle={'Sadece SKU içeren bir .CSV dosyası yükleyin'}
-      />
       <div className="flex justify-between">
         <Breadcrumb
           title={t('list')}

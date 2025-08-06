@@ -45,7 +45,7 @@ const ExcelFileUpload = ({ onChange, title }: ExcelFileUploadProps) => {
           "application/csv": [".csv"], // <-- Some browsers use this MIME type
         }}
         onDrop={(acceptedFiles) => handleAcceptedFiles(acceptedFiles)}
-        multiple={true}
+        multiple={false}
       >
         {({ getRootProps, getInputProps, isDragActive }) => (
           <div

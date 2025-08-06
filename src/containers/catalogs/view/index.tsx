@@ -141,7 +141,7 @@ const ViewContainer = ({ catalog, products }: Props) => {
             );
             const resultImports = await priceListUploadBatchIdAction(result?.data?.batchId);
 
-            console.log('Upload result:', resultImports);
+            
             setOpenExcelUploadDialog(false);
           }
         });

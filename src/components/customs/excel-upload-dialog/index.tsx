@@ -16,7 +16,7 @@ interface IExcelUploadDialogProps {
   open: boolean;
   handleClose: () => void;
   onSampleDownload: () => void;
-  onUpload: any;
+  onUpload: (file: File) => void | Promise<void>;
   subtitle: string;
 }
 
@@ -57,7 +57,7 @@ export default function Index({open, handleClose, subtitle, onSampleDownload, on
             <Button
               variant={"view"}
               className="w-[70px]"
-              onClick={() => onUpload(selectedFile)}
+              onClick={() => onUpload(selectedFile!)}
             >
               {t('upload')}
             </Button>

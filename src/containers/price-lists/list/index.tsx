@@ -228,11 +228,6 @@ const ListContainer = ({ priceLists }: TProps) => {
 
   return (
     <>
-      <ExcelUploadDialog
-        open={openExcelUploadDialog}
-        handleClose={() => setOpenExcelUploadDialog(false)}
-        subtitle={'Sadece SKU içeren bir .CSV dosyası yükleyin'}
-      />
       <div className="flex justify-between">
         <Breadcrumb
           title={t('list')}
