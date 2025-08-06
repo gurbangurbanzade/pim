@@ -216,7 +216,8 @@
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif"
-    }
+    },
+    "excelUploadSubtitle": "Sadece SKU içeren bir .CSV dosyası yükleyin."
   },
   "priceLists": {
     "title": "Fiyat Listesi",
@@ -231,7 +232,8 @@
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif"
-    }
+    },
+    "excelUploadSubtitle": "Lütfen CSV dosyasını yükleyin."
   },
   "validation": {
     "required": "{field} alanı zorunludur",
@@ -244,6 +246,13 @@
     "phoneNumberOnlyDigits": "Telefon numarası sadece rakamlardan oluşmalıdır.",
     "phoneCodeValidationMessage": "Telefon kodu sadece +, (), - karakterleri ve rakamlardan oluşmalıdır.",
     "phoneCodeStartWithPlus": "Telefon kodu + ile başlamalıdır."
+  },
+  "excelUploadDialog":{
+    "title": "Toplu Ürün Ekle",
+    "downloadSample": "Örnek CSV'yi İndir",
+    "close": "Kapat",
+    "upload": "Yükle",
+    "dropzoneTitle": "Dosya seçin ya da buraya sürükleyin"
   },
   "common": {
     "filter": "Filtre",
@@ -298,7 +307,8 @@
       "del": "Sil",
       "doCancel": "İptal Et",
       "true": "Doğru",
-      "false": "Yanlış"
+      "false": "Yanlış",
+      "addExcel": "Toplu Ürün Ekle"
     },
     "placeholders": {
       "enter": "{field}",

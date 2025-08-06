@@ -15,6 +15,32 @@ export async function catalogCreateAction(data: TCatalog) {
   }
 }
 
+export async function catalogBulkCreateAction(id:number, data: any) {
+  try {
+    const resp = await catalogsApi.custom.postForm(`import/${id}`, data);
+    if (resp.code === 200) {
+      return {
+        status: resp.status,
+        success: true,
+        message: resp?.data?.message,
+        data: resp?.data
+      };
+    }
+  } catch (error: any) {
+    return {
+      status: error?.code || 500,
+      success: false,
+      message:
+        error?.data?.message ||
+        Object.values(error?.data ?? {})
+          .flat()
+          .join(' '),
+      error: error
+    };
+  }
+}
+
+
 export async function catalogUpdateAction(id: number, data: TCatalog) {
   try {
     const resp = await catalogsApi.update(id, data);

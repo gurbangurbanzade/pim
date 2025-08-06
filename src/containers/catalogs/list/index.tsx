@@ -53,6 +53,7 @@ const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
+  const [openExcelUploadDialog, setOpenExcelUploadDialog] = useState(false);
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
@@ -236,6 +237,14 @@ const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
         <div className="flex  gap-2">
           <Button variant="outline" className="w-fit">
             <FolderDown />
+          </Button>
+          <Button
+            variant="success"
+            className="w-fit mr-1"
+            onClick={() => setOpenExcelUploadDialog(true)}>
+            {tCommon('actions.addExcel', {
+              field: t('title')
+            })}
           </Button>
           <Button
             variant="success"

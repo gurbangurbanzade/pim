@@ -216,7 +216,8 @@
     "statusOptions": {
       "active": "Active",
       "inactive": "Inactive"
-    }
+    },
+    "excelUploadSubtitle": "Please upload a .CSV file that contains only SKUs."
   },
   "priceLists": {
     "title": "Price List",
@@ -231,7 +232,8 @@
     "statusOptions": {
       "active": "Active",
       "inactive": "Inactive"
-    }
+    },
+    "excelUploadSubtitle": "Upload products in bulk using a CSV file."
   },
   "validation": {
     "required": "{field} is required",
@@ -244,6 +246,13 @@
     "phoneNumberOnlyDigits": "Phone number must contain only digits.",
     "phoneCodeValidationMessage": "Phone code can only contain +, (), - characters and numbers.",
     "phoneCodeStartWithPlus": "Phone code must start with +."
+  },
+  "excelUploadDialog":{
+    "title": "Bulk Product Upload",
+    "downloadSample": "Download Sample CSV",
+    "close": "Close",
+    "upload": "Upload",
+    "dropzoneTitle": "Select a file or drag it here"
   },
   "common": {
     "filter": "Filter",
