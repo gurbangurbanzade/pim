@@ -1,106 +1,43 @@
 'use server';
 
-import { TAttribute } from '@/types/attribute.type';
-import { attributeGroupsApi, attributesApi } from '@/services/api';
+import { wrapResponse } from '@/helper/api-helper';
 
-export async function attributeCreateAction(data: TAttribute) {
+import { TAttribute } from '@/types/attribute.type';
+import { attributeGroupsApi, attributesApi, mediasApi } from '@/services/api';
+
+export async function mediaCreateAction(data: FormData) {
   try {
-    const resp = await attributesApi.create(data);
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
+    const resp = await mediasApi.custom.postForm('', data);
+
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }
 
 export async function attributeUpdateAction(id: number, data: TAttribute) {
   try {
     const resp = await attributesApi.update(id, data);
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }
 
 export async function attributeDeleteAction(id: number) {
   try {
     const resp = await attributesApi.remove(id);
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }
 
 export async function getAttributeGroupsWithNameAction(name: string) {
   try {
-    const resp = await attributeGroupsApi.list({
-      name
-    });
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
+    const resp = await attributeGroupsApi.list({ name });
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }

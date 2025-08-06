@@ -1,8 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
-import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useState, useTransition } from 'react';
 import { formatDateWithTime } from '@/helper/date';
 import { truncateText } from '@/utils';
 import {
@@ -14,14 +12,13 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
-import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
+import { TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
-import { DEFAULT_LOCALE } from '@/constants';
-import { TCatalog, TCatalogProduct } from '@/types/catalog.type';
-import { PlaceType } from '@/types/enums/common';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { TCatalog } from '@/types/catalog.type';
+import { cn } from '@/lib/utils';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
@@ -36,12 +33,10 @@ import { addProductToCatalogAction } from '@/app/(protected)/(sidebar)/catalogs/
 
 type Props = {
   catalog: TCatalog;
+  hideActions?: boolean;
 };
-const CatalogProducts = ({ catalog }: Props) => {
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
-  const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
-  );
+const CatalogProducts = ({ catalog, hideActions = false }: Props) => {
+  const { activeLocale } = useLocale();
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
@@ -49,17 +44,6 @@ const CatalogProducts = ({ catalog }: Props) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('products');
   const tCommon = useTranslations('common');
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const page = parseInt(searchParams.get('page') || '1', 10);
-
-  useEffect(() => {
-    if (!!settingsLocales?.length) {
-      setActiveLocale(
-        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
-      );
-    }
-  }, [settingsLocales]);
 
   const columns: ColumnDef<any>[] = [
     {
@@ -90,32 +74,16 @@ const CatalogProducts = ({ catalog }: Props) => {
       accessorKey: 'createdAt',
       header: t('createdAt'),
       cell: ({ row }) => formatDateWithTime(row.original.createdAt || '-')
-    },
-    {
+    }
+  ];
+
+  if (!hideActions) {
+    columns.push({
       accessorKey: '',
       header: '',
       id: 'actions',
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
-          <Link
-            href={`/products/${row.original.id}/view`}
-            onClick={e => {
-              e.stopPropagation();
-            }}>
-            <Button variant="view" size="sm">
-              <EyeIcon />
-            </Button>
-          </Link>
-          <Link
-            href={`/products/${row.original.id}/edit`}
-            onClick={e => {
-              e.stopPropagation();
-            }}>
-            <Button variant="warning" size="sm">
-              <PencilIcon />
-            </Button>
-          </Link>
-
           <Button
             variant="destructive"
             size="sm"
@@ -128,8 +96,8 @@ const CatalogProducts = ({ catalog }: Props) => {
           </Button>
         </div>
       )
-    }
-  ];
+    });
+  }
 
   const table = useReactTable<any>({
     data: catalog.products || [],
@@ -168,7 +136,6 @@ const CatalogProducts = ({ catalog }: Props) => {
       } else {
         toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
         setSelectedIdForDelete(null);
-        router.push(`/catalogs/${catalog?.id}/view`);
       }
     });
   }
@@ -202,7 +169,9 @@ const CatalogProducts = ({ catalog }: Props) => {
                   {row.getVisibleCells().map(cell => (
                     <TableCell
                       key={cell.id}
-                      className="last:flex last:justify-end last:pr-5">
+                      className={cn(
+                        !hideActions && 'last:flex last:justify-end last:pr-5'
+                      )}>
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext()

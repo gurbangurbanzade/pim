@@ -34,14 +34,7 @@ const ViewPage = async ({ params }: Props) => {
     priceListsApi.detail(id),
     productsApi.list(),
     getPriceListProductAction(+id)
-    // priceListsApi.list({
-    //   priceListId: id
-    //   // include: true
-    // })
   ]);
-
-  // console.log(priceListProducts, 'priceListProducts.data.items');
-  // return <div>salam</div>;
   return (
     <ViewContainer
       priceList={priceList.data}

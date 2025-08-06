@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { formatDateWithTime } from '@/helper/date';
@@ -14,15 +14,16 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
-import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
+import { EyeIcon, FolderDown, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
-import { DEFAULT_LOCALE } from '@/constants';
 import { TCurrency, TPagination } from '@/types/common.type';
 import { PlaceType } from '@/types/enums/common';
 import { TProduct, TProductFamily } from '@/types/product.type';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { cn } from '@/lib/utils';
+import { exportsApi } from '@/services/api';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -34,9 +35,13 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table';
+import SortIcon from '@/components/icons/sort-icon';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import StatusBadge from '@/components/shared/status-badge';
-import { productDeleteAction } from '@/app/(protected)/(sidebar)/products/actions';
+import {
+  productDeleteAction,
+  productsExportAction
+} from '@/app/(protected)/(sidebar)/products/actions';
 
 import FilterContainer from '../filter';
 import ProductPreview from '../preview';
@@ -50,12 +55,7 @@ type Props = {
   productFamilies: TProductFamily[];
 };
 const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
-  console.log(settingsLocales, 'settingsLocales');
-  const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
-  );
-
+  const { activeLocale } = useLocale();
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
@@ -69,23 +69,18 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
-
-  useEffect(() => {
-    if (!!settingsLocales?.length) {
-      setActiveLocale(
-        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
-      );
-    }
-  }, [settingsLocales]);
+  const sort = searchParams.get('sort') || '';
+  const order = searchParams.get('order') || '';
 
   const columns: ColumnDef<any>[] = [
     {
       accessorKey: 'image',
       header: t('image'),
+      enableSorting: false,
       cell: ({ row }) => {
         const imageUrl = row.original.image?.uri?.[0]?.uri;
         return (
-          <div className="w-12 h-12 p-1 border border-lightGray flex items-center justify-center rounded-[3px]">
+          <div className="w-12 h-12 border border-lightGray flex items-center justify-center rounded-[3px]">
             <img
               src={imageUrl || '/images/icons/image-placeholder.svg'}
               alt={
@@ -105,6 +100,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
     {
       accessorKey: 'sku',
       header: t('sku'),
+      enableSorting: true,
       cell: ({ row }) => {
         const sku = row.original.sku;
         if (!sku) return '-';
@@ -122,6 +118,7 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
     {
       accessorKey: 'brand',
       header: t('brand'),
+      enableSorting: true,
       cell: ({ row }) => {
         const brand = row.original.brand;
         if (!brand) return '-';
@@ -132,17 +129,16 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
     {
       accessorKey: 'name',
       header: t('name'),
+      enableSorting: true,
       cell: ({ row }) => (
-        <div>
-          {truncateText(
-            row?.original?.name?.find(l => l?.locale === activeLocale)?.value
-          )}
-        </div>
+        <div>{truncateText(row?.original?.name?.[0]?.value)}</div>
       )
     },
     {
       accessorKey: 'status',
       header: t('status'),
+      enableSorting: false,
+
       cell: ({ row }) => {
         const status = row.original.status;
         if (!status) return '-';
@@ -152,8 +148,9 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
       }
     },
     {
-      accessorKey: 'createdAt',
+      accessorKey: 'created_at',
       header: t('createdAt'),
+      enableSorting: true,
       cell: ({ row }) => formatDateWithTime(row.original.createdAt || '-')
     },
     {
@@ -278,6 +275,22 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
     return buttons;
   };
 
+  function handleSort(column: string) {
+    const params = new URLSearchParams(searchParams.toString());
+    const currentSort = params.get('sort');
+    const currentOrder = params.get('order') || 'ASC';
+    params.delete('page');
+
+    if (currentSort === column) {
+      params.set('order', currentOrder === 'ASC' ? 'DESC' : 'ASC');
+    } else {
+      params.set('sort', column);
+      params.set('order', 'ASC');
+    }
+
+    router.push(`/products?${params.toString()}`);
+  }
+
   async function onDeleteConfirm() {
     startTransition(async () => {
       const resultPromise = productDeleteAction(selectedIdForDelete ?? 0);
@@ -300,6 +313,35 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
       }
     });
   }
+  const exportList = () => {
+    startTransition(async () => {
+      const resultPromise = productsExportAction();
+
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.exporting', { field: t('title') })
+      });
+
+      const result = await resultPromise;
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.exportError', {
+              field: t('title')
+            })
+        );
+      } else {
+        console.log(result);
+        const res = await exportsApi.list({
+          batchId: result?.data?.batchId
+        });
+        console.log(res, 'res');
+        toast.success(
+          result?.message ||
+            tCommon('messages.exportSuccess', { field: t('title') })
+        );
+      }
+    });
+  };
 
   return (
     <>
@@ -311,14 +353,19 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
             { label: t('list'), href: '#' }
           ]}
         />
-        <Button
-          variant="success"
-          className="w-fit"
-          onClick={() => router.push('/products/create')}>
-          {tCommon('actions.create', {
-            field: t('title')
-          })}
-        </Button>
+        <div className="flex  gap-2">
+          <Button variant="outline" className="w-fit" onClick={exportList}>
+            <FolderDown />
+          </Button>
+          <Button
+            variant="success"
+            className="w-fit"
+            onClick={() => router.push('/products/create')}>
+            {tCommon('actions.create', {
+              field: t('title')
+            })}
+          </Button>
+        </div>
       </div>
       <Card>
         <CardHeader>
@@ -331,14 +378,29 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
                 <TableRow key={headerGroup.id}>
                   {headerGroup.headers.map(header => (
                     <TableHead
-                      className="whitespace-nowrap last:text-center"
-                      key={header.id}>
+                      className={cn(
+                        'whitespace-nowrap last:text-center',
+                        header.column.getCanSort() && 'cursor-pointer'
+                      )}
+                      key={header.id}
+                      onClick={() => {
+                        if (!header.column.getCanSort()) return;
+                        const sortKey = header.column.id;
+                        handleSort(sortKey);
+                      }}>
                       {header.isPlaceholder
                         ? null
                         : flexRender(
                             header.column.columnDef.header,
                             header.getContext()
                           )}
+                      {header.column.getCanSort() && (
+                        <span className="text-[10px] ml-2 inline-block absolute">
+                          <SortIcon
+                            value={sort === header.column.id ? order : null}
+                          />
+                        </span>
+                      )}
                     </TableHead>
                   ))}
                 </TableRow>

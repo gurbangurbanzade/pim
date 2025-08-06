@@ -10,7 +10,7 @@ import { z } from 'zod';
 
 import { getOptions } from '@/constants/options';
 import { FormType } from '@/types/enums/common';
-import { TLanguageSetting } from '@/types/language-settings.type';
+import { TLanguageSetting } from '@/types/languages.type';
 import { TRole } from '@/types/role.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -36,7 +36,7 @@ import {
   languageCreateAction,
   languageDeleteAction,
   languageUpdateAction
-} from '@/app/(protected)/(sidebar)/language-settings/actions';
+} from '@/app/(protected)/(sidebar)/languages/actions';
 
 type Props = {
   type: FormType;
@@ -47,11 +47,12 @@ const FormContainer = ({ type, languageSettings }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
-  const t = useTranslations('language-settings');
+  const t = useTranslations('languages');
   const tMenu = useTranslations('menu');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
   const STATUS_OPTIONS = getOptions(t, ['active', 'inactive']);
+  const PLACE_OPTIONS = getOptions(t, ['web', 'panel', 'both']);
 
   const FormSchema = z.object({
     name: z.string().min(1, {
@@ -60,14 +61,14 @@ const FormContainer = ({ type, languageSettings }: Props) => {
     code: z.string().min(1, {
       message: tValidation('required', { field: t('code') })
     }),
-    status: z.enum(['active', 'inactive'], {
-      errorMap: () => ({
-        message: tValidation('required', { field: t('status') })
-      })
-    }),
     isDefault: z.enum(['active', 'inactive'], {
       errorMap: () => ({
         message: tValidation('required', { field: t('isDefault') })
+      })
+    }),
+    place: z.enum(['web', 'panel', 'both'], {
+      errorMap: () => ({
+        message: tValidation('required', { field: t('place') })
       })
     })
   });
@@ -76,9 +77,9 @@ const FormContainer = ({ type, languageSettings }: Props) => {
     resolver: zodResolver(FormSchema),
     defaultValues: {
       name: languageSettings?.name || '',
-      status: languageSettings?.status ? 'active' : 'inactive',
       code: languageSettings?.code || '',
-      isDefault: languageSettings?.isDefault ? 'active' : 'inactive'
+      isDefault: languageSettings?.isDefault ? 'active' : 'inactive',
+      place: languageSettings?.place || 'web'
     }
   });
 
@@ -86,8 +87,8 @@ const FormContainer = ({ type, languageSettings }: Props) => {
     startTransition(async () => {
       const payload: any = {
         ...data,
-        status: data.status === 'active' ? true : false,
-        isDefault: data.isDefault === 'active' ? true : false
+        isDefault: data.isDefault === 'active' ? true : false,
+        place: data.place
       };
 
       const isUpdate = type === FormType.UPDATE;
@@ -115,7 +116,7 @@ const FormContainer = ({ type, languageSettings }: Props) => {
             ? tCommon('messages.updateSuccess', { field: t('title') })
             : tCommon('messages.createSuccess', { field: t('title') })
         );
-        if (!isUpdate) router.push('/language-settings');
+        if (!isUpdate) router.push('/languages');
       }
     });
   };
@@ -144,7 +145,7 @@ const FormContainer = ({ type, languageSettings }: Props) => {
             field: t('title')
           })
         );
-        router.push('/language-settings');
+        router.push('/languages');
       }
     });
   }
@@ -159,8 +160,8 @@ const FormContainer = ({ type, languageSettings }: Props) => {
               : tCommon('actions.update', { field: t('title') })
           }
           items={[
-            { label: tMenu('settings'), href: '/language-settings' },
-            { label: t('list'), href: '/language-settings' },
+            { label: tMenu('settings'), href: '/languages' },
+            { label: t('list'), href: '/languages' },
             {
               label:
                 type === FormType.CREATE
@@ -173,7 +174,7 @@ const FormContainer = ({ type, languageSettings }: Props) => {
         <div className="flex items-center justify-end gap-3">
           <Button
             variant="outline"
-            onClick={() => router.push('/language-settings')}>
+            onClick={() => router.push('/languages')}>
             {tCommon('actions.back')}
           </Button>
           <Button
@@ -236,10 +237,10 @@ const FormContainer = ({ type, languageSettings }: Props) => {
               <FormField
                 control={form.control}
                 disabled={isLoading}
-                name="status"
+                name="isDefault"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('status')} *</FormLabel>
+                    <FormLabel>{t('isDefault')} *</FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}>
@@ -267,10 +268,10 @@ const FormContainer = ({ type, languageSettings }: Props) => {
               <FormField
                 control={form.control}
                 disabled={isLoading}
-                name="isDefault"
+                name="place"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('isDefault')} *</FormLabel>
+                    <FormLabel>{t('place')} *</FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}>
@@ -278,13 +279,13 @@ const FormContainer = ({ type, languageSettings }: Props) => {
                         <SelectTrigger>
                           <SelectValue
                             placeholder={tCommon('placeholders.select', {
-                              field: t('status')
+                              field: t('place')
                             })}
                           />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {STATUS_OPTIONS.map(option => (
+                        {PLACE_OPTIONS.map(option => (
                           <SelectItem key={option.value} value={option.value}>
                             {option.label}
                           </SelectItem>

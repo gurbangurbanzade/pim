@@ -7,6 +7,7 @@ import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form';
 import { toast } from 'react-toastify';
 
 import { getOptions } from '@/constants/options';
+import { PlaceType } from '@/types/enums/common';
 import { useDebounce } from '@/hooks/use-debounce';
 import { useLanguage } from '@/hooks/use-language';
 import { Button } from '@/components/ui/button';
@@ -22,7 +23,6 @@ import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import FilterClearIcon from '@/components/icons/filter-clear-icon';
 import SearchIcon from '@/components/icons/search-icon';
 import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
-import { PlaceType } from '@/types/enums/common';
 
 const FilterContainer = () => {
   const tCommon = useTranslations('common');
@@ -46,7 +46,7 @@ const FilterContainer = () => {
     }
   });
 
-  const { control, reset, register, setValue } = form;
+  const { control, reset, setValue } = form;
 
   const name = useWatch({ control, name: 'name' });
   const status = useWatch({ control, name: 'status' });

@@ -46,6 +46,8 @@
     },
     "media": {
       "browseFiles": "Dateien durchsuchen",
+      "addFile": "Datei hinzufügen",
+      "addImage": "Bild hinzufügen",
       "maxFilesAllowed": "Sie können Dateien mit einer Größe von bis zu 7 MB im .jpeg, .jpg, .png, .webp oder .mp4 Format hochladen.",
       "add": "Hinzufügen",
       "previewImage": "Vorschau-Bild",
@@ -101,7 +103,7 @@
     "imageAndFile": "Bild & Datei",
     "addProduct": "Produkt hinzufügen",
     "selectedProducts": "Ausgewählte Produkte",
-    "enter3OrMoreCharacters": "Bitte geben Sie mindestens 3 Zeichen ein",
+
     "searchProducts": "Produkte suchen",
     "searching": "Suche...",
     "add": "Hinzufügen",
@@ -116,6 +118,11 @@
     "currency": "Währung",
     "addPriceListTitle": "Preisliste hinzufügen",
     "productAttributes": "Produktattribute",
+    "supplier": "Lieferant",
+    "barcode": "Barcode",
+    "desi": "Desi",
+    "hsCode": "HS-Code",
+    "tag": "Tag",
     "statusOptions": {
       "active": "Aktiv",
       "draft": "Entwurf",
@@ -130,6 +137,7 @@
     "status": "Status",
     "type": "Attributtyp",
     "group": "Attributgruppe",
+    "groups": "Attributgruppen",
     "priceList": "Preisliste",
     "attributeValue": "Attributwert",
     "attributeValues": "Attributwerte",
@@ -155,6 +163,7 @@
     "name": "Name",
     "status": "Status",
     "required": "Erforderlich",
+    "familyCount": "Anzahl der verbundenen Familien",
     "statusOptions": {
       "active": "Aktiv",
       "draft": "Entwurf",
@@ -177,10 +186,12 @@
   "medias": {
     "title": "Mediendatei",
     "list": "Mediendateien",
+    "image": "Bild",
+    "fileName": "Dateiname",
+    "fileType": "Dateityp",
     "entityType": "Entitätstyp",
     "entityId": "Entitäts-ID",
-    "mimeType": "Mime-Typ",
-    "file(s)": "Datei(en)"
+    "uploadImage": "Bild hochladen"
   },
   "brands": {
     "title": "Marke",
@@ -261,12 +272,17 @@
       "deleteSuccess": "{field} wurde gelöscht",
       "updateError": "Fehler beim Aktualisieren von {field}",
       "createError": "Fehler beim Erstellen von {field}",
+      "uploadError": "Fehler beim Hochladen der Datei",
       "addError": "Fehler beim Hinzufügen von {field}",
       "deleteError": "Fehler beim Löschen von {field}",
       "fetchError": "Fehler beim Abrufen von {field}",
       "confirmDeleteTitle": "{field} löschen?",
       "confirmDeleteDescription": "{field} kann nicht wiederhergestellt werden, wenn es gelöscht wird.",
-      "notFound": "{field} nicht gefunden"
+      "notFound": "{field} nicht gefunden",
+      "noResultsFound": "Keine Ergebnisse gefunden",
+      "exporting": "{field} wird exportiert",
+      "exportError": "Fehler beim Exportieren von {field}",
+      "exportSuccess": "{field} wurde erfolgreich exportiert"
     },
     "actions": {
       "title": "Aktionen",
@@ -274,7 +290,9 @@
       "update": "{field} Aktualisieren",
       "delete": "{field} Löschen",
       "viewField": "{field} Anzeigen",
-      "preview": "{field} Vorschau",
+      "preview": "{field} Vorschau",      
+      "openFile": "Datei öffnen",
+      "searching": "Suche...",
       "save": "Speichern",
       "back": "Zurück",
       "edit": "Bearbeiten",
@@ -295,7 +313,9 @@
       "enter": "{field}",
       "select": "{field}",
       "search": "{field}",
-      "searchInTable": "In Tabelle Suchen"
+      "searchInTable": "In Tabelle Suchen",
+      "addFieldAndPressEnter": "{field} hinzufügen und Eingabetaste drücken",
+      "enter3OrMoreCharacters": "Bitte geben Sie mindestens 3 Zeichen ein"
     }
   },
   "roles": {
@@ -330,18 +350,24 @@
     "description": "Beschreibung",
     "createdAt": "Erstellt am"
   },
-  "language-settings": {
+  "languages": {
     "title": "Sprache",
     "list": "Spracheinstellungen",
     "name": "Name",
     "status": "Status",
     "isDefault": "Standard",
     "code": "Code",
+    "place": "Ort",
     "statusOptions": {
       "active": "Aktiv",
       "inactive": "Inaktiv",
       "true": "Aktiv",
       "false": "Inaktiv"
+    },
+    "placeOptions": {
+      "web": "Web",
+      "panel": "Panel",
+      "both": "Beide"
     }
   },
   "menu": {

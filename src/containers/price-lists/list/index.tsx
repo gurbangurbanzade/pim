@@ -13,7 +13,7 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
-import { EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
+import { EyeIcon, FolderDown, PencilIcon, TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
@@ -233,14 +233,9 @@ const ListContainer = ({ priceLists }: TProps) => {
           title={t('list')}
           items={[{ label: t('list'), href: '#' }]}
         />
-        <div>
-          <Button
-            variant="success"
-            className="w-fit mr-1"
-            onClick={() => setOpenExcelUploadDialog(true)}>
-            {tCommon('actions.addExcel', {
-              field: t('title')
-            })}
+        <div className="flex  gap-2">
+          <Button variant="outline" className="w-fit">
+            <FolderDown />
           </Button>
           <Button
             variant="success"

@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { Controller, useFormContext } from 'react-hook-form';
 
 import { cn } from '@/lib/utils';
+import { useResizeObserver } from '@/hooks/use-resize-observer';
 
 interface Option {
   label: string;
@@ -26,6 +27,7 @@ interface AutocompleteSelectProps {
   multi?: boolean;
   chips?: boolean;
   onValueChange?: (values: (string | number)[] | string | number) => void;
+  leftIcon?: React.ReactNode;
 }
 
 const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
@@ -39,7 +41,8 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   className = '',
   multi = false,
   chips = true,
-  onValueChange
+  onValueChange,
+  leftIcon = null
 }) => {
   const t = useTranslations('ui.select');
   const { control } = useFormContext();
@@ -50,6 +53,9 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   const [loading, setLoading] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const { ref: inputWrapperRef, height: inputWrapperHeight } =
+    useResizeObserver<HTMLDivElement>();
+
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
 
   const fetch = (query: string) => {
@@ -125,6 +131,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
               </label>
             )}
             <div
+              ref={inputWrapperRef}
               className={cn(
                 'relative flex flex-wrap gap-1 w-full items-center border border-input rounded-[3px] px-3 py-2',
                 disabled && 'bg-[#F9F9F9] text-gray pointer-events-none',
@@ -146,6 +153,11 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
                     </div>
                   );
                 })}
+              {leftIcon && (
+                <span className="absolute left-4 top-1/2 -translate-y-1/2">
+                  {leftIcon}
+                </span>
+              )}
               <input
                 id="autocomplete-input"
                 autoComplete="off"
@@ -158,7 +170,10 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
                 onFocus={() => setShowDropdown(true)}
                 placeholder={placeholder || t('placeholder')}
                 disabled={disabled}
-                className="flex-1 min-w-[100px] bg-transparent  outline-none placeholder:text-steelMuted placeholder:font-medium text-[12px] font-[500] "
+                className={cn(
+                  'flex-1 min-w-[100px] bg-transparent  outline-none placeholder:text-steelMuted placeholder:font-medium text-[12px] font-[500] ',
+                  leftIcon && 'ps-[30px]'
+                )}
               />
               <label htmlFor="autocomplete-input" className="absolute right-3">
                 <ChevronDown
@@ -175,9 +190,11 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
             {showDropdown && (
               <ul
                 className={cn(
-                  'absolute z-50 mt-1 w-full rounded-md border bg-white max-h-64 overflow-y-auto shadow',
-                  label ? 'top-[72px]' : 'bottom-[-150px]'
-                )}>
+                  'absolute z-50 mt-1 w-full rounded-md border bg-white max-h-64 overflow-y-auto shadow'
+                )}
+                style={{
+                  top: inputWrapperHeight + (label ? 50 : 20)
+                }}>
                 {loading ? (
                   <li className="px-3 py-2 text-sm text-gray">
                     {t('loading')} ...
@@ -197,8 +214,9 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
                           handleSelect(option.value);
                         }}
                         className={cn(
-                          'flex items-center justify-between px-3 py-2 text-sm cursor-pointer hover:bg-accent hover:text-accent-foreground rounded-md',
-                          option.disabled && 'opacity-50 pointer-events-none'
+                          'flex items-center justify-between px-3 py-2 text-sm cursor-pointer hover:bg-accent hover:text-accent-foreground ',
+                          option.disabled && 'opacity-50 pointer-events-none',
+                          isSelected && 'bg-accent'
                         )}>
                         {option.label}
                         {isSelected && <Check className="h-4 w-4" />}
