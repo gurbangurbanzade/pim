@@ -1,7 +1,6 @@
 {
   "dashboard": {
-    "title": "Dashboard Page",
-    "description": "This is the dashboard page.",
+    "title": "Dashboard",
     "lastTenProducts": "Last 10 Products",
     "id": "ID",
     "sku": "SKU",

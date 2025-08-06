@@ -1,7 +1,6 @@
 {
   "dashboard": {
-    "title": "Dashboard sayfasi",
-    "description": "Bu, dashboard sayfasidir.",
+    "title": "Dashboard",
     "lastTenProducts": "Son Eklenen 10 Ürün",
     "sku": "SKU",
     "view": "Görsel",
