@@ -1,4 +1,5 @@
-import { TAttribute } from './attribute.type';
+import { TAttribute, TAttributeType } from './attribute.type';
+import { TMedia } from './media.type';
 import { TMerchant } from './merchant.type';
 
 export type TProduct = {
@@ -85,6 +86,12 @@ export type TProductAttributeGroup = {
       value: string;
       locale: string;
     }[];
+    type?: TAttributeType;
+    options?: {
+      value: { value: string; locale: string }[];
+      id: number;
+    }[];
+    images?: TMedia[];
   })[];
   groupAlias: string;
   groupId: number;

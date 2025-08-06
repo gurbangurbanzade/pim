@@ -85,7 +85,7 @@ const ProductPreview = ({ productId, onClose, defaultCurrencyCode }: Props) => {
   }
   return (
     <Sheet open={!!productId} onOpenChange={handleClose}>
-      <SheetContent className="w-full sm:max-w-[720px] p-6 md:p-[34px]">
+      <SheetContent className="w-full sm:max-w-[720px] p-6 md:p-[34px] overflow-y-auto">
         {isLoading ? (
           <SheetTitle>
             <Spinner className="mt-40" />
