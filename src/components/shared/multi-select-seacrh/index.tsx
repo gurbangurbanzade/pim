@@ -5,13 +5,12 @@ import { X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
 type MultiSelectSearchProps = {
   fetcher: (query: string) => Promise<any[]>;
   valueKey: string;
-  labelKey: string | ((item: any) => string); // string vəya function
+  labelKey: string | ((item: any) => string);
   selected: any[];
   onChange: (selected: any[]) => void;
   placeholder?: string;
@@ -27,7 +26,7 @@ export const MultiSelectSearch = ({
   placeholder,
   minLength = 3
 }: MultiSelectSearchProps) => {
-  const t = useTranslations('products');
+  const t = useTranslations('common');
   const [query, setQuery] = useState('');
   const [options, setOptions] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -92,9 +91,13 @@ export const MultiSelectSearch = ({
         onChange={e => setQuery(e.target.value)}
       />
       {showMessage && (
-        <p className="text-sm text-gray-500">{t('enter3OrMoreCharacters')}</p>
+        <p className="text-sm text-gray-500">
+          {t('placeholders.enter3OrMoreCharacters')}
+        </p>
       )}
-      {isLoading && <p className="text-sm text-gray-500">{t('searching')}</p>}
+      {isLoading && (
+        <p className="text-sm text-gray-500">{t('actions.searching')}</p>
+      )}
       {!isLoading && options.length > 0 && (
         <div className="border rounded-md p-2 max-h-40 overflow-y-auto space-y-1">
           {options.map(option => (
@@ -107,6 +110,14 @@ export const MultiSelectSearch = ({
           ))}
         </div>
       )}
+      {!isLoading &&
+        options.length === 0 &&
+        !showMessage &&
+        query.length >= minLength && (
+          <p className="text-sm text-gray-500">
+            {t('messages.noResultsFound')}
+          </p>
+        )}
     </div>
   );
 };

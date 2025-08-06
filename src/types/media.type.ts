@@ -8,4 +8,8 @@ export type TMedia = {
     locale: string;
     uri: string;
   }[];
+  files?: {
+    id: number | undefined;
+    locale: string; url: string; name?: string; file?: File 
+}[];
 };

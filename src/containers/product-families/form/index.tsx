@@ -11,10 +11,9 @@ import { z, ZodRawShape } from 'zod';
 
 import { getOptions } from '@/constants/options';
 import { TAttribute } from '@/types/attribute.type';
-import { FormType, PlaceType } from '@/types/enums/common';
+import { FormType } from '@/types/enums/common';
 import { TProductFamily } from '@/types/product.type';
-import { useLanguage } from '@/hooks/use-language';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -45,7 +44,6 @@ import {
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import SearchIcon from '@/components/icons/search-icon';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import LanguageFlag from '@/components/shared/language-flag';
 import LanguageSelect from '@/components/shared/language-select';
 import StatusBadge from '@/components/shared/status-badge';
 import { getAttributeGroupsWithNameAction } from '@/app/(protected)/(sidebar)/attributes/actions';
@@ -61,10 +59,8 @@ type Props = {
   productFamily?: TProductFamily | null;
 };
 const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
-  const { locale } = useLanguage(PlaceType.WEB);
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
+  const { activeLocale, settingsLocales, setActiveLocale } = useLocale();
   const [isLoading, startTransition] = useTransition();
-  const [activeLocale, setActiveLocale] = useState<string | null>(null);
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const router = useRouter();
@@ -77,7 +73,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
   const defaultAttributeGroupOptions =
     attributeGroups?.map(group => ({
       value: group.id || '',
-      label: group.name?.find(n => n.locale === locale)?.value || ''
+      label: group.name?.find(n => n.locale === activeLocale)?.value || ''
     })) || [];
   const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);
 
@@ -156,10 +152,12 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
 
       const defaultValue = defaultLocale ? data.name[defaultLocale] : '';
 
-      const nameArray = Object.entries(data.name).map(([locale, value]) => ({
-        locale,
-        value: value?.trim() !== '' ? value : defaultValue
-      }));
+      const nameArray = Object.entries(data.name)
+        .map(([locale, value]) => ({
+          locale,
+          value: value?.trim() !== '' ? value : defaultValue
+        }))
+        .filter(i => i.value);
 
       const payload: Omit<TProductFamily, 'id'> = {
         status: data.status,
@@ -212,7 +210,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
 
     return result.data.items.map((item: any) => ({
       value: item.id,
-      label: item.name?.find((n: any) => n.locale === locale)?.value || ''
+      label: item.name?.find((n: any) => n.locale === activeLocale)?.value || ''
     }));
   }
 
@@ -270,8 +268,8 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
               label:
                 type === FormType.CREATE
                   ? tCommon('actions.create', { field: t('title') })
-                  : productFamily?.name.find(n => n.locale === locale)?.value ||
-                    '',
+                  : productFamily?.name.find(n => n.locale === activeLocale)
+                      ?.value || '',
               href: '#'
             }
           ]}
@@ -415,13 +413,16 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                 {attributeGroupValues.length > 0 && (
                   <div className="mt-5">
                     <Table>
-                      <TableHeader className="bg-white">
+                      <TableHeader>
                         <TableRow className="hover:bg-transparent">
                           <TableHead className="w-[240px]">
                             {tAGroup('title')} {tAGroup('name')}
                           </TableHead>
                           <TableHead className="w-[240px]">
                             {tAGroup('status')}
+                          </TableHead>
+                          <TableHead className="w-[240px]">
+                            {tAGroup('familyCount')}
                           </TableHead>
 
                           <TableHead className="pr-5">
@@ -433,7 +434,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                               })}
                               value={searchTerm}
                               onChange={e => setSearchTerm(e.target.value)}
-                              wrapperClassName="max-w-[200px] ml-auto font-medium"
+                              wrapperClassName="max-w-[200px] ml-auto font-medium bg-white"
                             />
                           </TableHead>
                         </TableRow>
@@ -449,6 +450,10 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                               ?.value || '-';
 
                           const status = matched?.status;
+                          const familyCount =
+                            productFamily?.attributeGroups.find(
+                              group => group.id === attrObj.id
+                            )?.familyCount ?? '-';
 
                           return (
                             <TableRow
@@ -465,6 +470,8 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                                   '-'
                                 )}
                               </TableCell>
+                              <TableCell>{familyCount}</TableCell>
+
                               <TableCell className="text-end pr-5">
                                 <Button
                                   type="button"

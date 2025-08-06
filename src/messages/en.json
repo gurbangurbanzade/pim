@@ -46,6 +46,8 @@
     },
     "media": {
       "browseFiles": "Browse Files",
+      "addFile": "Add File",
+      "addImage": "Add Image",
       "maxFilesAllowed": "You can upload files up to 7MB in size with .jpeg, .jpg, .png, .webp, or .mp4 formats.",
       "add": "Add",
       "previewImage": "Preview Image",
@@ -101,7 +103,6 @@
     "imageAndFile": "Image & File",
     "addProduct": "Add Product",
     "selectedProducts": "Selected Products",
-    "enter3OrMoreCharacters": "Please enter at least 3 characters",
     "searchProducts": "Search Products",
     "searching": "Searching...",
     "add": "Add",
@@ -116,6 +117,11 @@
     "currency": "Currency",
     "addPriceListTitle": "Add Price List",
     "productAttributes": "Product Attributes",
+    "supplier": "Supplier",
+    "barcode": "Barcode",
+    "desi": "Desi",
+    "hsCode": "HS Code",
+    "tag": "Tag",
     "statusOptions": {
       "active": "Active",
       "draft": "Draft",
@@ -130,6 +136,7 @@
     "status": "Status",
     "type": "Attribute Type",
     "group": "Attribute Group",
+    "groups": "Attribute Groups",
     "priceList": "Price List",
     "attributeValue": "Attribute Value",
     "attributeValues": "Attribute Values",
@@ -155,6 +162,7 @@
     "name": "Name",
     "status": "Status",
     "required": "Required",
+    "familyCount": "Linked Family Count",
     "statusOptions": {
       "active": "Active",
       "draft": "Draft",
@@ -177,10 +185,12 @@
   "medias": {
     "title": "Media",
     "list": "Medias",
+    "image": "Image",
+    "fileName": "File Name",
+    "fileType": "File Type",
     "entityType": "Entity Type",
     "entityId": "Entity ID",
-    "mimeType": "MIME Type",
-    "file(s)": "File(s)"
+    "uploadImage": "Upload Image"
   },
   "brands": {
     "title": "Brand",
@@ -192,7 +202,6 @@
       "inactive": "Inactive"
     }
   },
-
   "catalogs": {
     "title": "Catalog",
     "list": "Catalogs",
@@ -240,7 +249,8 @@
   "common": {
     "filter": "Filter",
     "columns": {
-      "createdAt": "Created At"
+      "createdAt": "Created At",
+      "size": "Size"
     },
     "messages": {
       "updating": "Updating {field}",
@@ -253,12 +263,17 @@
       "deleteSuccess": "{field} has been deleted",
       "updateError": "An error occurred while updating {field}",
       "createError": "An error occurred while creating {field}",
+      "uploadError": "An error occurred while uploading the file",
       "addError": "An error occurred while adding {field}",
       "deleteError": "An error occurred while deleting {field}",
       "fetchError": "An error occurred while fetching {field}",
       "confirmDeleteTitle": "Are you sure you want to delete {field}?",
       "confirmDeleteDescription": "{field} cannot be recovered once deleted.",
-      "notFound": "{field} not found"
+      "notFound": "{field} not found",
+      "noResultsFound": "No results found for your search",
+      "exporting": "Exporting {field}",
+      "exportError": "An error occurred while exporting {field}",
+      "exportSuccess": "{field} has been successfully exported"
     },
     "actions": {
       "title": "Actions",
@@ -267,6 +282,8 @@
       "delete": "Delete {field}",
       "viewField": "View {field}",
       "preview": "{field} Preview",
+      "openFile": "Open File",
+      "searching": "Searching...",
       "save": "Save",
       "back": "Back",
       "edit": "Edit",
@@ -286,7 +303,9 @@
       "enter": "{field}",
       "select": "{field}",
       "search": "{field}",
-      "searchInTable": "Search In Table"
+      "searchInTable": "Search In Table",
+      "addFieldAndPressEnter": "Add {field} and press Enter",
+      "enter3OrMoreCharacters": "Please enter at least 3 characters"
     }
   },
   "roles": {
@@ -321,18 +340,24 @@
     "description": "Description",
     "createdAt": "Created At"
   },
-  "language-settings": {
+  "languages": {
     "title": "Language",
     "list": "Language Settings",
     "name": "Name",
     "status": "Status",
     "isDefault": "Default",
     "code": "Code",
+    "place": "Place",
     "statusOptions": {
       "active": "Active",
       "inactive": "Inactive",
       "true": "Active",
       "false": "Inactive"
+    },
+    "placeOptions": {
+      "web": "Web",
+      "panel": "Panel",
+      "both": "Both"
     }
   },
   "menu": {

@@ -32,6 +32,8 @@ import {
   SelectValue
 } from '@/components/ui/select';
 import AutocompleteSelect from '@/components/customs/autocomplete-select';
+import AddProductDialog from '@/components/pages/catalogs/add-product-dialog';
+import CatalogProducts from '@/components/pages/catalogs/catalog-products';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
   catalogCreateAction,
@@ -41,7 +43,7 @@ import {
 
 type Props = {
   type: FormType;
-  catalog?: TCatalog | null;
+  catalog?: TCatalog;
   priceLists: TPrice[];
   products?: any[];
 };
@@ -50,6 +52,8 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [isEditConfirmOpen, setIsEditConfirmOpen] = useState(false);
+  const [addProductDialogOpen, setAddProductDialogOpen] = useState(false);
+  const isUpdate = type === FormType.UPDATE;
 
   const router = useRouter();
   const t = useTranslations('catalogs');
@@ -303,8 +307,26 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
               />
             </form>
           </Form>
+          {isUpdate && (
+            <div className="mt-5 flex items-center justify-end mb-4">
+              <Button
+                variant={'success'}
+                onClick={() => setAddProductDialogOpen(true)}>
+                {t('addProduct')}
+              </Button>
+            </div>
+          )}
+          {catalog && <CatalogProducts catalog={catalog} />}
         </CardContent>
       </Card>
+
+      {catalog && (
+        <AddProductDialog
+          open={addProductDialogOpen}
+          onOpenChange={setAddProductDialogOpen}
+          catalog={catalog}
+        />
+      )}
 
       <ConfirmDialog
         onConfirm={onDeleteConfirm}

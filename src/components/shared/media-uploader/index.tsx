@@ -2,15 +2,10 @@
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import {
-  EyeIcon,
-  PlusCircleIcon,
-  TrashIcon,
-  UploadIcon,
-  X
-} from 'lucide-react';
+import { EyeIcon, TrashIcon, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import {
@@ -23,9 +18,17 @@ import ImgIcon from '@/components/icons/image-icon';
 import PlusIcon from '@/components/icons/plus-icon';
 import WarningIcon from '@/components/icons/warning-icon';
 
+type MediaFile = {
+  id?: number;
+  url: string;
+  name?: string;
+  position: number;
+  file?: File;
+};
+
 type MediaUploaderProps = {
-  mediaFiles: { id?: number; url: string; name?: string }[];
-  onChange: (files: { id?: number; url: string; name?: string }[]) => void;
+  mediaFiles: MediaFile[];
+  onChange: (files: MediaFile[]) => void;
   maxFiles?: number;
   accept?: string;
   label?: string;
@@ -42,23 +45,29 @@ const MediaUploader = ({
 }: MediaUploaderProps) => {
   const t = useTranslations('ui.media');
   const tCommon = useTranslations('common');
-  const tMedia = useTranslations('medias');
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
   const [deleteImageIndex, setDeleteImageIndex] = useState<number | null>(null);
 
+  const [dragStartIndex, setDragStartIndex] = useState<number | null>(null);
+  const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files?.length) return;
 
-    const newFiles = Array.from(e.target.files).map(file => ({
-      url: URL.createObjectURL(file),
-      name: file.name
-    }));
+    const newFiles: MediaFile[] = Array.from(e.target.files).map(
+      (file, index) => ({
+        url: URL.createObjectURL(file),
+        name: file.name,
+        position: mediaFiles.length + index,
+        file
+      })
+    );
 
     const updatedFiles = [...mediaFiles, ...newFiles].slice(0, maxFiles);
     onChange(updatedFiles);
-    e.target.value = ''; // Reset file input
+    e.target.value = '';
   };
 
   const handleDragOver = (e: React.DragEvent) => {
@@ -76,10 +85,14 @@ const MediaUploader = ({
 
     if (!e.dataTransfer.files?.length) return;
 
-    const newFiles = Array.from(e.dataTransfer.files).map(file => ({
-      url: URL.createObjectURL(file),
-      name: file.name
-    }));
+    const newFiles: MediaFile[] = Array.from(e.dataTransfer.files).map(
+      (file, index) => ({
+        url: URL.createObjectURL(file),
+        name: file.name,
+        position: mediaFiles.length + index,
+        file
+      })
+    );
 
     const updatedFiles = [...mediaFiles, ...newFiles].slice(0, maxFiles);
     onChange(updatedFiles);
@@ -88,8 +101,8 @@ const MediaUploader = ({
   const handleRemove = (index: number) => {
     const updatedFiles = [...mediaFiles];
     updatedFiles.splice(index, 1);
-    onChange(updatedFiles);
-    setDeleteImageIndex(null); // Modal bağla
+    onChange(updatedFiles.map((f, idx) => ({ ...f, position: idx })));
+    setDeleteImageIndex(null);
   };
 
   const handleBrowseClick = () => {
@@ -100,60 +113,95 @@ const MediaUploader = ({
     setPreviewImage(imageUrl);
   };
 
+  const handleDragStart = (index: number) => {
+    setDragStartIndex(index);
+  };
+
+  const handleDragEnter = (index: number) => {
+    setDragOverIndex(index);
+  };
+
+  const handleDropItem = (dropIndex: number) => {
+    if (dragStartIndex === null || dragStartIndex === dropIndex) return;
+
+    const updatedFiles = [...mediaFiles];
+    const draggedItem = updatedFiles[dragStartIndex];
+    updatedFiles.splice(dragStartIndex, 1);
+    updatedFiles.splice(dropIndex, 0, draggedItem);
+
+    const reOrdered = updatedFiles.map((file, idx) => ({
+      ...file,
+      position: idx
+    }));
+
+    onChange(reOrdered);
+    setDragStartIndex(null);
+    setDragOverIndex(null);
+  };
+
+  const sortedFiles = [...mediaFiles].sort((a, b) => a.position - b.position);
+
   return (
     <div className={`w-full ${className}`}>
       {label && <div className="text-[12px] font-[700] mb-[6px]">{label}</div>}
       <div className="border-1 border rounded-[3px] p-[19px]">
-        {mediaFiles.length > 0 ? (
-          <div className="">
-            <div className="flex flex-wrap items-start justify-start gap-4">
-              {mediaFiles.map((file, index) => (
-                <Card
-                  key={index}
-                  className="overflow-hidden relative group cursor-pointer w-[130px] h-[130px]  border-[#6F42C1] rounded-[3px]"
+        {sortedFiles.length > 0 ? (
+          <div className="flex flex-wrap items-start justify-start gap-4">
+            {sortedFiles.map((file, index) => (
+              <Card
+                key={file.url}
+                draggable
+                onDragStart={() => handleDragStart(index)}
+                onDragEnter={() => handleDragEnter(index)}
+                onDragOver={e => e.preventDefault()}
+                onDrop={() => handleDropItem(index)}
+                className={cn(
+                  'overflow-hidden relative group cursor-pointer w-[130px] h-[130px] border-[#6F42C1]',
+                  dragOverIndex === index ? 'ring-2 ring-[#6F42C1]' : ''
+                )}>
+                <div
+                  className="aspect-square relative"
                   onClick={() => handlePreview(file.url)}>
-                  <div className="aspect-square relative">
-                    <Image
-                      src={file.url}
-                      alt={file.name || `Image ${index}`}
-                      fill
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-[#000000B2] transition-all duration-200 flex items-center justify-center">
-                      <EyeIcon className="text-white h-4 w-4 opacity-100 transition-opacity duration-200" />
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    className="absolute top-2 right-2 bg-opacity-50 rounded-full p-1 opacity-100 transition-opacity duration-200 hover:opacity-100 hover:bg-[#6F42C1]"
-                    onClick={e => {
-                      e.stopPropagation();
-                      setDeleteImageIndex(index);
-                    }}>
-                    <TrashIcon size={16} className="h-4 w-4 text-white" />
-                  </button>
-                </Card>
-              ))}
-
-              {mediaFiles.length < maxFiles && (
-                <Card
-                  className="w-[130px] h-[130px] border-[1px] border-[#6F42C1] raunded-[3px] aspect-square flex flex-col gap-[13px] items-center pt-10 cursor-pointer bg-[#FBFBFB]"
-                  onClick={handleBrowseClick}>
-                  <input
-                    type="file"
-                    ref={fileInputRef}
-                    onChange={handleFileChange}
-                    multiple
-                    accept={accept}
-                    className="hidden"
+                  <Image
+                    src={file.url}
+                    alt={file.name || `Image ${index}`}
+                    fill
+                    className="object-cover"
                   />
-                  <div className="w-6 h-6 flex items-center justify-center border-[1px] border-[#8799ad] rounded-[50%]">
-                    <PlusIcon />
+                  <div className="absolute inset-0 bg-[#000000B2] transition-all duration-200 flex items-center justify-center">
+                    <EyeIcon className="text-white h-4 w-4 opacity-100" />
                   </div>
-                  <p className="font-[500] text-[12px]">{t('add')}</p>
-                </Card>
-              )}
-            </div>
+                </div>
+                <button
+                  type="button"
+                  className="absolute top-2 right-2 bg-opacity-50 rounded-full p-1 hover:bg-[#6F42C1]"
+                  onClick={e => {
+                    e.stopPropagation();
+                    setDeleteImageIndex(index);
+                  }}>
+                  <TrashIcon size={16} className="h-4 w-4 text-white" />
+                </button>
+              </Card>
+            ))}
+
+            {sortedFiles.length < maxFiles && (
+              <Card
+                className="w-[130px] h-[130px] border-[1px] border-[#6F42C1] rounded-[3px] aspect-square flex flex-col gap-[13px] items-center pt-10 cursor-pointer bg-[#FBFBFB]"
+                onClick={handleBrowseClick}>
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={handleFileChange}
+                  multiple
+                  accept={accept}
+                  className="hidden"
+                />
+                <div className="w-6 h-6 flex items-center justify-center border-[1px] border-[#8799ad] rounded-[50%]">
+                  <PlusIcon />
+                </div>
+                <p className="font-[500] text-[12px]">{t('add')}</p>
+              </Card>
+            )}
           </div>
         ) : (
           <div
@@ -187,7 +235,7 @@ const MediaUploader = ({
         )}
       </div>
 
-      {/* Şəkil önizləmə modalı */}
+      {/* Preview Modal */}
       <Dialog open={!!previewImage} onOpenChange={() => setPreviewImage(null)}>
         <DialogContent className="max-w-[500px] rounded-[3px] h-[389px] flex flex-col gap-[0px] justify-start p-0 overflow-hidden">
           <DialogHeader className="relative space-y-0 p-5 h-auto pb-[10px] ">
@@ -213,6 +261,7 @@ const MediaUploader = ({
         </DialogContent>
       </Dialog>
 
+      {/* Delete Modal */}
       <Dialog
         open={deleteImageIndex !== null}
         onOpenChange={open => !open && setDeleteImageIndex(null)}>
@@ -221,10 +270,10 @@ const MediaUploader = ({
         </DialogHeader>
         <DialogContent className="max-w-[270px] rounded-[3px] flex flex-col gap-[16px] justify-start p-0 overflow-hidden">
           <div className="p-5 flex flex-col gap-[16px]">
-            <p className="font-[700] text-[12px] pb-[10px] border-b-[1px]  border-lightGray flex items-center gap-[7px] ">
+            <div className="font-[700] text-[12px] pb-[10px] border-b-[1px]  border-lightGray flex items-center gap-[7px] ">
               <WarningIcon />
               {t('areYouSure')}
-            </p>
+            </div>
             <div className="flex justify-center gap-3">
               <Button
                 type="button"

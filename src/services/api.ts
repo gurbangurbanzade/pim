@@ -24,7 +24,7 @@ export const productFamiliesApi = createApi('/families');
 
 export const rolesApi = createApi('/roles');
 
-export const mediasApi = createApi('/medias');
+export const mediasApi = createApi('/media');
 
 export const usersApi = createApi('/users');
 
@@ -37,3 +37,5 @@ export const pricesApi = createApi('/prices');
 export const dashboardApi = createApi('/dashboard');
 
 export const merchantsApi = createApi('/merchants');
+
+export const exportsApi = createApi('/exports');

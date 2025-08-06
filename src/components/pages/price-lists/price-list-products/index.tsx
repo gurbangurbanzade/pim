@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { formatDateWithTime } from '@/helper/date';
 import { truncateText } from '@/utils';
@@ -17,12 +17,11 @@ import { TrashIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
-import { DEFAULT_LOCALE } from '@/constants';
 import { TPagination } from '@/types/common.type';
 import { PageType, PlaceType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
 import { TProduct } from '@/types/product.type';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
@@ -44,11 +43,7 @@ type Props = {
   };
 };
 const PriceListProducts = ({ priceList, products, pageType }: Props) => {
-  console.log(products, 'products');
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
-  const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
-  );
+  const { activeLocale } = useLocale(PlaceType.WEB);
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
@@ -59,14 +54,6 @@ const PriceListProducts = ({ priceList, products, pageType }: Props) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
-
-  useEffect(() => {
-    if (!!settingsLocales?.length) {
-      setActiveLocale(
-        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
-      );
-    }
-  }, [settingsLocales]);
 
   const columns: ColumnDef<any>[] = [
     {

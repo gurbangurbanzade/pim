@@ -15,25 +15,7 @@ const Rightbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { user } = useUser();
 
-  const data = [
-    {
-      title: 'Sipariş Yönetimi',
-      url: 'https://cms-panel.machinarium.dev/',
-      icon: '/images/static/choose-project/SiparisYonetimi.png'
-    },
-    {
-      title: 'Ürün Yönetimi',
-      url: 'https://pim-panel.machinarium.dev/',
-      icon: '/images/static/choose-project/UrunYonetimi.png'
-    },
-    {
-      title: 'İçerik Yönetimi',
-      url: 'https://panel.machinarium.dev/',
-      icon: '/images/static/choose-project/IcerikYonetimi.png'
-    }
-  ];
   const handleCardClick = async (panelName: string, hasAccess?: boolean) => {
-    // Only proceed if hasAccess is not true
     if (!hasAccess) return;
 
     router.push(`https://${panelName}.machinarium.dev`);
@@ -75,15 +57,13 @@ const Rightbar = () => {
                           src={item?.image}
                           alt={item.name}
                           style={{
-                            objectFit: 'cover',
+                            objectFit: 'contain',
                             objectPosition: 'center'
                           }}
                           fill={true}
                         />
                         {!item.hasAccess && (
-                          <div className="absolute inset-0 bg-gray-500 bg-opacity-60 flex items-center justify-center">
-                            {/* <span className="text-white font-bold">Erişim Yok</span> */}
-                          </div>
+                          <div className="absolute inset-0 bg-gray-500 bg-opacity-60 flex items-center justify-center"></div>
                         )}
                       </CardContent>
                     </Card>

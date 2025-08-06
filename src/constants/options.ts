@@ -2,7 +2,10 @@ export const STATUS_OPTIONS = [
   { value: 'active', labelKey: 'statusOptions.active' },
   { value: 'inactive', labelKey: 'statusOptions.inactive' },
   { value: 'draft', labelKey: 'statusOptions.draft' },
-  { value: 'archived', labelKey: 'statusOptions.archived' }
+  { value: 'archived', labelKey: 'statusOptions.archived' },
+  { value: 'web', labelKey: 'placeOptions.web' },
+  { value: 'panel', labelKey: 'placeOptions.panel' },
+  { value: 'both', labelKey: 'placeOptions.both' }
 ];
 
 export const ATTRIBUTE_TYPE_OPTIONS = [

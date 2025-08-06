@@ -1,7 +1,8 @@
 'use client';
 
+import { startTransition, useState } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { formatDateWithTime } from '@/helper/date';
 import {
   ColumnDef,
   flexRender,
@@ -11,12 +12,15 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
+import { EyeIcon, PencilIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'react-toastify';
 
-import { TPagination } from '@/types/common.type';
-import { TMedia } from '@/types/media.type';
+import { TFilter, TPagination } from '@/types/common.type';
+import { TLanguageSetting } from '@/types/languages.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Table,
   TableBody,
@@ -26,69 +30,65 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
+import { languageDeleteAction } from '@/app/(protected)/(sidebar)/languages/actions';
 
-type Props = {
-  data: {
-    items: TMedia[];
+type TProps = {
+  languageSettings: {
     pagination: TPagination;
+    filters: TFilter;
+    items: TLanguageSetting[];
   };
 };
-const ListContainer = ({ data }: Props) => {
+
+const ListContainer = ({ languageSettings }: TProps) => {
   const tUi = useTranslations('ui');
-  const t = useTranslations('medias');
+  const t = useTranslations('languages');
+  const tMenu = useTranslations('menu');
   const tCommon = useTranslations('common');
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
+  const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
+    null
+  );
 
   const columns: ColumnDef<any>[] = [
     {
-      accessorKey: 'id',
-      header: 'ID'
+      accessorKey: 'name',
+      header: t('name')
     },
+
     {
-      accessorKey: 'entityId',
-      header: t('entityId')
-    },
-    {
-      accessorKey: 'entityType',
-      header: t('entityType')
-    },
-    {
-      accessorKey: 'mimeType',
-      header: t('mimeType')
-    },
-    {
-      accessorKey: 'uri',
-      header: t('file(s)'),
+      accessorKey: '',
+      header: '',
+      id: 'actions',
       cell: ({ row }) => (
-        <div>
-          {row?.original?.uri?.map(
-            (item: { uri: string; locale: string }, index: number) => (
-              <div key={index} className="mb-1">
-                <a
-                  onClick={e => e.stopPropagation()}
-                  href={item.uri}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline">
-                  {item.locale}
-                </a>
-              </div>
-            )
-          )}
+        <div className="flex items-center gap-2">
+          <Link
+            href={`/languages/${row.original.code}/view`}
+            onClick={e => {
+              e.stopPropagation();
+            }}>
+            <Button variant="view" size="sm">
+              <EyeIcon />
+            </Button>
+          </Link>
+          <Link
+            href={`/languages/${row.original.code}/edit`}
+            onClick={e => {
+              e.stopPropagation();
+            }}>
+            <Button variant="warning" size="sm">
+              <PencilIcon />
+            </Button>
+          </Link>
         </div>
       )
-    },
-    {
-      accessorKey: 'createdAt',
-      header: tCommon('columns.createdAt'),
-      cell: ({ row }) => formatDateWithTime(row.original.createdAt || '-')
     }
   ];
 
   const table = useReactTable<any>({
-    data: data?.items || [],
+    data: languageSettings?.items || [],
     columns,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
@@ -99,12 +99,12 @@ const ListContainer = ({ data }: Props) => {
   const handlePageChange = (index: number) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set('page', (index + 1).toString());
-    router.push(`/medias?${params.toString()}`);
+    router.push(`/languages?${params.toString()}`);
   };
 
   const renderPaginationButtons = () => {
     const totalPages = Math.ceil(
-      data?.pagination.total / data?.pagination.limit
+      languageSettings?.pagination.total / languageSettings?.pagination.limit
     );
     const buttons: React.JSX.Element[] = [];
     const maxButtons = 5;
@@ -168,25 +168,53 @@ const ListContainer = ({ data }: Props) => {
 
     return buttons;
   };
+  async function onDeleteConfirm() {
+    if (!selectedIdForDelete) return;
+    startTransition(async () => {
+      const resultPromise = languageDeleteAction(selectedIdForDelete);
 
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.deleting', { field: t('title') })
+      });
+      const result = await resultPromise;
+
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.deleteError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
+        router.push(`/languages`);
+      }
+      setSelectedIdForDelete(null);
+    });
+  }
   return (
     <>
       <div className="flex justify-between">
         <Breadcrumb
           title={t('list')}
-          items={[{ label: t('list'), href: '#' }]}
+          items={[
+            { label: tMenu('settings'), href: '#' },
+            { label: t('list'), href: '#' }
+          ]}
         />
         <Button
           variant="success"
           className="w-fit"
-          onClick={() => router.push('/medias/create')}>
+          onClick={() => router.push('/languages/create')}>
           {tCommon('actions.create', {
             field: t('title')
           })}
         </Button>
       </div>
       <Card>
-        <CardHeader></CardHeader>
+        <CardHeader>
+          {/* <CatalogsFilter priceLists={priceLists} /> */}
+        </CardHeader>
         <CardContent>
           <div className="rounded-md border">
             <Table>
@@ -214,10 +242,12 @@ const ListContainer = ({ data }: Props) => {
                       data-state={row.getIsSelected() && 'selected'}
                       onClick={e => {
                         e.stopPropagation();
-                        router.push(`/medias/${row.original.id}/view`);
+                        router.push(`/languages/${row.original.code}/view`);
                       }}>
                       {row.getVisibleCells().map(cell => (
-                        <TableCell key={cell.id}>
+                        <TableCell
+                          key={cell.id}
+                          className="last:flex last:justify-end last:pr-5">
                           {flexRender(
                             cell.column.columnDef.cell,
                             cell.getContext()
@@ -240,13 +270,16 @@ const ListContainer = ({ data }: Props) => {
           </div>
 
           <div className="flex items-center justify-between space-x-2 py-4">
-            <div className="text-sm font-medium text-gray-700">
-              {data?.pagination?.total > 0 ? (
+            <div className="text-xs font-medium text-coolSlate">
+              {languageSettings?.pagination?.total > 0 ? (
                 <>
                   {tUi('pagination.summary', {
                     start: (page - 1) * 10 + 1,
-                    end: Math.min(page * 10, data?.pagination?.total),
-                    total: data?.pagination?.total
+                    end: Math.min(
+                      page * 10,
+                      languageSettings?.pagination?.total
+                    ),
+                    total: languageSettings?.pagination?.total
                   })}
                 </>
               ) : (
@@ -257,6 +290,15 @@ const ListContainer = ({ data }: Props) => {
           </div>
         </CardContent>
       </Card>
+      <ConfirmDialog
+        onConfirm={onDeleteConfirm}
+        onOpenChange={() => setSelectedIdForDelete(null)}
+        open={!!selectedIdForDelete}
+        title={tCommon('messages.confirmDeleteTitle', { field: t('title') })}
+        description={tCommon('messages.confirmDeleteDescription', {
+          field: t('title')
+        })}
+      />
     </>
   );
 };

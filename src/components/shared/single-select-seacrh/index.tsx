@@ -25,7 +25,7 @@ export const SingleSelectSearch = ({
   placeholder,
   minLength = 3
 }: SingleSelectSearchProps) => {
-  const t = useTranslations('products');
+  const t = useTranslations('common');
   const [query, setQuery] = useState('');
   const [options, setOptions] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -82,9 +82,13 @@ export const SingleSelectSearch = ({
         onChange={e => setQuery(e.target.value)}
       />
       {showMessage && (
-        <p className="text-sm text-gray-500">{t('enter3OrMoreCharacters')}</p>
+        <p className="text-sm text-gray-500">
+          {t('placeholders.enter3OrMoreCharacters')}
+        </p>
       )}
-      {isLoading && <p className="text-sm text-gray-500">{t('searching')}</p>}
+      {isLoading && (
+        <p className="text-sm text-gray-500">{t('actions.searching')}</p>
+      )}
       {!isLoading && options.length > 0 && (
         <div className="border rounded-md p-2 max-h-40 overflow-y-auto space-y-1">
           {options.map(option => (
@@ -97,6 +101,14 @@ export const SingleSelectSearch = ({
           ))}
         </div>
       )}
+      {!isLoading &&
+        options.length === 0 &&
+        !showMessage &&
+        query.length >= minLength && (
+          <p className="text-sm text-gray-500">
+            {t('messages.noResultsFound')}
+          </p>
+        )}
     </div>
   );
 };

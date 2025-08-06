@@ -5,20 +5,16 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
-import { z } from 'zod';
 
-import { DEFAULT_LOCALE } from '@/constants';
 import { TAttribute } from '@/types/attribute.type';
-import { useLanguageSettings } from '@/hooks/use-language-settings';
+import { useLocale } from '@/hooks/use-locale';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import LanguageFlag from '@/components/shared/language-flag';
 import LanguageSelect from '@/components/shared/language-select';
 import { ViewList } from '@/components/shared/view-list';
 import { attributeDeleteAction } from '@/app/(protected)/(sidebar)/attributes/actions';
-import { PlaceType } from '@/types/enums/common';
 
 type Props = {
   attribute: TAttribute;
@@ -27,10 +23,7 @@ type Props = {
 const ViewContainer = ({ attribute }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
-  const { settingsLocales } = useLanguageSettings(PlaceType.WEB);
-  const [activeLocale, setActiveLocale] = useState<string | null>(
-    settingsLocales?.find(l => l.isDefault)?.code || DEFAULT_LOCALE
-  );
+  const { activeLocale, setActiveLocale } = useLocale();
   const router = useRouter();
   const t = useTranslations('attributes');
   const tMenu = useTranslations('menu');
@@ -54,19 +47,12 @@ const ViewContainer = ({ attribute }: Props) => {
       value: attribute?.attributeType
     },
     {
-      label: `${t('group')} ${t('name')}`,
-      value: attribute?.attributeGroup?.name?.find(
-        l => l.locale === activeLocale
-      )?.value
+      label: `${t('groups')} ${t('name')}`,
+      value:
+        attribute?.attributeGroups
+          ?.map(g => g.name.find(n => n.locale === activeLocale)?.value)
+          .join(', ') || '-'
     }
-    // {
-    //   label: t('description'),
-    //   value: role?.description
-    // },
-    // {
-    //   label: t('createdAt'),
-    //   value: role?.createdAt && formatDateWithTime(role?.createdAt)
-    // }
   ];
 
   async function onDeleteConfirm() {

@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { wrapResponse } from '@/helper/api-helper';
 
 import { TAttribute } from '@/types/attribute.type';
 import {
@@ -9,53 +10,30 @@ import {
   attributeValuesApi
 } from '@/services/api';
 
-export async function attributeCreateAction(data: TAttribute) {
+export async function attributeCreateAction(
+  data:
+    | Omit<TAttribute, 'attributeGroups'>
+    | { attributeGroups: { id: number }[] }
+) {
   try {
     const resp = await attributesApi.create(data);
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }
 
-export async function attributeUpdateAction(id: number, data: TAttribute) {
+export async function attributeUpdateAction(
+  id: number,
+  data:
+    | Omit<TAttribute, 'attributeGroups'>
+    | { attributeGroups: { id: number }[] }
+) {
   try {
     const resp = await attributesApi.update(id, data);
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }
 
@@ -64,24 +42,10 @@ export async function attributeDeleteAction(id: number) {
     const resp = await attributesApi.remove(id);
     if (resp.code === 200) {
       revalidatePath('/attributes');
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
     }
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }
 
@@ -91,25 +55,9 @@ export async function getAttributeGroupsWithNameAction(name: string) {
       name,
       limit: 100
     });
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }
 
@@ -127,27 +75,12 @@ export async function attributeValueCreateAction(data: {
       entityType: 'attribute',
       entityId: data.attributeId
     });
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }
+
 export async function attributeValueUpdateAction(
   id: number,
   data: {
@@ -161,49 +94,26 @@ export async function attributeValueUpdateAction(
       entityType: 'attribute',
       entityId: data.attributeId
     });
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
   }
 }
 
 export async function attributeValueDeleteAction(id: number) {
   try {
     const resp = await attributeValuesApi.remove(id);
-    if (resp.code === 200) {
-      return {
-        status: resp.status,
-        success: true,
-        message: resp?.data?.message,
-        data: resp?.data
-      };
-    }
+    return wrapResponse(resp);
   } catch (error: any) {
-    return {
-      status: error?.code || 500,
-      success: false,
-      message:
-        error?.data?.message ||
-        Object.values(error?.data ?? {})
-          .flat()
-          .join(' '),
-      error: error
-    };
+    return wrapResponse({ error }, true);
+  }
+}
+
+export async function attributesExportAction() {
+  try {
+    const resp = await attributesApi.custom.get(`/export`);
+    return wrapResponse(resp);
+  } catch (error: any) {
+    return wrapResponse({ error }, true);
   }
 }
