@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form';
 
 import { getOptions } from '@/constants/options';
+import { PlaceType } from '@/types/enums/common';
 import { TProductFamily } from '@/types/product.type';
 import { useDebounce } from '@/hooks/use-debounce';
 import { useLanguage } from '@/hooks/use-language';
@@ -22,7 +23,6 @@ import AutocompleteSelect from '@/components/customs/autocomplete-select';
 import FilterClearIcon from '@/components/icons/filter-clear-icon';
 import SearchIcon from '@/components/icons/search-icon';
 import { getProductFamiliesWithNameAction } from '@/app/(protected)/(sidebar)/products/actions';
-import { PlaceType } from '@/types/enums/common';
 
 type Props = {
   productFamilies: TProductFamily[];
@@ -32,6 +32,7 @@ const FilterContainer = ({ productFamilies }: Props) => {
   const t = useTranslations('products');
   const tCommon = useTranslations('common');
   const { locale } = useLanguage(PlaceType.WEB);
+  const [resetKey, setResetKey] = React.useState(0);
   const router = useRouter();
   const searchParams = useSearchParams();
   const STATUS_OPTIONS = getOptions(t, ['active', 'draft', 'archived']);
@@ -84,6 +85,7 @@ const FilterContainer = ({ productFamilies }: Props) => {
       status: '',
       familyId: ''
     });
+    setResetKey(prev => prev + 1);
     router.replace('/products');
   };
 
@@ -141,6 +143,7 @@ const FilterContainer = ({ productFamilies }: Props) => {
 
         {/* Product Family */}
         <AutocompleteSelect
+          key={resetKey}
           name="familyId"
           defaultValue={
             productFamilies
