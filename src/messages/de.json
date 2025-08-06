@@ -248,7 +248,7 @@
     "phoneCodeValidationMessage": "Ländervorwahl darf nur +, (), - Zeichen und Ziffern enthalten.",
     "phoneCodeStartWithPlus": "Ländervorwahl muss mit + beginnen."
   },
-  "excelUploadDialog":{
+  "excelUploadDialog": {
     "title": "Massenprodukt-Upload",
     "downloadSample": "Beispiel-CSV herunterladen",
     "close": "Schließen",
@@ -306,7 +306,9 @@
       "cancel": "Abbrechen",
       "del": "Löschen",
       "true": "True",
-      "false": "False"
+      "false": "False",
+      "clearAll": "Alle löschen",
+      "selectAll": "Alle auswählen"
     },
     "placeholders": {
       "enter": "{field}",

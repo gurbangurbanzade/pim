@@ -27,11 +27,6 @@ import { Textarea } from '@/components/ui/textarea';
 import CheckboxField from '@/components/customs/checkbox-field';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
-  priceListCreateAction,
-  priceListDeleteAction,
-  priceListUpdateAction
-} from '@/app/(protected)/(sidebar)/price-lists/actions';
-import {
   roleCreateAction,
   roleDeleteAction,
   roleUpdateAction
@@ -150,6 +145,17 @@ const RoleFormContainer = ({
         : prev.filter(alias => alias !== permissionAlias)
     );
   };
+
+  const handleSelectAll = () => {
+    if (permissions) {
+      setSelectedPermissions(permissions.map(p => `${p.id}`));
+    }
+  };
+
+  const handleClearAll = () => {
+    setSelectedPermissions([]);
+  };
+
   useEffect(() => {
     if (rolePermissions) {
       setSelectedPermissions(rolePermissions?.map(p => p.permissionId));
@@ -248,7 +254,26 @@ const RoleFormContainer = ({
                 )}
               />
               <div className="md:col-span-2">
-                <FormLabel>{t('permissions')} *</FormLabel>
+                <div className="flex items-center justify-between mb-2">
+                  <FormLabel>{t('permissions')} *</FormLabel>
+                  <div>
+                    <CheckboxField
+                      name="toggleAll"
+                      label={
+                        selectedPermissions.length === permissions?.length
+                          ? tCommon('actions.clearAll')
+                          : tCommon('actions.selectAll')
+                      }
+                      checked={
+                        permissions?.length === selectedPermissions.length &&
+                        permissions?.length > 0
+                      }
+                      onChange={checked =>
+                        checked ? handleSelectAll() : handleClearAll()
+                      }
+                    />
+                  </div>
+                </div>
                 <div className="grid grid-cols-12 gap-4 mt-2">
                   {permissions &&
                     permissions?.map(permission => (

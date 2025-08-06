@@ -247,7 +247,7 @@
     "phoneCodeValidationMessage": "Telefon kodu sadece +, (), - karakterleri ve rakamlardan oluşmalıdır.",
     "phoneCodeStartWithPlus": "Telefon kodu + ile başlamalıdır."
   },
-  "excelUploadDialog":{
+  "excelUploadDialog": {
     "title": "Toplu Ürün Ekle",
     "downloadSample": "Örnek CSV'yi İndir",
     "close": "Kapat",
@@ -308,7 +308,9 @@
       "doCancel": "İptal Et",
       "true": "Doğru",
       "false": "Yanlış",
-      "addExcel": "Toplu Ürün Ekle"
+      "addExcel": "Toplu Ürün Ekle",
+      "clearAll": "Tümünü Temizle",
+      "selectAll": "Tümünü Seç"
     },
     "placeholders": {
       "enter": "{field}",

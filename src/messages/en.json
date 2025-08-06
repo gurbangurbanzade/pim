@@ -247,7 +247,7 @@
     "phoneCodeValidationMessage": "Phone code can only contain +, (), - characters and numbers.",
     "phoneCodeStartWithPlus": "Phone code must start with +."
   },
-  "excelUploadDialog":{
+  "excelUploadDialog": {
     "title": "Bulk Product Upload",
     "downloadSample": "Download Sample CSV",
     "close": "Close",
@@ -305,7 +305,9 @@
       "cancel": "Cancel",
       "del": "Delete",
       "true": "True",
-      "false": "False"
+      "false": "False",
+      "clearAll": "Clear All",
+      "selectAll": "Select All"
     },
     "placeholders": {
       "enter": "{field}",
