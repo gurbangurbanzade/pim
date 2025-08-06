@@ -200,7 +200,9 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
               .map(({ code }) => ({
                 locale: code,
                 value:
-                  attr.type === 'number' ? Number(defaultValue) : defaultValue
+                  attr.type === 'number' && defaultValue
+                    ? Number(defaultValue)
+                    : defaultValue
               }))
               .filter(i => i.value !== undefined && i.value !== null);
           }
