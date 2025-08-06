@@ -1,7 +1,6 @@
 {
   "dashboard": {
-    "title": "Dashboard DE",
-    "description": "de Des.",
+    "title": "Dashboard",
     "lastTenProducts": "Last 10 Products",
     "sku": "SKU",
     "view": "View",
