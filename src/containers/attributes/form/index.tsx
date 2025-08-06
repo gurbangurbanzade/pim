@@ -105,7 +105,7 @@ const FormContainer = ({
 
   const nameShape: ZodRawShape = {};
   settingsLocales.forEach(lang => {
-    nameShape[lang.code] = lang.isDefault
+    nameShape[lang.code] = lang.default
       ? z
           .string({
             required_error: tValidation('required', {
@@ -167,7 +167,7 @@ const FormContainer = ({
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
-      const defaultLocale = settingsLocales.find(l => l.isDefault)?.code;
+      const defaultLocale = settingsLocales.find(l => l.default)?.code;
       const defaultValue = defaultLocale ? data.name[defaultLocale] : '';
 
       const nameArray = Object.entries(data.name)
@@ -445,7 +445,7 @@ const FormContainer = ({
                     <FormLabel>
                       {t('name')}
                       {settingsLocales.find(l => l.code === activeLocale)
-                        ?.isDefault && ' *'}
+                        ?.default && ' *'}
                     </FormLabel>
                     <FormControl>
                       <Input

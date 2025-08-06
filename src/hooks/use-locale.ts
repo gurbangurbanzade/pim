@@ -11,7 +11,7 @@ export function useLocale(placeType: PlaceType = PlaceType.WEB) {
   const defaultLocale = useMemo(() => {
     if (!settingsLocales || !settingsLocales.length) return DEFAULT_LOCALE;
     return (
-      settingsLocales.find(locale => locale.isDefault)?.code ||
+      settingsLocales.find(locale => locale.default)?.code ||
       settingsLocales[0]?.code ||
       DEFAULT_LOCALE
     );

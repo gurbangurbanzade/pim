@@ -90,7 +90,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               leftIcon ? 'ps-[38px]' : ''
             } py-1 shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-steelMuted placeholder:font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#6F42C1] disabled:cursor-not-allowed disabled:opacity-50 text-[12px] font-[500]`,
             error
-              ? 'border-red-500 focus-visible:ring-red-500'
+              ? 'border-red-500 focus-visible:ring-transparent'
               : 'border-input',
             leftIcon && 'pl-[38px]',
             !leftIcon && 'pr-[24px]',
