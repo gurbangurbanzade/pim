@@ -194,13 +194,13 @@ const ViewContainer = ({ catalog, products }: Props) => {
           <ViewList data={data} />
           <div className="mt-5 flex items-center justify-end mb-4">
             <Button
-              variant="success"
-              className="w-fit mr-1"
-              onClick={() => setOpenExcelUploadDialog(true)}>
-              {tCommon('actions.addExcel', {
-                field: t('title')
-              })}
-            </Button>
+            variant="success"
+            className="w-fit mr-1"
+            onClick={() => setOpenExcelUploadDialog(true)}>
+            {tCommon('actions.addExcel', {
+              field: t('title')
+            })}
+          </Button>
             <Button variant={'success'} onClick={() => setDialogOpen(true)}>
               {t('addProduct')}
             </Button>

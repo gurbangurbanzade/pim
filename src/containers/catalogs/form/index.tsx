@@ -36,10 +36,13 @@ import AddProductDialog from '@/components/pages/catalogs/add-product-dialog';
 import CatalogProducts from '@/components/pages/catalogs/catalog-products';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import {
+  catalogBulkCreateAction,
   catalogCreateAction,
   catalogDeleteAction,
   catalogUpdateAction
 } from '@/app/(protected)/(sidebar)/catalogs/actions';
+import { priceListUploadBatchIdAction } from '@/app/(protected)/(sidebar)/price-lists/actions';
+import ExcelUploadDialog from '@/components/customs/excel-upload-dialog';
 
 type Props = {
   type: FormType;
@@ -54,6 +57,7 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
   const [isEditConfirmOpen, setIsEditConfirmOpen] = useState(false);
   const [addProductDialogOpen, setAddProductDialogOpen] = useState(false);
   const isUpdate = type === FormType.UPDATE;
+  const [openExcelUploadDialog, setOpenExcelUploadDialog] = useState(false);
 
   const router = useRouter();
   const t = useTranslations('catalogs');
@@ -172,8 +176,58 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
     setIsEditConfirmOpen(false);
   };
 
+  const handleonSampleExcelUpload = () => {
+      const fileUrl = "/files/kataloqCSV.csv";
+      const fileName = "Katalog Yükleme.csv";
+      const link = document.createElement("a");
+      link.download = fileName;
+      link.href = fileUrl;
+      link.click();
+    };
+  
+    const handleUpload = async (acceptedFiles: File) => {
+       startTransition(async () => {
+            const formData = new FormData();
+            if (acceptedFiles) {
+              formData.append('file', acceptedFiles);
+            }
+            const resultPromise = catalogBulkCreateAction(catalog?.id ?? 0, formData);
+      
+            toast.promise(resultPromise, {
+              pending: tCommon('messages.creating', { field: t('title') })
+            });
+            const result = await resultPromise;
+      
+            if (!result?.success) {
+              toast.error(
+                result?.message ||
+                  tCommon('messages.createError', {
+                    field: t('title')
+                  })
+              );
+            } else {
+              toast.success(
+                tCommon('messages.createSuccess', {
+                  field: t('title')
+                })
+              );
+              const resultImports = await priceListUploadBatchIdAction(result?.data?.batchId);
+  
+              
+              setOpenExcelUploadDialog(false);
+            }
+          });
+    }
+
   return (
     <>
+        <ExcelUploadDialog
+            open={openExcelUploadDialog}
+            onSampleDownload={handleonSampleExcelUpload}
+            onUpload={handleUpload}
+            handleClose={() => setOpenExcelUploadDialog(false)}
+            subtitle={t('excelUploadSubtitle')}
+          />
       <div className="flex items-start justify-between">
         <Breadcrumb
           title={
@@ -309,6 +363,14 @@ const CatalogFormContainer = ({ type, catalog, priceLists }: Props) => {
           </Form>
           {isUpdate && (
             <div className="mt-5 flex items-center justify-end mb-4">
+              <Button
+                          variant="success"
+                          className="w-fit mr-1"
+                          onClick={() => setOpenExcelUploadDialog(true)}>
+                          {tCommon('actions.addExcel', {
+                            field: t('title')
+                          })}
+                        </Button>
               <Button
                 variant={'success'}
                 onClick={() => setAddProductDialogOpen(true)}>
