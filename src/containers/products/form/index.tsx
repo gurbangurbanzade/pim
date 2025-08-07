@@ -315,11 +315,11 @@ const FormContainer = ({
         idx++;
       }
 
-      toast.promise(resultPromise, {
-        pending: isUpdate
-          ? tCommon('messages.updating', { field: t('title') })
-          : tCommon('messages.creating', { field: t('title') })
-      });
+      // toast.promise(resultPromise, {
+      //   pending: isUpdate
+      //     ? tCommon('messages.updating', { field: t('title') })
+      //     : tCommon('messages.creating', { field: t('title') })
+      // });
 
       const result = await resultPromise;
       if (!result?.success) {

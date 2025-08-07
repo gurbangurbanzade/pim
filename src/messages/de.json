@@ -1,7 +1,6 @@
 {
   "dashboard": {
-    "title": "Dashboard DE",
-    "description": "de Des.",
+    "title": "Dashboard",
     "lastTenProducts": "Last 10 Products",
     "sku": "SKU",
     "view": "View",
@@ -249,7 +248,7 @@
     "phoneCodeValidationMessage": "Ländervorwahl darf nur +, (), - Zeichen und Ziffern enthalten.",
     "phoneCodeStartWithPlus": "Ländervorwahl muss mit + beginnen."
   },
-  "excelUploadDialog":{
+  "excelUploadDialog": {
     "title": "Massenprodukt-Upload",
     "downloadSample": "Beispiel-CSV herunterladen",
     "close": "Schließen",
@@ -307,7 +306,9 @@
       "cancel": "Abbrechen",
       "del": "Löschen",
       "true": "True",
-      "false": "False"
+      "false": "False",
+      "clearAll": "Alle löschen",
+      "selectAll": "Alle auswählen"
     },
     "placeholders": {
       "enter": "{field}",
@@ -404,9 +405,9 @@
     "phoneCode": "Ländervorwahl",
     "merchantType": "Händlertyp",
     "address": "Adresse",
-    "firstName": "Händlername",
-    "lastName": "Händlernachname",
-    "name": "Name",
+    "firstName": "Name der autorisierten Person",
+    "lastName": "Nachname der autorisierten Person",
+    "name": "Händlername",
     "supplier": "Lieferant",
     "producer": "Hersteller",
     "type": "Typ",

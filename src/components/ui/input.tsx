@@ -17,12 +17,18 @@ function formatNumber(input: string): string {
 
   const [intPart, decimalPart] = input.split(',');
 
-  const formattedInt = intPart
+  const limitedIntPart = intPart.slice(0, 12);
+
+  const formattedInt = limitedIntPart
     .replace(/\D/g, '')
     .replace(/^0+(?!$)/, '')
     .replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-  return decimalPart != null ? `${formattedInt},${decimalPart}` : formattedInt;
+  const limitedDecimalPart = decimalPart?.slice(0, 2);
+
+  return limitedDecimalPart != null
+    ? `${formattedInt},${limitedDecimalPart}`
+    : formattedInt;
 }
 
 function unformatNumber(input: string): string {
@@ -50,18 +56,20 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
       if (type === 'price') {
         const allowed = raw.replace(/[^\d,]/g, '');
-
         const formatted = formatNumber(allowed);
         setLocalValue(formatted);
 
         const rawNumber = unformatNumber(formatted);
-        onChange?.({
-          ...e,
-          target: {
-            ...e.target,
-            value: rawNumber
-          }
-        });
+        const numericValue = parseFloat(rawNumber);
+        if (isNaN(numericValue) || numericValue <= 999999999999.99) {
+          onChange?.({
+            ...e,
+            target: {
+              ...e.target,
+              value: rawNumber
+            }
+          });
+        }
       } else {
         onChange?.(e);
       }

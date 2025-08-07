@@ -51,7 +51,6 @@ type TProps = {
 };
 
 const ListContainer = ({ data }: TProps) => {
-  console.log(data, 'data');
   const tUi = useTranslations('ui');
   const t = useTranslations('exports');
   const tCommon = useTranslations('common');

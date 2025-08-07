@@ -194,6 +194,7 @@ const AddPriceListForm = ({
               <FormLabel>{t('salePrice')} *</FormLabel>
               <FormControl>
                 <Input
+                  max={99999999999999}
                   type="price"
                   placeholder={tCommon('placeholders.enter', {
                     field: t('salePrice')

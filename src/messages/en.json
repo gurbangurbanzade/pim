@@ -1,7 +1,6 @@
 {
   "dashboard": {
-    "title": "Dashboard Page",
-    "description": "This is the dashboard page.",
+    "title": "Dashboard",
     "lastTenProducts": "Last 10 Products",
     "id": "ID",
     "sku": "SKU",
@@ -248,7 +247,7 @@
     "phoneCodeValidationMessage": "Phone code can only contain +, (), - characters and numbers.",
     "phoneCodeStartWithPlus": "Phone code must start with +."
   },
-  "excelUploadDialog":{
+  "excelUploadDialog": {
     "title": "Bulk Product Upload",
     "downloadSample": "Download Sample CSV",
     "close": "Close",
@@ -306,7 +305,9 @@
       "cancel": "Cancel",
       "del": "Delete",
       "true": "True",
-      "false": "False"
+      "false": "False",
+      "clearAll": "Clear All",
+      "selectAll": "Select All"
     },
     "placeholders": {
       "enter": "{field}",
@@ -403,9 +404,9 @@
     "phoneCode": "Phone Code",
     "merchantType": "Merchant Type",
     "address": "Address",
-    "firstName": "Merchant Name",
-    "lastName": "Merchant Surname",
-    "name": "Name",
+    "firstName": "Authorized Person Name",
+    "lastName": "Authorized Person Surname",
+    "name": "Merchant Name",
     "supplier": "Supplier",
     "producer": "Producer",
     "type": "Type",
