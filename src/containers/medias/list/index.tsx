@@ -45,7 +45,7 @@ const ListContainer = ({ data }: Props) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
-
+  console.log(data, 'data');
   const columns: ColumnDef<any>[] = [
     {
       accessorKey: 'image',
@@ -54,8 +54,11 @@ const ListContainer = ({ data }: Props) => {
         <div>
           <Image
             src={
-              row?.original?.uri?.find(u => u?.locale === locale)?.uri ||
-              '/images/icons/image-placeholder.svg'
+              row?.original.mimeType?.includes('pdf')
+                ? '/images/icons/pdf.png'
+                : row?.original?.uri?.find(u => u?.locale === locale)?.uri
+                  ? row?.original?.uri?.find(u => u?.locale === locale)?.uri
+                  : '/images/icons/image-placeholder.svg'
             }
             alt={row.original.entityType}
             width={30}
