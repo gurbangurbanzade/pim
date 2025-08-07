@@ -156,14 +156,13 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
                 </select>
 
                 <Input
-                  type="number"
+                  type="price"
                   value={field.price || ''}
                   onChange={e =>
                     handleFieldChange(index, 'price', Number(e.target.value))
                   }
                   placeholder={t('enterPrice')}
                 />
-
                 <Button
                   type="button"
                   size="icon"
