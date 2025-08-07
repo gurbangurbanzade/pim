@@ -434,7 +434,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                               })}
                               value={searchTerm}
                               onChange={e => setSearchTerm(e.target.value)}
-                              wrapperClassName="max-w-[200px] ml-auto font-medium bg-white"
+                              wrapperClassName="max-w-[200px] ml-auto font-medium bg-white text-black"
                             />
                           </TableHead>
                         </TableRow>
