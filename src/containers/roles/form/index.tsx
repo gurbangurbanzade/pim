@@ -240,7 +240,7 @@ const RoleFormContainer = ({
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('description')} *</FormLabel>
+                    <FormLabel>{t('description')}</FormLabel>
                     <FormControl>
                       <Textarea
                         placeholder={tCommon('placeholders.enter', {
