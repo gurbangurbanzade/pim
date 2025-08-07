@@ -45,7 +45,6 @@ const ListContainer = ({ data }: Props) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
-  console.log(data, 'data');
   const columns: ColumnDef<any>[] = [
     {
       accessorKey: 'image',
