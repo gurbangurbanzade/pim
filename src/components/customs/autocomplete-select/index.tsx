@@ -55,6 +55,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   const ref = useRef<HTMLDivElement>(null);
   const { ref: inputWrapperRef, height: inputWrapperHeight } =
     useResizeObserver<HTMLDivElement>();
+  const [allOptions, setAllOptions] = useState<Option[]>(defaultOptions);
 
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -85,6 +86,16 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
+  useEffect(() => {
+    setAllOptions(prev => {
+      const existingValues = new Set(prev.map(opt => opt.value));
+      const newUniqueOptions = options.filter(
+        opt => !existingValues.has(opt.value)
+      );
+      return [...prev, ...newUniqueOptions];
+    });
+  }, [options]);
+
   return (
     <Controller
       name={name}
@@ -107,6 +118,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
               onValueChange?.(selectedValues.filter(v => v !== val));
             }
             setInputValue('');
+            fetch('');
           } else {
             field.onChange(val);
             onValueChange?.(val);
@@ -140,7 +152,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
               {multi &&
                 chips &&
                 selectedValues.map(val => {
-                  const selectedOption = options.find(o => o.value === val);
+                  const selectedOption = allOptions.find(o => o.value === val);
                   return (
                     <div
                       key={val}

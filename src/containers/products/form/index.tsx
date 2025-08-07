@@ -126,8 +126,9 @@ const FormContainer = ({
 
   const nameShape: ZodRawShape = {};
   const descriptionShape: ZodRawShape = {};
+
   settingsLocales.forEach(lang => {
-    nameShape[lang.code] = lang.isDefault
+    nameShape[lang.code] = lang.default
       ? z
           .string({
             required_error: tValidation('required', {
@@ -140,7 +141,7 @@ const FormContainer = ({
             })
           })
       : z.string().optional();
-    descriptionShape[lang.code] = lang.isDefault
+    descriptionShape[lang.code] = lang.default
       ? z
           .string({
             required_error: tValidation('required', {
@@ -183,7 +184,7 @@ const FormContainer = ({
           })
         })
     ),
-    merchants: z.number(),
+    merchants: z.number().optional(),
     brandId: z.number().optional(),
     familyId: z.number().optional(),
     barcode: z.string().optional(),
@@ -240,7 +241,7 @@ const FormContainer = ({
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
-      const defaultLocale = settingsLocales.find(l => l.isDefault)?.code;
+      const defaultLocale = settingsLocales.find(l => l.default)?.code;
       const defaultValue = defaultLocale ? data.name[defaultLocale] : '';
 
       const name = Object.entries(data.name)
@@ -541,7 +542,7 @@ const FormContainer = ({
                     <FormLabel>
                       {t('name')}
                       {settingsLocales.find(l => l.code === activeLocale)
-                        ?.isDefault && ' *'}
+                        ?.default && ' *'}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -561,7 +562,7 @@ const FormContainer = ({
               <FormField
                 control={form.control}
                 name="sku"
-                render={({ field }) => (
+                render={({ field, fieldState }) => (
                   <FormItem>
                     <FormLabel>{`${t('sku')} *`}</FormLabel>
                     <FormControl>
@@ -570,6 +571,7 @@ const FormContainer = ({
                           field: t('sku')
                         })}
                         {...field}
+                        error={fieldState.invalid}
                       />
                     </FormControl>
                     <FormMessage />
@@ -644,7 +646,6 @@ const FormContainer = ({
                         onChange={field.onChange}
                         className=""
                         error={fieldState.invalid}
-                        errorMessage={fieldState.error?.message}
                       />
                     </FormControl>
                     <FormMessage />

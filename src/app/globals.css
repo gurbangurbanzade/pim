@@ -165,3 +165,16 @@
   font-size: 14px;
   resize: vertical;
 }
+
+.ck-content *,
+.ck-editor__editable {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+.editor-error .ck-sticky-panel__content {
+  border-color: #ef4444 !important;
+}
+.editor-error .ck-editor__editable_inline {
+  border-color: #ef4444 !important;
+}

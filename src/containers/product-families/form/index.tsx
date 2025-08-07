@@ -79,7 +79,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
 
   const nameShape: ZodRawShape = {};
   settingsLocales.forEach(lang => {
-    nameShape[lang.code] = lang.isDefault
+    nameShape[lang.code] = lang.default
       ? z.string().min(1, {
           message: tValidation('required', {
             field: `${t('name')} (${lang.name})`
@@ -148,7 +148,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
-      const defaultLocale = settingsLocales.find(l => l.isDefault)?.code;
+      const defaultLocale = settingsLocales.find(l => l.default)?.code;
 
       const defaultValue = defaultLocale ? data.name[defaultLocale] : '';
 
@@ -247,7 +247,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
     if (!!settingsLocales?.length) {
       form.setValue('name', defaultNameValues);
       setActiveLocale(
-        settingsLocales.find(l => l.isDefault)?.code || settingsLocales[0].code
+        settingsLocales.find(l => l.default)?.code || settingsLocales[0].code
       );
     }
   }, [settingsLocales]);
@@ -329,7 +329,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                     <FormLabel>
                       {t('name')}
                       {settingsLocales.find(l => l.code === activeLocale)
-                        ?.isDefault && ' *'}
+                        ?.default && ' *'}
                     </FormLabel>
                     <FormControl>
                       <Input

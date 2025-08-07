@@ -86,7 +86,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
 
   const nameShape: ZodRawShape = {};
   settingsLocales.forEach(lang => {
-    nameShape[lang.code] = lang.isDefault
+    nameShape[lang.code] = lang.default
       ? z
           .string({
             required_error: tValidation('required', {
@@ -168,7 +168,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
-      const defaultLocale = settingsLocales.find(l => l.isDefault)?.code;
+      const defaultLocale = settingsLocales.find(l => l.default)?.code;
       const defaultValue = defaultLocale ? data.name[defaultLocale] : '';
 
       const nameArray = Object.entries(data.name)
@@ -343,7 +343,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                       <FormLabel>
                         {t('name')}
                         {settingsLocales.find(l => l.code === activeLocale)
-                          ?.isDefault && ' *'}
+                          ?.default && ' *'}
                       </FormLabel>
                       <FormControl>
                         <Input
@@ -459,7 +459,7 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                                 })}
                                 value={searchTerm}
                                 onChange={e => setSearchTerm(e.target.value)}
-                                wrapperClassName="max-w-[200px] ml-auto font-medium"
+                                wrapperClassName="max-w-[200px] ml-auto font-medium text-black"
                               />
                             </TableHead>
                           </TableRow>
