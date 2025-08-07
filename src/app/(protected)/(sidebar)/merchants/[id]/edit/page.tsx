@@ -12,7 +12,7 @@ const FormContainer = dynamic(() => import('@/containers/merchants/form'), {
 
 export async function generateMetadata() {
   const tCommon = await getTranslations('common');
-  const t = await getTranslations('users');
+  const t = await getTranslations('merchants');
 
   return {
     title: tCommon('actions.update', {

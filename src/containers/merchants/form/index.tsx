@@ -275,7 +275,6 @@ const FormContainer = ({ type, merchant }: Props) => {
               : tCommon('actions.update', { field: t('title') })
           }
           items={[
-            { label: tMenu('userManagement'), href: '/merchants' },
             { label: t('list'), href: '/merchants' },
             {
               label:
