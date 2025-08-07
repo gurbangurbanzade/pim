@@ -20,8 +20,6 @@ import {
   CardHeader,
   CardTitle
 } from '@/components/ui/card';
-import DocIcon from '@/components/icons/doc-icon';
-import EditIcon from '@/components/icons/edit-icon';
 
 interface IProps {
   dateFilter: string;

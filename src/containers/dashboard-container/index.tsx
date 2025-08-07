@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
 import { DEFAULT_LOCALE } from '@/constants';
@@ -10,15 +9,6 @@ import { PlaceType } from '@/types/enums/common';
 import { TProduct } from '@/types/product.type';
 import { useLanguage } from '@/hooks/use-language';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from '@/components/ui/select';
-import ImgIcon from '@/components/icons/image-icon';
 import FirstCardLine from '@/components/pages/dashboard/first-card-line';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import SimpleTable, { TColumn } from '@/components/shared/simple-table';
