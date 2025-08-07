@@ -33,7 +33,7 @@ export default function CkEditorInner({
     <div className={`relative ${className || ''}`}>
       <div
         className={cn(
-          `rounded  bg-white transition-colors relative`,
+          `rounded bg-white transition-colors relative`,
           error && 'editor-error'
         )}>
         <CKEditor
