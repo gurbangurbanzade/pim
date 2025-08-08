@@ -134,7 +134,7 @@ const FormContainer = ({
       ? z
           .string({
             required_error: tValidation('required', {
-              field: `${t('name')}`
+              field: `${t('name')} `
             })
           })
           .min(1, {
@@ -147,7 +147,7 @@ const FormContainer = ({
       ? z
           .string({
             required_error: tValidation('required', {
-              field: `${t('description')}`
+              field: `${t('description')} `
             })
           })
           .min(1, {
