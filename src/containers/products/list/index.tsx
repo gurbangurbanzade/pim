@@ -329,9 +329,6 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
             })
         );
       } else {
-        const res = await exportsApi.list({
-          batchId: result?.data?.batchId
-        });
         toast.success(
           result?.message ||
             tCommon('messages.exportSuccess', { field: t('title') })

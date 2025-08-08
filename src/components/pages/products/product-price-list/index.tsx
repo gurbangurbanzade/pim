@@ -19,7 +19,7 @@ import { toast } from 'react-toastify';
 import { FormType } from '@/types/enums/common';
 import { TPrice } from '@/types/price.type';
 import { TPriceList } from '@/types/product.type';
-import { formatPrice } from '@/lib/utils';
+import { formatPrice, formatPriceSafe } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
@@ -62,7 +62,7 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
       accessorKey: 'salePrice',
       header: t('salePrice'),
       cell: ({ row }) =>
-        formatPrice(
+        formatPriceSafe(
           row.original?.prices?.find(price => price?.priceType === 'regular')
             ?.price
         )
@@ -71,7 +71,7 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
       accessorKey: 'discountPrice',
       header: t('discountPrice'),
       cell: ({ row }) =>
-        formatPrice(
+        formatPriceSafe(
           row.original?.prices?.find(price => price?.priceType === 'sale')
             ?.price
         )
@@ -80,7 +80,7 @@ const ProductPriceList = ({ priceLists, productId, priceList }: Props) => {
       accessorKey: 'buyingPrice',
       header: t('buyingPrice'),
       cell: ({ row }) =>
-        formatPrice(
+        formatPriceSafe(
           row.original?.prices?.find(price => price?.priceType === 'cost')
             ?.price
         )

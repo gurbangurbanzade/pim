@@ -270,11 +270,7 @@ const ListContainer = ({ data }: TProps) => {
                   table.getRowModel().rows.map(row => (
                     <TableRow
                       key={row.id}
-                      data-state={row.getIsSelected() && 'selected'}
-                      onClick={e => {
-                        e.stopPropagation();
-                        router.push(`/merchants/${row.original.id}/view`);
-                      }}>
+                      data-state={row.getIsSelected() && 'selected'}>
                       {row.getVisibleCells().map(cell => (
                         <TableCell
                           key={cell.id}

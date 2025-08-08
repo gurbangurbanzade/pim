@@ -34,7 +34,10 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import StatusBadge from '@/components/shared/status-badge';
-import { productFamilyDeleteAction } from '@/app/(protected)/(sidebar)/product-families/actions';
+import {
+  productFamiliesExportAction,
+  productFamilyDeleteAction
+} from '@/app/(protected)/(sidebar)/product-families/actions';
 
 import FilterContainer from '../filter';
 
@@ -235,6 +238,30 @@ const ListContainer = ({ data }: Props) => {
       setSelectedIdForDelete(null);
     });
   }
+  const exportList = () => {
+    startTransition(async () => {
+      const resultPromise = productFamiliesExportAction();
+
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.exporting', { field: t('title') })
+      });
+
+      const result = await resultPromise;
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.exportError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(
+          result?.message ||
+            tCommon('messages.exportSuccess', { field: t('title') })
+        );
+      }
+    });
+  };
 
   return (
     <>
@@ -247,7 +274,7 @@ const ListContainer = ({ data }: Props) => {
           ]}
         />
         <div className="flex  gap-2">
-          <Button variant="outline" className="w-fit">
+          <Button onClick={exportList} variant="outline" className="w-fit">
             <FolderDown />
           </Button>
           <Button

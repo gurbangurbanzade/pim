@@ -147,7 +147,13 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
               <div
                 key={index}
                 className="relative flex items-center gap-4 max-w-md">
-                <select {...field} className="w-full border rounded px-3 py-2">
+                <select
+                  {...field}
+                  className="w-full border rounded px-3 py-2"
+                  value={field.priceType}
+                  onChange={e =>
+                    handleFieldChange(index, 'priceType', e.target.value)
+                  }>
                   {priceTypeOptions.map(option => (
                     <option key={option.value} value={option.value}>
                       {option.label}

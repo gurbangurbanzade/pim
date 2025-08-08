@@ -64,7 +64,7 @@ const FirstCardLine = ({
         <Card
           key={index}
           className="relative p-0 rounded-[12px] shadow-[0px_1px_2px_0px_#0000000D]">
-          <CardContent className="p-4 flex gap-4 ">
+          <CardContent className="p-6 flex gap-4 ">
             <div className="flex flex-col items-center gap-3">
               <div className="w-12 h-12 relative">
                 <Image src={card.icon} alt="Dashboard Icon" fill />

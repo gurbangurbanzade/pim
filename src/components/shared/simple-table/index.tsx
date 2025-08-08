@@ -66,7 +66,7 @@ const SimpleTable = ({
 
   return (
     <div className={`${tableClassName}`}>
-      <CardTitle className="text-sm font-bold mb-2">{title}</CardTitle>
+      <CardTitle className="text-[20px] font-bold mb-2">{title}</CardTitle>
 
       <Table>
         <TableHeader>

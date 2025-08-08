@@ -49,7 +49,6 @@ const FormContainer = ({ type, merchant }: Props) => {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations('merchants');
-  const tMenu = useTranslations('menu');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
   const STATUS_OPTIONS = getOptions(t, ['active', 'inactive']);
@@ -79,13 +78,10 @@ const FormContainer = ({ type, merchant }: Props) => {
       taxNumber: z
         .string()
         .min(10, {
-          message: tValidation('required', { field: t('taxNumber') })
+          message: tValidation('taxNumber')
         })
         .max(11, {
-          message: tValidation('max', {
-            field: t('taxNumber'),
-            value: 11
-          })
+          message: tValidation('taxNumber')
         }),
       email: z
         .string()
@@ -143,11 +139,9 @@ const FormContainer = ({ type, merchant }: Props) => {
           message: tValidation('phoneCodeStartWithPlus')
         })
         .min(3, {
-          // + və ən azı 2 rəqəm
           message: tValidation('min', { field: t('phoneCode'), value: 2 })
         })
         .max(5, {
-          // + və ən çoxu 4 rəqəm
           message: tValidation('max', { field: t('phoneCode'), value: 4 })
         })
         .regex(/^\+\d{2,4}$/, {
@@ -409,11 +403,18 @@ const FormContainer = ({ type, merchant }: Props) => {
                     <FormLabel>{t('taxNumber')} *</FormLabel>
                     <FormControl>
                       <Input
-                        type="number"
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={11}
                         placeholder={tCommon('placeholders.enter', {
                           field: t('taxNumber')
                         })}
                         {...field}
+                        onChange={e => {
+                          // Sadəcə rəqəmlərə icazə ver
+                          const value = e.target.value.replace(/\D/g, '');
+                          field.onChange(value);
+                        }}
                       />
                     </FormControl>
                     <FormMessage />
@@ -497,31 +498,7 @@ const FormContainer = ({ type, merchant }: Props) => {
                   </FormItem>
                 )}
               />
-              {/* <FormField
-                control={form.control}
-                name="phoneNumber"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('phoneNumber')} *</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder={tCommon('placeholders.enter', {
-                          field: t('phoneNumber')
-                        })}
-                        {...field}
-                        onInput={handlePhoneInput}
-                        onKeyPress={e => {
-                          const validChars = /[0-9+ ()-]/;
-                          if (!validChars.test(e.key)) {
-                            e.preventDefault();
-                          }
-                        }}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              /> */}
+
               <div className="grid grid-cols-12 gap-2">
                 <div className="col-span-3">
                   <FormField

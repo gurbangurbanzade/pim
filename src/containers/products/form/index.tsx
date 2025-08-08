@@ -517,10 +517,10 @@ const FormContainer = ({
               <FormField
                 control={form.control}
                 name="brandId"
-                render={({ field }) => (
+                render={({ field, fieldState }) => (
                   <FormItem>
                     <AutocompleteSelect
-                      label={`${t('brand')}`}
+                      label={`${t('brand')} *`}
                       name={field.name}
                       defaultOptions={defaultBrandOptions}
                       defaultValue={product?.brand?.name}
@@ -616,7 +616,7 @@ const FormContainer = ({
                 render={({ field }) => (
                   <FormItem>
                     <AutocompleteSelect
-                      label={`${t('productFamily')}`}
+                      label={`${t('productFamily')} *`}
                       name={field.name}
                       defaultOptions={defaultProductFamilyOptions}
                       defaultValue={
@@ -817,7 +817,13 @@ export const TagInputField = ({ field }) => {
           <Input
             maxLength={30}
             value={inputValue}
-            onChange={e => setInputValue(e.target.value)}
+            onChange={e => {
+              const filteredValue = e.target.value.replace(
+                /[^a-zA-Z0-9\s]/g,
+                ''
+              );
+              setInputValue(filteredValue);
+            }}
             leftIcon={<SearchIcon />}
             onKeyDown={e => {
               if (e.key === 'Enter') {

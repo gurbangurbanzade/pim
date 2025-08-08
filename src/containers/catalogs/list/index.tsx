@@ -32,7 +32,10 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import StatusBadge from '@/components/shared/status-badge';
-import { catalogDeleteAction } from '@/app/(protected)/(sidebar)/catalogs/actions';
+import {
+  catalogDeleteAction,
+  catalogsExportAction
+} from '@/app/(protected)/(sidebar)/catalogs/actions';
 
 import CatalogsFilter from '../filter';
 
@@ -222,7 +225,30 @@ const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
       setSelectedIdForDelete(null);
     });
   }
+  const exportList = () => {
+    startTransition(async () => {
+      const resultPromise = catalogsExportAction();
 
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.exporting', { field: t('title') })
+      });
+
+      const result = await resultPromise;
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.exportError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(
+          result?.message ||
+            tCommon('messages.exportSuccess', { field: t('title') })
+        );
+      }
+    });
+  };
   return (
     <>
       <div className="flex justify-between">
@@ -234,7 +260,7 @@ const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
           ]}
         />
         <div className="flex  gap-2">
-          <Button variant="outline" className="w-fit">
+          <Button variant="outline" className="w-fit" onClick={exportList}>
             <FolderDown />
           </Button>
           <Button
