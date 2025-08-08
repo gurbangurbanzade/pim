@@ -207,9 +207,12 @@ export async function productAttributeValueCreateAction(data: any) {
   }
 }
 
-export async function productsExportAction() {
+export async function productsExportAction({ page, limit }) {
   try {
-    const resp = await productsApi.custom.get(`/export`);
+    const resp = await productsApi.custom.get(`/export`, {
+      page,
+      limit
+    });
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);

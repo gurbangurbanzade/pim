@@ -313,14 +313,21 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
     });
   }
   const exportList = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    const page = params.get('page') || '1';
+    const limit = params.get('limit') || '10';
     startTransition(async () => {
-      const resultPromise = productsExportAction();
+      const resultPromise = productsExportAction({
+        page,
+        limit
+      });
 
       toast.promise(resultPromise, {
         pending: tCommon('messages.exporting', { field: t('title') })
       });
 
       const result = await resultPromise;
+
       if (!result?.success) {
         toast.error(
           result?.message ||

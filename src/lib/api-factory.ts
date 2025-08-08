@@ -32,7 +32,13 @@ export function createApi(endPoint: string) {
         postFormData(`${endPoint}/${path}`, data, config),
       putForm: (id: string, data: any, config?: any) =>
         putFormData(`${endPoint}/${id}`, data, config),
-      get: (path: string, config?: any) => get(`${endPoint}/${path}`, config)
+      get: (path: string, params?: Record<string, any>, config?: any) => {
+        const cleanedParams = Object.fromEntries(
+          Object.entries(params ?? {}).filter(([_, value]) => value !== '')
+        );
+        const query = new URLSearchParams(cleanedParams).toString();
+        return get(`${endPoint}/${path}?${query}`, { ...config });
+      }
     }
   };
 }

@@ -235,8 +235,14 @@ const ListContainer = ({ data }: Props) => {
     });
   }
   const exportList = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    const page = params.get('page') || '1';
+    const limit = params.get('limit') || '10';
     startTransition(async () => {
-      const resultPromise = attributeGroupsExportAction();
+      const resultPromise = attributeGroupsExportAction({
+        page,
+        limit
+      });
 
       toast.promise(resultPromise, {
         pending: tCommon('messages.exporting', { field: t('title') })

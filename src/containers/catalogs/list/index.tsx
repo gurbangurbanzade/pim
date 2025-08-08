@@ -225,9 +225,14 @@ const CatalogsListContainer = ({ catalogs, priceLists }: TProps) => {
       setSelectedIdForDelete(null);
     });
   }
-  const exportList = () => {
+  const exportList = () => {  const params = new URLSearchParams(searchParams.toString());
+    const page = params.get('page') || '1';
+    const limit = params.get('limit') || '10';
     startTransition(async () => {
-      const resultPromise = catalogsExportAction();
+      const resultPromise = catalogsExportAction({
+        page,
+        limit
+      });
 
       toast.promise(resultPromise, {
         pending: tCommon('messages.exporting', { field: t('title') })

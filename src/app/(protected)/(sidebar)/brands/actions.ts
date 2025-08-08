@@ -4,6 +4,7 @@ import { wrapResponse } from '@/helper/api-helper';
 
 import { TBrand } from '@/types/brand.type';
 import { brandsApi } from '@/services/api';
+import { TFilter } from '@/types/common.type';
 
 export async function brandCreateAction(data: TBrand) {
   try {
@@ -32,9 +33,15 @@ export async function brandDeleteAction(id: number) {
   }
 }
 
-export async function brandsExportAction() {
+export async function brandsExportAction({
+  page,
+  limit
+}: TFilter) {
   try {
-    const resp = await brandsApi.custom.get(`/export`);
+    const resp = await brandsApi.custom.get(`/export`, {
+      page,
+      limit
+    });
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);
