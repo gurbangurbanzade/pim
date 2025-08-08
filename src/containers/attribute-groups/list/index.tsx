@@ -33,7 +33,10 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import StatusBadge from '@/components/shared/status-badge';
-import { attributeGroupDeleteAction } from '@/app/(protected)/(sidebar)/attribute-groups/actions';
+import {
+  attributeGroupDeleteAction,
+  attributeGroupsExportAction
+} from '@/app/(protected)/(sidebar)/attribute-groups/actions';
 
 import FilterContainer from '../filter';
 
@@ -231,6 +234,30 @@ const ListContainer = ({ data }: Props) => {
       }
     });
   }
+  const exportList = () => {
+    startTransition(async () => {
+      const resultPromise = attributeGroupsExportAction();
+
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.exporting', { field: t('title') })
+      });
+
+      const result = await resultPromise;
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.exportError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(
+          result?.message ||
+            tCommon('messages.exportSuccess', { field: t('title') })
+        );
+      }
+    });
+  };
 
   return (
     <>
@@ -243,7 +270,7 @@ const ListContainer = ({ data }: Props) => {
           ]}
         />
         <div className="flex  gap-2">
-          <Button variant="outline" className="w-fit">
+          <Button variant="outline" className="w-fit" onClick={exportList}>
             <FolderDown />
           </Button>
           <Button

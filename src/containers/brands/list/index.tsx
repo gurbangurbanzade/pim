@@ -31,7 +31,10 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import StatusBadge from '@/components/shared/status-badge';
-import { brandDeleteAction } from '@/app/(protected)/(sidebar)/brands/actions';
+import {
+  brandDeleteAction,
+  brandsExportAction
+} from '@/app/(protected)/(sidebar)/brands/actions';
 
 import FilterContainer from '../filter';
 
@@ -213,6 +216,31 @@ const BrandListContainer = ({ brands }: TProps) => {
     });
   }
 
+  const exportList = () => {
+    startTransition(async () => {
+      const resultPromise = brandsExportAction();
+
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.exporting', { field: t('title') })
+      });
+
+      const result = await resultPromise;
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.exportError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(
+          result?.message ||
+            tCommon('messages.exportSuccess', { field: t('title') })
+        );
+      }
+    });
+  };
+
   return (
     <>
       <div className="flex justify-between">
@@ -225,7 +253,7 @@ const BrandListContainer = ({ brands }: TProps) => {
           ]}
         />
         <div className="flex  gap-2">
-          <Button variant="outline" className="w-fit">
+          <Button variant="outline" className="w-fit" onClick={exportList}>
             <FolderDown />
           </Button>
           <Button
