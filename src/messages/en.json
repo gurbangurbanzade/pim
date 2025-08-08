@@ -245,7 +245,8 @@
     "phoneTotalLengthError": "Phone number cannot exceed 20 characters.",
     "phoneNumberOnlyDigits": "Phone number must contain only digits.",
     "phoneCodeValidationMessage": "Phone code can only contain +, (), - characters and numbers.",
-    "phoneCodeStartWithPlus": "Phone code must start with +."
+    "phoneCodeStartWithPlus": "Phone code must start with +.",
+    "taxNumber": "Tax number must be at least 10 and at most 11 characters long."
   },
   "excelUploadDialog": {
     "title": "Bulk Product Upload",

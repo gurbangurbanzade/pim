@@ -246,7 +246,8 @@
     "phoneTotalLengthError": "Telefonnummer darf 20 Zeichen nicht überschreiten.",
     "phoneNumberOnlyDigits": "Telefonnummer darf nur Ziffern enthalten.",
     "phoneCodeValidationMessage": "Ländervorwahl darf nur +, (), - Zeichen und Ziffern enthalten.",
-    "phoneCodeStartWithPlus": "Ländervorwahl muss mit + beginnen."
+    "phoneCodeStartWithPlus": "Ländervorwahl muss mit + beginnen.",
+    "taxNumber": "Steuernummer muss mindestens 10 und höchstens 11 Zeichen lang sein."
   },
   "excelUploadDialog": {
     "title": "Massenprodukt-Upload",
