@@ -517,10 +517,10 @@ const FormContainer = ({
               <FormField
                 control={form.control}
                 name="brandId"
-                render={({ field }) => (
+                render={({ field, fieldState }) => (
                   <FormItem>
                     <AutocompleteSelect
-                      label={`${t('brand')}`}
+                      label={`${t('brand')} *`}
                       name={field.name}
                       defaultOptions={defaultBrandOptions}
                       defaultValue={product?.brand?.name}
@@ -616,7 +616,7 @@ const FormContainer = ({
                 render={({ field }) => (
                   <FormItem>
                     <AutocompleteSelect
-                      label={`${t('productFamily')}`}
+                      label={`${t('productFamily')} *`}
                       name={field.name}
                       defaultOptions={defaultProductFamilyOptions}
                       defaultValue={
