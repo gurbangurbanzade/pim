@@ -90,12 +90,12 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
       ? z
           .string({
             required_error: tValidation('required', {
-              field: `${t('name')} (${lang.name})`
+              field: `${t('name')} `
             })
           })
           .min(1, {
             message: tValidation('required', {
-              field: `${t('name')} (${lang.name})`
+              field: `${t('name')}`
             })
           })
       : z.string().optional();
@@ -392,9 +392,9 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
               </div>
             </CardContent>
           </Card>
-          <Card className="mt-5 pt-4">
+         {isUpdate && <Card className="mt-5 pt-4">
             <CardContent>
-              {isUpdate && (
+               
                 <>
                   <FormField
                     control={form.control}
@@ -592,9 +592,10 @@ const FormContainer = ({ type, attributeGroup, attributes }: Props) => {
                     </div>
                   )}
                 </>
-              )}
+             
             </CardContent>
           </Card>
+           }
         </form>
       </Form>
 

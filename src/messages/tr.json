@@ -90,6 +90,8 @@
     "prices": "Fiyatlar",
     "enterPrice": "Fiyat girin",
     "sale": "İndirimli",
+    "regular": "Normal",
+    "cost": "Maliyet",
     "description": "Açıklama",
     "taxRate": "Vergi Oranı",
     "brand": "Marka",

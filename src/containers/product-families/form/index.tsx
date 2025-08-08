@@ -82,7 +82,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
     nameShape[lang.code] = lang.default
       ? z.string().min(1, {
           message: tValidation('required', {
-            field: `${t('name')} (${lang.name})`
+            field: `${t('name')}`
           })
         })
       : z.string().optional();

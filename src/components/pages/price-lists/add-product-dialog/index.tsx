@@ -22,12 +22,6 @@ import SingleSelectSearch from '@/components/shared/single-select-seacrh';
 import { addProductToPriceListAction } from '@/app/(protected)/(sidebar)/price-lists/actions';
 import { getProductsWithNameAction } from '@/app/(protected)/(sidebar)/products/actions';
 
-const priceTypeOptions = [
-  { label: 'Cost', value: 'cost' },
-  { label: 'Regular', value: 'regular' },
-  { label: 'Sale', value: 'sale' }
-];
-
 type PriceField = {
   price: number;
   priceType: 'cost' | 'regular' | 'sale';
@@ -52,6 +46,12 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
   const tCommon = useTranslations('common');
   const [selected, setSelected] = useState<any>({});
   const [priceFields, setPriceFields] = useState<PriceField[]>([]);
+
+  const priceTypeOptions = [
+    { label: t('cost'), value: 'cost' },
+    { label: t('regular'), value: 'regular' },
+    { label: t('sale'), value: 'sale' }
+  ];
 
   const handleSave = async () => {
     startTransition(async () => {

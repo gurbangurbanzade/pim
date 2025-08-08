@@ -1,6 +1,6 @@
 'use client';
 
-import { startTransition, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { formatDateWithTime } from '@/helper/date';
@@ -14,21 +14,13 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
-import {
-  Download,
-  EyeIcon,
-  FolderDown,
-  PencilIcon,
-  TrashIcon
-} from 'lucide-react';
+import { Download } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { toast } from 'react-toastify';
 
 import { TFilter, TPagination } from '@/types/common.type';
-import { TMerchant } from '@/types/merchant.type';
+import { TMedia } from '@/types/media.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Table,
   TableBody,
@@ -38,28 +30,21 @@ import {
   TableRow
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
-import { merchantDeleteAction } from '@/app/(protected)/(sidebar)/merchants/actions';
-
-import FilterContainer from '../filter';
 
 type TProps = {
   data: {
     pagination: TPagination;
     filters: TFilter;
-    items: TMerchant[];
+    items: TMedia[];
   };
 };
 
 const ListContainer = ({ data }: TProps) => {
   const tUi = useTranslations('ui');
   const t = useTranslations('exports');
-  const tCommon = useTranslations('common');
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') || '1', 10);
-  const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
-    null
-  );
 
   const columns: ColumnDef<any>[] = [
     {
@@ -97,25 +82,6 @@ const ListContainer = ({ data }: TProps) => {
               </Button>
             </Link>
           )}
-          {/* <Link
-            href={`/merchants/${row.original.id}/edit`}
-            onClick={e => {
-              e.stopPropagation();
-            }}>
-            <Button variant="warning" size="sm">
-              <PencilIcon />
-            </Button>
-          </Link>
-
-          <Button
-            variant="destructive"
-            size="sm"
-            onClick={e => {
-              e.stopPropagation();
-              setSelectedIdForDelete(Number(row.original.id));
-            }}>
-            <TrashIcon />
-          </Button> */}
         </div>
       )
     }
@@ -133,7 +99,7 @@ const ListContainer = ({ data }: TProps) => {
   const handlePageChange = (index: number) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set('page', (index + 1).toString());
-    router.push(`/merchants?${params.toString()}`);
+    router.push(`/exports?${params.toString()}`);
   };
 
   const renderPaginationButtons = () => {
@@ -202,30 +168,6 @@ const ListContainer = ({ data }: TProps) => {
 
     return buttons;
   };
-  async function onDeleteConfirm() {
-    if (!selectedIdForDelete) return;
-    startTransition(async () => {
-      const resultPromise = merchantDeleteAction(selectedIdForDelete);
-
-      toast.promise(resultPromise, {
-        pending: tCommon('messages.deleting', { field: t('title') })
-      });
-      const result = await resultPromise;
-
-      if (!result?.success) {
-        toast.error(
-          result?.message ||
-            tCommon('messages.deleteError', {
-              field: t('title')
-            })
-        );
-      } else {
-        toast.success(tCommon('messages.deleteSuccess', { field: t('title') }));
-        router.push(`/merchants`);
-      }
-      setSelectedIdForDelete(null);
-    });
-  }
 
   return (
     <>
@@ -234,14 +176,6 @@ const ListContainer = ({ data }: TProps) => {
           title={t('list')}
           items={[{ label: t('list'), href: '#' }]}
         />
-        {/* <Button
-          variant="success"
-          className="w-fit"
-          onClick={() => router.push('/merchants/create')}>
-          {tCommon('actions.create', {
-            field: t('title')
-          })}
-        </Button> */}
       </div>
 
       <Card>
@@ -314,15 +248,6 @@ const ListContainer = ({ data }: TProps) => {
           </div>
         </CardContent>
       </Card>
-      <ConfirmDialog
-        onConfirm={onDeleteConfirm}
-        onOpenChange={() => setSelectedIdForDelete(null)}
-        open={!!selectedIdForDelete}
-        title={tCommon('messages.confirmDeleteTitle', { field: t('title') })}
-        description={tCommon('messages.confirmDeleteDescription', {
-          field: t('title')
-        })}
-      />
     </>
   );
 };

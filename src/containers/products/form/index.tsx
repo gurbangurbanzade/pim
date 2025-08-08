@@ -132,12 +132,12 @@ const FormContainer = ({
       ? z
           .string({
             required_error: tValidation('required', {
-              field: `${t('name')} (${lang.name})`
+              field: `${t('name')} `
             })
           })
           .min(1, {
             message: tValidation('required', {
-              field: `${t('name')} (${lang.name})`
+              field: `${t('name')}`
             })
           })
       : z.string().optional();
@@ -145,12 +145,12 @@ const FormContainer = ({
       ? z
           .string({
             required_error: tValidation('required', {
-              field: `${t('description')} (${lang.name})`
+              field: `${t('description')} `
             })
           })
           .min(1, {
             message: tValidation('required', {
-              field: `${t('description')} (${lang.name})`
+              field: `${t('description')}`
             })
           })
       : z.string().optional();
