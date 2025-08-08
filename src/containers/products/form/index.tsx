@@ -332,7 +332,7 @@ const FormContainer = ({
               : tCommon('messages.createError', { field: t('title') }))
         );
       } else {
-        if (mediaFiles.length > 0 && hasMediaChanged) {
+        if (hasMediaChanged) {
           const productId = isUpdate ? product?.id : result.data.id;
 
           const resultPromise = productImageCreateAction(productId, formData);
