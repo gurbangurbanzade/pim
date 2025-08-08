@@ -817,7 +817,13 @@ export const TagInputField = ({ field }) => {
           <Input
             maxLength={30}
             value={inputValue}
-            onChange={e => setInputValue(e.target.value)}
+            onChange={e => {
+              const filteredValue = e.target.value.replace(
+                /[^a-zA-Z0-9\s]/g,
+                ''
+              );
+              setInputValue(filteredValue);
+            }}
             leftIcon={<SearchIcon />}
             onKeyDown={e => {
               if (e.key === 'Enter') {
