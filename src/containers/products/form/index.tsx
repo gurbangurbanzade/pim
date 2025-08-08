@@ -87,6 +87,7 @@ const FormContainer = ({
       position: idx
     })) || []
   );
+  const [hasMediaChanged, setHasMediaChanged] = useState(false);
   const { activeLocale, setActiveLocale, settingsLocales } = useLocale();
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -121,6 +122,7 @@ const FormContainer = ({
   const handleMediaChange = (
     files: { id?: number; url: string; name?: string; position: number }[]
   ) => {
+    setHasMediaChanged(true);
     setMediaFiles(files);
   };
 
@@ -132,12 +134,12 @@ const FormContainer = ({
       ? z
           .string({
             required_error: tValidation('required', {
-              field: `${t('name')} (${lang.name})`
+              field: `${t('name')}`
             })
           })
           .min(1, {
             message: tValidation('required', {
-              field: `${t('name')} (${lang.name})`
+              field: `${t('name')}`
             })
           })
       : z.string().optional();
@@ -145,12 +147,12 @@ const FormContainer = ({
       ? z
           .string({
             required_error: tValidation('required', {
-              field: `${t('description')} (${lang.name})`
+              field: `${t('description')}`
             })
           })
           .min(1, {
             message: tValidation('required', {
-              field: `${t('description')} (${lang.name})`
+              field: `${t('description')}`
             })
           })
       : z.string().optional();
@@ -273,9 +275,9 @@ const FormContainer = ({
         brandId: data.brandId || undefined,
         familyId: data.familyId || undefined,
         merchants: data.merchants ? [data.merchants] : [],
-        barcode: data.barcode?.trim() || '',
-        cargoDesi: data.cargoDesi?.trim() || '',
-        cargoHsCode: data.cargoHsCode?.trim() || '',
+        barcode: data.barcode?.trim() || undefined,
+        cargoDesi: data.cargoDesi?.trim() || undefined,
+        cargoHsCode: data.cargoHsCode?.trim() || undefined,
         tags: data.tags || []
       };
 
@@ -330,25 +332,27 @@ const FormContainer = ({
               : tCommon('messages.createError', { field: t('title') }))
         );
       } else {
-        const productId = isUpdate ? product?.id : result.data.id;
-        const resultPromise = productImageCreateAction(productId, formData);
+        if (hasMediaChanged) {
+          const productId = isUpdate ? product?.id : result.data.id;
 
-        toast.promise(resultPromise, {
-          pending: isUpdate
-            ? tCommon('messages.updating', { field: t('title') })
-            : tCommon('messages.creating', { field: t('title') })
-        });
+          const resultPromise = productImageCreateAction(productId, formData);
+          toast.promise(resultPromise, {
+            pending: isUpdate
+              ? tCommon('messages.updating', { field: t('title') })
+              : tCommon('messages.creating', { field: t('title') })
+          });
 
-        const imageResult = await resultPromise;
+          const imageResult = await resultPromise;
 
-        if (!imageResult?.success) {
-          toast.error(
-            imageResult?.message ||
-              (isUpdate
-                ? tCommon('messages.updateError', { field: t('title') })
-                : tCommon('messages.createError', { field: t('title') }))
-          );
-          return;
+          if (!imageResult?.success) {
+            toast.error(
+              imageResult?.message ||
+                (isUpdate
+                  ? tCommon('messages.updateError', { field: t('title') })
+                  : tCommon('messages.createError', { field: t('title') }))
+            );
+            return;
+          }
         }
 
         toast.success(

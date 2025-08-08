@@ -324,7 +324,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                 control={form.control}
                 key={`${activeLocale}-name`}
                 name={`name.${activeLocale}` as const}
-                render={({ field }) => (
+                render={({ field, fieldState }) => (
                   <FormItem>
                     <FormLabel>
                       {t('name')}
@@ -338,6 +338,7 @@ const FormContainer = ({ type, attributeGroups, productFamily }: Props) => {
                         })}
                         {...field}
                         value={field.value ?? ''}
+                        error={fieldState.invalid}
                       />
                     </FormControl>
                     <FormMessage />

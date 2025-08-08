@@ -23,6 +23,9 @@ export async function productFamilyUpdateAction(
 ) {
   try {
     const resp = await productFamiliesApi.update(id, data);
+    if (resp.code === 200) {
+      revalidatePath(`/product-families/${id}/edit`);
+    }
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);
