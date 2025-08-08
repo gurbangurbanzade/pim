@@ -67,6 +67,17 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       }
     };
 
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+      if (
+        (type === 'number' || type === 'price') &&
+        ['e', 'E', '+', '-'].includes(e.key)
+      ) {
+        e.preventDefault();
+      }
+
+      props.onKeyDown?.(e);
+    };
+
     React.useEffect(() => {
       if (type === 'price') {
         const val = props.value?.toString() ?? '';
@@ -85,6 +96,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         <input
           type={type === 'price' ? 'text' : type}
           inputMode={type === 'price' ? 'decimal' : undefined}
+          onKeyDown={handleKeyDown}
           className={cn(
             `flex h-9 w-full rounded-[3px] border border-input bg-transparent px-3 ${
               leftIcon ? 'ps-[38px]' : ''
