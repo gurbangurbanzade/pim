@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { wrapResponse } from '@/helper/api-helper';
 
 import { TAttributeGroup } from '@/types/attribute.type';
+import { TFilter } from '@/types/common.type';
 import { attributeGroupsApi, attributesApi } from '@/services/api';
 
 export async function attributeGroupCreateAction(
@@ -70,9 +71,12 @@ export async function getAttributesWithNameAction(name: string) {
   }
 }
 
-export async function attributeGroupsExportAction() {
+export async function attributeGroupsExportAction({ page, limit }: TFilter) {
   try {
-    const resp = await attributeGroupsApi.custom.get(`/export`);
+    const resp = await attributeGroupsApi.custom.get(`/export`, {
+      page,
+      limit
+    });
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);

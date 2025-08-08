@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { wrapResponse } from '@/helper/api-helper';
 
 import { TCatalog } from '@/types/catalog.type';
+import { TFilter } from '@/types/common.type';
 import { catalogsApi } from '@/services/api';
 
 export async function catalogCreateAction(data: TCatalog) {
@@ -15,7 +16,7 @@ export async function catalogCreateAction(data: TCatalog) {
   }
 }
 
-export async function catalogBulkCreateAction(id:number, data: any) {
+export async function catalogBulkCreateAction(id: number, data: any) {
   try {
     const resp = await catalogsApi.custom.postForm(`import/${id}`, data);
     if (resp.code === 200) {
@@ -39,7 +40,6 @@ export async function catalogBulkCreateAction(id:number, data: any) {
     };
   }
 }
-
 
 export async function catalogUpdateAction(id: number, data: TCatalog) {
   try {
@@ -74,9 +74,12 @@ export async function addProductToCatalogAction(
   }
 }
 
-export async function catalogsExportAction() {
+export async function catalogsExportAction({ page, limit }: TFilter) {
   try {
-    const resp = await catalogsApi.custom.get(`/export`);
+    const resp = await catalogsApi.custom.get(`/export`, {
+      page,
+      limit
+    });
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);
