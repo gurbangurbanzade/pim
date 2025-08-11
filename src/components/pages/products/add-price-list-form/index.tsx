@@ -162,7 +162,10 @@ const AddPriceListForm = ({
           render={({ field }) => (
             <FormItem>
               <FormLabel>{t('channel')} *</FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
+              <Select
+                disabled={type === FormType.UPDATE}
+                onValueChange={field.onChange}
+                defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger>
                     <SelectValue
