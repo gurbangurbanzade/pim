@@ -119,7 +119,6 @@ const AddPriceListForm = ({
           }
         ]
       };
-
       const isUpdate = type === FormType.UPDATE;
       const resultPromise = isUpdate
         ? productPriceListUpdateAction(productId, data.channel, payload)
