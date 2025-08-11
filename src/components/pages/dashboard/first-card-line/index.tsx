@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { getDateRange } from '@/helper/date';
 import {
@@ -38,46 +39,41 @@ const FirstCardLine = ({
   const cardData = [
     {
       title: t('total-product-count'),
-      // href: '/order-management/orders',
       value: totalProductCount,
-      icon: <ListOrdered className="w-4 h-4 " />
+      icon: '/images/static/dashboard/doc.png'
     },
     {
       title: `${t('new-product-count')} (${t('last-7days')})`,
-      // href: '/order-management/orders',
       value: lastSevenDaysProductCount,
-      icon: <Briefcase className="w-4 h-4" />
+      icon: '/images/static/dashboard/edit.png'
     },
     {
       title: t('total-brand-count'),
-      // href: '/order-management/packages',
       value: totalBrandCount,
-      icon: <Package className="w-4 h-4" />
+      icon: '/images/static/dashboard/puzzle.png'
     },
     {
       title: t('product-count-without-image'),
-      // href: '/product-management',
       value: productsWithoutMediaCount,
-      icon: <Calculator className="w-4 h-4" />
+      icon: '/images/static/dashboard/img.png'
     }
   ];
   return (
-    <div className="grid gap-4 pb-2 md:grid-cols-2 xl:grid-cols-4">
+    <div className="grid gap-6 pb-2 md:grid-cols-2 xl:grid-cols-4">
       {cardData.map((card, index) => (
-        <Link key={index} href={'#'}>
-          <Card className="relative">
-            <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-              <CardTitle className="text-sm font-medium flex flex-col items-start gap-2">
-                {card.title}{' '}
-                <Badge className="ms-1">{getDateRange(dateFilter).value}</Badge>
-              </CardTitle>
-              {card.icon}
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{card.value}</div>
-            </CardContent>
-          </Card>
-        </Link>
+        <Card
+          key={index}
+          className="relative p-0 rounded-[12px] shadow-[0px_1px_2px_0px_#0000000D]">
+          <CardContent className="p-6 flex gap-4 ">
+            <div className="flex flex-col items-center gap-3">
+              <div className="w-12 h-12 relative">
+                <Image src={card.icon} alt="Dashboard Icon" fill />
+              </div>
+              <div className="font-[700] text-[24px] ">{card.value}</div>
+            </div>
+            <div className="font-[700] text-[20px] ">{card.title}</div>
+          </CardContent>
+        </Card>
       ))}
     </div>
   );

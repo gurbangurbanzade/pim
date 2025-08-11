@@ -1,7 +1,6 @@
 {
   "dashboard": {
-    "title": "Dashboard Page",
-    "description": "This is the dashboard page.",
+    "title": "Dashboard",
     "lastTenProducts": "Last 10 Products",
     "id": "ID",
     "sku": "SKU",
@@ -90,7 +89,9 @@
     "price": "Price",
     "prices": "Prices",
     "enterPrice": "Enter Price",
-    "sale": "Sale",
+    "sale": "Sale Price",
+    "regular": "Regular Price",
+    "cost": "Buying Price",
     "description": "Description",
     "taxRate": "Tax Rate",
     "brand": "Brand",
@@ -246,9 +247,10 @@
     "phoneTotalLengthError": "Phone number cannot exceed 20 characters.",
     "phoneNumberOnlyDigits": "Phone number must contain only digits.",
     "phoneCodeValidationMessage": "Phone code can only contain +, (), - characters and numbers.",
-    "phoneCodeStartWithPlus": "Phone code must start with +."
+    "phoneCodeStartWithPlus": "Phone code must start with +.",
+    "taxNumber": "Tax number must be at least 10 and at most 11 characters long."
   },
-  "excelUploadDialog":{
+  "excelUploadDialog": {
     "title": "Bulk Product Upload",
     "downloadSample": "Download Sample CSV",
     "close": "Close",
@@ -306,7 +308,9 @@
       "cancel": "Cancel",
       "del": "Delete",
       "true": "True",
-      "false": "False"
+      "false": "False",
+      "clearAll": "Clear All",
+      "selectAll": "Select All"
     },
     "placeholders": {
       "enter": "{field}",
@@ -381,6 +385,8 @@
     "catalogs": "Catalogs",
     "brands": "Brands",
     "medias": "Medias",
+    "media": "Media",
+    "exports": "Exported Files",
     "userManagement": "User Management",
     "users": "Users",
     "roles": "Roles",
@@ -401,9 +407,9 @@
     "phoneCode": "Phone Code",
     "merchantType": "Merchant Type",
     "address": "Address",
-    "firstName": "Merchant Name",
-    "lastName": "Merchant Surname",
-    "name": "Name",
+    "firstName": "Authorized Person Name",
+    "lastName": "Authorized Person Surname",
+    "name": "Merchant Name",
     "supplier": "Supplier",
     "producer": "Producer",
     "type": "Type",
@@ -415,5 +421,13 @@
       "active": "Active",
       "inactive": "Inactive"
     }
+  },
+  "exports": {
+    "title": "Exported File",
+    "list": "Exported Files",
+    "fileName": "File Name",
+    "downloadAt": "Download Date",
+    "type": "Type",
+    "downloadStatus": "Download Status"
   }
 }

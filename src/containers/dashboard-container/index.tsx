@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
 import { DEFAULT_LOCALE } from '@/constants';
@@ -10,16 +9,8 @@ import { PlaceType } from '@/types/enums/common';
 import { TProduct } from '@/types/product.type';
 import { useLanguage } from '@/hooks/use-language';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from '@/components/ui/select';
-import ImgIcon from '@/components/icons/image-icon';
 import FirstCardLine from '@/components/pages/dashboard/first-card-line';
+import Breadcrumb from '@/components/shared/breadcrumb';
 import SimpleTable, { TColumn } from '@/components/shared/simple-table';
 import StatusBadge from '@/components/shared/status-badge';
 
@@ -33,9 +24,10 @@ type TProps = {
   };
 };
 const DashboardContainer = ({ dashboardData }: TProps) => {
+  const t = useTranslations('dashboard');
+  const tMenu = useTranslations('menu');
   const { locale } = useLanguage(PlaceType.WEB);
   const [dateFilter, setDateFilter] = useState<string>('last-month');
-  const t = useTranslations('dashboard');
 
   const columns: TColumn[] = [
     {
@@ -87,24 +79,14 @@ const DashboardContainer = ({ dashboardData }: TProps) => {
 
   return (
     <>
-      <Card>
-        <CardHeader className="pt-3">
-          <div className="flex justify-end w-full mb-2">
-            <Select
-              value={dateFilter}
-              onValueChange={value => setDateFilter(value)}>
-              <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="Tarih" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  <SelectItem value="today">{t('today')}</SelectItem>
-                  <SelectItem value="last-week">{t('last-7days')}</SelectItem>
-                  <SelectItem value="last-month">{t('last-30days')}</SelectItem>
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-          </div>
+      <div className="flex justify-between">
+        <Breadcrumb
+          title={t('title')}
+          items={[{ label: t('title'), href: '#' }]}
+        />
+      </div>
+      <Card className="border-none p-0 space-y-0">
+        <CardHeader className="p-0  ">
           <FirstCardLine
             dateFilter={dateFilter}
             totalProductCount={dashboardData?.totalProductCount || 0}
@@ -117,7 +99,7 @@ const DashboardContainer = ({ dashboardData }: TProps) => {
             }
           />
         </CardHeader>
-        <CardContent>
+        <CardContent className="px-0">
           <SimpleTable
             data={dashboardData?.lastTenProducts || []}
             columns={columns}

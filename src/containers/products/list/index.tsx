@@ -19,7 +19,6 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 
 import { TCurrency, TPagination } from '@/types/common.type';
-import { PlaceType } from '@/types/enums/common';
 import { TProduct, TProductFamily } from '@/types/product.type';
 import { cn } from '@/lib/utils';
 import { exportsApi } from '@/services/api';
@@ -314,14 +313,33 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
     });
   }
   const exportList = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    const page = params.get('page') || '1';
+    const limit = params.get('limit') || '10';
+    const sort = searchParams.get('sort') || '';
+    const order = searchParams.get('order') || '';
+    const q = searchParams.get('q') || '';
+    const status = searchParams.get('status') || '';
+    const familyId = searchParams.get('familyId') || '';
+
+
     startTransition(async () => {
-      const resultPromise = productsExportAction();
+      const resultPromise = productsExportAction({
+        page,
+        limit,
+        sort,
+        order,
+        q,
+        status,
+        familyId
+      });
 
       toast.promise(resultPromise, {
         pending: tCommon('messages.exporting', { field: t('title') })
       });
 
       const result = await resultPromise;
+
       if (!result?.success) {
         toast.error(
           result?.message ||
@@ -330,11 +348,6 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
             })
         );
       } else {
-        console.log(result);
-        const res = await exportsApi.list({
-          batchId: result?.data?.batchId
-        });
-        console.log(res, 'res');
         toast.success(
           result?.message ||
             tCommon('messages.exportSuccess', { field: t('title') })

@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
-import { languageAction } from '@/app/action';
 import { PlaceType } from '@/types/enums/common';
+import { languageAction } from '@/app/action';
 
 type LocaleItem = {
   id: number;
@@ -12,7 +12,7 @@ type LocaleItem = {
   code: string;
   flag: string;
   status: boolean;
-  isDefault: boolean;
+  default: boolean;
 };
 
 export function useLanguageSettings(place: PlaceType) {

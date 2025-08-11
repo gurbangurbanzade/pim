@@ -87,6 +87,7 @@ const FormContainer = ({
       position: idx
     })) || []
   );
+  const [hasMediaChanged, setHasMediaChanged] = useState(false);
   const { activeLocale, setActiveLocale, settingsLocales } = useLocale();
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -121,41 +122,54 @@ const FormContainer = ({
   const handleMediaChange = (
     files: { id?: number; url: string; name?: string; position: number }[]
   ) => {
+    setHasMediaChanged(true);
     setMediaFiles(files);
   };
 
   const nameShape: ZodRawShape = {};
   const descriptionShape: ZodRawShape = {};
+
   settingsLocales.forEach(lang => {
-    nameShape[lang.code] = lang.isDefault
+    nameShape[lang.code] = lang.default
       ? z
           .string({
             required_error: tValidation('required', {
-              field: `${t('name')} (${lang.name})`
+              field: `${t('name')} `
             })
           })
           .min(1, {
             message: tValidation('required', {
-              field: `${t('name')} (${lang.name})`
+              field: `${t('name')}`
             })
           })
       : z.string().optional();
-    descriptionShape[lang.code] = lang.isDefault
+    descriptionShape[lang.code] = lang.default
       ? z
           .string({
             required_error: tValidation('required', {
-              field: `${t('description')} (${lang.name})`
+              field: `${t('description')} `
             })
           })
           .min(1, {
             message: tValidation('required', {
-              field: `${t('description')} (${lang.name})`
+              field: `${t('description')}`
             })
           })
       : z.string().optional();
   });
 
   const FormSchema = z.object({
+    brandId: z.preprocess(
+      val => (val !== '' ? Number(val) : undefined),
+      z
+        .number({
+          required_error: tValidation('required', { field: t('brand') }),
+          invalid_type_error: tValidation('required', { field: t('brand') })
+        })
+        .min(1, {
+          message: tValidation('required', { field: t('brand') })
+        })
+    ),
     name: z.object(nameShape),
     description: z.object(descriptionShape),
     sku: z.string().min(1, {
@@ -183,9 +197,23 @@ const FormContainer = ({
           })
         })
     ),
-    merchants: z.number(),
-    brandId: z.number().optional(),
-    familyId: z.number().optional(),
+    merchants: z.number().optional(),
+
+    familyId: z.preprocess(
+      val => (val !== '' ? Number(val) : undefined),
+      z
+        .number({
+          required_error: tValidation('required', {
+            field: t('productFamily')
+          }),
+          invalid_type_error: tValidation('required', {
+            field: t('productFamily')
+          })
+        })
+        .min(1, {
+          message: tValidation('required', { field: t('productFamily') })
+        })
+    ),
     barcode: z.string().optional(),
     cargoDesi: z.string().optional(),
     cargoHsCode: z.string().optional(),
@@ -240,7 +268,7 @@ const FormContainer = ({
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
-      const defaultLocale = settingsLocales.find(l => l.isDefault)?.code;
+      const defaultLocale = settingsLocales.find(l => l.default)?.code;
       const defaultValue = defaultLocale ? data.name[defaultLocale] : '';
 
       const name = Object.entries(data.name)
@@ -272,9 +300,9 @@ const FormContainer = ({
         brandId: data.brandId || undefined,
         familyId: data.familyId || undefined,
         merchants: data.merchants ? [data.merchants] : [],
-        barcode: data.barcode?.trim() || '',
-        cargoDesi: data.cargoDesi?.trim() || '',
-        cargoHsCode: data.cargoHsCode?.trim() || '',
+        barcode: data.barcode?.trim() || undefined,
+        cargoDesi: data.cargoDesi?.trim() || undefined,
+        cargoHsCode: data.cargoHsCode?.trim() || undefined,
         tags: data.tags || []
       };
 
@@ -314,11 +342,11 @@ const FormContainer = ({
         idx++;
       }
 
-      toast.promise(resultPromise, {
-        pending: isUpdate
-          ? tCommon('messages.updating', { field: t('title') })
-          : tCommon('messages.creating', { field: t('title') })
-      });
+      // toast.promise(resultPromise, {
+      //   pending: isUpdate
+      //     ? tCommon('messages.updating', { field: t('title') })
+      //     : tCommon('messages.creating', { field: t('title') })
+      // });
 
       const result = await resultPromise;
       if (!result?.success) {
@@ -329,25 +357,27 @@ const FormContainer = ({
               : tCommon('messages.createError', { field: t('title') }))
         );
       } else {
-        const productId = isUpdate ? product?.id : result.data.id;
-        const resultPromise = productImageCreateAction(productId, formData);
+        if (hasMediaChanged) {
+          const productId = isUpdate ? product?.id : result.data.id;
 
-        toast.promise(resultPromise, {
-          pending: isUpdate
-            ? tCommon('messages.updating', { field: t('title') })
-            : tCommon('messages.creating', { field: t('title') })
-        });
+          const resultPromise = productImageCreateAction(productId, formData);
+          toast.promise(resultPromise, {
+            pending: isUpdate
+              ? tCommon('messages.updating', { field: t('title') })
+              : tCommon('messages.creating', { field: t('title') })
+          });
 
-        const imageResult = await resultPromise;
+          const imageResult = await resultPromise;
 
-        if (!imageResult?.success) {
-          toast.error(
-            imageResult?.message ||
-              (isUpdate
-                ? tCommon('messages.updateError', { field: t('title') })
-                : tCommon('messages.createError', { field: t('title') }))
-          );
-          return;
+          if (!imageResult?.success) {
+            toast.error(
+              imageResult?.message ||
+                (isUpdate
+                  ? tCommon('messages.updateError', { field: t('title') })
+                  : tCommon('messages.createError', { field: t('title') }))
+            );
+            return;
+          }
         }
 
         toast.success(
@@ -516,18 +546,24 @@ const FormContainer = ({
               <FormField
                 control={form.control}
                 name="brandId"
-                render={({ field }) => (
+                render={({ field, fieldState }) => (
                   <FormItem>
-                    <AutocompleteSelect
-                      label={`${t('brand')}`}
-                      name={field.name}
-                      defaultOptions={defaultBrandOptions}
-                      defaultValue={product?.brand?.name}
-                      placeholder={tCommon('placeholders.search', {
-                        field: `${t('brand')}`
-                      })}
-                      fetchOptions={fetchBrandOptions}
-                    />
+                    <FormLabel>{`${t('brand')} *`}</FormLabel>
+                    <FormControl>
+                      <AutocompleteSelect
+                        name={field.name}
+                        defaultOptions={defaultBrandOptions}
+                        defaultValue={product?.brand?.name}
+                        placeholder={tCommon('placeholders.search', {
+                          field: `${t('brand')}`
+                        })}
+                        fetchOptions={fetchBrandOptions}
+                        error={fieldState.invalid}
+                        onValueChange={value => {
+                          field.onChange(value);
+                        }}
+                      />
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -541,7 +577,7 @@ const FormContainer = ({
                     <FormLabel>
                       {t('name')}
                       {settingsLocales.find(l => l.code === activeLocale)
-                        ?.isDefault && ' *'}
+                        ?.default && ' *'}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -561,7 +597,7 @@ const FormContainer = ({
               <FormField
                 control={form.control}
                 name="sku"
-                render={({ field }) => (
+                render={({ field, fieldState }) => (
                   <FormItem>
                     <FormLabel>{`${t('sku')} *`}</FormLabel>
                     <FormControl>
@@ -570,6 +606,7 @@ const FormContainer = ({
                           field: t('sku')
                         })}
                         {...field}
+                        error={fieldState.invalid}
                       />
                     </FormControl>
                     <FormMessage />
@@ -611,10 +648,10 @@ const FormContainer = ({
               <FormField
                 control={form.control}
                 name="familyId"
-                render={({ field }) => (
+                render={({ field, fieldState }) => (
                   <FormItem>
                     <AutocompleteSelect
-                      label={`${t('productFamily')}`}
+                      label={`${t('productFamily')} *`}
                       name={field.name}
                       defaultOptions={defaultProductFamilyOptions}
                       defaultValue={
@@ -625,6 +662,7 @@ const FormContainer = ({
                       placeholder={tCommon('placeholders.search', {
                         field: t('productFamily')
                       })}
+                      error={fieldState.invalid}
                       fetchOptions={fetchProductFamilyOptions}
                     />
                     <FormMessage />
@@ -644,7 +682,6 @@ const FormContainer = ({
                         onChange={field.onChange}
                         className=""
                         error={fieldState.invalid}
-                        errorMessage={fieldState.error?.message}
                       />
                     </FormControl>
                     <FormMessage />
@@ -816,7 +853,13 @@ export const TagInputField = ({ field }) => {
           <Input
             maxLength={30}
             value={inputValue}
-            onChange={e => setInputValue(e.target.value)}
+            onChange={e => {
+              const filteredValue = e.target.value.replace(
+                /[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ\s]/g,
+                ''
+              );
+              setInputValue(filteredValue);
+            }}
             leftIcon={<SearchIcon />}
             onKeyDown={e => {
               if (e.key === 'Enter') {

@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { wrapResponse } from '@/helper/api-helper';
 
 import { TAttribute } from '@/types/attribute.type';
+import { TFilter } from '@/types/common.type';
 import {
   attributeGroupsApi,
   attributesApi,
@@ -109,9 +110,11 @@ export async function attributeValueDeleteAction(id: number) {
   }
 }
 
-export async function attributesExportAction() {
+export async function attributesExportAction(filter: TFilter) {
   try {
-    const resp = await attributesApi.custom.get(`/export`);
+    const resp = await attributesApi.custom.get(`/export`, {
+      ...filter
+    });
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);

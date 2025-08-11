@@ -22,12 +22,6 @@ import SingleSelectSearch from '@/components/shared/single-select-seacrh';
 import { addProductToPriceListAction } from '@/app/(protected)/(sidebar)/price-lists/actions';
 import { getProductsWithNameAction } from '@/app/(protected)/(sidebar)/products/actions';
 
-const priceTypeOptions = [
-  { label: 'Cost', value: 'cost' },
-  { label: 'Regular', value: 'regular' },
-  { label: 'Sale', value: 'sale' }
-];
-
 type PriceField = {
   price: number;
   priceType: 'cost' | 'regular' | 'sale';
@@ -52,6 +46,12 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
   const tCommon = useTranslations('common');
   const [selected, setSelected] = useState<any>({});
   const [priceFields, setPriceFields] = useState<PriceField[]>([]);
+
+  const priceTypeOptions = [
+    { label: t('cost'), value: 'cost' },
+    { label: t('regular'), value: 'regular' },
+    { label: t('sale'), value: 'sale' }
+  ];
 
   const handleSave = async () => {
     startTransition(async () => {
@@ -147,7 +147,13 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
               <div
                 key={index}
                 className="relative flex items-center gap-4 max-w-md">
-                <select {...field} className="w-full border rounded px-3 py-2">
+                <select
+                  {...field}
+                  className="w-full border rounded px-3 py-2"
+                  value={field.priceType}
+                  onChange={e =>
+                    handleFieldChange(index, 'priceType', e.target.value)
+                  }>
                   {priceTypeOptions.map(option => (
                     <option key={option.value} value={option.value}>
                       {option.label}
@@ -156,14 +162,13 @@ const AddProductDialog: React.FC<ProductSelectDialogProps> = ({
                 </select>
 
                 <Input
-                  type="number"
+                  type="price"
                   value={field.price || ''}
                   onChange={e =>
                     handleFieldChange(index, 'price', Number(e.target.value))
                   }
                   placeholder={t('enterPrice')}
                 />
-
                 <Button
                   type="button"
                   size="icon"

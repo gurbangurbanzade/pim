@@ -1,7 +1,6 @@
 {
   "dashboard": {
-    "title": "Dashboard DE",
-    "description": "de Des.",
+    "title": "Dashboard",
     "lastTenProducts": "Last 10 Products",
     "sku": "SKU",
     "view": "View",
@@ -90,7 +89,9 @@
     "price": "Preis",
     "prices": "Preise",
     "enterPrice": "Preis eingeben",
-    "sale": "Angebot",
+    "sale": "Verkaufspreis",
+    "regular": "Regulärer Preis",
+    "cost": "Einkaufspreis",
     "description": "Beschreibung",
     "taxRate": "Steuersatz",
     "brand": "Marke",
@@ -247,9 +248,10 @@
     "phoneTotalLengthError": "Telefonnummer darf 20 Zeichen nicht überschreiten.",
     "phoneNumberOnlyDigits": "Telefonnummer darf nur Ziffern enthalten.",
     "phoneCodeValidationMessage": "Ländervorwahl darf nur +, (), - Zeichen und Ziffern enthalten.",
-    "phoneCodeStartWithPlus": "Ländervorwahl muss mit + beginnen."
+    "phoneCodeStartWithPlus": "Ländervorwahl muss mit + beginnen.",
+    "taxNumber": "Steuernummer muss mindestens 10 und höchstens 11 Zeichen lang sein."
   },
-  "excelUploadDialog":{
+  "excelUploadDialog": {
     "title": "Massenprodukt-Upload",
     "downloadSample": "Beispiel-CSV herunterladen",
     "close": "Schließen",
@@ -290,7 +292,7 @@
       "update": "{field} Aktualisieren",
       "delete": "{field} Löschen",
       "viewField": "{field} Anzeigen",
-      "preview": "{field} Vorschau",      
+      "preview": "{field} Vorschau",
       "openFile": "Datei öffnen",
       "searching": "Suche...",
       "save": "Speichern",
@@ -307,7 +309,9 @@
       "cancel": "Abbrechen",
       "del": "Löschen",
       "true": "True",
-      "false": "False"
+      "false": "False",
+      "clearAll": "Alle löschen",
+      "selectAll": "Alle auswählen"
     },
     "placeholders": {
       "enter": "{field}",
@@ -382,6 +386,8 @@
     "catalogs": "Kataloge",
     "brands": "Marken",
     "medias": "Medien",
+    "media": "Medien",
+    "exports": "Exportierte Dateien",
     "userManagement": "Benutzerverwaltung",
     "users": "Benutzer",
     "roles": "Rollen",
@@ -402,9 +408,9 @@
     "phoneCode": "Ländervorwahl",
     "merchantType": "Händlertyp",
     "address": "Adresse",
-    "firstName": "Händlername",
-    "lastName": "Händlernachname",
-    "name": "Name",
+    "firstName": "Name der autorisierten Person",
+    "lastName": "Nachname der autorisierten Person",
+    "name": "Händlername",
     "supplier": "Lieferant",
     "producer": "Hersteller",
     "type": "Typ",
@@ -416,5 +422,13 @@
       "active": "Aktiv",
       "inactive": "Inaktiv"
     }
+  },
+  "exportedFiles": {
+    "title": "Exportierte Dateien",
+    "list": "Exportierte Dateien",
+    "fileName": "Dateiname",
+    "downloadAt": "Herunterladen am",
+    "type": "Typ",
+    "downloadStatus": "Download-Status"
   }
 }

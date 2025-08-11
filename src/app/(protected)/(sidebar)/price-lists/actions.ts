@@ -2,6 +2,7 @@
 
 import { wrapResponse } from '@/helper/api-helper';
 
+import { TFilter } from '@/types/common.type';
 import { TPrice, TProductPrice } from '@/types/price.type';
 import { importsApi, priceListsApi, productsApi } from '@/services/api';
 
@@ -71,15 +72,16 @@ export async function deleteProductToPriceListAction(
   }
 }
 
-export async function priceListsExportAction() {
+export async function priceListsExportAction(filter: TFilter) {
   try {
-    const resp = await priceListsApi.custom.get(`/export`);
+    const resp = await priceListsApi.custom.get(`/export`, {
+      ...filter
+    });
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);
   }
 }
-
 
 export async function priceListUploadAction(id: number, data: any) {
   try {

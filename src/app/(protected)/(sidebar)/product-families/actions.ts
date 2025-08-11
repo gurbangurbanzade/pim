@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { wrapResponse } from '@/helper/api-helper';
 
+import { TFilter } from '@/types/common.type';
 import { TProductFamily } from '@/types/product.type';
 import { productFamiliesApi } from '@/services/api';
 
@@ -23,6 +24,9 @@ export async function productFamilyUpdateAction(
 ) {
   try {
     const resp = await productFamiliesApi.update(id, data);
+    if (resp.code === 200) {
+      revalidatePath(`/product-families/${id}/edit`);
+    }
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);
@@ -41,9 +45,11 @@ export async function productFamilyDeleteAction(id: number) {
   }
 }
 
-export async function productFamiliesExportAction() {
+export async function productFamiliesExportAction(filter: TFilter) {
   try {
-    const resp = await productFamiliesApi.custom.get(`/export`);
+    const resp = await productFamiliesApi.custom.get(`/export`, {
+      ...filter
+    });
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);

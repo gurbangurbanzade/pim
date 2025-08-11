@@ -77,9 +77,19 @@ const menuItems: IMenuItems[] = [
     ]
   },
   {
-    name: 'medias',
-    path: '/medias',
-    icon: <MediasIcon />
+    name: 'media',
+    path: '#',
+    icon: <MediasIcon />,
+    children: [
+      {
+        name: 'medias',
+        path: '/medias'
+      },
+      {
+        name: 'exports',
+        path: '/exports'
+      }
+    ]
   },
   {
     name: 'userManagement',

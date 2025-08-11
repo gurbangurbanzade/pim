@@ -60,7 +60,6 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
   const [openedAccordions, setOpenedAccordions] = useState<string[]>(
     attributeGroups.map(ag => String(ag.groupId)) || []
   );
-  console.log('FormContainer rendered with attributeGroups:', attributeGroups);
 
   const [isLoading, startTransition] = useTransition();
   const router = useRouter();
@@ -217,7 +216,6 @@ const FormContainer = ({ product, attributeGroups }: Props) => {
         .filter(Boolean)
         .filter(att => att!.value.length > 0);
 
-      console.log('payload', payload);
 
       const resultPromise = productAttributeValueCreateAction({
         attributeValues: payload

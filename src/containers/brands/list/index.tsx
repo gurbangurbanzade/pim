@@ -31,8 +31,10 @@ import {
 } from '@/components/ui/table';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import StatusBadge from '@/components/shared/status-badge';
-import { brandDeleteAction } from '@/app/(protected)/(sidebar)/brands/actions';
-import { useLocale } from '@/hooks/use-locale';
+import {
+  brandDeleteAction,
+  brandsExportAction
+} from '@/app/(protected)/(sidebar)/brands/actions';
 import FilterContainer from '../filter';
 
 type TProps = {
@@ -55,8 +57,6 @@ const BrandListContainer = ({ brands }: TProps) => {
   const [selectedIdForDelete, setSelectedIdForDelete] = useState<number | null>(
     null
   );
-
-  const { activeLocale } = useLocale();
 
   const columns: ColumnDef<any>[] = [
     {
@@ -236,6 +236,42 @@ const BrandListContainer = ({ brands }: TProps) => {
     });
   }
 
+  const exportList = () => {
+      const params = new URLSearchParams(searchParams.toString());
+    const page = params.get('page') || '1';
+    const limit = params.get('limit') || '10';
+    const name = params.get('name') || '';
+    const status = params.get('status') || '';
+
+    startTransition(async () => {
+      const resultPromise = brandsExportAction({
+        page,
+        limit,
+        name,
+        status
+      });
+
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.exporting', { field: t('title') })
+      });
+
+      const result = await resultPromise;
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.exportError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(
+          result?.message ||
+            tCommon('messages.exportSuccess', { field: t('title') })
+        );
+      }
+    });
+  };
+
   return (
     <>
       <div className="flex justify-between">
@@ -248,7 +284,7 @@ const BrandListContainer = ({ brands }: TProps) => {
           ]}
         />
         <div className="flex  gap-2">
-          <Button variant="outline" className="w-fit">
+          <Button variant="outline" className="w-fit" onClick={exportList}>
             <FolderDown />
           </Button>
           <Button

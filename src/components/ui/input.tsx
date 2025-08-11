@@ -17,12 +17,18 @@ function formatNumber(input: string): string {
 
   const [intPart, decimalPart] = input.split(',');
 
-  const formattedInt = intPart
+  const limitedIntPart = intPart.slice(0, 12);
+
+  const formattedInt = limitedIntPart
     .replace(/\D/g, '')
     .replace(/^0+(?!$)/, '')
     .replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-  return decimalPart != null ? `${formattedInt},${decimalPart}` : formattedInt;
+  const limitedDecimalPart = decimalPart?.slice(0, 2);
+
+  return limitedDecimalPart != null
+    ? `${formattedInt},${limitedDecimalPart}`
+    : formattedInt;
 }
 
 function unformatNumber(input: string): string {
@@ -50,21 +56,34 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
       if (type === 'price') {
         const allowed = raw.replace(/[^\d,]/g, '');
-
         const formatted = formatNumber(allowed);
         setLocalValue(formatted);
 
         const rawNumber = unformatNumber(formatted);
-        onChange?.({
-          ...e,
-          target: {
-            ...e.target,
-            value: rawNumber
-          }
-        });
+        const numericValue = parseFloat(rawNumber);
+        if (isNaN(numericValue) || numericValue <= 999999999999.99) {
+          onChange?.({
+            ...e,
+            target: {
+              ...e.target,
+              value: rawNumber
+            }
+          });
+        }
       } else {
         onChange?.(e);
       }
+    };
+
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+      if (
+        (type === 'number' || type === 'price') &&
+        ['e', 'E', '+', '-'].includes(e.key)
+      ) {
+        e.preventDefault();
+      }
+
+      props.onKeyDown?.(e);
     };
 
     React.useEffect(() => {
@@ -85,12 +104,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         <input
           type={type === 'price' ? 'text' : type}
           inputMode={type === 'price' ? 'decimal' : undefined}
+          onKeyDown={handleKeyDown}
           className={cn(
             `flex h-9 w-full rounded-[3px] border border-input bg-transparent px-3 ${
               leftIcon ? 'ps-[38px]' : ''
             } py-1 shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-steelMuted placeholder:font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#6F42C1] disabled:cursor-not-allowed disabled:opacity-50 text-[12px] font-[500]`,
             error
-              ? 'border-red-500 focus-visible:ring-red-500'
+              ? 'border-red-500 focus-visible:ring-transparent'
               : 'border-input',
             leftIcon && 'pl-[38px]',
             !leftIcon && 'pr-[24px]',

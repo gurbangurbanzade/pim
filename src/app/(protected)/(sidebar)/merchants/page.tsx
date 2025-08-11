@@ -10,7 +10,6 @@ const ListContainer = dynamic(() => import('@/containers/merchants/list'), {
 
 export async function generateMetadata() {
   const t = await getTranslations('merchants');
-
   return {
     title: t('list')
   };

@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { wrapResponse } from '@/helper/api-helper';
 
+import { TFilter } from '@/types/common.type';
 import { TProductPayload } from '@/types/product.type';
 import {
   attributeGroupsApi,
@@ -207,9 +208,11 @@ export async function productAttributeValueCreateAction(data: any) {
   }
 }
 
-export async function productsExportAction() {
+export async function productsExportAction(filter: TFilter) {
   try {
-    const resp = await productsApi.custom.get(`/export`);
+    const resp = await productsApi.custom.get(`/export`, {
+      ...filter
+    });
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);

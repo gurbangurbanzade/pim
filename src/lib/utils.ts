@@ -62,3 +62,11 @@ export const formatPrice = (
 
   return formattedPrice;
 };
+export const formatPriceSafe = (value: number | string | undefined) => {
+  if (value === undefined || value === null) return '';
+
+  const stringValue =
+    typeof value === 'number' ? value.toFixed(2) : String(value);
+
+  return stringValue.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+};

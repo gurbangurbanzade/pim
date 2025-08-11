@@ -105,16 +105,16 @@ const FormContainer = ({
 
   const nameShape: ZodRawShape = {};
   settingsLocales.forEach(lang => {
-    nameShape[lang.code] = lang.isDefault
+    nameShape[lang.code] = lang.default
       ? z
           .string({
             required_error: tValidation('required', {
-              field: `${t('name')} (${lang.name})`
+              field: `${t('name')}`
             })
           })
           .min(1, {
             message: tValidation('required', {
-              field: `${t('name')} (${lang.name})`
+              field: `${t('name')}`
             })
           })
       : z.string().optional();
@@ -167,7 +167,7 @@ const FormContainer = ({
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
-      const defaultLocale = settingsLocales.find(l => l.isDefault)?.code;
+      const defaultLocale = settingsLocales.find(l => l.default)?.code;
       const defaultValue = defaultLocale ? data.name[defaultLocale] : '';
 
       const nameArray = Object.entries(data.name)
@@ -440,12 +440,12 @@ const FormContainer = ({
                 control={form.control}
                 key={`${activeLocale}-name`}
                 name={`name.${activeLocale}` as const}
-                render={({ field }) => (
+                render={({ field, fieldState }) => (
                   <FormItem>
                     <FormLabel>
                       {t('name')}
                       {settingsLocales.find(l => l.code === activeLocale)
-                        ?.isDefault && ' *'}
+                        ?.default && ' *'}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -454,6 +454,7 @@ const FormContainer = ({
                         })}
                         {...field}
                         value={field.value ?? ''}
+                        error={fieldState.invalid}
                       />
                     </FormControl>
                     <FormMessage />

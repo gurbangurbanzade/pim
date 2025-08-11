@@ -28,9 +28,9 @@ export type TProduct = {
     createdAt: string;
     id: string;
   };
-  barcode: string;
-  cargoDesi: string;
-  cargoHsCode: string;
+  barcode?: string;
+  cargoDesi?: string;
+  cargoHsCode?: string;
   tags: string[];
   merchants: TMerchant[];
 };

@@ -1,7 +1,6 @@
 {
   "dashboard": {
-    "title": "Dashboard sayfasi",
-    "description": "Bu, dashboard sayfasidir.",
+    "title": "Dashboard",
     "lastTenProducts": "Son Eklenen 10 Ürün",
     "sku": "SKU",
     "view": "Görsel",
@@ -90,7 +89,9 @@
     "price": "Fiyat",
     "prices": "Fiyatlar",
     "enterPrice": "Fiyat girin",
-    "sale": "İndirimli",
+    "sale": "İndirimli Fiyat",
+    "regular": "Satış Fiyatı",
+    "cost": "Alış Fiyatı",
     "description": "Açıklama",
     "taxRate": "Vergi Oranı",
     "brand": "Marka",
@@ -247,9 +248,10 @@
     "phoneTotalLengthError": "Telefon numarası en fazla 20 karakter olmalıdır.",
     "phoneNumberOnlyDigits": "Telefon numarası sadece rakamlardan oluşmalıdır.",
     "phoneCodeValidationMessage": "Telefon kodu sadece +, (), - karakterleri ve rakamlardan oluşmalıdır.",
-    "phoneCodeStartWithPlus": "Telefon kodu + ile başlamalıdır."
+    "phoneCodeStartWithPlus": "Telefon kodu + ile başlamalıdır.",
+    "taxNumber": "Vergi numarası en az 10, en fazla 11 karakter olmalıdır"
   },
-  "excelUploadDialog":{
+  "excelUploadDialog": {
     "title": "Toplu Ürün Ekle",
     "downloadSample": "Örnek CSV'yi İndir",
     "close": "Kapat",
@@ -310,7 +312,9 @@
       "doCancel": "İptal Et",
       "true": "Doğru",
       "false": "Yanlış",
-      "addExcel": "Toplu Ürün Ekle"
+      "addExcel": "Toplu Ürün Ekle",
+      "clearAll": "Tümünü Temizle",
+      "selectAll": "Tümünü Seç"
     },
     "placeholders": {
       "enter": "{field}",
@@ -386,6 +390,8 @@
     "catalogs": "Kataloglar",
     "brands": "Markalar",
     "medias": "Medyalar",
+    "media": "Medya",
+    "exports": "İndirilen Dosyalar",
     "userManagement": "Kullanıcı Yönetimi",
     "users": "Kullanıcılar",
     "roles": "Roller",
@@ -406,9 +412,9 @@
     "phoneCode": "Telefon Kodu",
     "merchantType": "Satıcı Tipi",
     "address": "Adres",
-    "firstName": "Satıcı Adı",
-    "lastName": "Satıcı Soyadı",
-    "name": "Adı",
+    "firstName": "Yetkili Adı",
+    "lastName": "Yetkili Soyadı",
+    "name": "Satıcı Adı",
     "supplier": "Satıcı",
     "producer": "Tedarikçi",
     "type": "Tip",
@@ -420,5 +426,13 @@
       "active": "Aktif",
       "inactive": "Pasif"
     }
+  },
+  "exports": {
+    "title": "İndirilen Dosyalar",
+    "list": "İndirilen Dosyalar",
+    "fileName": "Dosya Adı",
+    "downloadAt": "İndirme Tarihi",
+    "type": "Tip",
+    "downloadStatus": "İndirme Durumu"
   }
 }

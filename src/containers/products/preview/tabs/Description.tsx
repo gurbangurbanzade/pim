@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { DEFAULT_LOCALE } from '@/constants';
 import { TProduct } from '@/types/product.type';
 import { TabsContent } from '@/components/ui/tabs';
 
@@ -8,17 +9,16 @@ type Props = {
 };
 
 const DescriptionTab = ({ product }: Props) => {
+  const description =
+    product.description.find(d => d.locale === DEFAULT_LOCALE)?.value ||
+    product.description[0]?.value ||
+    '';
   return (
     <TabsContent value="description" className="bg-muted rounded-md mt-6">
-      {product.description.filter(Boolean).map(desc => (
-        <div key={desc.locale} className="p-4">
-          <h3 className="text-lg font-semibold mb-2">{desc.locale}</h3>
-          <div
-            className="prose max-w-none"
-            dangerouslySetInnerHTML={{ __html: desc.value }}
-          />
-        </div>
-      ))}
+      <div
+        className="prose max-w-none p-4"
+        dangerouslySetInnerHTML={{ __html: description }}
+      />
     </TabsContent>
   );
 };

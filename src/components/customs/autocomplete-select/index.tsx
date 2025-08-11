@@ -28,6 +28,7 @@ interface AutocompleteSelectProps {
   chips?: boolean;
   onValueChange?: (values: (string | number)[] | string | number) => void;
   leftIcon?: React.ReactNode;
+  error?: boolean;
 }
 
 const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
@@ -42,7 +43,8 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   multi = false,
   chips = true,
   onValueChange,
-  leftIcon = null
+  leftIcon = null,
+  error = false
 }) => {
   const t = useTranslations('ui.select');
   const { control } = useFormContext();
@@ -55,6 +57,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   const ref = useRef<HTMLDivElement>(null);
   const { ref: inputWrapperRef, height: inputWrapperHeight } =
     useResizeObserver<HTMLDivElement>();
+  const [allOptions, setAllOptions] = useState<Option[]>(defaultOptions);
 
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -85,6 +88,16 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
+  useEffect(() => {
+    setAllOptions(prev => {
+      const existingValues = new Set(prev.map(opt => opt.value));
+      const newUniqueOptions = options.filter(
+        opt => !existingValues.has(opt.value)
+      );
+      return [...prev, ...newUniqueOptions];
+    });
+  }, [options]);
+
   return (
     <Controller
       name={name}
@@ -107,6 +120,7 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
               onValueChange?.(selectedValues.filter(v => v !== val));
             }
             setInputValue('');
+            fetch('');
           } else {
             field.onChange(val);
             onValueChange?.(val);
@@ -135,12 +149,13 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
               className={cn(
                 'relative flex flex-wrap gap-1 w-full items-center border border-input rounded-[3px] px-3 py-2',
                 disabled && 'bg-[#F9F9F9] text-gray pointer-events-none',
-                showDropdown && 'border-[#6F42C1]'
+                showDropdown && !error && 'border-[#6F42C1]',
+                error && 'border-red-500' // Add error styling
               )}>
               {multi &&
                 chips &&
                 selectedValues.map(val => {
-                  const selectedOption = options.find(o => o.value === val);
+                  const selectedOption = allOptions.find(o => o.value === val);
                   return (
                     <div
                       key={val}

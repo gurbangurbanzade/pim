@@ -30,12 +30,15 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table';
+import ExcelUploadDialog from '@/components/customs/excel-upload-dialog';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import StatusBadge from '@/components/shared/status-badge';
-import { priceListDeleteAction } from '@/app/(protected)/(sidebar)/price-lists/actions';
+import {
+  priceListDeleteAction,
+  priceListsExportAction
+} from '@/app/(protected)/(sidebar)/price-lists/actions';
 
 import PriceListsFilter from '../filter';
-import ExcelUploadDialog from '@/components/customs/excel-upload-dialog';
 
 type TProps = {
   priceLists: {
@@ -225,6 +228,41 @@ const ListContainer = ({ priceLists }: TProps) => {
       setSelectedIdForDelete(null);
     });
   }
+  const exportList = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    const page = params.get('page') || '1';
+    const limit = params.get('limit') || '10';
+    const name = params.get('name') || '';
+    const status = params.get('status') || '';
+
+    startTransition(async () => {
+      const resultPromise = priceListsExportAction({
+        page,
+        limit,
+        name,
+        status
+      });
+
+      toast.promise(resultPromise, {
+        pending: tCommon('messages.exporting', { field: t('title') })
+      });
+
+      const result = await resultPromise;
+      if (!result?.success) {
+        toast.error(
+          result?.message ||
+            tCommon('messages.exportError', {
+              field: t('title')
+            })
+        );
+      } else {
+        toast.success(
+          result?.message ||
+            tCommon('messages.exportSuccess', { field: t('title') })
+        );
+      }
+    });
+  };
 
   return (
     <>
@@ -234,7 +272,7 @@ const ListContainer = ({ priceLists }: TProps) => {
           items={[{ label: t('list'), href: '#' }]}
         />
         <div className="flex  gap-2">
-          <Button variant="outline" className="w-fit">
+          <Button variant="outline" className="w-fit" onClick={exportList}>
             <FolderDown />
           </Button>
           <Button
