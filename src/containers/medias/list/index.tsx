@@ -38,6 +38,7 @@ type Props = {
   };
 };
 const ListContainer = ({ data }: Props) => {
+  console.log(data, 'data');
   const { locale } = useLanguage(PlaceType.WEB);
   const tUi = useTranslations('ui');
   const t = useTranslations('medias');
@@ -92,7 +93,13 @@ const ListContainer = ({ data }: Props) => {
     {
       accessorKey: 'size',
       header: tCommon('columns.size'),
-      cell: ({ row }) => <div>-</div>
+      cell: ({ row }) => (
+        <div>
+          {row?.original?.uri?.find(u => u?.locale === locale)?.size / 1024 > 0
+            ? `${(row?.original?.uri?.find(u => u?.locale === locale)?.size / 1024).toFixed(2)} MB`
+            : `${row?.original?.uri?.find(u => u?.locale === locale)?.size.toFixed(2)} KB`}
+        </div>
+      )
     }
   ];
 
