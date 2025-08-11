@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z } from 'zod';
-
+import MediaUploader from '@/components/shared/media-uploader';
 import { getOptions } from '@/constants/options';
 import { TBrand } from '@/types/brand.type';
 import { FormType } from '@/types/enums/common';
@@ -36,15 +36,23 @@ import {
   brandDeleteAction,
   brandUpdateAction
 } from '@/app/(protected)/(sidebar)/brands/actions';
+import { TMedia } from '@/types/media.type';
 
 type Props = {
   type: FormType;
   brand?: TBrand | null;
+  logo?: TMedia[];
 };
 
-const BrandFormContainer = ({ type, brand }: Props) => {
+const BrandFormContainer = ({ type, brand, logo }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+  const [mediaFiles, setMediaFiles] = useState<
+      { name?: string; url: string; position: number; file?: File }[]
+    >(logo?.map((image, idx) => ({
+      url: image.uri[0].uri,
+      position: idx
+    })) || []);
   const router = useRouter();
   const t = useTranslations('brands');
   const tMenu = useTranslations('menu');
@@ -72,7 +80,7 @@ const BrandFormContainer = ({ type, brand }: Props) => {
   });
   const brandNameValue = form.watch('name');
 
-  const isBrandNameChanged = brandNameValue !== brand?.name;
+  const isBrandNameChanged = brandNameValue !== brand?.name || mediaFiles.length > 0;
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
@@ -81,10 +89,44 @@ const BrandFormContainer = ({ type, brand }: Props) => {
         status: data.status
       };
 
+      const formData = new FormData();
+
+      formData.append('name', data.name);
+      formData.append('status', data.status);
+
+      let idx = 0;
+      for (let i = 0; i < mediaFiles.length; i++) {
+        const item = mediaFiles[i];
+        let file: File | undefined;
+
+        if (item.file instanceof File) {
+          file = item.file;
+        } else if (item.url.startsWith('http')) {
+          try {
+            const response = await fetch(item.url);
+            const blob = await response.blob();
+            const filename = item.url.split('/').pop() || `remote-${i}.jpg`;
+            file = new File([blob], filename, { type: blob.type });
+          } catch (error) {
+            console.warn(`Failed to fetch remote file: ${item.url}`, error);
+            continue;
+          }
+        }
+
+        if (!file) {
+          console.warn(`Dosya hazırlanamadı: ${item.url}`);
+          continue;
+        }
+        formData.append(`files[${idx}][file]`, file);
+        formData.append(`files[${idx}][group]`, idx.toString());
+        formData.append(`files[${idx}][position]`, String(item.position + 1));
+        idx++;
+      }
+
       const isUpdate = type === FormType.UPDATE;
       const resultPromise = isUpdate
-        ? brandUpdateAction(brand?.id || 0, payload)
-        : brandCreateAction(payload);
+        ? brandUpdateAction(brand?.id || 0, formData)
+        : brandCreateAction(formData);
 
       toast.promise(resultPromise, {
         pending: isUpdate
@@ -138,6 +180,12 @@ const BrandFormContainer = ({ type, brand }: Props) => {
     });
   }
 
+  const handleMediaChange = (
+    files: { id?: number; url: string; name?: string; position: number }[]
+  ) => {
+    setMediaFiles(files);
+  };
+
   return (
     <>
       <div className="flex items-start justify-between">
@@ -183,7 +231,6 @@ const BrandFormContainer = ({ type, brand }: Props) => {
       </div>
 
       <Card>
-        <CardHeader></CardHeader>
 
         <CardContent>
           <Form {...form}>
@@ -241,6 +288,13 @@ const BrandFormContainer = ({ type, brand }: Props) => {
                     <FormMessage />
                   </FormItem>
                 )}
+              />
+              <MediaUploader
+                className="md:col-span-4"
+                mediaFiles={mediaFiles}
+                onChange={handleMediaChange}
+                maxFiles={1}
+                label={t('media')}
               />
             </form>
           </Form>

@@ -14,6 +14,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import Breadcrumb from '@/components/shared/breadcrumb';
 import { ViewList } from '@/components/shared/view-list';
 import { brandDeleteAction } from '@/app/(protected)/(sidebar)/brands/actions';
+import Image from 'next/image';
 
 type Props = {
   brand: TBrand;
@@ -22,6 +23,7 @@ type Props = {
 const BrandViewContainer = ({ brand }: Props) => {
   const [isLoading, startTransition] = useTransition();
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+  const [mainImage, setMainImage] = useState(brand?.images && brand?.images?.length > 0 ? brand?.images[0] : undefined);
   const router = useRouter();
   const t = useTranslations('brands');
   const tMenu = useTranslations('menu');
@@ -108,6 +110,21 @@ const BrandViewContainer = ({ brand }: Props) => {
 
         <CardContent>
           <ViewList data={data} />
+          {
+            mainImage ? (
+            <div className="relative  w-[200px] h-[200px] md:w-[300px] md:h-[300px]">
+                          <Image
+                            src={mainImage?.uri[0]?.uri || ''}
+                            alt={''}
+                            fill={true}
+                            style={{
+                              objectFit: 'contain',
+                              objectPosition: 'center'
+                            }}
+                          />
+                        </div>
+            ) : null
+          }
         </CardContent>
       </Card>
       <ConfirmDialog

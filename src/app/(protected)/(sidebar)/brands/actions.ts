@@ -6,18 +6,18 @@ import { TBrand } from '@/types/brand.type';
 import { TFilter } from '@/types/common.type';
 import { brandsApi } from '@/services/api';
 
-export async function brandCreateAction(data: TBrand) {
+export async function brandCreateAction(data: any) {
   try {
-    const resp = await brandsApi.create(data);
+    const resp = await brandsApi.custom.postForm('', data);
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);
   }
 }
 
-export async function brandUpdateAction(id: number, data: TBrand) {
+export async function brandUpdateAction(id: number, data: any) {
   try {
-    const resp = await brandsApi.update(id, data);
+    const resp = await brandsApi.custom.putForm(`${id}`, data);
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);
