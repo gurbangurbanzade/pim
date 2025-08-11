@@ -159,6 +159,17 @@ const FormContainer = ({
   });
 
   const FormSchema = z.object({
+    brandId: z.preprocess(
+      val => (val !== '' ? Number(val) : undefined),
+      z
+        .number({
+          required_error: tValidation('required', { field: t('brand') }),
+          invalid_type_error: tValidation('required', { field: t('brand') })
+        })
+        .min(1, {
+          message: tValidation('required', { field: t('brand') })
+        })
+    ),
     name: z.object(nameShape),
     description: z.object(descriptionShape),
     sku: z.string().min(1, {
@@ -187,8 +198,22 @@ const FormContainer = ({
         })
     ),
     merchants: z.number().optional(),
-    brandId: z.number().optional(),
-    familyId: z.number().optional(),
+
+    familyId: z.preprocess(
+      val => (val !== '' ? Number(val) : undefined),
+      z
+        .number({
+          required_error: tValidation('required', {
+            field: t('productFamily')
+          }),
+          invalid_type_error: tValidation('required', {
+            field: t('productFamily')
+          })
+        })
+        .min(1, {
+          message: tValidation('required', { field: t('productFamily') })
+        })
+    ),
     barcode: z.string().optional(),
     cargoDesi: z.string().optional(),
     cargoHsCode: z.string().optional(),
@@ -523,16 +548,22 @@ const FormContainer = ({
                 name="brandId"
                 render={({ field, fieldState }) => (
                   <FormItem>
-                    <AutocompleteSelect
-                      label={`${t('brand')} *`}
-                      name={field.name}
-                      defaultOptions={defaultBrandOptions}
-                      defaultValue={product?.brand?.name}
-                      placeholder={tCommon('placeholders.search', {
-                        field: `${t('brand')}`
-                      })}
-                      fetchOptions={fetchBrandOptions}
-                    />
+                    <FormLabel>{`${t('brand')} *`}</FormLabel>
+                    <FormControl>
+                      <AutocompleteSelect
+                        name={field.name}
+                        defaultOptions={defaultBrandOptions}
+                        defaultValue={product?.brand?.name}
+                        placeholder={tCommon('placeholders.search', {
+                          field: `${t('brand')}`
+                        })}
+                        fetchOptions={fetchBrandOptions}
+                        error={fieldState.invalid}
+                        onValueChange={value => {
+                          field.onChange(value);
+                        }}
+                      />
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -617,7 +648,7 @@ const FormContainer = ({
               <FormField
                 control={form.control}
                 name="familyId"
-                render={({ field }) => (
+                render={({ field, fieldState }) => (
                   <FormItem>
                     <AutocompleteSelect
                       label={`${t('productFamily')} *`}
@@ -631,6 +662,7 @@ const FormContainer = ({
                       placeholder={tCommon('placeholders.search', {
                         field: t('productFamily')
                       })}
+                      error={fieldState.invalid}
                       fetchOptions={fetchProductFamilyOptions}
                     />
                     <FormMessage />

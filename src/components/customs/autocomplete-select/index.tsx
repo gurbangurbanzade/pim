@@ -28,6 +28,7 @@ interface AutocompleteSelectProps {
   chips?: boolean;
   onValueChange?: (values: (string | number)[] | string | number) => void;
   leftIcon?: React.ReactNode;
+  error?: boolean;
 }
 
 const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
@@ -42,7 +43,8 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
   multi = false,
   chips = true,
   onValueChange,
-  leftIcon = null
+  leftIcon = null,
+  error = false
 }) => {
   const t = useTranslations('ui.select');
   const { control } = useFormContext();
@@ -147,7 +149,8 @@ const AutocompleteSelect: React.FC<AutocompleteSelectProps> = ({
               className={cn(
                 'relative flex flex-wrap gap-1 w-full items-center border border-input rounded-[3px] px-3 py-2',
                 disabled && 'bg-[#F9F9F9] text-gray pointer-events-none',
-                showDropdown && 'border-[#6F42C1]'
+                showDropdown && !error && 'border-[#6F42C1]',
+                error && 'border-red-500' // Add error styling
               )}>
               {multi &&
                 chips &&
