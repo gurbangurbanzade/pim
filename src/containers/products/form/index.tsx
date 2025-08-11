@@ -823,7 +823,7 @@ export const TagInputField = ({ field }) => {
             value={inputValue}
             onChange={e => {
               const filteredValue = e.target.value.replace(
-                /[^a-zA-Z0-9\s]/g,
+                /[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ\s]/g,
                 ''
               );
               setInputValue(filteredValue);
