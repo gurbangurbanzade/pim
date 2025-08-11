@@ -239,13 +239,18 @@ const ListContainer = ({ data }: Props) => {
     });
   }
   const exportList = () => {
-       const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams.toString());
     const page = params.get('page') || '1';
     const limit = params.get('limit') || '10';
+    const name = params.get('name') || '';
+    const status = params.get('status') || '';
+
     startTransition(async () => {
       const resultPromise = productFamiliesExportAction({
         page,
-        limit
+        limit,
+        name,
+        status
       });
 
       toast.promise(resultPromise, {

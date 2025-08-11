@@ -72,11 +72,10 @@ export async function deleteProductToPriceListAction(
   }
 }
 
-export async function priceListsExportAction({ page, limit }: TFilter) {
+export async function priceListsExportAction(filter: TFilter) {
   try {
     const resp = await priceListsApi.custom.get(`/export`, {
-      page,
-      limit
+      ...filter
     });
     return wrapResponse(resp);
   } catch (error: any) {
