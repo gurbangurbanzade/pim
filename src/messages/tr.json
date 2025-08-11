@@ -197,6 +197,7 @@
     "list": "Markalar",
     "name": "Adı",
     "status": "Durum",
+    "media": "Marka Logo",
     "statusOptions": {
       "active": "Aktif",
       "inactive": "Pasif"
