@@ -37,6 +37,7 @@ export async function productUpdateAction(id: number, data: TProductPayload) {
 export async function productImageCreateAction(id: number, data: FormData) {
   try {
     const resp = await productsApi.custom.putForm(`${id}/images`, data);
+
     return wrapResponse(resp);
   } catch (error: any) {
     return wrapResponse({ error }, true);

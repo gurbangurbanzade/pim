@@ -256,8 +256,8 @@ const FormContainer = ({
       sku: product?.sku || '',
       status: product?.status || 'active',
       taxRate: defaultTaxRate,
-      brandId: undefined,
-      familyId: undefined,
+      brandId: product?.brand?.id || undefined,
+      familyId: product?.family?.id || undefined,
       merchants: product?.merchants?.map(m => m.id)?.[0] || undefined,
       barcode: product?.barcode ? String(product?.barcode) : '',
       cargoDesi: product?.cargoDesi ? String(product?.cargoDesi) : '',
@@ -283,7 +283,6 @@ const FormContainer = ({
           value: value?.trim() !== '' ? value : defaultValue
         }))
         .filter(i => i.value);
-
       const payload: TProductPayload = {
         name,
         description,
