@@ -71,11 +71,10 @@ export async function getAttributesWithNameAction(name: string) {
   }
 }
 
-export async function attributeGroupsExportAction({ page, limit }: TFilter) {
+export async function attributeGroupsExportAction(filter: TFilter) {
   try {
     const resp = await attributeGroupsApi.custom.get(`/export`, {
-      page,
-      limit
+      ...filter
     });
     return wrapResponse(resp);
   } catch (error: any) {

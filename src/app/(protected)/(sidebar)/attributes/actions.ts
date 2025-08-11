@@ -110,11 +110,10 @@ export async function attributeValueDeleteAction(id: number) {
   }
 }
 
-export async function attributesExportAction({ page, limit }: TFilter) {
+export async function attributesExportAction(filter: TFilter) {
   try {
     const resp = await attributesApi.custom.get(`/export`, {
-      page,
-      limit
+      ...filter
     });
     return wrapResponse(resp);
   } catch (error: any) {

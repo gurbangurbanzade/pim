@@ -238,10 +238,15 @@ const ListContainer = ({ data }: Props) => {
     const params = new URLSearchParams(searchParams.toString());
     const page = params.get('page') || '1';
     const limit = params.get('limit') || '10';
+    const name = params.get('name') || '';
+    const status = params.get('status') || '';
+
     startTransition(async () => {
       const resultPromise = attributeGroupsExportAction({
         page,
-        limit
+        limit,
+        name,
+        status  
       });
 
       toast.promise(resultPromise, {

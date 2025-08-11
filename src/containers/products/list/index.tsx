@@ -316,10 +316,22 @@ const ListContainer = ({ data, productFamilies, defaultCurrency }: Props) => {
     const params = new URLSearchParams(searchParams.toString());
     const page = params.get('page') || '1';
     const limit = params.get('limit') || '10';
+    const sort = searchParams.get('sort') || '';
+    const order = searchParams.get('order') || '';
+    const q = searchParams.get('q') || '';
+    const status = searchParams.get('status') || '';
+    const familyId = searchParams.get('familyId') || '';
+
+
     startTransition(async () => {
       const resultPromise = productsExportAction({
         page,
-        limit
+        limit,
+        sort,
+        order,
+        q,
+        status,
+        familyId
       });
 
       toast.promise(resultPromise, {

@@ -3,8 +3,8 @@
 import { wrapResponse } from '@/helper/api-helper';
 
 import { TBrand } from '@/types/brand.type';
-import { brandsApi } from '@/services/api';
 import { TFilter } from '@/types/common.type';
+import { brandsApi } from '@/services/api';
 
 export async function brandCreateAction(data: TBrand) {
   try {
@@ -33,14 +33,10 @@ export async function brandDeleteAction(id: number) {
   }
 }
 
-export async function brandsExportAction({
-  page,
-  limit
-}: TFilter) {
+export async function brandsExportAction(filter: TFilter) {
   try {
     const resp = await brandsApi.custom.get(`/export`, {
-      page,
-      limit
+      ...filter
     });
     return wrapResponse(resp);
   } catch (error: any) {

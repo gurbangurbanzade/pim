@@ -45,11 +45,10 @@ export async function productFamilyDeleteAction(id: number) {
   }
 }
 
-export async function productFamiliesExportAction({ page, limit }: TFilter) {
+export async function productFamiliesExportAction(filter: TFilter) {
   try {
     const resp = await productFamiliesApi.custom.get(`/export`, {
-      page,
-      limit
+      ...filter
     });
     return wrapResponse(resp);
   } catch (error: any) {
