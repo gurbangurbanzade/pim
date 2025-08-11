@@ -39,6 +39,7 @@ const BrandUpdatePage = async ({ params }: Props) => {
     <BrandFormContainer
       type={FormType.UPDATE}
       brand={brand.data}
+      logo={brand.data.images}
     />
   );
 };

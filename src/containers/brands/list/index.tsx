@@ -35,7 +35,6 @@ import {
   brandDeleteAction,
   brandsExportAction
 } from '@/app/(protected)/(sidebar)/brands/actions';
-
 import FilterContainer from '../filter';
 
 type TProps = {
@@ -47,6 +46,7 @@ type TProps = {
 };
 
 const BrandListContainer = ({ brands }: TProps) => {
+  console.log('brands', brands);
   const tUi = useTranslations('ui');
   const t = useTranslations('brands');
   const tMenu = useTranslations('menu');
@@ -66,6 +66,26 @@ const BrandListContainer = ({ brands }: TProps) => {
     {
       accessorKey: 'name',
       header: t('name')
+    },
+    {
+      accessorKey: 'images',
+      header: t('media'),
+      cell: ({ row }) => {
+        const imageUrl = row.original.images?.[0]?.uri[0]?.uri;
+        return (
+          <div className="w-12 h-12 border border-lightGray flex items-center justify-center rounded-[3px]">
+            <img
+              src={imageUrl || '/images/icons/image-placeholder.svg'}
+              alt={''}
+              onError={e => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = '/images/icons/image-placeholder.svg';
+              }}
+              className="w-full h-full object-contain"
+            />
+          </div>
+        );
+      }
     },
     {
       accessorKey: 'status',
