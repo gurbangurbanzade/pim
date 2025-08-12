@@ -16,6 +16,14 @@ const nextConfig: NextConfig = {
         hostname: 'machinarium.fra1.digitaloceanspaces.com'
       }
     ]
+  },
+  serverActions: {
+    bodySizeLimit: '10mb'
+  },
+  api: {
+    bodyParser: {
+      sizeLimit: '10mb'
+    }
   }
 };
 

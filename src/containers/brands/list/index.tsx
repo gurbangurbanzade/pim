@@ -46,7 +46,6 @@ type TProps = {
 };
 
 const BrandListContainer = ({ brands }: TProps) => {
-  console.log('brands', brands);
   const tUi = useTranslations('ui');
   const t = useTranslations('brands');
   const tMenu = useTranslations('menu');
