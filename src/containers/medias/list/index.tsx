@@ -38,7 +38,6 @@ type Props = {
   };
 };
 const ListContainer = ({ data }: Props) => {
-  console.log(data, 'data');
   const { locale } = useLanguage(PlaceType.WEB);
   const tUi = useTranslations('ui');
   const t = useTranslations('medias');
