@@ -80,18 +80,16 @@ const BrandFormContainer = ({ type, brand, logo }: Props) => {
   });
   const brandNameValue = form.watch('name');
 
-  const isBrandNameChanged = brandNameValue !== brand?.name || mediaFiles.length > 0;
+  const isBrandNameChanged = brandNameValue !== brand?.name;
 
   const onSubmit = async (data: z.infer<typeof FormSchema>) => {
     startTransition(async () => {
-      const payload: TBrand = {
-        name: data.name,
-        status: data.status
-      };
 
       const formData = new FormData();
 
-      formData.append('name', data.name);
+      if(isBrandNameChanged){
+        formData.append('name', data.name);
+      }
       formData.append('status', data.status);
 
       let idx = 0;
@@ -221,7 +219,7 @@ const BrandFormContainer = ({ type, brand, logo }: Props) => {
             </Button>
           )}
           <Button
-            disabled={isLoading || !isBrandNameChanged}
+            disabled={isLoading}
             type="submit"
             variant="primary"
             form="brands-form">
