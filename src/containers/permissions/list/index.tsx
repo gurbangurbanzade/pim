@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { formatDateWithTime } from '@/helper/date';
 import {
   ColumnDef,
   flexRender,
@@ -16,8 +15,6 @@ import { useTranslations } from 'next-intl';
 
 import { TFilter, TPagination } from '@/types/common.type';
 import { TPermission } from '@/types/permission.type';
-import { TPrice } from '@/types/price.type';
-import { TRole } from '@/types/role.type';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
@@ -184,11 +181,7 @@ const ListContainer = ({ permissions }: TProps) => {
                   table.getRowModel().rows.map(row => (
                     <TableRow
                       key={row.id}
-                      data-state={row.getIsSelected() && 'selected'}
-                      onClick={e => {
-                        e.stopPropagation();
-                        router.push(`/permissions`);
-                      }}>
+                      data-state={row.getIsSelected() && 'selected'}>
                       {row.getVisibleCells().map(cell => (
                         <TableCell key={cell.id}>
                           {flexRender(
