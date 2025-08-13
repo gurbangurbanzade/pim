@@ -51,7 +51,7 @@ const FormContainer = ({ type, merchant }: Props) => {
   const t = useTranslations('merchants');
   const tValidation = useTranslations('validation');
   const tCommon = useTranslations('common');
-  const STATUS_OPTIONS = getOptions(t, ['active', 'inactive']);
+  const STATUS_OPTIONS = getOptions(t, ['active', 'suspended']);
   const MERCHANT_OPTIONS = [
     { value: 'supplier', name: t('supplier') },
     { value: 'producer', name: t('producer') }
@@ -94,7 +94,7 @@ const FormContainer = ({ type, merchant }: Props) => {
             value: 255
           })
         }),
-      status: z.enum(['active', 'inactive'], {
+      status: z.enum(['active', 'suspended'], {
         errorMap: () => ({
           message: tValidation('required', { field: t('status') })
         })

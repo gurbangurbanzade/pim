@@ -8,6 +8,6 @@ export type TMerchant = {
   products: null;
   taxNumber: string;
   phoneCode?: string;
-  status: 'active' | 'inactive';
+  status: 'active' | 'suspended';
   name?: string;
 };

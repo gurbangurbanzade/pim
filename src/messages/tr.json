@@ -424,7 +424,7 @@
     "status": "Statü",
     "statusOptions": {
       "active": "Aktif",
-      "inactive": "Pasif"
+      "suspended": "Pasif"
     }
   },
   "exports": {

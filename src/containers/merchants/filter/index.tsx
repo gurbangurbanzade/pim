@@ -24,7 +24,7 @@ const FilterContainer = () => {
   const t = useTranslations('merchants');
   const router = useRouter();
   const searchParams = useSearchParams();
-  const STATUS_OPTIONS = getOptions(t, ['active', 'inactive']);
+  const STATUS_OPTIONS = getOptions(t, ['active', 'suspended']);
 
   const form = useForm({
     defaultValues: {

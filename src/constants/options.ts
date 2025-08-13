@@ -1,6 +1,7 @@
 export const STATUS_OPTIONS = [
   { value: 'active', labelKey: 'statusOptions.active' },
   { value: 'inactive', labelKey: 'statusOptions.inactive' },
+  { value: 'suspended', labelKey: 'statusOptions.suspended' },
   { value: 'draft', labelKey: 'statusOptions.draft' },
   { value: 'archived', labelKey: 'statusOptions.archived' },
   { value: 'web', labelKey: 'placeOptions.web' },
