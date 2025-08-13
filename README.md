@@ -18,7 +18,7 @@ Make sure you have the following installed:
 Clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/themachinarium/pim-fe
+git clone 
 cd pim-fe
 npm install --legacy-peer-deps
 ```
@@ -57,21 +57,14 @@ This project is deployed manually via SSH on a remote server.
 
 ### 🔐 Server Info
 
-- **IP:** `165.227.175.42`
-- **Username:** `root`
-- **Directory:** `/var/www/pim-fe`
 
 ### 🚀 Deploy Steps
 
 ```bash
-ssh root@165.227.175.42
-# Password: 123456SSa**a
 
-cd /var/www/pim-fe
-git pull (if required)
-npm install --legacy-peer-deps (if required)
-npm run build
-pm2 restart all
+
+
+
 ```
 
 The application will be live and served via PM2.
@@ -85,7 +78,7 @@ The application will be live and served via PM2.
 The project uses the following environment variable:
 
 ```env
-NEXT_PUBLIC_API_BASE_URL=https://pim-api.machinarium.dev/v1
+
 ```
 
 Ensure this variable is set correctly in your `.env` file for the application to connect to the backend API.
